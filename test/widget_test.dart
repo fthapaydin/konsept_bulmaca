@@ -694,7 +694,7 @@ void main() {
     });
 
     testWidgets(
-        'renders eKare Bulmaca Home, launches Mini Sprint, Word Notebook, and Yeşilçam Level 1',
+        'renders Kareli Home, launches Mini Sprint, Word Notebook, and Yeşilçam Level 1',
         (tester) async {
       tester.view.physicalSize = const Size(412, 892);
       tester.view.devicePixelRatio = 1.0;

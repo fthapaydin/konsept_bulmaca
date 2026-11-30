@@ -1,6 +1,6 @@
-# Gizlilik Politikası — eKare Bulmaca (`fatalsoft.kbulmaca`)
+# Gizlilik Politikası — Kareli (`fatalsoft.kbulmaca`)
 
-**Uygulama:** eKare Bulmaca  
+**Uygulama:** Kareli  
 **Paket Adı:** `fatalsoft.kbulmaca`  
 **Geliştirici:** FatalSoft Inc.  
 **İletişim:** `fatalsoft.inc@gmail.com`  
@@ -10,7 +10,7 @@
 
 ## Türkçe
 
-**Özet:** eKare Bulmaca misafir olarak tamamen çevrimdışı oynanır (giriş zorunlu değildir). Yalnızca kullanıcı kendi isteğiyle **Google ile Bağla** seçeneğini kullanırsa, ilerlemeyi bulutta yedeklemek için Firebase Authentication ve Cloud Firestore kullanılır.
+**Özet:** Kareli misafir olarak tamamen çevrimdışı oynanır (giriş zorunlu değildir). Yalnızca kullanıcı kendi isteğiyle **Google ile Bağla** seçeneğini kullanırsa, ilerlemeyi bulutta yedeklemek için Firebase Authentication ve Cloud Firestore kullanılır.
 
 1. **Toplanan Veriler:** Misafir modunda hiçbir kişisel veri toplanmaz. İsteğe bağlı Google girişi yapıldığında yalnızca kullanıcı kimliği (UID), ad, e-posta ve oyun yedeği cihazlar arası senkronizasyon amacıyla saklanır; üçüncü taraflara satılmaz.
 2. **Yerel Depolama:** Bulmaca ilerlemeniz, yıldızlarınız, puan/altın bakiyeniz, Mini Sprint rekorunuz, İngilizce Kelime Defteri kayıtlarınız, çevrimdışı senkronizasyon sepetiniz ve oyun tercihleriniz cihazınızda yerel olarak (`SharedPreferences`) saklanır.
@@ -23,7 +23,7 @@
 
 ## English
 
-**Summary:** eKare Bulmaca is playable fully offline as a guest with no login required. Only if you optionally choose **Sign in with Google** to back up progress across devices, Firebase Authentication and Cloud Firestore store your account identifier and gameplay progress backup.
+**Summary:** Kareli is playable fully offline as a guest with no login required. Only if you optionally choose **Sign in with Google** to back up progress across devices, Firebase Authentication and Cloud Firestore store your account identifier and gameplay progress backup.
 
 1. **Information We Collect:** In Guest Mode, zero personal information is collected or transmitted. If you optionally link a Google account, only your Firebase UID, display name, email address, and gameplay progress backup are stored solely for cross-device cloud sync; data is never sold to third parties.
 2. **On-Device Storage:** Game progress, scores, coins, Word Notebook entries, offline sync queue, and gameplay preferences are stored locally on your device (`SharedPreferences`).

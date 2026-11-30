@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 
-/// eKare Bulmaca özel ses efektleri + titreşim (haptik) servisi.
+/// Kareli özel ses efektleri + titreşim (haptik) servisi.
 /// Test ortamında veya ses kapalıyken güvenle sessiz moda düşer.
 class FeedbackService {
   FeedbackService({this.enableAudioEngine = true});

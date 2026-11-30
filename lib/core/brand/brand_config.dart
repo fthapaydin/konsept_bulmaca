@@ -5,14 +5,14 @@ import 'package:material_ui/material_ui.dart';
 class BrandConfig {
   const BrandConfig._();
 
-  static const String appName = 'eKare Bulmaca';
-  static const String shortName = 'eKare';
+  static const String appName = 'Kareli';
+  static const String shortName = 'Kareli';
   static const String tagline = 'Konsept Kare Bulmaca';
   static const String versionLabel = 'v2.0';
   static const String developerName = 'FatalSoft Inc.';
   static const String contactEmail = 'fatalsoft.inc@gmail.com';
   static const String androidPackageId = 'fatalsoft.kbulmaca';
-  static const String iconAssetPath = 'assets/branding/ekare_icon.png';
+  static const String iconAssetPath = 'assets/branding/kareli_icon.png';
   static const String privacyPolicyUrl =
       'https://fthapaydin.github.io/konsept_bulmaca/privacy-policy.html';
   static const String deleteAccountUrl =

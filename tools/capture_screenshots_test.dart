@@ -59,7 +59,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('Captures crisp Android preview screenshots of eKare Bulmaca screens',
+  testWidgets('Captures crisp Android preview screenshots of Kareli screens',
       (tester) async {
     tester.view.physicalSize = const Size(824, 1784);
     tester.view.devicePixelRatio = 2.0;
@@ -132,14 +132,14 @@ void main() {
     final boundaryKey = GlobalKey();
     Widget frame(Widget child) => RepaintBoundary(key: boundaryKey, child: child);
 
-    // 0) eKare Bulmaca Açılış (Splash) Ekranı — Siyah-Beyaz Gazete Logosu + FatalSoft Inc.
+    // 0) Kareli Açılış (Splash) Ekranı — Siyah-Beyaz Gazete Logosu + FatalSoft Inc.
     await tester.pumpWidget(
       frame(
         MaterialApp(
           key: const ValueKey<String>('splash_app'),
           debugShowCheckedModeBanner: false,
           theme: ThemeData(useMaterial3: true, fontFamily: 'Roboto'),
-          home: const EkareSplashView(),
+          home: const KareliSplashView(),
         ),
       ),
     );
@@ -157,7 +157,7 @@ void main() {
       matchesGoldenFile('screenshots/screen_00_splash.png'),
     );
 
-    // 1) Karehane Ana Ekran (Yeni Logo + Mini Sprint + Kelime Defteri + Konseptler)
+    // 1) Kareli Ana Ekran (Yeni Logo + Mini Sprint + Kelime Defteri + Konseptler)
     await tester.pumpWidget(frame(KonseptBulmacaApp(appState: appState)));
     await tester.pumpAndSettle();
     await expectLater(

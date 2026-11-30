@@ -1,5 +1,5 @@
 """
-Karehane — Sıfır Tekrar Garantisi İçin Genişletilmiş Ek Kelime Havuzları.
+Kareli — Sıfır Tekrar Garantisi İçin Genişletilmiş Ek Kelime Havuzları.
 Her paketi 240+ benzersiz kelimeye çıkararak 20 seviyenin tamamında %0 kelime
 tekrarı sağlanmasını garanti eder.
 """

@@ -71,7 +71,7 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
         listenable: _appState,
         builder: (context, _) {
           if (_appState.isLoading) {
-            return const EkareSplashView();
+            return const KareliSplashView();
           }
           if (_appState.error != null) {
             return _ErrorRetryView(
@@ -86,8 +86,8 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
   }
 }
 
-class EkareSplashView extends StatelessWidget {
-  const EkareSplashView({super.key});
+class KareliSplashView extends StatelessWidget {
+  const KareliSplashView({super.key});
 
   @override
   Widget build(BuildContext context) {

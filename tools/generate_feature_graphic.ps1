@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    eKare Bulmaca (fatalsoft.kbulmaca) icin Google Play 1024x500 Ozellik Grafigi
+    Kareli (fatalsoft.kbulmaca) icin Google Play 1024x500 Ozellik Grafigi
     (Feature Graphic) ve magaza yukleme paketini uretir.
 #>
 
@@ -13,7 +13,7 @@ $storeShotsDir = Join-Path $storeDir "screenshots"
 New-Item -ItemType Directory -Force -Path $storeDir | Out-Null
 New-Item -ItemType Directory -Force -Path $storeShotsDir | Out-Null
 
-$iconPath = Join-Path $projectDir "assets\branding\ekare_icon.png"
+$iconPath = Join-Path $projectDir "assets\branding\kareli_icon.png"
 $homeShotPath = Join-Path $projectDir "tools\screenshots\screen_01_home.png"
 $gameShotPath = Join-Path $projectDir "tools\screenshots\screen_08_mega_15x15_combo.png"
 $fontDir = "C:\src\flutter\bin\cache\artifacts\material_fonts"
@@ -111,12 +111,12 @@ try {
     $logoClip.Dispose()
     $iconImg.Dispose()
 
-    # Ana Baslik: eKare Bulmaca
-    $titleFont = New-Object System.Drawing.Font($robotoFamily, 38, [System.Drawing.FontStyle]::Bold)
+    # Ana Baslik: Kareli / Kare Bulmaca
+    $titleFont = New-Object System.Drawing.Font($robotoFamily, 40, [System.Drawing.FontStyle]::Bold)
     $inkBrush = New-Object System.Drawing.SolidBrush($cInk)
-    $g.DrawString("eKare", $titleFont, $inkBrush, 166, 90)
-    $subTitleFont = New-Object System.Drawing.Font($robotoFamily, 30, [System.Drawing.FontStyle]::Bold)
-    $g.DrawString("Bulmaca", $subTitleFont, $inkBrush, 168, 144)
+    $g.DrawString("Kareli", $titleFont, $inkBrush, 166, 90)
+    $subTitleFont = New-Object System.Drawing.Font($robotoFamily, 26, [System.Drawing.FontStyle]::Bold)
+    $g.DrawString("Kare Bulmaca", $subTitleFont, $inkBrush, 168, 148)
 
     # Ince ayirici cizgi
     $hairPen = New-Object System.Drawing.Pen($cHairline, 1.5)
@@ -211,9 +211,11 @@ try {
         Draw-PhoneMockup -ImgPath $homeShotPath -X 626 -Y 46 -W 192 -H 398
     }
 
-    # 1024x500 PNG kaydet
+    # 1024x500 PNG kaydet (store_listing + docs/assets)
     $outFeature = Join-Path $storeDir "feature_graphic_1024x500.png"
     $bmp.Save($outFeature, [System.Drawing.Imaging.ImageFormat]::Png)
+    $docsFeature = Join-Path $projectDir "docs\assets\feature_graphic_1024x500.png"
+    Copy-Item -Path $outFeature -Destination $docsFeature -Force
 
     # 512x512 magaza ikonu ve 6 secme ekran goruntusunu store_listing altina kopyala
     Copy-Item -Path $iconPath -Destination (Join-Path $storeDir "app_icon_512x512.png") -Force

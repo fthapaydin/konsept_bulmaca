@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// eKare Bulmaca tek yetkili editoryal tasarım sistemi (bkz. DESIGN_SPEC.md).
+/// Kareli tek yetkili editoryal tasarım sistemi (bkz. DESIGN_SPEC.md).
 /// Sıcak gazete kâğıdı, derin mürekkep ve tek imza vurgu rengi (antik pirinç).
 class AppPalette {
   const AppPalette._();

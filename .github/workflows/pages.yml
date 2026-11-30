@@ -1,4 +1,4 @@
-name: Deploy eKare Bulmaca Site to GitHub Pages
+name: Deploy Kareli Site to GitHub Pages
 
 on:
   push:

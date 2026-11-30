@@ -1,13 +1,14 @@
-# eKare Bulmaca (`fatalsoft.kbulmaca`) — Google Play Mağaza Metinleri
+# Kareli (`fatalsoft.kbulmaca`) — Google Play Mağaza Metinleri
 
 Aşağıdaki metinler Google Play Console karakter sınırlarına ve mağaza politikalarına birebir uyumludur; doğrudan kopyalayıp yapıştırabilirsiniz.
 
 ---
 
-## 1. Uygulama Adı *(maks. 30 karakter — 13/30)*
+## 1. Uygulama Adı *(maks. 30 karakter — 27/30)*
 ```text
-eKare Bulmaca
+Kareli: Günlük Kare Bulmaca
 ```
+*(Kısa seçenek: `Kareli` — 6/30)*
 
 ---
 
@@ -22,7 +23,7 @@ Yeşilçam, İngilizce ve Türkiye temalı çevrimdışı kare bulmaca ve 90sn h
 ```text
 Gazetelerin klasik pazar bulmaca keyfini modern, sade ve tematik bir deneyimle cebinize taşıyın!
 
-eKare Bulmaca; Yeşilçam nostaljisinden günlük hayatta kullanılan A1–B1 İngilizce kelimelere, Türkiye'nin şehirleri ve mutfağından bilim ve genel kültüre kadar özenle hazırlanmış 4 farklı konsept dünyasıyla tamamen çevrimdışı oynanabilen Türkçe kare bulmaca oyunudur.
+Kareli; Yeşilçam nostaljisinden günlük hayatta kullanılan A1–B1 İngilizce kelimelere, Türkiye'nin şehirleri ve mutfağından bilim ve genel kültüre kadar özenle hazırlanmış 4 farklı konsept dünyasıyla tamamen çevrimdışı oynanabilen Türkçe kare bulmaca oyunudur.
 
 ÖNE ÇIKAN ÖZELLİKLER
 
@@ -46,8 +47,8 @@ eKare Bulmaca; Yeşilçam nostaljisinden günlük hayatta kullanılan A1–B1 İ
   - Yanlış doldurulan kelimelerde anında kırmızı uyarı ve tek dokunuşla hatalı harfleri işaretleyen Kontrol özelliği
   - İpucusuz ardışık doğru kelimelerde 2×, 3×, 4× katlanarak artan altın ve puan ödülleri
   - Günün Bulmacası, günlük seri takibi ve 10 sanatsal arka plan teması (gece modu dahil)
-  - 29 harfli Türkçe Q ve İngilizce QWERTY özel oyun klavyesi
-  - Tamamen internetsiz (çevrimdışı) ve hesap gerektirmeden oynanır.
+  - 29 harfli Türkçe Q / F ve İngilizce QWERTY özel oyun klavyesi, Klasik Gazete Modu ve gizlenebilir kronometre
+  - Tamamen internetsiz (çevrimdışı) ve misafir olarak oynanır; dilerseniz isteğe bağlı Google ile bulut yedekleme yapabilirsiniz.
 
 Soru, öneri ve destek için: fatalsoft.inc@gmail.com
 FatalSoft Inc.

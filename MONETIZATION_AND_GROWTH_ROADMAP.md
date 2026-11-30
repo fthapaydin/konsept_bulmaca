@@ -1,4 +1,4 @@
-# eKare Bulmaca (`fatalsoft.kbulmaca`) — Gelir Modeli ve 90 Günlük Büyüme Yol Haritası
+# Kareli (`fatalsoft.kbulmaca`) — Gelir Modeli ve 90 Günlük Büyüme Yol Haritası
 
 **Geliştirici:** FatalSoft Inc. (`fatalsoft.inc@gmail.com`)  
 **Mevcut Durum:** `v1.0.0+1` imzalı `.aab` hazır, 117 doğrulanmış bulmaca (paket içi %0 tekrar), 90sn Mini Sprint, İki Sütunlu EN–TR Sözlük, 12×12–20×20 Dev Bulmacalar, sade gazete editoryal tasarım ve hazır `RewardAdService` arayüzü.
@@ -7,7 +7,7 @@
 
 ## 1. Ürünün Pazardaki Güçlü Yönleri (Neden Para Kazandırır?)
 
-Türkiye Google Play'de **kare bulmaca ve kelime oyunları** en yüksek günlük geri dönüş (retention) oranına sahip kategorilerden biridir (25–65 yaş geniş kitle, otobüste/kahve molasında/akşam günlük alışkanlık). **eKare Bulmaca**'yı klasik rakiplerden ayıran 3 güçlü koz:
+Türkiye Google Play'de **kare bulmaca ve kelime oyunları** en yüksek günlük geri dönüş (retention) oranına sahip kategorilerden biridir (25–65 yaş geniş kitle, otobüste/kahve molasında/akşam günlük alışkanlık). **Kareli**'yi klasik rakiplerden ayıran 3 güçlü koz:
 
 1. **Konsept Dünyaları (Yüksek Merak & İçerik Genişletilebilirliği):** *Yeşilçam*, *Türkiye & Mutfak*, *İngilizce A1–B1* ve *Genel Kültür* gibi temalar hem organik aramalarda niş kelimeleri yakalar hem de her ay yeni paketlerle oyuncuyu geri getirir.
 2. **Eğlence + İngilizce Öğrenme Kesişimi:** İki sütunlu `İngilizce | Türkçe` Kelime Defteri, *"Anlamı Gizle"* ve Kart Tekrarı özelliği; oyunu sadece vakit geçirme değil, *"faydalı alışkanlık"* konumuna taşır. Bu kitlede **ödeme isteği ve reklam eCPM değeri** klasik oyunlardan daha yüksektir.
@@ -37,7 +37,7 @@ Oyuncu reklamı **kendi isteğiyle** ödül için izler; hem memnuniyet yüksek 
 | **Reklamsız Oyna + 300 Altın** | Tek seferlik | `49,99 ₺ – 69,99 ₺` | Türkiye'de bulmaca oyunlarının en çok satan ürünü. Zorunlu geçiş reklamlarını kalıcı kapatır. |
 | **Başlangıç Destek Paketi** | Tek seferlik (1 kez) | `29,99 ₺` | `500 Altın + 5 Harf + 3 Kelime İpucu` (ilk gün teklifi). |
 | **İpucu & Altın Sandıkları** | Tüketilebilir | `39,99 ₺ / 89,99 ₺ / 169,99 ₺` | Özellikle `15×15` ve `20×20` Dev Bulmaca seven oyuncular alır. |
-| **eKare Plus (İleri Aşama)** | Aylık / Yıllık Abonelik | `39,99 ₺/ay` veya `299 ₺/yıl` | Reklamsız + sınırsız Hata Kontrolü + tüm temalar + tüm Dev Bulmacalar + İngilizce sesli telaffuz. |
+| **Kareli Plus (İleri Aşama)** | Aylık / Yıllık Abonelik | `39,99 ₺/ay` veya `299 ₺/yıl` | Reklamsız + sınırsız Hata Kontrolü + tüm temalar + tüm Dev Bulmacalar + İngilizce sesli telaffuz. |
 
 ---
 
@@ -75,7 +75,7 @@ Ortalama varsayımlar (hibrit TR + %20 Avrupa trafiği, oyuncu başı günde ~2 
 - [ ] **Akıllı Mağaza Puanlama İsteği (`in_app_review`):** Oyuncu 5. bölümü 3 yıldızla bitirdiği mutlu anda (asla hata yaptıktan sonra değil!) tek seferlik nazik puanlama isteği gösterilir.
 
 ### Faz 3 (Gün 46–75): Viral Büyüme, ASO & Yeni İçerik Dalgaları (`v1.3`)
-- [ ] **Wordle Tarzı Gazete Kupürü Paylaşım Kartı:** Günün Bulmacası veya Mini Sprint bitince WhatsApp / Instagram Story'de tek dokunuşla paylaşılabilir görsel skor kartı (*"eKare Bulmaca • 25 Kasım • 01:08 • 3★ • 4× Kombo"*). Sıfır maliyetli organik indirme motoru!
+- [ ] **Wordle Tarzı Gazete Kupürü Paylaşım Kartı:** Günün Bulmacası veya Mini Sprint bitince WhatsApp / Instagram Story'de tek dokunuşla paylaşılabilir görsel skor kartı (*"Kareli • 25 Kasım • 01:08 • 3★ • 4× Kombo"*). Sıfır maliyetli organik indirme motoru!
 - [ ] **2 Yeni Yüksek Talep Konsept Paketi (0 Kelime Tekrarlı):**
   - *90'lar & Türkçe Müzik* (20 bölüm — çok yüksek sosyal medya paylaşımı)
   - *YKS / YDS İngilizce (B1–B2)* (20 bölüm — öğrenci & genç yetişkin kitlesi)

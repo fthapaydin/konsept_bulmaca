@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Karehane — Özgün Oyun Ses Efektleri Üreteci.
+Kareli — Özgün Oyun Ses Efektleri Üreteci.
 Telifsiz, hafif, sıcak ahşap/marimba tonlu 8 adet WAV ses efekti üretir.
 """
 

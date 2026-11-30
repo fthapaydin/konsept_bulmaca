@@ -1,6 +1,6 @@
-# eKare Bulmaca — Spec-Driven Design Specification (`v2.1`)
+# Kareli — Spec-Driven Design Specification (`v2.1`)
 
-Bu belge, **eKare Bulmaca (`fatalsoft.kbulmaca`)** uygulamasının tüm ekranları için bağlayıcı tasarım sözleşmesidir (Spec-Driven Development). Her yeni ekran, bileşen ve görsel güncelleme aşağıdaki kurallara uymak zorundadır.
+Bu belge, **Kareli (`fatalsoft.kbulmaca`)** uygulamasının tüm ekranları için bağlayıcı tasarım sözleşmesidir (Spec-Driven Development). Her yeni ekran, bileşen ve görsel güncelleme aşağıdaki kurallara uymak zorundadır.
 
 ---
 
@@ -40,9 +40,9 @@ Tüm UI bileşenleri yalnızca `lib/core/theme/app_theme.dart` içindeki `AppPal
 
 ## 3. Logo ve İkon Kısıtlama Kuralları
 
-### 3.1 Uygulama Logosu (`ekare_icon.png`)
+### 3.1 Uygulama Logosu (`kareli_icon.png`)
 Uygulama logosu **yalnızca şu 3 yerde** kullanılabilir:
-1. Açılış ekranı (`EkareSplashView`)
+1. Açılış ekranı (`KareliSplashView`)
 2. Ana ekran üst başlığı (`HomeScreen` sol üst `38×38`)
 3. Profil & Ayarlar → Uygulama Hakkında bloğu (`ProfileScreen`)
 

@@ -6,7 +6,7 @@ import '../core/theme/app_theme.dart';
 import '../services/external_url_service.dart';
 import '../state/app_state.dart';
 
-/// eKare Bulmaca tam ekran Profil, Hesap, Çevrimiçi/Çevrimdışı Ayarlar ve İstatistikler sayfası.
+/// Kareli tam ekran Profil, Hesap, Oyun Tercihleri ve İstatistikler sayfası.
 /// DESIGN_SPEC.md editoryal palet ve ikon kurallarına %100 uyumludur.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key, required this.appState});

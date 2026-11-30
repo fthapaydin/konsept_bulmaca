@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Master eKare Bulmaca gazete kağıdı ikonunu tüm Android mipmap, Adaptive Icon, Splash ve Web ikonlarına dönüştürür.
+    Master Kareli gazete kağıdı ikonunu tüm Android mipmap, Adaptive Icon, Splash ve Web ikonlarına dönüştürür.
 #>
 param(
     [Parameter(Mandatory = $true)]
@@ -51,9 +51,13 @@ function Save-ResizedPng {
 }
 
 try {
-    # Master Flutter in-app icon (hafif %11 kenar kırpma ile 42dp başlıkta çok net 3x3 ızgara)
-    Save-ResizedPng -OutPath (Join-Path $brandingDir "ekare_icon.png") -Width 512 -Height 512 -CropPercent 11
-    Remove-Item -Path (Join-Path $brandingDir "karehane_icon.png") -ErrorAction SilentlyContinue
+    # Master Flutter in-app icon & GitHub Pages favicon (hafif %11 kenar kırpma ile 42dp başlıkta çok net 4x4 ızgara)
+    $kareliOut = Join-Path $brandingDir "kareli_icon.png"
+    Save-ResizedPng -OutPath $kareliOut -Width 512 -Height 512 -CropPercent 11
+    $docsAssetsDir = Join-Path $projectDir "docs\assets"
+    if (Test-Path $docsAssetsDir) {
+        Copy-Item -Force $kareliOut (Join-Path $docsAssetsDir "kareli_icon.png")
+    }
 
     # Android Legacy Mipmaps (sıkı %9 kırpma ile ana ekranda keskin okunurluk)
     Save-ResizedPng -OutPath (Join-Path $resDir "mipmap-mdpi\ic_launcher.png") -Width 48 -Height 48 -CropPercent 9
@@ -81,4 +85,4 @@ finally {
     $src.Dispose()
 }
 
-Write-Host "[OK] eKare Bulmaca Android Adaptive Icon, Splash ve Web ikonları üretildi!" -ForegroundColor Green
+Write-Host "[OK] Kareli Android Adaptive Icon, Splash ve Web ikonları üretildi!" -ForegroundColor Green

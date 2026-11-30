@@ -1,4 +1,4 @@
-# eKare Bulmaca — Firebase (Google ile Giriş + Bulut Yedekleme + Canlı Günlük Bulmaca)
+# Kareli — Firebase (Google ile Giriş + Bulut Yedekleme + Canlı Günlük Bulmaca)
 
 Firebase altyapısı **`ekare-kbulmaca`** projesi altında canlı olarak kuruludur:
 
