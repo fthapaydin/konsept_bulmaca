@@ -501,6 +501,13 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                       count: appState.checkHintTickets,
                     ),
                   ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _TicketPill(
+                      label: 'Kalkan',
+                      count: appState.streakFreezeCount,
+                    ),
+                  ),
                 ],
               ),
             ],

@@ -70,7 +70,6 @@ class ProfileScreen extends StatelessWidget {
         final rank = appState.currentRank;
         final nextStars = rank.nextStars;
         final rankProgress = rank.progressFor(appState.totalStars);
-        final onlineNow = appState.isOnline;
 
         return Scaffold(
           backgroundColor: AppPalette.paper,
@@ -105,49 +104,6 @@ class ProfileScreen extends StatelessWidget {
                             fontWeight: FontWeight.w900,
                             color: AppPalette.ink,
                             letterSpacing: -0.3,
-                          ),
-                        ),
-                      ),
-                      InkWell(
-                        onTap: () async {
-                          final res =
-                              await appState.refreshConnectivityAndDaily();
-                          if (context.mounted) {
-                            _showToast(
-                              context,
-                              res.message,
-                              isError: !res.success,
-                            );
-                          }
-                        },
-                        borderRadius: BorderRadius.circular(14),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: onlineNow
-                                ? AppPalette.card
-                                : AppPalette.brassSoft,
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                              color: onlineNow
-                                  ? AppPalette.hairline
-                                  : AppPalette.brassBorder,
-                            ),
-                          ),
-                          child: Text(
-                            appState.offlineOnlyMode
-                                ? 'Çevrimdışı Mod'
-                                : (onlineNow ? 'Çevrimiçi' : 'Çevrimdışı'),
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                              color: onlineNow
-                                  ? AppPalette.correct
-                                  : AppPalette.brass,
-                            ),
                           ),
                         ),
                       ),
@@ -719,7 +675,6 @@ class _AccountCloudCard extends StatelessWidget {
     final user = appState.signedInUser;
     final busy = appState.isAuthBusy || appState.isSyncing;
     final status = appState.syncStatus;
-    final pendingItems = appState.syncBasket.recentItems(limit: 3);
 
     final statusColor = switch (status) {
       SyncStatus.synced => AppPalette.correct,
@@ -762,30 +717,6 @@ class _AccountCloudCard extends StatelessWidget {
                     color: statusColor,
                   ),
                 ),
-                if (appState.hasPendingSync) ...[
-                  const SizedBox(height: 10),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppPalette.paper,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppPalette.hairline),
-                    ),
-                    child: Text(
-                      'Cihazda ${appState.pendingSyncCount} yerel kayıt saklanıyor. Giriş yaptığında tüm ilerlemen kaybolmadan aktarılır.',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: AppPalette.inkSoft,
-                        height: 1.35,
-                      ),
-                    ),
-                  ),
-                ],
                 const SizedBox(height: 12),
                 SizedBox(
                   width: double.infinity,
@@ -902,116 +833,32 @@ class _AccountCloudCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                if (appState.hasPendingSync) ...[
-                  const SizedBox(height: 10),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.fromLTRB(11, 9, 11, 9),
-                    decoration: BoxDecoration(
-                      color: AppPalette.brassSoft,
-                      borderRadius: BorderRadius.circular(11),
-                      border: Border.all(color: AppPalette.brassBorder),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: busy
+                        ? null
+                        : () async {
+                            final res = await appState.signOutAccount();
+                            onToast(res.message);
+                          },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppPalette.ink,
+                      side: const BorderSide(color: AppPalette.hairlineStrong),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'SENKRONİZASYON SEPETİ • ${appState.pendingSyncCount} BEKLEYEN',
-                          style: const TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 0.6,
-                            color: AppPalette.brass,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        ...pendingItems.map(
-                          (item) => Padding(
-                            padding: const EdgeInsets.only(bottom: 2),
-                            child: Text(
-                              '• ${item.summaryTr}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppPalette.ink,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        const Text(
-                          'İnternet bağlantısı sağlandığında ilerlemen kaybolmadan otomatik buluta aktarılır.',
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppPalette.inkSoft,
-                          ),
-                        ),
-                      ],
+                    child: const Text(
+                      'Çıkış Yap',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
-                ],
-                const SizedBox(height: 11),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: busy
-                            ? null
-                            : () async {
-                                final res = await appState.syncCloudNow();
-                                onToast(res.message, isError: !res.success);
-                              },
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppPalette.ink,
-                          side: const BorderSide(
-                            color: AppPalette.hairlineStrong,
-                          ),
-                          padding: const EdgeInsets.symmetric(vertical: 9),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: Text(
-                          appState.hasPendingSync
-                              ? 'Sepeti Eşitle'
-                              : 'Şimdi Yedekle',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: busy
-                            ? null
-                            : () async {
-                                final res = await appState.signOutAccount();
-                                onToast(res.message);
-                              },
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppPalette.inkSoft,
-                          side: const BorderSide(color: AppPalette.hairline),
-                          padding: const EdgeInsets.symmetric(vertical: 9),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: const Text(
-                          'Çıkış Yap',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
                 ),
                 const SizedBox(height: 6),
                 SizedBox(

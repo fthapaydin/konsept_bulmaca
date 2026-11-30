@@ -43,7 +43,7 @@ class ComboEconomy {
 
 enum HintTicketType { letter, word, check }
 
-enum ShopBundleType { letterPack, wordPack, checkPack, scoreToCoins }
+enum ShopBundleType { letterPack, wordPack, checkPack, streakFreeze, scoreToCoins }
 
 class ShopBundle {
   const ShopBundle({
@@ -103,6 +103,17 @@ class ShopCatalog {
       scoreCost: 150,
       icon: Icons.fact_check_rounded,
       color: AppPalette.correct,
+    ),
+    ShopBundle(
+      id: 'streak_freeze_1',
+      title: 'Seri Kalkanı (×1)',
+      subtitle: '1 gün bulmaca unutursan günlük serin sıfırlanmaz (maks. 3)',
+      type: ShopBundleType.streakFreeze,
+      quantity: 1,
+      coinCost: 100,
+      scoreCost: 400,
+      icon: Icons.shield_outlined,
+      color: AppPalette.ink,
     ),
     ShopBundle(
       id: 'score_to_coins_50',

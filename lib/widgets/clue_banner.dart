@@ -22,8 +22,18 @@ class ClueBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final current = entry;
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onHorizontalDragEnd: (details) {
+        final vx = details.primaryVelocity ?? 0;
+        if (vx < -180) {
+          onNext();
+        } else if (vx > 180) {
+          onPrevious();
+        }
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         color: AppPalette.card,
         borderRadius: BorderRadius.circular(14),
@@ -123,6 +133,7 @@ class ClueBanner extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }

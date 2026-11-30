@@ -130,12 +130,12 @@ try {
     $mutedBrush = New-Object System.Drawing.SolidBrush($cInkMuted)
 
     $g.DrawString("Gazete bulmacası tadında modern kelime dünyası.", $leadFont, $inkBrush, 52, 238)
-    $g.DrawString("Yeşilçam  •  İngilizce (A1–B1)  •  Türkiye & Mutfak  •  Genel Kültür", $bodyFont, $softBrush, 52, 274)
+    $g.DrawString("Yeşilçam  •  İngilizce (A1–B1)  •  Türkiye & Mutfak  •  Atasözleri", $bodyFont, $softBrush, 52, 274)
 
     # 3 temiz editoryal ozellik etiketi
     $pillFont = New-Object System.Drawing.Font($robotoFamily, 12, [System.Drawing.FontStyle]::Bold)
     $pills = @(
-        @{ Text = "117 Benzersiz Bulmaca"; Dark = $true },
+        @{ Text = "137 Benzersiz Bulmaca"; Dark = $true },
         @{ Text = "90sn Mini Sprint"; Dark = $false },
         @{ Text = "EN–TR Sözlük"; Dark = $false }
     )

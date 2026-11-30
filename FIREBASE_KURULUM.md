@@ -21,8 +21,14 @@ Play Console → **Test et ve yayınla → Kurulum → Uygulama imzalama** sayfa
 firebase apps:android:sha:create 1:510425224989:android:245d5e8f6127faf42bf3f4 <PLAY_SIGNING_SHA1> --project ekare-kbulmaca
 ```
 
-### 2. Canlı Günün Bulmacası Ekleme (Opsiyonel)
-Firestore içinde `daily_puzzles` koleksiyonuna `YYYY-MM-DD` (ör. `2026-12-01`) belge kimliğiyle `id`, `level`, `title`, `difficulty`, `rows`, `cols`, `revealed`, `entries` alanlarını eklediğinizde, internete bağlı tüm oyuncular o gün canlı bulmacayı otomatik indirir; internet yoksa yerel `assets/puzzles/gunun_bulmacasi.json` havuzu devreye girer.
+### 2. Canlı Günlük Bulmacaları & Arşivi Firestore'a Toplu Yükleme
+Günün Bulmacası ve Günlük Arşiv yalnızca internet bağlantısı varken açılır ve Firestore `daily_puzzles/{YYYY-MM-DD}` koleksiyonundan okunur. 45 günlük yeni bulmaca üretip tek komutla Firestore'a yüklemek için:
+```powershell
+python tools/generate_firebase_dailies.py --start 2026-11-16 --days 45
+# Firebase Console -> Proje Ayarları -> Hizmet Hesapları -> "Yeni özel anahtar oluştur" ile JSON anahtarını indirin (Git'e EKLEMEYİN!)
+node tools/seed_daily_puzzles.mjs --key C:\yol\ekare-kbulmaca-adminsdk.json
+```
+*(Gelecek tarihli belgeler `dateKey <= bugun` sorgusuyla otomatik gizlenir; günü geldiğinde uygulama güncellemesi gerekmeden tüm oyuncularda açılır.)*
 
 ### 3. `google-services.json` Yenileme & İmzalı Derleme
 ```powershell

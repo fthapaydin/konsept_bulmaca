@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/share_card_formatter.dart';
 import '../../models/puzzle_models.dart';
+import '../../services/external_url_service.dart';
 import '../../state/app_state.dart';
 import '../../state/game_controller.dart';
 import '../../utils/turkish_text.dart';
@@ -268,6 +270,52 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
                   child: const Text(
                     'Tekrar Yarış (90 sn)',
                     style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () async {
+                    final shareText = ShareCardFormatter.formatSprintResult(
+                      score: _sprintScore,
+                      puzzlesSolved: _puzzlesSolved,
+                      wordsSolved: _wordsSolved,
+                      maxCombo: _maxCombo,
+                      isNewRecord: isNewRecord && _sprintScore > 0,
+                    );
+                    final opened = await ExternalUrlService.shareText(
+                      shareText,
+                      subject: 'Kareli • Mini Sprint',
+                    );
+                    if (!opened && mounted) {
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Sprint skor kartı panoya kopyalandı!',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            backgroundColor: AppPalette.ink,
+                            behavior: SnackBarBehavior.floating,
+                          ),
+                        );
+                    }
+                  },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppPalette.brass,
+                    backgroundColor: AppPalette.brassSoft,
+                    side: const BorderSide(color: AppPalette.brassBorder),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'Sonucu Paylaş',
+                    style: TextStyle(fontWeight: FontWeight.w800),
                   ),
                 ),
               ),

@@ -19,6 +19,7 @@ from collections import deque
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from atasozleri_word_bank import ATASOZLERI_WORDS
 from extra_word_banks import (
     EXTRA_GENEL_KULTUR,
     EXTRA_INGILIZCE,
@@ -1827,11 +1828,17 @@ def generate_mega_bank(seed: int = 202699) -> dict:
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     mega_only = "--mega-only" in sys.argv
+    pack_only = None
+    if "--pack-only" in sys.argv:
+        idx = sys.argv.index("--pack-only")
+        if idx + 1 < len(sys.argv):
+            pack_only = sys.argv[idx + 1]
 
     yesilcam_all = YESILCAM_WORDS + EXTRA_YESILCAM
     ingilizce_all = INGILIZCE_WORDS + EXTRA_INGILIZCE
     turkiye_all = TURKIYE_WORDS + EXTRA_TURKIYE
     gk_all = GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR
+    atasozleri_all = ATASOZLERI_WORDS
 
     packs_spec = [
         (
@@ -1914,11 +1921,43 @@ def main() -> None:
             ],
             404,
         ),
+        (
+            "atasozleri",
+            "Atasözleri & Deyimler",
+            "Halk bilgeliği, deyimler ve söz sanatı",
+            "Damlaya damlaya göl olurdan tatlı dile; Türkçenin kadim atasözleri ve deyimleriyle 20 benzersiz, %0 tekrarlı bölüm.",
+            "tr",
+            "auto_stories",
+            "#A85513",
+            "#1D1916",
+            "#FBF2E2",
+            atasozleri_all,
+            [
+                "İlk Öğüt", "Tatlı Dil", "Sabır Taşı", "Komşu Külü",
+                "Ak Akçe", "Eski Dost", "Altın Söz", "Gönül Bağı",
+                "Demir Tavı", "Pazar Hesabı", "Kervan Yolu", "Keskin Sirke",
+                "Ağaç Kökü", "Feleğin Çemberi", "İki Cambaz", "Halep Arşını",
+                "Söz Gümüş", "Vakit Nakit", "Halk Bilgeliği", "Söz Ustası",
+            ],
+            505,
+        ),
     ]
 
     manifest_packs = [f"assets/puzzles/{spec[0]}.json" for spec in packs_spec]
 
-    if not mega_only:
+    if pack_only:
+        matched = [s for s in packs_spec if s[0] == pack_only]
+        if not matched:
+            raise ValueError(f"Bilinmeyen paket: {pack_only}")
+        for spec in matched:
+            pack = generate_pack(*spec)
+            out_path = OUT_DIR / f"{pack['id']}.json"
+            out_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2), encoding="utf-8")
+            word_counts = [len(lvl["entries"]) for lvl in pack["levels"]]
+            total_unique = sum(word_counts)
+            sizes = [f"{lvl['rows']}x{lvl['cols']}" for lvl in pack["levels"]]
+            print(f"[OK] {pack['id']:14s} -> {len(pack['levels'])} seviye | {total_unique} benzersiz kelime (%0 tekrar!) | {sizes[0]}..{sizes[-1]}")
+    elif not mega_only:
         for spec in packs_spec:
             pack = generate_pack(*spec)
             out_path = OUT_DIR / f"{pack['id']}.json"
@@ -1948,9 +1987,10 @@ def main() -> None:
         sprint_path = OUT_DIR / "sprint.json"
         sprint_path.write_text(json.dumps(sprint, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    mega = generate_mega_bank()
-    mega_path = OUT_DIR / "mega.json"
-    mega_path.write_text(json.dumps(mega, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not pack_only:
+        mega = generate_mega_bank()
+        mega_path = OUT_DIR / "mega.json"
+        mega_path.write_text(json.dumps(mega, ensure_ascii=False, indent=2), encoding="utf-8")
 
     manifest_path = OUT_DIR / "manifest.json"
     manifest_path.write_text(
@@ -1966,7 +2006,7 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
-    print(f"\nToplam 117 doğrulanmış bulmaca (80 sıfır-tekrarlı konsept + 15 günlük + 16 sprint + 6 dev) {OUT_DIR} içinde hazır!")
+    print(f"\nToplam 137 doğrulanmış bulmaca (100 sıfır-tekrarlı konsept + 15 günlük + 16 sprint + 6 dev) {OUT_DIR} içinde hazır!")
 
 
 if __name__ == "__main__":

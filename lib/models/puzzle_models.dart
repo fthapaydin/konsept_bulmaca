@@ -482,6 +482,8 @@ class PlayerProfile {
     this.wordHintTickets = 0,
     this.checkHintTickets = 1,
     this.dailyStreak = 0,
+    this.streakFreezeCount = 0,
+    this.lastStreakFreezeDate,
     this.lastDailyDate,
     this.lastDailyGiftDate,
     this.completedDailyDates = const {},
@@ -511,6 +513,8 @@ class PlayerProfile {
   final int wordHintTickets;
   final int checkHintTickets;
   final int dailyStreak;
+  final int streakFreezeCount;
+  final String? lastStreakFreezeDate;
   final String? lastDailyDate;
   final String? lastDailyGiftDate;
   final Set<String> completedDailyDates;
@@ -541,6 +545,8 @@ class PlayerProfile {
     int? wordHintTickets,
     int? checkHintTickets,
     int? dailyStreak,
+    int? streakFreezeCount,
+    String? lastStreakFreezeDate,
     String? lastDailyDate,
     String? lastDailyGiftDate,
     Set<String>? completedDailyDates,
@@ -570,6 +576,8 @@ class PlayerProfile {
       wordHintTickets: wordHintTickets ?? this.wordHintTickets,
       checkHintTickets: checkHintTickets ?? this.checkHintTickets,
       dailyStreak: dailyStreak ?? this.dailyStreak,
+      streakFreezeCount: streakFreezeCount ?? this.streakFreezeCount,
+      lastStreakFreezeDate: lastStreakFreezeDate ?? this.lastStreakFreezeDate,
       lastDailyDate: lastDailyDate ?? this.lastDailyDate,
       lastDailyGiftDate: lastDailyGiftDate ?? this.lastDailyGiftDate,
       completedDailyDates: completedDailyDates ?? this.completedDailyDates,
@@ -603,6 +611,8 @@ class PlayerProfile {
         'wordHintTickets': wordHintTickets,
         'checkHintTickets': checkHintTickets,
         'dailyStreak': dailyStreak,
+        'streakFreezeCount': streakFreezeCount,
+        'lastStreakFreezeDate': lastStreakFreezeDate,
         'lastDailyDate': lastDailyDate,
         'lastDailyGiftDate': lastDailyGiftDate,
         'completedDailyDates': completedDailyDates.toList(),
@@ -642,6 +652,8 @@ class PlayerProfile {
       wordHintTickets: json['wordHintTickets'] as int? ?? 0,
       checkHintTickets: json['checkHintTickets'] as int? ?? 1,
       dailyStreak: json['dailyStreak'] as int? ?? 0,
+      streakFreezeCount: json['streakFreezeCount'] as int? ?? 0,
+      lastStreakFreezeDate: json['lastStreakFreezeDate'] as String?,
       lastDailyDate: json['lastDailyDate'] as String?,
       lastDailyGiftDate: json['lastDailyGiftDate'] as String?,
       completedDailyDates: dailyRaw.map((e) => e as String).toSet(),

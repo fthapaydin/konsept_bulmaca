@@ -14,6 +14,7 @@ class CompletionDialog extends StatelessWidget {
     required this.hasNextLevel,
     required this.onNextLevel,
     required this.onBackToMap,
+    this.onShare,
     this.onApplyBackground,
   });
 
@@ -24,6 +25,7 @@ class CompletionDialog extends StatelessWidget {
   final bool hasNextLevel;
   final VoidCallback onNextLevel;
   final VoidCallback onBackToMap;
+  final VoidCallback? onShare;
   final ValueChanged<AppBackground>? onApplyBackground;
 
   @override
@@ -254,6 +256,28 @@ class CompletionDialog extends StatelessWidget {
                   child: const Text(
                     'Sonraki Seviye',
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+            if (onShare != null) ...[
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: onShare,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppPalette.brass,
+                    backgroundColor: AppPalette.brassSoft,
+                    side: const BorderSide(color: AppPalette.brassBorder),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'Sonucu Paylaş',
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
                   ),
                 ),
               ),

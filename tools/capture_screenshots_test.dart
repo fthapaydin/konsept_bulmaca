@@ -12,6 +12,7 @@ import 'package:konsept_bulmaca/main.dart';
 import 'package:konsept_bulmaca/models/background_models.dart';
 import 'package:konsept_bulmaca/models/puzzle_models.dart';
 import 'package:konsept_bulmaca/screens/background_gallery_screen.dart';
+import 'package:konsept_bulmaca/screens/daily_archive_screen.dart';
 import 'package:konsept_bulmaca/screens/game_screen.dart';
 import 'package:konsept_bulmaca/screens/mega_puzzles_screen.dart';
 import 'package:konsept_bulmaca/screens/profile_screen.dart';
@@ -501,6 +502,7 @@ void main() {
                     hasNextLevel: true,
                     onNextLevel: () {},
                     onBackToMap: () {},
+                    onShare: () {},
                     onApplyBackground: (_) {},
                   ),
                 ),
@@ -515,6 +517,22 @@ void main() {
     await expectLater(
       find.byKey(boundaryKey),
       matchesGoldenFile('screenshots/screen_06_victory_confetti.png'),
+    );
+
+    // 10) Çevrimiçi Günlük Arşiv Ekranı
+    await tester.pumpWidget(
+      frame(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(useMaterial3: true, fontFamily: 'Roboto'),
+          home: DailyArchiveScreen(appState: appState),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byKey(boundaryKey),
+      matchesGoldenFile('screenshots/screen_14_daily_archive.png'),
     );
 
     await tester.pumpWidget(const SizedBox.shrink());
@@ -570,5 +588,12 @@ class _PreviewCloudSyncService implements CloudSyncService {
 
   @override
   Future<Map<String, dynamic>?> fetchLiveDailyPuzzleJson(String dateKey) async =>
+      null;
+
+  @override
+  Future<Map<String, Map<String, dynamic>>?> fetchDailyArchiveJson({
+    required String upToDateKey,
+    int limit = 31,
+  }) async =>
       null;
 }

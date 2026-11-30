@@ -1,0 +1,1530 @@
+{
+  "id": "atasozleri",
+  "name": "Atasözleri & Deyimler",
+  "subtitle": "Halk bilgeliği, deyimler ve söz sanatı",
+  "description": "Damlaya damlaya göl olurdan tatlı dile; Türkçenin kadim atasözleri ve deyimleriyle 20 benzersiz, %0 tekrarlı bölüm.",
+  "language": "tr",
+  "icon": "auto_stories",
+  "primaryColor": "#A85513",
+  "secondaryColor": "#1D1916",
+  "surfaceColor": "#FBF2E2",
+  "levels": [
+    {
+      "id": "atasozleri_01",
+      "level": 1,
+      "title": "İlk Öğüt",
+      "difficulty": "Başlangıç",
+      "rows": 5,
+      "cols": 5,
+      "revealed": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "KAPAK",
+          "clue": "Tencere yuvarlanmış ...ını bulmuş"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "PAZAR",
+          "clue": "Evdeki hesap çarşıya uymaz; ucuz etin yahnisi yavan olur, ...lık sünnettir"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "KOMŞU",
+          "clue": "... komşunun külüne muhtaçtır"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "KÖPEK",
+          "clue": "İt ürür kervan yürür; havlayan ... ısırmaz"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "KORKU",
+          "clue": "...nun ecele faydası yoktur"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_02",
+      "level": 2,
+      "title": "Tatlı Dil",
+      "difficulty": "Başlangıç",
+      "rows": 5,
+      "cols": 5,
+      "revealed": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "HESAP",
+          "clue": "Evdeki ... çarşıya uymaz"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "BAŞ",
+          "clue": "Ağaç yaprağıyla gürler; akıl yaşta değil ...tadır"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "ZURNA",
+          "clue": "...nın zırt dediği yer"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "HOROZ",
+          "clue": "Her ... kendi çöplüğünde öter"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "SABIR",
+          "clue": "... acıdır ama meyvesi tatlıdır"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_03",
+      "level": 3,
+      "title": "Sabır Taşı",
+      "difficulty": "Başlangıç",
+      "rows": 5,
+      "cols": 5,
+      "revealed": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "BIÇAK",
+          "clue": "... kemiğe dayandı"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "KÖY",
+          "clue": "Görünen ... kılavuz istemez"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "ASLAN",
+          "clue": "... yattığı yerden belli olur"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "BALTA",
+          "clue": "Gözüne kestirmek; baltayı taşa vurmak deyimindeki alet"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "KOYUN",
+          "clue": "Her ... kendi bacağından asılır"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 2,
+          "col": 2,
+          "answer": "KÜL",
+          "clue": "Komşu komşunun ...üne muhtaçtır"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_04",
+      "level": 4,
+      "title": "Komşu Külü",
+      "difficulty": "Başlangıç",
+      "rows": 5,
+      "cols": 5,
+      "revealed": [
+        [
+          4,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "KAŞIK",
+          "clue": "...la verip sapıyla göz çıkarmak"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "DİL",
+          "clue": "Tatlı ... yılanı deliğinden çıkarır"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "KILIÇ",
+          "clue": "Keskin sirke küpüne zarar; ... kınını kesmez"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "KEMİK",
+          "clue": "İki cambaz bir ipte oynamaz; dilin ...i yok"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "KUL",
+          "clue": "... sıkışmayınca Hızır yetişmez"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 2,
+          "col": 2,
+          "answer": "DAL",
+          "clue": "Bindiği ...ı kesmek deyimindeki ağaç parçası"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_05",
+      "level": 5,
+      "title": "Ak Akçe",
+      "difficulty": "Kolay",
+      "rows": 6,
+      "cols": 6,
+      "revealed": [
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "SABAH",
+          "clue": "Erken kalkan yol alır; ... ola hayrola"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "HOCA",
+          "clue": "...nın dediğini yap, yaptığını yapma"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "KARDEŞ",
+          "clue": "Etle tırnak gibi; dost acı söyler, ... kardeşi atmış yar başında tutmuş"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "SİNEK",
+          "clue": "... küçüktür ama mide bulandırır"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "BAHAR",
+          "clue": "Bir çiçekle ... gelmez"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 5,
+          "answer": "ÇARŞI",
+          "clue": "Evdeki hesap ...ya uymaz"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_06",
+      "level": 6,
+      "title": "Eski Dost",
+      "difficulty": "Kolay",
+      "rows": 6,
+      "cols": 6,
+      "revealed": [
+        [
+          0,
+          0
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "BALIK",
+          "clue": "... baştan kokar"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "BİLGİ",
+          "clue": "Bilmemek ayıp değil, öğrenmemek ayıp; ... güçtür"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 5,
+          "col": 2,
+          "answer": "KURT",
+          "clue": "... dumanlı havayı sever"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "BÜLBÜL",
+          "clue": "...ü altın kafese koymuşlar, ille de vatanım demiş"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "LEYLEK",
+          "clue": "...in ömrü laklakla geçer"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "KEÇİ",
+          "clue": "Abdalın karnı doyunca gözü yolda; kurtla ... bir arada gezmez"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_07",
+      "level": 7,
+      "title": "Altın Söz",
+      "difficulty": "Kolay",
+      "rows": 6,
+      "cols": 6,
+      "revealed": [
+        [
+          0,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "BUĞDAY",
+          "clue": "Aç tavuk kendini ... ambarında sanır"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "DEVE",
+          "clue": "...den büyük fil var"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 4,
+          "col": 3,
+          "answer": "NAR",
+          "clue": "Çarşıdan aldım bir tane, eve geldim bin tane bilmecesinin meyvesi"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "KAZ",
+          "clue": "... gelecek yerden tavuk esirgenmez"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "BARDAK",
+          "clue": "Son damla ...ı taşırır"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "DİKEN",
+          "clue": "Gül ...siz olmaz"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "YOĞURT",
+          "clue": "Her yiğidin bir ... yiyişi vardır"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_08",
+      "level": 8,
+      "title": "Gönül Bağı",
+      "difficulty": "Kolay",
+      "rows": 6,
+      "cols": 6,
+      "revealed": [
+        [
+          3,
+          3
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "SULTAN",
+          "clue": "Gönül ferman dinlemez; kendi düşen ağlamaz, ...lık tahtla değil bahtladır"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "DOLU",
+          "clue": "Yağmurdan kaçarken ...ya tutulmak"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 4,
+          "col": 3,
+          "answer": "MUM",
+          "clue": "Yalancının ...u yatsıya kadar yanar"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "KÖZ",
+          "clue": "Kül altında ... saklıdır"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "SANDIK",
+          "clue": "Ağzı sıkı; ...ta saklı sır"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "TOHUM",
+          "clue": "Ne ekersen onu biçersin; çürük ... filiz vermez"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 2,
+          "col": 5,
+          "answer": "ELMA",
+          "clue": "Kurtlu ...yı çürük sayma; ağaçtan düşen ... dibine düşer"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_09",
+      "level": 9,
+      "title": "Demir Tavı",
+      "difficulty": "Kolay",
+      "rows": 6,
+      "cols": 6,
+      "revealed": [
+        [
+          2,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "KAYA",
+          "clue": "Sert ...ya çarpmak"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "KAPI",
+          "clue": "Çalma elin ...sını, çalarlar kapını"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "TÜY",
+          "clue": "Üstüne ... dikmek deyimindeki hafif parça"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 2,
+          "answer": "USTA",
+          "clue": "Alet işler el övünür; ...nın çekici bin altın eder"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "ARI",
+          "clue": "...yı kızdıran balından olur"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "SAAT",
+          "clue": "Vakit nakittir; ... gibi işlemek"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 2,
+          "answer": "KUYU",
+          "clue": "Başkasına ... kazan kendi düşer"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "POST",
+          "clue": "Eski ...u deldirmemek; ayıdan ... olmaz"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_10",
+      "level": 10,
+      "title": "Pazar Hesabı",
+      "difficulty": "Orta",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          4,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 4,
+          "answer": "YAZ",
+          "clue": "Ağustosun yarısı ..., yarısı kıştır"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 1,
+          "answer": "HARMAN",
+          "clue": "Tarlada izi olmayanın ...da yüzü olmaz"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 4,
+          "col": 2,
+          "answer": "MAKAS",
+          "clue": "... açılmak (aradaki fark büyümek)"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "ODA",
+          "clue": "Sır küpü; dört duvar bir ..."
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 6,
+          "col": 2,
+          "answer": "KANAT",
+          "clue": "Elini kolunu bağlamak; ...ları altına almak"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "YEMEK",
+          "clue": "Emek olmadan ... olmaz"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 2,
+          "answer": "PARMAK",
+          "clue": "Bal tutan ...ını yalar"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 4,
+          "col": 5,
+          "answer": "ANA",
+          "clue": "Ağlarsa ...m ağlar, gerisi yalan ağlar"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_11",
+      "level": 11,
+      "title": "Kervan Yolu",
+      "difficulty": "Orta",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          6,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "KAFES",
+          "clue": "Bülbülü altın ...e koymuşlar, ille de vatanım demiş"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "AYI",
+          "clue": "Aç ... oynamaz"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 1,
+          "answer": "YASTIK",
+          "clue": "Başını ...a rahat koymak"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "RÜZGAR",
+          "clue": "... eken fırtına biçer"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "BAL",
+          "clue": "Arı ... yapacağı çiçeği bilir"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "KILAVUZ",
+          "clue": "Görünen köy ... istemez"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "FIRTINA",
+          "clue": "Rüzgar eken ... biçer"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 6,
+          "answer": "ÖKÜZ",
+          "clue": "Öküz altında buzağı aramak deyimindeki büyükbaş"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "KAR",
+          "clue": "Güneş girmeyen eve doktor girer; dağ başından ... eksik olmaz"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_12",
+      "level": 12,
+      "title": "Keskin Sirke",
+      "difficulty": "Orta",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          4,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 1,
+          "answer": "MIZRAK",
+          "clue": "... çuvala sığmaz"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "MİSAFİR",
+          "clue": "... umduğunu değil bulduğunu yer"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "KÖRÜK",
+          "clue": "Yangına ...le gitmek"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 1,
+          "answer": "YELKEN",
+          "clue": "...leri suya indirmek"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "KARGA",
+          "clue": "Besle ...yı oysun gözünü"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "EMEK",
+          "clue": "... olmadan yemek olmaz"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 2,
+          "answer": "SERÇE",
+          "clue": "...den korkan darı ekmez"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 4,
+          "answer": "KÖK",
+          "clue": "Ağacı ...ünden sökmek; ...üne kibrit suyu dökmek"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_13",
+      "level": 13,
+      "title": "Ağaç Kökü",
+      "difficulty": "Orta",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          6,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "ANAHTAR",
+          "clue": "Sabır her kapının ...ıdır"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "SİS",
+          "clue": "Kurt ...li (dumanlı) havayı sever; ... perdesi"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "DİRHEM",
+          "clue": "İki ... bir çekirdek"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 6,
+          "col": 1,
+          "answer": "KESE",
+          "clue": "...nin ağzını açmak"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "TESTERE",
+          "clue": "İki yönlü kesen marangoz aleti; dalı ...yle kesmek"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "RÜYA",
+          "clue": "Aç tavuk ...sında darı görür"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 0,
+          "answer": "MİDE",
+          "clue": "Sinek küçüktür ama ... bulandırır"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 2,
+          "answer": "SİRKE",
+          "clue": "Keskin ... küpüne zarar"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_14",
+      "level": 14,
+      "title": "Feleğin Çemberi",
+      "difficulty": "Orta",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 4,
+          "answer": "SÜT",
+          "clue": "...ten ağzı yanan yoğurdu üfleyerek yer"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "KÖPRÜ",
+          "clue": "...yü geçene kadar ayıya dayı demek"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "CİĞER",
+          "clue": "Kedi uzanamadığı ...e mundar der"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 6,
+          "col": 2,
+          "answer": "ELEK",
+          "clue": "Ununu eleyip ...ini asmak"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "SÖZ",
+          "clue": "... gümüşse sükut altındır"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "SÜPÜRGE",
+          "clue": "Saçını ... etmek"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "TIRNAK",
+          "clue": "Et ...tan ayrılmaz"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 2,
+          "answer": "İĞNE",
+          "clue": "... ile kuyu kazmak"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "CEP",
+          "clue": "...inde akrep olmak (cimrilik deyimi)"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_15",
+      "level": 15,
+      "title": "İki Cambaz",
+      "difficulty": "Zorlu",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "TAŞ",
+          "clue": "Yuvarlanan ... yosun tutmaz"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 1,
+          "col": 4,
+          "answer": "YOL",
+          "clue": "Her yiğidin bir yoğurt yiyişi; soran dağları aşmış, sormayan düz ...da şaşmış"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 2,
+          "answer": "KÜREK",
+          "clue": "Boşa ... çekmek"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "SABUN",
+          "clue": "Suya ...a dokunmamak"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "EŞİK",
+          "clue": "...ten atlamak; kapı ...ini aşındırmak"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "TUZ",
+          "clue": "Çorbada ...u bulunmak deyimindeki çeşni"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 4,
+          "answer": "YARIN",
+          "clue": "Bugünün işini ...a bırakma"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 6,
+          "answer": "LOKMA",
+          "clue": "Büyük ... ye, büyük söz söyleme"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 4,
+          "col": 1,
+          "answer": "PAS",
+          "clue": "İşleyen demir ... tutmaz"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_16",
+      "level": 16,
+      "title": "Halep Arşını",
+      "difficulty": "Zorlu",
+      "rows": 8,
+      "cols": 8,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 1,
+          "answer": "NASİP",
+          "clue": "...ten öte köy yok"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 1,
+          "answer": "KARARIR",
+          "clue": "Üzüm üzüme baka baka ..."
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "SÖKÜK",
+          "clue": "Terzi kendi ...ünü dikemez"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "DÜKKAN",
+          "clue": "Tilkinin dönüp dolaşıp geleceği yer kürkçü ...ıdır"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "SARIMSAK",
+          "clue": "Gelin etmişler ...ı, yine kokmuş"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "PARA",
+          "clue": "... parayı çeker"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 7,
+          "answer": "IRMAK",
+          "clue": "Büyük lokma ye büyük söz söyleme; akan ... yosun tutmaz"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 1,
+          "answer": "KÜRKÇÜ",
+          "clue": "Tilkinin dönüp dolaşıp geleceği yer ... dükkanıdır"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 5,
+          "col": 5,
+          "answer": "KAN",
+          "clue": "...ı kanla yumazlar, kanı suyla yurlar"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_17",
+      "level": 17,
+      "title": "Söz Gümüş",
+      "difficulty": "Zorlu",
+      "rows": 8,
+      "cols": 8,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "ÇÖPLÜK",
+          "clue": "Her horoz kendi ...ünde öter"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "PİRİNÇ",
+          "clue": "Dimyat'a ...e giderken evdeki bulgurdan olmak"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 1,
+          "answer": "FARE",
+          "clue": "Dağ ... doğurdu"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "TENCERE",
+          "clue": "... yuvarlanmış kapağını bulmuş"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "TEPE",
+          "clue": "...den tırnağa süzmek"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "ÇORBA",
+          "clue": "Tuzu kuru olmak; aş pişer ... taşar"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "PENCERE",
+          "clue": "Farklı bir ...den bakmak"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "KANUN",
+          "clue": "Ağızdan çıkan söz ... gibidir"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 5,
+          "col": 6,
+          "answer": "SEL",
+          "clue": "... gider kum kalır"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_18",
+      "level": 18,
+      "title": "Vakit Nakit",
+      "difficulty": "Usta",
+      "rows": 8,
+      "cols": 8,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 1,
+          "answer": "ÇOBAN",
+          "clue": "...ın gönlü olursa tekeden süt çıkarır"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 1,
+          "answer": "KASAP",
+          "clue": "... et derdinde, koyun can derdinde"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "GÖNÜL",
+          "clue": "... ferman dinlemez"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "GECE",
+          "clue": "Gündüzün şerri ...nin hayrından iyidir"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 7,
+          "col": 3,
+          "answer": "ÇARIK",
+          "clue": "... çürütmek"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "ÇEKİRDEK",
+          "clue": "İncir ...ini doldurmamak; iki dirhem bir ..."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 7,
+          "answer": "KÖTÜLÜK",
+          "clue": "İyiliğe iyilik her kişinin karı, ...e iyilik er kişinin karı"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 3,
+          "answer": "SÜZGEÇ",
+          "clue": "Aklın ...inden geçirmek"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 5,
+          "answer": "PEYNİR",
+          "clue": "Lafla ... gemisi yürümez"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_19",
+      "level": 19,
+      "title": "Halk Bilgeliği",
+      "difficulty": "Usta",
+      "rows": 8,
+      "cols": 8,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "HAREKET",
+          "clue": "Nerede ... orada bereket"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "KIRILIR",
+          "clue": "Su testisi su yolunda ..."
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 2,
+          "answer": "EKMEK",
+          "clue": "Emek olmadan ... olmaz"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 7,
+          "col": 1,
+          "answer": "AKŞAM",
+          "clue": "Bugünün işini yarına bırakma; ...ın hayrından sabahın şerri iyidir"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "DARI",
+          "clue": "Serçeden korkan ... ekmez"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 4,
+          "answer": "KELAM",
+          "clue": "Ağızdan çıkan ... geri alınmaz"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 6,
+          "answer": "TARAK",
+          "clue": "Kel başa şimşir ..."
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 0,
+          "answer": "KÖŞK",
+          "clue": "Sırça ...te oturan komşusuna taş atmaz"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 5,
+          "col": 3,
+          "answer": "KUŞ",
+          "clue": "Her ... kendi yuvasını beğenir"
+        }
+      ]
+    },
+    {
+      "id": "atasozleri_20",
+      "level": 20,
+      "title": "Söz Ustası",
+      "difficulty": "Usta",
+      "rows": 8,
+      "cols": 8,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "TECRÜBE",
+          "clue": "Bir musibet bin nasihatten iyidir; hayat en iyi ...dir"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 1,
+          "answer": "ASTAR",
+          "clue": "...ı yüzünden pahalıya gelmek"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "FERMAN",
+          "clue": "Gönül ... dinlemez"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 7,
+          "col": 1,
+          "answer": "KURNAZ",
+          "clue": "... tilki iki ayağından tutulur"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "CESUR",
+          "clue": "Korkak bezirgan ne kar eder ne zarar; ... olan kazanır"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "BURUN",
+          "clue": "...undan kıl aldırmamak deyimindeki organ"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 4,
+          "col": 1,
+          "answer": "EŞEK",
+          "clue": "... hoşaftan ne anlar"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 4,
+          "answer": "ALIN",
+          "clue": "... teriyle kazanmak deyimindeki yüz bölümü"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 6,
+          "answer": "BUZ",
+          "clue": "... gibi soğumak; ...ları eritmek"
+        }
+      ]
+    }
+  ]
+}

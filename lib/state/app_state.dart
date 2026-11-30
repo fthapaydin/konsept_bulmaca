@@ -84,6 +84,7 @@ class AppState extends ChangeNotifier {
   static const int letterHintCost = 10;
   static const int wordHintCost = 25;
   static const int checkMistakesCost = 10;
+  static const int maxStreakFreezes = 3;
 
   final PuzzleRepository _repository;
   final StorageService _storage;
@@ -101,6 +102,8 @@ class AppState extends ChangeNotifier {
   MegaBank? _megaBank;
   SprintBank? _sprintBank;
   CrosswordPuzzle? _liveDailyPuzzle;
+  final Map<String, CrosswordPuzzle> _liveDailyArchive = {};
+  String? _lastStreakFreezeNotice;
   PlayerProfile _profile = const PlayerProfile();
   SyncBasket _syncBasket = const SyncBasket();
 
@@ -141,10 +144,12 @@ class AppState extends ChangeNotifier {
   bool get offlineOnlyMode => _profile.offlineOnlyMode;
   bool get autoCloudSyncEnabled => _profile.autoCloudSyncEnabled;
   bool get liveDailyEnabled => _profile.liveDailyEnabled;
+  bool get canAccessDailyOnline => isOnline;
   bool get isLiveDailyActive =>
-      _liveDailyPuzzle != null && _profile.liveDailyEnabled;
-  String get dailySourceLabelTr =>
-      isLiveDailyActive ? 'Canlı Bulut' : 'Çevrimdışı Havuz';
+      canAccessDailyOnline && _liveDailyPuzzle != null && _profile.liveDailyEnabled;
+  String get dailySourceLabelTr => !canAccessDailyOnline
+      ? 'İnternet Gerekli'
+      : (isLiveDailyActive ? 'Canlı Bulut' : 'Çevrimiçi');
 
   String get playerDisplayName {
     final custom = _profile.displayName?.trim();
@@ -188,37 +193,16 @@ class AppState extends ChangeNotifier {
   }
 
   String get syncStatusLabelTr {
-    if (offlineOnlyMode) {
-      if (isSignedIn && hasPendingSync) {
-        return 'Çevrimdışı mod açık • Sepette $pendingSyncCount değişiklik';
-      }
-      return 'Çevrimdışı mod açık • İlerlemen cihazda güvende';
+    if (!isSignedIn) {
+      return 'İlerlemeni korumak için hesabını bağla';
     }
-    switch (syncStatus) {
-      case SyncStatus.synced:
-        final t = lastCloudSync;
-        if (t != null) {
-          final hh = t.hour.toString().padLeft(2, '0');
-          final mm = t.minute.toString().padLeft(2, '0');
-          return 'Bulutta güncel • Son yedek $hh:$mm';
-        }
-        return 'Bulut yedekleme aktif';
-      case SyncStatus.syncing:
-        return 'Senkronizasyon sepeti buluta aktarılıyor...';
-      case SyncStatus.pendingOnline:
-        return autoCloudSyncEnabled
-            ? 'Sepette $pendingSyncCount değişiklik eşitlenmeye hazır'
-            : 'Manuel eşitleme bekleniyor ($pendingSyncCount değişiklik)';
-      case SyncStatus.offlinePending:
-        return hasPendingSync
-            ? 'Çevrimdışı • Sepette $pendingSyncCount değişiklik bekliyor'
-            : 'Çevrimdışı mod • İlerlemen cihazda güvende';
-      case SyncStatus.guestOffline:
-        return 'Çevrimdışı misafir modu • İlerlemen cihazda güvende';
-      case SyncStatus.guestLocal:
-      case SyncStatus.cloudNotConfigured:
-        return 'İlerlemeni korumak için hesabını bağla';
+    if (offlineOnlyMode || !_isOnline || _lastSyncFailed) {
+      return 'Çevrimdışı • Bağlantı gelince otomatik yedeklenir';
     }
+    if (_syncing) {
+      return 'Bulutla eşitleniyor...';
+    }
+    return 'İlerlemen bulutta otomatik korunuyor';
   }
 
   int get coins => _profile.coins;
@@ -230,6 +214,8 @@ class AppState extends ChangeNotifier {
   int get wordHintTickets => _profile.wordHintTickets;
   int get checkHintTickets => _profile.checkHintTickets;
   int get dailyStreak => _profile.dailyStreak;
+  int get streakFreezeCount => _profile.streakFreezeCount;
+  String? get lastStreakFreezeNotice => _lastStreakFreezeNotice;
   bool get soundEnabled => _profile.soundEnabled;
   bool get hapticsEnabled => _profile.hapticsEnabled;
   bool get instantWrongAlertEnabled => _profile.instantWrongAlertEnabled;
@@ -246,14 +232,67 @@ class AppState extends ChangeNotifier {
 
   String get todayDateKey => TurkishText.dateKey(DateTime.now());
   String get todayDailyStorageKey => 'daily_$todayDateKey';
+  String dailyStorageKeyFor(String dateKey) => 'daily_$dateKey';
+  bool isDailyDateCompleted(String dateKey) =>
+      _profile.completedDailyDates.contains(dateKey);
 
+  /// Günün Bulmacası yalnızca internet bağlantısı varken açılır (çevrimdışı kilitli).
   CrosswordPuzzle? get todayDailyPuzzle {
+    if (!canAccessDailyOnline) return null;
     if (_profile.liveDailyEnabled && _liveDailyPuzzle != null) {
       return _liveDailyPuzzle;
     }
+    final fromArchive = _liveDailyArchive[todayDateKey];
+    if (fromArchive != null) return fromArchive;
     final bank = _dailyBank;
     if (bank == null || bank.puzzles.isEmpty) return null;
     return bank.puzzleForDate(DateTime.now());
+  }
+
+  /// Son 15–31 günün çevrimiçi Günlük Bulmaca Arşivi (internet yoksa boş/kilitli).
+  List<DailyArchiveEntry> get dailyArchiveEntries {
+    if (!canAccessDailyOnline) return const [];
+    final byDate = <String, DailyArchiveEntry>{};
+
+    // Önce canlı Firestore arşiv belgelerini ekle
+    for (final entry in _liveDailyArchive.entries) {
+      if (entry.key.compareTo(todayDateKey) <= 0) {
+        byDate[entry.key] = DailyArchiveEntry(
+          dateKey: entry.key,
+          puzzle: entry.value,
+          isFromCloud: true,
+        );
+      }
+    }
+    if (_liveDailyPuzzle != null && !byDate.containsKey(todayDateKey)) {
+      byDate[todayDateKey] = DailyArchiveEntry(
+        dateKey: todayDateKey,
+        puzzle: _liveDailyPuzzle!,
+        isFromCloud: true,
+      );
+    }
+
+    // Çevrimiçi olduğunda, henüz Firestore'da belgesi olmayan son 15 gün için takvimi tamamla
+    final bank = _dailyBank;
+    if (bank != null && bank.puzzles.isNotEmpty) {
+      final now = DateTime.now();
+      for (var i = 0; i < 15; i++) {
+        final d = now.subtract(Duration(days: i));
+        final key = TurkishText.dateKey(d);
+        byDate.putIfAbsent(
+          key,
+          () => DailyArchiveEntry(
+            dateKey: key,
+            puzzle: bank.puzzleForDate(d),
+            isFromCloud: false,
+          ),
+        );
+      }
+    }
+
+    final sorted = byDate.values.toList()
+      ..sort((a, b) => b.dateKey.compareTo(a.dateKey));
+    return sorted;
   }
 
   bool get isTodayDailyCompleted =>
@@ -285,6 +324,7 @@ class AppState extends ChangeNotifier {
       _lastCloudSync = loadedBasket.lastSyncedAt;
       _isOnline = _connectivity.isOnline;
       _syncFeedbackPrefs();
+      await _evaluateStreakFreezeIfNeeded();
 
       await _connectivitySub?.cancel();
       _connectivitySub = _connectivity.onStatusChanged.listen(_onConnectivityChanged);
@@ -321,20 +361,70 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Oyuncu tam 1 gün girmeyi unuttuysa ve Seri Kalkanı varsa otomatik kalkan tüketip
+  /// günlük seriyi sıfırlanmaktan korur.
+  Future<void> _evaluateStreakFreezeIfNeeded() async {
+    final lastStr = _profile.lastDailyDate;
+    if (lastStr == null ||
+        _profile.dailyStreak <= 0 ||
+        _profile.streakFreezeCount <= 0) {
+      return;
+    }
+    final lastDate = DateTime.tryParse(lastStr);
+    if (lastDate == null) return;
+    final now = DateTime.now();
+    final todayMid = DateTime(now.year, now.month, now.day);
+    final lastMid = DateTime(lastDate.year, lastDate.month, lastDate.day);
+    final gapDays = todayMid.difference(lastMid).inDays;
+    if (gapDays == 2) {
+      final yesterdayKey = TurkishText.dateKey(
+        todayMid.subtract(const Duration(days: 1)),
+      );
+      if (_profile.lastStreakFreezeDate == yesterdayKey) return;
+      _profile = _profile.copyWith(
+        streakFreezeCount: _profile.streakFreezeCount - 1,
+        lastStreakFreezeDate: yesterdayKey,
+        lastDailyDate: yesterdayKey,
+      );
+      _lastStreakFreezeNotice =
+          'Seri Kalkanı devrede! ${_profile.dailyStreak} günlük serin korundu.';
+      await _storage.saveProfile(_profile);
+    }
+  }
+
   Future<void> _refreshLiveDailySilently() async {
     if (_disposed || offlineOnlyMode || !liveDailyEnabled || !_auth.isCloudAvailable) {
       return;
     }
     final dateKey = todayDateKey;
-    final json = await _cloudSync.fetchLiveDailyPuzzleJson(dateKey);
-    if (_disposed || json == null) return;
-    try {
-      final parsed = CrosswordPuzzle.fromJson(json);
-      _liveDailyPuzzle = parsed;
-      await _storage.saveCachedLiveDaily(dateKey, json);
+    final (todayJson, archiveJson) = await (
+      _cloudSync.fetchLiveDailyPuzzleJson(dateKey),
+      _cloudSync.fetchDailyArchiveJson(upToDateKey: dateKey, limit: 31),
+    ).wait;
+    if (_disposed) return;
+
+    var changed = false;
+
+    if (archiveJson != null && archiveJson.isNotEmpty) {
+      for (final entry in archiveJson.entries) {
+        try {
+          _liveDailyArchive[entry.key] = CrosswordPuzzle.fromJson(entry.value);
+          changed = true;
+        } catch (_) {}
+      }
+    }
+
+    final resolvedToday = todayJson ?? archiveJson?[dateKey];
+    if (resolvedToday != null) {
+      try {
+        _liveDailyPuzzle = CrosswordPuzzle.fromJson(resolvedToday);
+        await _storage.saveCachedLiveDaily(dateKey, resolvedToday);
+        changed = true;
+      } catch (_) {}
+    }
+
+    if (changed) {
       _notifySafe();
-    } catch (_) {
-      // Hatalı uzak JSON gelirse sessizce yerel havuzda kal
     }
   }
 
@@ -857,12 +947,22 @@ class AppState extends ChangeNotifier {
       }
     }
 
+    if (bundle.type == ShopBundleType.streakFreeze &&
+        _profile.streakFreezeCount >= maxStreakFreezes) {
+      feedback.errorPulse();
+      return const ActionOutcome(
+        success: false,
+        message: 'En fazla $maxStreakFreezes Seri Kalkanı taşıyabilirsin.',
+      );
+    }
+
     var newCoins = useScore ? _profile.coins : _profile.coins - bundle.coinCost;
     var newScore =
         useScore ? _profile.score - bundle.scoreCost : _profile.score;
     var letterT = _profile.letterHintTickets;
     var wordT = _profile.wordHintTickets;
     var checkT = _profile.checkHintTickets;
+    var freezes = _profile.streakFreezeCount;
     var coinDelta = useScore ? 0 : -bundle.coinCost;
     final scoreDelta = useScore ? -bundle.scoreCost : 0;
     var letterDelta = 0;
@@ -879,6 +979,8 @@ class AppState extends ChangeNotifier {
       case ShopBundleType.checkPack:
         checkT += bundle.quantity;
         checkDelta += bundle.quantity;
+      case ShopBundleType.streakFreeze:
+        freezes = (freezes + bundle.quantity).clamp(0, maxStreakFreezes);
       case ShopBundleType.scoreToCoins:
         newCoins += bundle.quantity;
         coinDelta += bundle.quantity;
@@ -890,6 +992,7 @@ class AppState extends ChangeNotifier {
       letterHintTickets: letterT,
       wordHintTickets: wordT,
       checkHintTickets: checkT,
+      streakFreezeCount: freezes,
     );
     feedback.wordSolved();
     notifyListeners();
@@ -1069,6 +1172,7 @@ class AppState extends ChangeNotifier {
     required String storageKey,
     required PuzzleSaveState finalState,
     required bool isDaily,
+    String? dailyDateKey,
     int rewardMultiplier = 1,
     int sessionComboCoins = 0,
     int sessionComboScore = 0,
@@ -1123,18 +1227,21 @@ class AppState extends ChangeNotifier {
 
     if (isDaily) {
       final today = todayDateKey;
-      if (!updatedDailyDates.contains(today)) {
-        updatedDailyDates.add(today);
-        final yesterday = TurkishText.dateKey(
-          DateTime.now().subtract(const Duration(days: 1)),
-        );
-        if (_profile.lastDailyDate == yesterday) {
-          newStreak = _profile.dailyStreak + 1;
-        } else {
-          newStreak = 1;
+      final targetDate = dailyDateKey ?? today;
+      if (!updatedDailyDates.contains(targetDate)) {
+        updatedDailyDates.add(targetDate);
+        if (targetDate == today) {
+          final yesterday = TurkishText.dateKey(
+            DateTime.now().subtract(const Duration(days: 1)),
+          );
+          if (_profile.lastDailyDate == yesterday) {
+            newStreak = _profile.dailyStreak + 1;
+          } else {
+            newStreak = 1;
+          }
+          newLastDaily = today;
+          streakAwarded = newStreak;
         }
-        newLastDaily = today;
-        streakAwarded = newStreak;
       }
     }
 

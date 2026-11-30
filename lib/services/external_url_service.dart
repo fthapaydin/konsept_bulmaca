@@ -22,4 +22,20 @@ class ExternalUrlService {
     await Clipboard.setData(ClipboardData(text: url));
     return false;
   }
+
+  /// Gazete küpürü skor kartını Android paylaşım menüsüyle paylaşır;
+  /// desteklenmeyen ortamlarda metni panoya kopyalar (`false` döner).
+  static Future<bool> shareText(String text, {String subject = 'Kareli'}) async {
+    try {
+      final shared = await _channel.invokeMethod<bool>(
+        'shareText',
+        <String, String>{'text': text, 'subject': subject},
+      );
+      if (shared == true) return true;
+    } catch (_) {
+      // Masaüstü veya test ortamında kanal mevcut değilse panoya kopyala
+    }
+    await Clipboard.setData(ClipboardData(text: text));
+    return false;
+  }
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/brand/brand_config.dart';
-import '../core/models/sync_basket.dart';
 import '../core/theme/app_theme.dart';
 import '../features/notebook/word_notebook_screen.dart';
 import '../features/sprint/mini_sprint_screen.dart';
@@ -12,6 +11,7 @@ import '../widgets/background_canvas.dart';
 import '../widgets/rewards_center_sheet.dart';
 import '../widgets/stats_settings_sheet.dart';
 import 'background_gallery_screen.dart';
+import 'daily_archive_screen.dart';
 import 'game_screen.dart';
 import 'mega_puzzles_screen.dart';
 import 'pack_levels_screen.dart';
@@ -51,69 +51,71 @@ class HomeScreen extends StatelessWidget {
                         child: _buildHeader(context, isDark: isDark),
                       ),
                     ),
-                    if (appState.isSignedIn &&
-                        appState.hasPendingSync &&
-                        appState.syncStatus == SyncStatus.offlinePending)
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(18, 0, 18, 10),
-                          child: _OfflineSyncBasketStrip(
-                            pendingCount: appState.pendingSyncCount,
-                            isDark: isDark,
-                            isSyncing: appState.isSyncing,
-                            onRetrySync: () async {
-                              final res = await appState.syncCloudNow();
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context)
-                                  ..hideCurrentSnackBar()
-                                  ..showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        res.message,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                        ),
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(18, 4, 18, 12),
+                        child: _DailyChallengeCard(
+                          puzzle: dailyPuzzle,
+                          isOnline: appState.canAccessDailyOnline,
+                          completed: dailyDone,
+                          streak: appState.dailyStreak,
+                          freezeCount: appState.streakFreezeCount,
+                          freezeNotice: appState.lastStreakFreezeNotice,
+                          isLiveDaily: appState.isLiveDailyActive,
+                          onPlay: dailyPuzzle == null
+                              ? null
+                              : () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => GameScreen(
+                                        puzzle: dailyPuzzle,
+                                        storageKey:
+                                            appState.todayDailyStorageKey,
+                                        language: 'tr',
+                                        packTitle: 'Günün Bulmacası',
+                                        primaryColor: AppPalette.brass,
+                                        secondaryColor: AppPalette.ink,
+                                        surfaceColor: AppPalette.paper,
+                                        isDaily: true,
+                                        dailyDateKey: appState.todayDateKey,
+                                        appState: appState,
                                       ),
-                                      backgroundColor: res.success
-                                          ? AppPalette.ink
-                                          : AppPalette.error,
-                                      behavior: SnackBarBehavior.floating,
                                     ),
                                   );
-                              }
-                            },
-                          ),
-                        ),
-                      ),
-                    if (dailyPuzzle != null)
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(18, 4, 18, 12),
-                          child: _DailyChallengeCard(
-                            puzzle: dailyPuzzle,
-                            completed: dailyDone,
-                            streak: appState.dailyStreak,
-                            isLiveDaily: appState.isLiveDailyActive,
-                            onPlay: () {
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => GameScreen(
-                                    puzzle: dailyPuzzle,
-                                    storageKey: appState.todayDailyStorageKey,
-                                    language: 'tr',
-                                    packTitle: 'Günün Bulmacası',
-                                    primaryColor: AppPalette.brass,
-                                    secondaryColor: AppPalette.ink,
-                                    surfaceColor: AppPalette.paper,
-                                    isDaily: true,
-                                    appState: appState,
+                                },
+                          onOpenArchive: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    DailyArchiveScreen(appState: appState),
+                              ),
+                            );
+                          },
+                          onRetryOnline: () async {
+                            final res =
+                                await appState.refreshConnectivityAndDaily();
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context)
+                                ..hideCurrentSnackBar()
+                                ..showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      res.message,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    backgroundColor: res.success
+                                        ? AppPalette.ink
+                                        : AppPalette.error,
+                                    behavior: SnackBarBehavior.floating,
                                   ),
-                                ),
-                              );
-                            },
-                          ),
+                                );
+                            }
+                          },
                         ),
                       ),
+                    ),
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
@@ -438,29 +440,40 @@ class _HeaderIconButton extends StatelessWidget {
 class _DailyChallengeCard extends StatelessWidget {
   const _DailyChallengeCard({
     required this.puzzle,
+    required this.isOnline,
     required this.completed,
     required this.streak,
+    required this.freezeCount,
+    required this.freezeNotice,
     required this.isLiveDaily,
     required this.onPlay,
+    required this.onOpenArchive,
+    required this.onRetryOnline,
   });
 
-  final CrosswordPuzzle puzzle;
+  final CrosswordPuzzle? puzzle;
+  final bool isOnline;
   final bool completed;
   final int streak;
+  final int freezeCount;
+  final String? freezeNotice;
   final bool isLiveDaily;
-  final VoidCallback onPlay;
+  final VoidCallback? onPlay;
+  final VoidCallback onOpenArchive;
+  final VoidCallback onRetryOnline;
 
   @override
   Widget build(BuildContext context) {
     final todayLabel = TurkishText.formatTurkishDate(DateTime.now());
+    final canPlay = isOnline && puzzle != null && onPlay != null;
 
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: onPlay,
+        onTap: canPlay ? onPlay : onRetryOnline,
         borderRadius: BorderRadius.circular(20),
         child: Ink(
-          padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
+          padding: const EdgeInsets.fromLTRB(18, 15, 16, 15),
           decoration: BoxDecoration(
             color: AppPalette.ink,
             borderRadius: BorderRadius.circular(18),
@@ -473,21 +486,27 @@ class _DailyChallengeCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text(
-                    isLiveDaily
-                        ? '${todayLabel.toUpperCase()} • CANLI'
-                        : todayLabel.toUpperCase(),
-                    style: const TextStyle(
-                      color: AppPalette.brassBright,
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.1,
+                  Expanded(
+                    child: Text(
+                      !isOnline
+                          ? '${todayLabel.toUpperCase()} • ÇEVRİMDIŞI'
+                          : (isLiveDaily
+                              ? '${todayLabel.toUpperCase()} • CANLI'
+                              : todayLabel.toUpperCase()),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: AppPalette.brassBright,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.0,
+                      ),
                     ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
+                      horizontal: 8,
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
@@ -498,17 +517,47 @@ class _DailyChallengeCard extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      '$streak Gün Seri',
+                      freezeCount > 0
+                          ? '$streak Gün • $freezeCount Kalkan'
+                          : '$streak Gün Seri',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 11,
+                        fontSize: 10.5,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
+                  if (isOnline) ...[
+                    const SizedBox(width: 6),
+                    InkWell(
+                      onTap: onOpenArchive,
+                      borderRadius: BorderRadius.circular(10),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppPalette.brassBright.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: AppPalette.brassBright.withValues(alpha: 0.4),
+                          ),
+                        ),
+                        child: const Text(
+                          'Arşiv',
+                          style: TextStyle(
+                            color: AppPalette.brassBright,
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 11),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -527,34 +576,51 @@ class _DailyChallengeCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Karma konsept • ${puzzle.gridSizeLabel} • ${puzzle.entries.length} kelime • 2× Altın',
+                          canPlay
+                              ? 'Karma konsept • ${puzzle!.gridSizeLabel} • ${puzzle!.entries.length} kelime • 2× Altın'
+                              : 'İnternet bağlantısı gerekli • Günlük bulmaca ve arşiv yalnızca çevrimiçi açılır.',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.72),
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
+                        if (canPlay && freezeNotice != null) ...[
+                          const SizedBox(height: 5),
+                          Text(
+                            freezeNotice!,
+                            style: const TextStyle(
+                              color: AppPalette.brassBright,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
                   const SizedBox(width: 10),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
+                      horizontal: 15,
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: completed
-                          ? AppPalette.correctSoft
-                          : AppPalette.brassBright,
+                      color: !canPlay
+                          ? Colors.white.withValues(alpha: 0.14)
+                          : (completed
+                              ? AppPalette.correctSoft
+                              : AppPalette.brassBright),
                       borderRadius: BorderRadius.circular(11),
                     ),
                     child: Text(
-                      completed ? 'Çözüldü' : 'Başla',
+                      !canPlay
+                          ? 'Yenile'
+                          : (completed ? 'Çözüldü' : 'Başla'),
                       style: TextStyle(
-                        color: completed
-                            ? AppPalette.correct
-                            : AppPalette.ink,
+                        color: !canPlay
+                            ? Colors.white
+                            : (completed ? AppPalette.correct : AppPalette.ink),
                         fontWeight: FontWeight.w900,
                         fontSize: 13.5,
                       ),
@@ -1102,82 +1168,6 @@ class _GentleBackupStrip extends StatelessWidget {
             ),
             visualDensity: VisualDensity.compact,
             tooltip: 'Kapat',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OfflineSyncBasketStrip extends StatelessWidget {
-  const _OfflineSyncBasketStrip({
-    required this.pendingCount,
-    required this.isDark,
-    required this.isSyncing,
-    required this.onRetrySync,
-  });
-
-  final int pendingCount;
-  final bool isDark;
-  final bool isSyncing;
-  final VoidCallback onRetrySync;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(13, 10, 10, 10),
-      decoration: BoxDecoration(
-        color: isDark ? Colors.white.withValues(alpha: 0.1) : AppPalette.brassSoft,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: isDark ? Colors.white12 : AppPalette.brassBorder,
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Çevrimdışı • Sepette $pendingCount değişiklik',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? AppPalette.brassBright : AppPalette.ink,
-                  ),
-                ),
-                Text(
-                  'İnternet gelince otomatik buluta aktarılır',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white70 : AppPalette.inkSoft,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          TextButton(
-            onPressed: isSyncing ? null : onRetrySync,
-            style: TextButton.styleFrom(
-              foregroundColor: AppPalette.brassBright,
-              backgroundColor: AppPalette.ink,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              minimumSize: Size.zero,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(9),
-              ),
-            ),
-            child: Text(
-              isSyncing ? '...' : 'Eşitle',
-              style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
-            ),
           ),
         ],
       ),

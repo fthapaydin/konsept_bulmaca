@@ -1,0 +1,3098 @@
+{
+  "2026-11-16": {
+    "id": "daily_2026-11-16",
+    "level": 1,
+    "title": "16 Kasım Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 1,
+        "answer": "AYAZ",
+        "clue": "[Atasözü] Kışın ...ı yazın güneşini aratır; ...da kalmak"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "SAĞLIK",
+        "clue": "[Atasözü] Her şeyin başı ..."
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "FİKRET",
+        "clue": "[Yeşilçam] Yılanların Öcü'nün güçlü aktörü ... Hakan"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "ARILAR",
+        "clue": "[Genel Kültür] Çiçeklerin tozlaşmasını ve bal üretimini sağlayan canlılar"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "RESİF",
+        "clue": "[Genel Kültür] Deniz tabanında mercanların oluşturduğu zengin ekosistem"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "NAKİT",
+        "clue": "[Atasözü] Vakit ...tir"
+      }
+    ]
+  },
+  "2026-11-17": {
+    "id": "daily_2026-11-17",
+    "level": 2,
+    "title": "17 Kasım Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        0,
+        1
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KRİPTO",
+        "clue": "[Genel Kültür] Şifreleme bilimiyle güvence altına alınan veri veya varlık"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 1,
+        "answer": "TARİH",
+        "clue": "[Genel Kültür] İnsanlığın geçmişini belgelerle inceleyen bilim dalı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "AMAZON",
+        "clue": "[Genel Kültür] Güney Amerika'nın dev yağmur ormanı ve nehri"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "RİTİM",
+        "clue": "[Genel Kültür] Müzikte vuruşların düzenli ve ölçülü akışı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "ORHAN",
+        "clue": "[Yeşilçam] Batsın Bu Dünya filminin bağlamalı başrolü ... Gencebay"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 3,
+        "answer": "RİZE",
+        "clue": "[Türkiye] Ayder Yaylası ve çay bahçelerinin başkenti"
+      }
+    ]
+  },
+  "2026-11-18": {
+    "id": "daily_2026-11-18",
+    "level": 3,
+    "title": "18 Kasım Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        1
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "LAZER",
+        "clue": "[Genel Kültür] Yoğunlaştırılmış tek dalga boylu ışık demeti"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "PARA",
+        "clue": "[Atasözü] ... parayı çeker"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "KOMEDİ",
+        "clue": "[Yeşilçam] Seyirciyi kahkahaya boğan neşeli sinema türü"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "DAVARO",
+        "clue": "[Yeşilçam] Kan davası geleneğini alaya alan 1981 yapımı komedi"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "ŞELALE",
+        "clue": "[Genel Kültür] Akarsuyun yüksek bir kayalıktan döküldüğü yer"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "APTİ",
+        "clue": "[Yeşilçam] Çöpçüler Kralı'nda mahalleyi süpüren temiz kalpli aşık"
+      }
+    ]
+  },
+  "2026-11-19": {
+    "id": "daily_2026-11-19",
+    "level": 4,
+    "title": "19 Kasım Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "ŞORAY",
+        "clue": "[Yeşilçam] Sultan lakabıyla anılan unutulmaz başrol oyuncusu Türkan ..."
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "MOZAİK",
+        "clue": "[Genel Kültür] Küçük renkli taşlarla oluşturulan kadim süsleme sanatı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "SALAKO",
+        "clue": "[Yeşilçam] Ağanın kızını kaçıran temiz kalpli kahramanın filmi"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "ANKARA",
+        "clue": "[Türkiye] Anıtkabir'in bulunduğu Türkiye Cumhuriyeti başkenti"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "TOKYO",
+        "clue": "[Genel Kültür] Japonya'nın teknoloji ve gelenek dolu başkenti"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 1,
+        "answer": "ROTA",
+        "clue": "[Genel Kültür] Navigasyonun başlangıçtan hedefe çizdiği yol"
+      }
+    ]
+  },
+  "2026-11-20": {
+    "id": "daily_2026-11-20",
+    "level": 5,
+    "title": "20 Kasım Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "ETİK",
+        "clue": "[Genel Kültür] Ahlaki değerler ve doğru davranış ilkeleri felsefesi"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "BODRUM",
+        "clue": "[Türkiye] Beyaz evleri ve kalesiyle ünlü tatil beldesi"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "JÖN",
+        "clue": "[Yeşilçam] Eski sinemada başroldeki yakışıklı erkek yıldız"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KABLO",
+        "clue": "[Genel Kültür] Elektrik veya veri taşıyan yalıtılmış iletken hat"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "TARÇIN",
+        "clue": "[Türkiye] Salep, boza ve aşureye serpilerek tat veren baharat"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "KAMYON",
+        "clue": "[Yeşilçam] Al Yazmalım'da kırmızı 'Aldırma Gönül' yazılı araç"
+      }
+    ]
+  },
+  "2026-11-21": {
+    "id": "daily_2026-11-21",
+    "level": 6,
+    "title": "21 Kasım Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        1
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 1,
+        "answer": "FIRÇA",
+        "clue": "[Genel Kültür] Ressamın tuvale boya sürdüğü temel araç"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "AKIM",
+        "clue": "[Genel Kültür] İletkenden geçen elektrik yükü hareketi"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "TSUNAMİ",
+        "clue": "[Genel Kültür] Deniz tabanı depremiyle oluşan dev okyanus dalgası"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "NASİHAT",
+        "clue": "[Atasözü] Bir musibet bin ...ten iyidir"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "FOKUS",
+        "clue": "[Yeşilçam] Kamera merceğinde görüntünün netleştirilmesi ayarı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "ROMAN",
+        "clue": "[Yeşilçam] Edebiyattan beyaz perdeye uyarlanan uzun anlatı türü"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 6,
+        "answer": "SOLİST",
+        "clue": "[Genel Kültür] Orkestra veya koro önünde tek başına eser icra eden sanatçı"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 4,
+        "col": 0,
+        "answer": "TON",
+        "clue": "[Genel Kültür] Bin kilograma eşit büyük kütle birimi"
+      }
+    ]
+  },
+  "2026-11-22": {
+    "id": "daily_2026-11-22",
+    "level": 7,
+    "title": "22 Kasım Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        1,
+        6
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 1,
+        "answer": "BATERİ",
+        "clue": "[Genel Kültür] Modern müzikte ritim tutan davul ve zil seti"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 1,
+        "answer": "SİNEMA",
+        "clue": "[Yeşilçam] Yeşilçam sokağının kalbinin attığı yedinci sanat"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "ANA",
+        "clue": "[Atasözü] Ağlarsa ...m ağlar, gerisi yalan ağlar"
+      },
+      {
+        "number": 8,
+        "direction": "across",
+        "row": 6,
+        "col": 3,
+        "answer": "UZAT",
+        "clue": "[Atasözü] Ayağını yorganına göre ..."
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "HARİTA",
+        "clue": "[Genel Kültür] Yeryüzünün ölçekli ve düzlem üzerine çizilmiş modeli"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "PİRAMİT",
+        "clue": "[Genel Kültür] Mısır firavunları için inşa edilen dev anıt mezar"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 4,
+        "answer": "EŞEK",
+        "clue": "[Atasözü] ... hoşaftan ne anlar"
+      },
+      {
+        "number": 6,
+        "direction": "down",
+        "row": 4,
+        "col": 0,
+        "answer": "CAĞ",
+        "clue": "[Türkiye] Erzurum'un yatay şişte pişen meşhur kebabı"
+      }
+    ]
+  },
+  "2026-11-23": {
+    "id": "daily_2026-11-23",
+    "level": 8,
+    "title": "23 Kasım Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "DİSK",
+        "clue": "[Genel Kültür] Atletizmde uzağa fırlatılan dairesel spor aleti"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "KENTER",
+        "clue": "[Yeşilçam] Hanım ve sahne sanatlarının büyük hanımefendisi Yıldız ..."
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "PEYNİR",
+        "clue": "[Türkiye] Ezine, tulum ve kaşar gibi onlarca yöresel çeşidi olan gıda"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "KORNER",
+        "clue": "[Genel Kültür] Futbolda köşe bayrağından kullanılan duran top"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 1,
+        "answer": "ÇEŞME",
+        "clue": "[Türkiye] Ilıca plajı ve sakızlı dondurmasıyla ünlü İzmir ilçesi"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 3,
+        "answer": "TREN",
+        "clue": "[Yeşilçam] Anadolu'dan İstanbul'a umut taşıyan buharlı demiryolu aracı"
+      }
+    ]
+  },
+  "2026-11-24": {
+    "id": "daily_2026-11-24",
+    "level": 9,
+    "title": "24 Kasım Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "SEUL",
+        "clue": "[Genel Kültür] Güney Kore'nin modern ve dinamik başkenti"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 1,
+        "answer": "ERTEM",
+        "clue": "[Yeşilçam] Arzu Film ekolünün efsane yönetmeni ... Eğilmez"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "ARTVİN",
+        "clue": "[Türkiye] Karagöl'ü ve yeşil vadileriyle doğa harikası il"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "METEOR",
+        "clue": "[Genel Kültür] Atmosfere girip yanarak iz bırakan uzay taşı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "FLÜT",
+        "clue": "[Genel Kültür] Üfleyerek çalınan zarif müzik aleti"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "DÜŞMAN",
+        "clue": "[Atasözü] Su uyur ... uyumaz"
+      }
+    ]
+  },
+  "2026-11-25": {
+    "id": "daily_2026-11-25",
+    "level": 10,
+    "title": "25 Kasım Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "TEDBİR",
+        "clue": "[Atasözü] ... kuldan, takdir Allah'tandır"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 1,
+        "answer": "SANAL",
+        "clue": "[Genel Kültür] Gerçekte fiziksel olmayıp dijital ortamda üretilen"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "KÖRLÜK",
+        "clue": "[Yeşilçam] Duygusal filmlerde mucizevi ameliyatla iyileşen dram motifi"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "TAŞ",
+        "clue": "[Atasözü] Yuvarlanan ... yosun tutmaz"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "BİENAL",
+        "clue": "[Genel Kültür] İki yılda bir düzenlenen büyük uluslararası sanat sergisi"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "REPLİK",
+        "clue": "[Yeşilçam] Filmlerden günlük dile geçen unutulmaz söz"
+      }
+    ]
+  },
+  "2026-11-26": {
+    "id": "daily_2026-11-26",
+    "level": 11,
+    "title": "26 Kasım Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "MÜZE",
+        "clue": "[Genel Kültür] Tarihi ve sanatsal eserlerin sergilendiği kurum"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 3,
+        "answer": "SET",
+        "clue": "[Yeşilçam] Kamera ve ışıkların kurulduğu film çekim alanı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "DİSK",
+        "clue": "[Genel Kültür] Atletizmde uzağa fırlatılan dairesel spor aleti"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "DOLMA",
+        "clue": "[Türkiye] Biber veya patlıcanın pirinçli harçla doldurulmuş hali"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "MADRİD",
+        "clue": "[Genel Kültür] Prado Müzesi ile ünlü İspanya başkenti"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "ESKRİM",
+        "clue": "[Genel Kültür] Kılıç ve maskeyle yapılan zarif salon sporu"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "TREN",
+        "clue": "[Yeşilçam] Anadolu'dan İstanbul'a umut taşıyan buharlı demiryolu aracı"
+      }
+    ]
+  },
+  "2026-11-27": {
+    "id": "daily_2026-11-27",
+    "level": 12,
+    "title": "27 Kasım Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "BAKIR",
+        "clue": "[Türkiye] Gaziantep ve Kahramanmaraş'ta dövülerek işlenen maden"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "TARİH",
+        "clue": "[Genel Kültür] İnsanlığın geçmişini belgelerle inceleyen bilim dalı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "LİZBON",
+        "clue": "[Genel Kültür] Sarı tramvayları ve Atlantik kıyısıyla Portekiz başkenti"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "BATTAL",
+        "clue": "[Yeşilçam] Bizans kalelerini tek başına aşan tarihi kahraman ... Gazi"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "KARPUZ",
+        "clue": "[Türkiye] Diyarbakır'ın devasa boyutuyla ünlü yaz meyvesi"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 3,
+        "col": 5,
+        "answer": "KAN",
+        "clue": "[Genel Kültür] Vücutta oksijen ve besin taşıyan hayati sıvı"
+      }
+    ]
+  },
+  "2026-11-28": {
+    "id": "daily_2026-11-28",
+    "level": 13,
+    "title": "28 Kasım Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "AŞK",
+        "clue": "[Yeşilçam] Klasik Türk melodramlarının vazgeçilmez ana duygusu"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 0,
+        "col": 4,
+        "answer": "TON",
+        "clue": "[Genel Kültür] Bin kilograma eşit büyük kütle birimi"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "EDİRNE",
+        "clue": "[Türkiye] Selimiye Camii ve Kırkpınar güreşlerinin şehri"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "HATTUŞA",
+        "clue": "[Türkiye] Çorum Boğazkale'deki görkemli Hitit başkenti"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "BELGİN",
+        "clue": "[Yeşilçam] Küçük Hanımefendi serisinin zarif divası ... Doruk"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "KRİSTAL",
+        "clue": "[Genel Kültür] Atomları düzenli geometrik örgüde dizilmiş katı yapı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "TANTUNİ",
+        "clue": "[Türkiye] Mersin'in ince doğranmış etle yapılan dürüm lezzeti"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 3,
+        "col": 6,
+        "answer": "SAÇ",
+        "clue": "[Atasözü] ...ını süpürge etmek deyimindeki kıllar"
+      }
+    ]
+  },
+  "2026-11-29": {
+    "id": "daily_2026-11-29",
+    "level": 14,
+    "title": "29 Kasım Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        4,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "ERZURUM",
+        "clue": "[Türkiye] Cağ kebabı ve Palandöken'iyle ünlü Doğu şehri"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "SAKARYA",
+        "clue": "[Türkiye] Adını büyük ırmaktan alan Marmara ilimiz"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "PUSULA",
+        "clue": "[Genel Kültür] Manyetik iğnesiyle kuzeyi gösteren yön bulma aracı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "ZÜBÜK",
+        "clue": "[Yeşilçam] Aziz Nesin eserinden uyarlanan politik taşlama klasiği"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "RADAR",
+        "clue": "[Genel Kültür] Radyo dalgalarıyla nesnelerin yerini tespit eden sistem"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "MİDYAT",
+        "clue": "[Türkiye] Telkari gümüş işlemeciliğiyle ünlü Mardin ilçesi"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 0,
+        "answer": "KASAP",
+        "clue": "[Atasözü] ... et derdinde, koyun can derdinde"
+      }
+    ]
+  },
+  "2026-11-30": {
+    "id": "daily_2026-11-30",
+    "level": 15,
+    "title": "30 Kasım Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "CEKET",
+        "clue": "[Atasözü] Elini ...ine sokmak; ...ini satıp okumak"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "BALİNA",
+        "clue": "[Genel Kültür] Yeryüzünde yaşamış en büyük memeli deniz canlısı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "SİNİR",
+        "clue": "[Genel Kültür] Beyinle vücut arasında elektrik sinyali taşıyan ağ"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "NECATİ",
+        "clue": "[Yeşilçam] Arabesk ve Bıçkın'ın sempatik oyuncusu ... Bilgiç"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "VECİHİ",
+        "clue": "[Yeşilçam] Gülen Gözler'de uçağıyla eve dalan çılgın aşık pilot"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "GAZ",
+        "clue": "[Genel Kültür] Maddenin hacim ve şekli sabit olmayan hali"
+      }
+    ]
+  },
+  "2026-12-01": {
+    "id": "daily_2026-12-01",
+    "level": 16,
+    "title": "1 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "REKOR",
+        "clue": "[Genel Kültür] Bir spor dalında şimdiye kadar ulaşılmış en iyi derece"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 1,
+        "answer": "LİTRE",
+        "clue": "[Genel Kültür] Sıvıların hacmini ölçmek için kullanılan birim"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "KARNE",
+        "clue": "[Yeşilçam] Dönem sonunda öğrencilerin heyecanla eve götürdüğü belge"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "BELLEK",
+        "clue": "[Genel Kültür] Bilgisayarın aktif verileri hızlıca tuttuğu RAM alanı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "DOKTOR",
+        "clue": "[Yeşilçam] Hastane sahnelerinde 'Ameliyat başarılı geçti' diyen hekim"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "TEKE",
+        "clue": "[Atasözü] Çobanın gönlü olursa ...den süt çıkarır"
+      }
+    ]
+  },
+  "2026-12-02": {
+    "id": "daily_2026-12-02",
+    "level": 17,
+    "title": "2 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "PİDE",
+        "clue": "[Türkiye] Taş fırından çıkan uzun, çıtır hamur işi"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "TIRNAK",
+        "clue": "[Atasözü] Et ...tan ayrılmaz"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "MANİSA",
+        "clue": "[Türkiye] Mesir macunu ve Spil Dağı ile bilinen Ege ili"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KOSTÜM",
+        "clue": "[Yeşilçam] Dönem filmlerinde oyuncuların giydiği tarihi kıyafet"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "PERRAN",
+        "clue": "[Yeşilçam] Gırgıriye ve Hayat Bilgisi'nin enerjik yıldızı ... Kutman"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "ETİK",
+        "clue": "[Genel Kültür] Ahlaki değerler ve doğru davranış ilkeleri felsefesi"
+      }
+    ]
+  },
+  "2026-12-03": {
+    "id": "daily_2026-12-03",
+    "level": 18,
+    "title": "3 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "ATLAS",
+        "clue": "[Yeşilçam] İstiklal Caddesi'nin tarihi pasajındaki ünlü sinema salonu"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "BATERİ",
+        "clue": "[Genel Kültür] Modern müzikte ritim tutan davul ve zil seti"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "ROKET",
+        "clue": "[Genel Kültür] Uzaya araç taşımak için itki üreten fırlatma sistemi"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "GAZETE",
+        "clue": "[Genel Kültür] Günlük haberleri ve kare bulmacaları sunan yayın"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "AMBAR",
+        "clue": "[Atasözü] Aç tavuk kendini buğday ...ında sanır"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "DİL",
+        "clue": "[Atasözü] Tatlı ... yılanı deliğinden çıkarır"
+      }
+    ]
+  },
+  "2026-12-04": {
+    "id": "daily_2026-12-04",
+    "level": 19,
+    "title": "4 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 1,
+        "answer": "KAPAK",
+        "clue": "[Atasözü] Tencere yuvarlanmış ...ını bulmuş"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "DÜKKAN",
+        "clue": "[Atasözü] Tilkinin dönüp dolaşıp geleceği yer kürkçü ...ıdır"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "ÇÖPLÜK",
+        "clue": "[Atasözü] Her horoz kendi ...ünde öter"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "AYAK",
+        "clue": "[Atasözü] Dost başa, düşman ...a bakar"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "KRONİK",
+        "clue": "[Genel Kültür] Uzun süreli devam eden durum veya tarih kaydı"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 3,
+        "col": 3,
+        "answer": "KUL",
+        "clue": "[Atasözü] ... sıkışmayınca Hızır yetişmez"
+      }
+    ]
+  },
+  "2026-12-05": {
+    "id": "daily_2026-12-05",
+    "level": 20,
+    "title": "5 Aralık Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        1
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 1,
+        "answer": "KONİ",
+        "clue": "[Genel Kültür] Daire tabanlı ve tek tepe noktalı geometrik cisim"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "OYA",
+        "clue": "[Yeşilçam] Neşeli ve güçlü kadın rollerinin sevilen yüzü ... Aydoğan"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 4,
+        "answer": "MUŞ",
+        "clue": "[Türkiye] Lalesi ve ovasıyla bilinen Doğu Anadolu ili"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "BEREKET",
+        "clue": "[Atasözü] Nerede hareket orada ..."
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "VİTAMİN",
+        "clue": "[Genel Kültür] Vücudun sağlıklı çalışması için gerekli organik bileşik"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "KAYSERİ",
+        "clue": "[Türkiye] Mantısı, pastırması ve Erciyes'iyle ünlü ilimiz"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "RUMELİ",
+        "clue": "[Türkiye] İstanbul Boğazı'nın Avrupa yakasındaki görkemli Osmanlı hisarı"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 3,
+        "col": 3,
+        "answer": "VEFA",
+        "clue": "[Atasözü] Bir fincan kahvenin kırk yıl ...sı (hatırı) vardır"
+      }
+    ]
+  },
+  "2026-12-06": {
+    "id": "daily_2026-12-06",
+    "level": 21,
+    "title": "6 Aralık Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        5,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "AYŞECİK",
+        "clue": "[Yeşilçam] Zeynep Değirmencioğlu'nun efsaneleştirdiği çocuk yıldız karakteri"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 1,
+        "answer": "KURGU",
+        "clue": "[Yeşilçam] Çekilen görüntüleri sıraya koyup filme dönüştürme sanatı"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "NASİHAT",
+        "clue": "[Atasözü] Bir musibet bin ...ten iyidir"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "ANA",
+        "clue": "[Atasözü] Ağlarsa ...m ağlar, gerisi yalan ağlar"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "EĞİRDİR",
+        "clue": "[Türkiye] Yedi renkli sularıyla Isparta'nın büyük gölü"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "KAZ",
+        "clue": "[Atasözü] ... gelecek yerden tavuk esirgenmez"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 3,
+        "col": 5,
+        "answer": "UŞAK",
+        "clue": "[Türkiye] Tarhanası ve halısıyla bilinen Ege ilimiz"
+      },
+      {
+        "number": 6,
+        "direction": "down",
+        "row": 4,
+        "col": 0,
+        "answer": "DNA",
+        "clue": "[Genel Kültür] Canlıların genetik şifresini taşıyan çift sarmallı molekül"
+      }
+    ]
+  },
+  "2026-12-07": {
+    "id": "daily_2026-12-07",
+    "level": 22,
+    "title": "7 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KONYA",
+        "clue": "[Türkiye] Mevlana Müzesi ve etli ekmeğiyle ünlü şehir"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "MEMELİ",
+        "clue": "[Genel Kültür] Yavrularını sütle besleyen sıcakkanlı hayvan sınıfı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "OKUL",
+        "clue": "[Yeşilçam] Lise komedilerinin haylazlıklarına ev sahipliği yapan mekan"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KİMYON",
+        "clue": "[Türkiye] Köfte ve sucuk harcının vazgeçilmez baharatı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "NEMRUT",
+        "clue": "[Türkiye] Adıyaman'da dev heykelleriyle gün doğumu izlenen dağ"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "ÇİZME",
+        "clue": "[Atasözü] ...yi aşmamak (haddini bilmek)"
+      }
+    ]
+  },
+  "2026-12-08": {
+    "id": "daily_2026-12-08",
+    "level": 23,
+    "title": "8 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 0,
+        "col": 3,
+        "answer": "KÖK",
+        "clue": "[Genel Kültür] Bitkilerin toprağa tutunup su aldığı kısım"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "ŞALGAM",
+        "clue": "[Türkiye] Mor havuçtan yapılan acılı veya acısız Adana içeceği"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 2,
+        "answer": "AKOR",
+        "clue": "[Genel Kültür] Aynı anda tınlayan üç veya daha fazla nota uyumu"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "SİS",
+        "clue": "[Atasözü] Kurt ...li (dumanlı) havayı sever; ... perdesi"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "GİŞE",
+        "clue": "[Yeşilçam] Sinema girişinde bilet satılan küçük camlı pencere"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "KAMERA",
+        "clue": "[Yeşilçam] Sette 'Motor!' komutuyla kayda başlayan görüntü cihazı"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 2,
+        "answer": "ELMAS",
+        "clue": "[Genel Kültür] Doğada bilinen en sert karbon minerali"
+      }
+    ]
+  },
+  "2026-12-09": {
+    "id": "daily_2026-12-09",
+    "level": 24,
+    "title": "9 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 1,
+        "col": 1,
+        "answer": "SELDA",
+        "clue": "[Yeşilçam] 70'lerin unutulmaz dram oyuncusu ... Alkor"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "YAĞMUR",
+        "clue": "[Yeşilçam] Hüzünlü ayrılık sahnelerinin vazgeçilmez hava olayı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "KRONİK",
+        "clue": "[Genel Kültür] Uzun süreli devam eden durum veya tarih kaydı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "YAPRAK",
+        "clue": "[Atasözü] Ağaç ...ıyla gürler"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 3,
+        "answer": "LİMAN",
+        "clue": "[Atasözü] Her fırtına sakin bir ... aratır"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 0,
+        "answer": "AYAK",
+        "clue": "[Atasözü] Dost başa, düşman ...a bakar"
+      }
+    ]
+  },
+  "2026-12-10": {
+    "id": "daily_2026-12-10",
+    "level": 25,
+    "title": "10 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "AKAD",
+        "clue": "[Yeşilçam] Türk sinemasına modern dili kazandıran yönetmen Ömer Lütfi ..."
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "MOZAİK",
+        "clue": "[Genel Kültür] Küçük renkli taşlarla oluşturulan kadim süsleme sanatı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "SAFRAN",
+        "clue": "[Türkiye] Karabük'ün tarihi konaklı ilçesine adını veren değerli bitki"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "KLASÖR",
+        "clue": "[Genel Kültür] Dosyaları düzenli gruplamak için kullanılan dijital dizin"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "DÜKKAN",
+        "clue": "[Atasözü] Tilkinin dönüp dolaşıp geleceği yer kürkçü ...ıdır"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 1,
+        "answer": "TORBA",
+        "clue": "[Atasözü] El ağzı ... değil ki büzesin"
+      }
+    ]
+  },
+  "2026-12-11": {
+    "id": "daily_2026-12-11",
+    "level": 26,
+    "title": "11 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KARBON",
+        "clue": "[Genel Kültür] Organik yaşamın ve elmasın temel elementi"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "GALA",
+        "clue": "[Yeşilçam] Yeni bir filmin oyuncularla yapılan ilk özel gösterimi"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "HAYATİ",
+        "clue": "[Yeşilçam] Tarihi ve dram filmlerinin gür sesli oyuncusu ... Hamzaoğlu"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "ALANYA",
+        "clue": "[Türkiye] Kızıl Kule ve Kleopatra Plajı ile ünlü ilçe"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 3,
+        "answer": "ARPA",
+        "clue": "[Atasözü] Atın ölümü ...dan olsun"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "APTİ",
+        "clue": "[Yeşilçam] Çöpçüler Kralı'nda mahalleyi süpüren temiz kalpli aşık"
+      }
+    ]
+  },
+  "2026-12-12": {
+    "id": "daily_2026-12-12",
+    "level": 27,
+    "title": "12 Aralık Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        4,
+        6
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 1,
+        "answer": "PESTİL",
+        "clue": "[Türkiye] Gümüşhane'nin dut ve cevizle yapılan enerji tatlısı"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "OVA",
+        "clue": "[Türkiye] Çukurova ve Konya gibi verimli geniş düzlük"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "TRAJEDİ",
+        "clue": "[Genel Kültür] Kader ve derin çatışma işleyen klasik tiyatro türü"
+      },
+      {
+        "number": 8,
+        "direction": "across",
+        "row": 6,
+        "col": 3,
+        "answer": "TEPE",
+        "clue": "[Atasözü] ...den tırnağa süzmek"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "TESTERE",
+        "clue": "[Atasözü] İki yönlü kesen marangoz aleti; dalı ...yle kesmek"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "VOLTAJ",
+        "clue": "[Genel Kültür] Elektrik devresindeki potansiyel farkı"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "ARAS",
+        "clue": "[Türkiye] Doğu Anadolu'dan doğup Hazar'a yönelen nehir"
+      },
+      {
+        "number": 6,
+        "direction": "down",
+        "row": 3,
+        "col": 6,
+        "answer": "PİDE",
+        "clue": "[Türkiye] Taş fırından çıkan uzun, çıtır hamur işi"
+      }
+    ]
+  },
+  "2026-12-13": {
+    "id": "daily_2026-12-13",
+    "level": 28,
+    "title": "13 Aralık Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "SARMA",
+        "clue": "[Türkiye] Asma yaprağına incecik sarılan zeytinyağlı yemek"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "PİRAMİT",
+        "clue": "[Genel Kültür] Mısır firavunları için inşa edilen dev anıt mezar"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 6,
+        "col": 1,
+        "answer": "ALANYA",
+        "clue": "[Türkiye] Kızıl Kule ve Kleopatra Plajı ile ünlü ilçe"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "SIRT",
+        "clue": "[Atasözü] ...ı yere gelmemek deyimindeki vücut bölümü"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "RAMAZAN",
+        "clue": "[Yeşilçam] Süt Kardeşler'de konağa gelen şaşkın bahriyeli asker"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "ANTALYA",
+        "clue": "[Türkiye] Düden Şelalesi ve antik kentleriyle turizm başkenti"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "OPERA",
+        "clue": "[Genel Kültür] Müzik ve dramayı birleştiren görkemli sahne sanatı"
+      }
+    ]
+  },
+  "2026-12-14": {
+    "id": "daily_2026-12-14",
+    "level": 29,
+    "title": "14 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        0,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "MALKOÇ",
+        "clue": "[Yeşilçam] Tarihi kahramanlık serisinin öncüsü: ...oğlu"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "TREN",
+        "clue": "[Yeşilçam] Anadolu'dan İstanbul'a umut taşıyan buharlı demiryolu aracı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "AMAZON",
+        "clue": "[Genel Kültür] Güney Amerika'nın dev yağmur ormanı ve nehri"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "MACERA",
+        "clue": "[Yeşilçam] Heyecan ve aksiyon dolu serüven sineması türü"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "KURNAZ",
+        "clue": "[Atasözü] ... tilki iki ayağından tutulur"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "ÇİNİ",
+        "clue": "[Türkiye] İznik ve Kütahya ile özdeşleşen sırlı seramik sanatı"
+      }
+    ]
+  },
+  "2026-12-15": {
+    "id": "daily_2026-12-15",
+    "level": 30,
+    "title": "15 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        4,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "BAMYA",
+        "clue": "[Türkiye] Konya düğün çorbasının başrolündeki sebze"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "LONDRA",
+        "clue": "[Genel Kültür] Thames Nehri ve Big Ben ile ünlü başkent"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 1,
+        "answer": "BURUN",
+        "clue": "[Atasözü] ...undan kıl aldırmamak deyimindeki organ"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "BALE",
+        "clue": "[Genel Kültür] Klasik müzik eşliğinde zarif dans sanatı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "MUNZUR",
+        "clue": "[Türkiye] Berrak akarsuyu ve milli parkıyla ünlü dağlar"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "YAHNİ",
+        "clue": "[Atasözü] Ucuz etin ...si yavan olur"
+      }
+    ]
+  },
+  "2026-12-16": {
+    "id": "daily_2026-12-16",
+    "level": 31,
+    "title": "16 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "SALAKO",
+        "clue": "[Yeşilçam] Ağanın kızını kaçıran temiz kalpli kahramanın filmi"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "SAĞLIK",
+        "clue": "[Atasözü] Her şeyin başı ..."
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "SİNEMA",
+        "clue": "[Yeşilçam] Yeşilçam sokağının kalbinin attığı yedinci sanat"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "ATÖLYE",
+        "clue": "[Genel Kültür] Sanatçı veya zanaatkarın üretim yaptığı çalışma alanı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "OCAK",
+        "clue": "[Atasözü] Tüten ... sönmesin; dost başa düşman ayağa bakar"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 3,
+        "col": 1,
+        "answer": "ALİ",
+        "clue": "[Yeşilçam] Usta karakter oyuncusu, Şener Şen'in babası ... Şen"
+      }
+    ]
+  },
+  "2026-12-17": {
+    "id": "daily_2026-12-17",
+    "level": 32,
+    "title": "17 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 0,
+        "col": 3,
+        "answer": "ÇAP",
+        "clue": "[Genel Kültür] Çemberin merkezinden geçip iki ucu birleştiren doğru"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "AYI",
+        "clue": "[Atasözü] Aç ... oynamaz"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 2,
+        "answer": "AĞIZ",
+        "clue": "[Atasözü] Sütten ...ı yanan yoğurdu üfleyerek yer"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "EŞKIYA",
+        "clue": "[Yeşilçam] 90'larda salonları yeniden dolduran Türk sineması başyapıtı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "GAZETE",
+        "clue": "[Genel Kültür] Günlük haberleri ve kare bulmacaları sunan yayın"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "PLAZMA",
+        "clue": "[Genel Kültür] Maddenin iyonize gazdan oluşan dördüncü yüksek enerjili hali"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 3,
+        "col": 2,
+        "answer": "AŞK",
+        "clue": "[Yeşilçam] Klasik Türk melodramlarının vazgeçilmez ana duygusu"
+      }
+    ]
+  },
+  "2026-12-18": {
+    "id": "daily_2026-12-18",
+    "level": 33,
+    "title": "18 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "KUPA",
+        "clue": "[Genel Kültür] Turnuva şampiyonlarına verilen simgesel ödül"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "GALATA",
+        "clue": "[Yeşilçam] İstanbul siluetindeki tarihi kule ve eski semt"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 2,
+        "answer": "KADI",
+        "clue": "[Atasözü] Akıllı düşman akılsız dosttan hayırlıdır; ... kızında da olur"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "TUNA",
+        "clue": "[Genel Kültür] Avrupa'da en çok ülkeden geçen büyük nehir"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "BUZAĞI",
+        "clue": "[Atasözü] Öküz altında ... aramak"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 3,
+        "answer": "ADANA",
+        "clue": "[Türkiye] Taşköprü, şalgam ve acılı kebabın şehri"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 3,
+        "col": 0,
+        "answer": "GÜN",
+        "clue": "[Atasözü] Sakla samanı gelir zamanı; ak akçe kara ... içindir"
+      }
+    ]
+  },
+  "2026-12-19": {
+    "id": "daily_2026-12-19",
+    "level": 34,
+    "title": "19 Aralık Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        4,
+        6
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "SÜPÜRGE",
+        "clue": "[Atasözü] Saçını ... etmek"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 4,
+        "answer": "MİL",
+        "clue": "[Genel Kültür] Denizcilikte ve havacılıkta kullanılan mesafe birimi"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 2,
+        "answer": "MESİR",
+        "clue": "[Türkiye] Manisa'da her bahar saçılan 41 baharatlı şifa macunu"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 6,
+        "col": 2,
+        "answer": "RENK",
+        "clue": "[Genel Kültür] Işığın dalga boyuna göre gözde uyandırdığı algı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "SAFRAN",
+        "clue": "[Türkiye] Karabük'ün tarihi konaklı ilçesine adını veren değerli bitki"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "ERLER",
+        "clue": "[Yeşilçam] Türker İnanoğlu'nun kurduğu köklü yapım şirketi ... Film"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "DEMİR",
+        "clue": "[Genel Kültür] Kandaki hemoglobinde de bulunan güçlü metal"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 4,
+        "answer": "MUSON",
+        "clue": "[Genel Kültür] Güney Asya'da mevsimlik bol yağış getiren rüzgar"
+      }
+    ]
+  },
+  "2026-12-20": {
+    "id": "daily_2026-12-20",
+    "level": 35,
+    "title": "20 Aralık Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        4,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "NİKAH",
+        "clue": "[Yeşilçam] Son dakikada yetişilen unutulmaz evlilik töreni"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "CANIM",
+        "clue": "[Yeşilçam] Küçük Kahraman'a televizyon aranan hüzünlü dram: ... Kardeşim"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "TUTULMA",
+        "clue": "[Genel Kültür] Güneş, Dünya ve Ay'ın aynı hizaya gelmesi olayı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "NECATİ",
+        "clue": "[Yeşilçam] Arabesk ve Bıçkın'ın sempatik oyuncusu ... Bilgiç"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "KAN",
+        "clue": "[Genel Kültür] Vücutta oksijen ve besin taşıyan hayati sıvı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "BAKLAVA",
+        "clue": "[Türkiye] İncecik kırk kat yufkadan yapılan şerbetli şölen tatlısı"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 4,
+        "answer": "MELİH",
+        "clue": "[Yeşilçam] Hababam Sınıfı'nın unutulmaz piyano temasının bestecisi ... Kibar"
+      },
+      {
+        "number": 7,
+        "direction": "down",
+        "row": 4,
+        "col": 2,
+        "answer": "TER",
+        "clue": "[Atasözü] Alın ...i dökmeden ekmek yenmez"
+      }
+    ]
+  },
+  "2026-12-21": {
+    "id": "daily_2026-12-21",
+    "level": 36,
+    "title": "21 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KAYISI",
+        "clue": "[Türkiye] Malatya ilimizin güneşte kurutulan altın meyvesi"
+      },
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "BELKIS",
+        "clue": "[Yeşilçam] Yüzlerce filmde şarkılara sesini veren gizli yıldız ... Özener"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "MODEM",
+        "clue": "[Genel Kültür] İnternet bağlantısını dijital sinyale çeviren ağ cihazı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KÜBİZM",
+        "clue": "[Genel Kültür] Picasso ile özdeşleşen geometrik resim akımı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 2,
+        "col": 3,
+        "answer": "KESE",
+        "clue": "[Atasözü] ...nin ağzını açmak"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "SAÇ",
+        "clue": "[Atasözü] ...ını süpürge etmek deyimindeki kıllar"
+      }
+    ]
+  },
+  "2026-12-22": {
+    "id": "daily_2026-12-22",
+    "level": 37,
+    "title": "22 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "YUVA",
+        "clue": "[Atasözü] ...yı dişi kuş yapar"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "TERAZİ",
+        "clue": "[Atasözü] İki dirhem bir çekirdek; ...si şaşmak"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "ANTİK",
+        "clue": "[Genel Kültür] İlk çağlardan kalma tarihi eser veya dönem"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "YATSI",
+        "clue": "[Atasözü] Yalancının mumu ...ya kadar yanar"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "ADALET",
+        "clue": "[Atasözü] Mülkün temeli; geç gelen ... adalet değildir"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "SİNEK",
+        "clue": "[Atasözü] ... küçüktür ama mide bulandırır"
+      }
+    ]
+  },
+  "2026-12-23": {
+    "id": "daily_2026-12-23",
+    "level": 38,
+    "title": "23 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "MAÇ",
+        "clue": "[Genel Kültür] İki takım veya sporcu arasındaki resmi karşılaşma"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "CÜNEYT",
+        "clue": "[Yeşilçam] Tarihi aksiyon ve macera sinemamızın efsane aktörü ... Arkın"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "ATİLLA",
+        "clue": "[Yeşilçam] Muhsin Bey ve Ağır Roman müziklerinin bestecisi ... Özdemiroğlu"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "MACERA",
+        "clue": "[Yeşilçam] Heyecan ve aksiyon dolu serüven sineması türü"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "PATARA",
+        "clue": "[Türkiye] Likya Birliği'nin meclis binasına ev sahipliği yapan plaj"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 3,
+        "answer": "REÇEL",
+        "clue": "[Türkiye] Kahvaltıların meyveli tatlı eşlikçisi"
+      }
+    ]
+  },
+  "2026-12-24": {
+    "id": "daily_2026-12-24",
+    "level": 39,
+    "title": "24 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KALP",
+        "clue": "[Genel Kültür] Vücuda sürekli kan pompalayan hayati organ"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "KUVVET",
+        "clue": "[Genel Kültür] Cisimlerin hareketini değiştiren itme veya çekme etkisi"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "KAHVE",
+        "clue": "[Yeşilçam] Kız isteme sahnelerinin tuzlu veya köpüklü ikramı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KEKİK",
+        "clue": "[Türkiye] Ege dağlarından toplanan mis kokulu baharat"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 1,
+        "col": 4,
+        "answer": "SEDEN",
+        "clue": "[Yeşilçam] Yüzden fazla filme imza atan usta yönetmen Osman F. ..."
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "VAHİ",
+        "clue": "[Yeşilçam] Horoz Nuri karakteriyle gönüllere kazınan komedyen ... Öz"
+      }
+    ]
+  },
+  "2026-12-25": {
+    "id": "daily_2026-12-25",
+    "level": 40,
+    "title": "25 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "NOTA",
+        "clue": "[Genel Kültür] Müzik seslerini kağıda aktaran işaretler"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "YAZAR",
+        "clue": "[Genel Kültür] Roman, öykü veya makale kaleme alan kişi"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "KARATE",
+        "clue": "[Genel Kültür] Boş el anlamına gelen Uzak Doğu dövüş sanatı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "TER",
+        "clue": "[Atasözü] Alın ...i dökmeden ekmek yenmez"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 1,
+        "answer": "TAHTA",
+        "clue": "[Yeşilçam] Sınıflarda soru çözülen yeşil veya siyah duvar panosu"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 3,
+        "answer": "AÇMA",
+        "clue": "[Türkiye] Mahlepli ve yumuşacık kahvaltılık hamur işi"
+      },
+      {
+        "number": 6,
+        "direction": "down",
+        "row": 3,
+        "col": 5,
+        "answer": "EGE",
+        "clue": "[Türkiye] Zeytin ağaçları ve koylarıyla ünlü bölgemiz"
+      }
+    ]
+  },
+  "2026-12-26": {
+    "id": "daily_2026-12-26",
+    "level": 41,
+    "title": "26 Aralık Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        1,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 1,
+        "col": 1,
+        "answer": "GALERİ",
+        "clue": "[Genel Kültür] Tablo ve heykellerin sergilendiği sanat mekanı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 3,
+        "col": 4,
+        "answer": "ALİ",
+        "clue": "[Yeşilçam] Usta karakter oyuncusu, Şener Şen'in babası ... Şen"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "BERGAMA",
+        "clue": "[Türkiye] Parşömenin icat edildiği antik İzmir ilçesi"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "ÇANKIRI",
+        "clue": "[Türkiye] Dev tuz mağarasıyla tanınan İç Anadolu ili"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "NEBAHAT",
+        "clue": "[Yeşilçam] Sezer Sezin'in unutulmaz taksici rolü: Şoför ..."
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "DİJİTAL",
+        "clue": "[Genel Kültür] Veriyi sıfır ve birlerle işleyen sayısal sistem"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 0,
+        "answer": "ÇORBA",
+        "clue": "[Türkiye] Mercimek ve ezogelinle sofranın sıcak başlangıcı"
+      }
+    ]
+  },
+  "2026-12-27": {
+    "id": "daily_2026-12-27",
+    "level": 42,
+    "title": "27 Aralık Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KAS",
+        "clue": "[Genel Kültür] İskeleti hareket ettiren kasılabilir doku"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "FABRİKA",
+        "clue": "[Yeşilçam] Emek ve patron-işçi temalı filmlerin geçtiği üretim yeri"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 2,
+        "answer": "ÇELİK",
+        "clue": "[Genel Kültür] Demir ve karbondan üretilen çok sağlam alaşım"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "ZEKİ",
+        "clue": "[Yeşilçam] Köyden İndim Şehire'nin usta komedyeni ... Alasya"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KAFES",
+        "clue": "[Atasözü] Bülbülü altın ...e koymuşlar, ille de vatanım demiş"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 1,
+        "col": 4,
+        "answer": "DİCLE",
+        "clue": "[Türkiye] Diyarbakır surlarının yanından akan kadim ırmak"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 6,
+        "answer": "KAÇKAR",
+        "clue": "[Türkiye] Doğu Karadeniz'in bulutlara uzanan görkemli dağları"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "BIÇAK",
+        "clue": "[Atasözü] ... kemiğe dayandı"
+      }
+    ]
+  },
+  "2026-12-28": {
+    "id": "daily_2026-12-28",
+    "level": 43,
+    "title": "28 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "AMASYA",
+        "clue": "[Türkiye] Yeşilırmak kıyısındaki yalı boyu evleri ve elmasıyla ünlü il"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "KERVAN",
+        "clue": "[Türkiye] İpek Yolu'nda hanlarda konaklayan tüccar kafilesi"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "IĞDIR",
+        "clue": "[Türkiye] Ağrı Dağı eteklerinde kayısısı yetişen doğu ili"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "BANK",
+        "clue": "[Yeşilçam] Park sahnelerinde dertleşilen ahşap oturma yeri"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "MADRİD",
+        "clue": "[Genel Kültür] Prado Müzesi ile ünlü İspanya başkenti"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "AYNA",
+        "clue": "[Genel Kültür] Işığı düzgün yansıtan parlak cam yüzey"
+      }
+    ]
+  },
+  "2026-12-29": {
+    "id": "daily_2026-12-29",
+    "level": 44,
+    "title": "29 Aralık Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "BASKET",
+        "clue": "[Genel Kültür] Potaya top atarak sayı kazanılan salon sporu"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "MAKARA",
+        "clue": "[Yeşilçam] Eski 35 mm sinema filmlerinin sarıldığı metal disk"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "ACEMİ",
+        "clue": "[Atasözü] ... nalbant işi el yordamıyla öğrenir"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "ANKARA",
+        "clue": "[Türkiye] Anıtkabir'in bulunduğu Türkiye Cumhuriyeti başkenti"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "KARATE",
+        "clue": "[Genel Kültür] Boş el anlamına gelen Uzak Doğu dövüş sanatı"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "TERAZİ",
+        "clue": "[Atasözü] İki dirhem bir çekirdek; ...si şaşmak"
+      }
+    ]
+  },
+  "2026-12-30": {
+    "id": "daily_2026-12-30",
+    "level": 45,
+    "title": "30 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        0,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KOLTUK",
+        "clue": "[Yeşilçam] Sinema salonunda film izlenen kırmızı kadife oturak"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "MUŞ",
+        "clue": "[Türkiye] Lalesi ve ovasıyla bilinen Doğu Anadolu ili"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 3,
+        "answer": "KÜP",
+        "clue": "[Atasözü] Keskin sirke ...üne zarar"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "BOYOZ",
+        "clue": "[Türkiye] İzmir sabahlarının haşlanmış yumurtayla yenen hamuru"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KUMRU",
+        "clue": "[Türkiye] Çeşme ve İzmir'in susamlı sıcak sandviçi"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "KARPUZ",
+        "clue": "[Türkiye] Diyarbakır'ın devasa boyutuyla ünlü yaz meyvesi"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 3,
+        "col": 3,
+        "answer": "KOY",
+        "clue": "[Türkiye] Ege ve Akdeniz'de teknelerin demirlediği sakin girinti"
+      }
+    ]
+  }
+}

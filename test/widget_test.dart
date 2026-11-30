@@ -7,17 +7,20 @@ import 'package:konsept_bulmaca/core/economy/hint_pricing.dart';
 import 'package:konsept_bulmaca/core/models/notebook_models.dart';
 import 'package:konsept_bulmaca/core/models/profile_merger.dart';
 import 'package:konsept_bulmaca/core/models/sync_basket.dart';
+import 'package:konsept_bulmaca/core/utils/share_card_formatter.dart';
 import 'package:konsept_bulmaca/features/notebook/word_notebook_screen.dart';
 import 'package:konsept_bulmaca/features/sprint/mini_sprint_screen.dart';
 import 'package:konsept_bulmaca/main.dart';
 import 'package:konsept_bulmaca/models/background_models.dart';
 import 'package:konsept_bulmaca/models/puzzle_models.dart';
 import 'package:konsept_bulmaca/models/retention_models.dart';
+import 'package:konsept_bulmaca/screens/daily_archive_screen.dart';
 import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
 import 'package:konsept_bulmaca/services/feedback_service.dart';
 import 'package:konsept_bulmaca/services/puzzle_repository.dart';
+import 'package:konsept_bulmaca/services/storage_service.dart';
 import 'package:konsept_bulmaca/state/app_state.dart';
 import 'package:konsept_bulmaca/state/game_controller.dart';
 import 'package:konsept_bulmaca/utils/turkish_text.dart';
@@ -137,6 +140,21 @@ class _FakeCloudSyncService implements CloudSyncService {
     if (failNetwork) return null;
     return liveDailies[dateKey];
   }
+
+  @override
+  Future<Map<String, Map<String, dynamic>>?> fetchDailyArchiveJson({
+    required String upToDateKey,
+    int limit = 31,
+  }) async {
+    if (failNetwork) return null;
+    final out = <String, Map<String, dynamic>>{};
+    for (final entry in liveDailies.entries) {
+      if (entry.key.compareTo(upToDateKey) <= 0) {
+        out[entry.key] = entry.value;
+      }
+    }
+    return out;
+  }
 }
 
 void main() {
@@ -192,12 +210,13 @@ void main() {
 
   group('PuzzleRepository & Zero-Repeat Assets', () {
     test(
-        'loads 117 puzzles (4x20 concept + 15 daily + 16 sprint + 6 mega) with ZERO word repeats per pack',
+        'loads 137 puzzles (5x20 concept + 15 daily + 16 sprint + 6 mega) with ZERO word repeats per pack',
         () async {
       final repo = PuzzleRepository();
       final content = await repo.loadAll();
 
-      expect(content.packs.length, 4);
+      expect(content.packs.length, 5);
+      expect(content.packs.any((p) => p.id == 'atasozleri'), isTrue);
       expect(content.dailyBank.puzzles.length, 15);
       expect(content.sprintBank.items.length, 16);
       expect(content.megaBank.items.length, 6);
@@ -1267,7 +1286,7 @@ void main() {
     });
 
     testWidgets(
-        'renders offline Sync Basket strip on Home and detail panel in Settings without overflow',
+        'keeps Sync Basket silent in UI and locks Daily Puzzle & Archive when offline',
         (tester) async {
       tester.view.physicalSize = const Size(412, 892);
       tester.view.devicePixelRatio = 1.0;
@@ -1286,7 +1305,7 @@ void main() {
       await tester.runAsync(() => appState.initialize());
       await tester.runAsync(() => appState.signInWithGoogleAndSync());
 
-      // Go offline and complete a level so Sync Basket has pending changes
+      // Go offline and complete a level so Sync Basket queues silently under the hood
       connectivity.setOnline(false);
       fakeCloud.failNetwork = true;
       final lvl1 = appState.packs.first.levels.first;
@@ -1305,18 +1324,26 @@ void main() {
         () => Future<void>.delayed(const Duration(milliseconds: 50)),
       );
 
+      // Engine silently tracks pending changes, while Daily Puzzle is strictly locked offline
+      expect(appState.hasPendingSync, isTrue);
+      expect(appState.canAccessDailyOnline, isFalse);
+      expect(appState.todayDailyPuzzle, isNull);
+      expect(appState.dailyArchiveEntries, isEmpty);
+
       await tester.pumpWidget(KonseptBulmacaApp(appState: appState));
       await tester.pumpAndSettle();
 
-      // Home screen shows subtle editorial offline basket strip
-      expect(find.textContaining('Sepette'), findsOneWidget);
-      expect(find.text('Eşitle'), findsOneWidget);
+      // Home screen hides noisy Sync Basket strip and locks Daily Puzzle card when offline
+      expect(find.textContaining('Sepette'), findsNothing);
+      expect(find.textContaining('İnternet bağlantısı gerekli'), findsOneWidget);
+      expect(find.text('Arşiv'), findsNothing);
 
-      // Open Settings sheet -> shows Sync Basket panel & 'Sepeti Eşitle' button
+      // Profile screen hides noisy Sync Basket callout & manual 'Sepeti Eşitle' button
       await tester.tap(find.byTooltip('İstatistikler ve Ayarlar'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('SENKRONİZASYON SEPETİ'), findsOneWidget);
-      expect(find.text('Sepeti Eşitle'), findsOneWidget);
+      expect(find.textContaining('SENKRONİZASYON SEPETİ'), findsNothing);
+      expect(find.text('Sepeti Eşitle'), findsNothing);
+      expect(find.text('Çıkış Yap'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
@@ -1398,9 +1425,16 @@ void main() {
     });
 
     test(
-        'respects Offline-Only mode, Auto-Sync toggle, and caches Live Daily Puzzle for offline play',
+        'enforces online-only Live Daily Puzzle & Archive, plus automatic Streak Freeze protection',
         () async {
       final todayKey = TurkishText.dateKey(DateTime.now());
+      final yesterdayKey = TurkishText.dateKey(
+        DateTime.now().subtract(const Duration(days: 1)),
+      );
+      final twoDaysAgoKey = TurkishText.dateKey(
+        DateTime.now().subtract(const Duration(days: 2)),
+      );
+
       final fakeAuth = _FakeAuthService();
       final fakeCloud = _FakeCloudSyncService(
         liveDailies: {
@@ -1418,8 +1452,27 @@ void main() {
                 'direction': 'across',
                 'row': 0,
                 'col': 0,
-                'answer': 'EKA',
+                'answer': 'KAR',
                 'clue': 'Canlı günlük test kelimesi',
+              },
+            ],
+          },
+          yesterdayKey: {
+            'id': 'live_daily_yesterday',
+            'level': 2,
+            'title': 'Dünkü Bulmaca',
+            'difficulty': 'Kolay',
+            'rows': 3,
+            'cols': 3,
+            'revealed': <List<int>>[],
+            'entries': [
+              {
+                'number': 1,
+                'direction': 'across',
+                'row': 0,
+                'col': 0,
+                'answer': 'GÖL',
+                'clue': 'Damlaya damlaya ... olur',
               },
             ],
           },
@@ -1427,7 +1480,7 @@ void main() {
       );
       final connectivity = StaticConnectivityService(initialOnline: true);
 
-      // 1) Online launch fetches today's live Firestore daily and caches it
+      // 1) Online launch fetches today's live Firestore daily AND live archive
       final s1 = _createSilentAppState(
         authService: fakeAuth,
         cloudSyncService: fakeCloud,
@@ -1438,37 +1491,154 @@ void main() {
       expect(s1.isLiveDailyActive, isTrue);
       expect(s1.todayDailyPuzzle!.title, 'Canlı Özel Günlük');
       expect(s1.dailySourceLabelTr, 'Canlı Bulut');
+      expect(
+        s1.dailyArchiveEntries.any((e) => e.dateKey == yesterdayKey && e.isFromCloud),
+        isTrue,
+      );
 
-      // 2) Enable Offline-Only Mode -> blocks Google sign-in & cloud push safely
+      // 2) Buy Seri Kalkanı (Streak Freeze) from shop (max cap enforced!)
+      final freezeBundle = ShopCatalog.all.firstWhere(
+        (b) => b.type == ShopBundleType.streakFreeze,
+      );
+      final buyRes = await s1.buyShopBundle(freezeBundle, useScore: false);
+      expect(buyRes.success, isTrue);
+      expect(s1.streakFreezeCount, 1);
+
+      // 3) Offline mode strictly blocks Daily Puzzle & Daily Archive
       await s1.toggleOfflineOnlyMode(true);
-      expect(s1.offlineOnlyMode, isTrue);
-      expect(s1.isOnline, isFalse);
-      final blockedSignIn = await s1.signInWithGoogleAndSync();
-      expect(blockedSignIn.success, isFalse);
-      expect(blockedSignIn.message, contains('Çevrimdışı Mod'));
-
-      // 3) Disable Live Daily -> immediately falls back to local offline pool
-      await s1.toggleLiveDaily(false);
-      expect(s1.isLiveDailyActive, isFalse);
-      expect(s1.dailySourceLabelTr, 'Çevrimdışı Havuz');
-      await s1.toggleLiveDaily(true);
+      expect(s1.canAccessDailyOnline, isFalse);
+      expect(s1.todayDailyPuzzle, isNull);
+      expect(s1.dailyArchiveEntries, isEmpty);
+      expect(s1.dailySourceLabelTr, 'İnternet Gerekli');
       await s1.updateDisplayName('Fatih');
       expect(s1.playerDisplayName, 'Fatih');
-      expect(s1.playerInitials, 'F');
       s1.dispose();
 
-      // 4) Reopen completely offline -> cached live daily & custom nickname persist!
-      fakeCloud.failNetwork = true;
+      // 4) Automatic Streak Freeze saves a 5-day streak when player missed exactly 1 day!
+      final storage = StorageService();
+      await storage.saveProfile(
+        PlayerProfile(
+          displayName: 'Fatih',
+          dailyStreak: 5,
+          streakFreezeCount: 2,
+          lastDailyDate: twoDaysAgoKey,
+          completedDailyDates: {twoDaysAgoKey},
+        ),
+      );
       final s2 = _createSilentAppState(
         authService: fakeAuth,
         cloudSyncService: fakeCloud,
-        connectivityService: StaticConnectivityService(initialOnline: false),
+        connectivityService: StaticConnectivityService(initialOnline: true),
       );
       await s2.initialize();
-      expect(s2.offlineOnlyMode, isTrue);
-      expect(s2.playerDisplayName, 'Fatih');
-      expect(s2.todayDailyPuzzle!.title, 'Canlı Özel Günlük');
+      expect(s2.streakFreezeCount, 1);
+      expect(s2.dailyStreak, 5);
+      expect(s2.lastStreakFreezeNotice, contains('Seri Kalkanı'));
+      expect(s2.profile.lastDailyDate, yesterdayKey);
       s2.dispose();
+    });
+
+    testWidgets(
+        'supports Undo, ClueBanner swipe, ShareCardFormatter, and DailyArchiveScreen',
+        (tester) async {
+      tester.view.physicalSize = const Size(412, 892);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final appState = _createSilentAppState(
+        connectivityService: StaticConnectivityService(initialOnline: true),
+      );
+      await tester.runAsync(() => appState.initialize());
+
+      // 1) Undo reverts typed letters without breaking locked/solved cells
+      final puzzle = appState.packs.last.levels.first; // Pack 5: Atasözleri & Deyimler!
+      final controller = GameController(
+        puzzle: puzzle,
+        storageKey: 'test_undo_${puzzle.id}',
+        language: 'tr',
+        isDaily: false,
+        appState: appState,
+        persistSession: false,
+      );
+      final entry = puzzle.acrossEntries.first;
+      controller.selectEntry(entry);
+      final firstEditable = entry.cells.firstWhere(
+        (c) => !controller.isCellProtected(c.row, c.col),
+      );
+      controller.selectCell(firstEditable.row, firstEditable.col);
+      expect(controller.canUndo, isFalse);
+      await tester.runAsync(() => controller.inputLetter('Z'));
+      expect(controller.canUndo, isTrue);
+      expect(controller.letterAt(firstEditable.row, firstEditable.col), 'Z');
+      controller.undo();
+      expect(controller.letterAt(firstEditable.row, firstEditable.col), isNull);
+      expect(controller.canUndo, isFalse);
+
+      // 2) Spoiler-free Newspaper Share Card formatter
+      final shareCard = ShareCardFormatter.formatPuzzleResult(
+        headerLabel: 'Günün Bulmacası',
+        puzzle: puzzle,
+        hintOrLockedCells: controller.lockedCellsSnapshot,
+        elapsedSeconds: 74,
+        stars: 3,
+        maxCombo: 4,
+        hintsUsed: 0,
+        dailyStreak: 7,
+      );
+      expect(shareCard, contains('Kareli • Günün Bulmacası'));
+      expect(shareCard, contains('01:14'));
+      expect(shareCard, contains('★★★'));
+      expect(shareCard, contains('4× Kombo'));
+      expect(shareCard, contains('#Kareli'));
+      // Never leaks puzzle answers in share text
+      expect(shareCard, isNot(contains(entry.answer)));
+
+      final sprintShare = ShareCardFormatter.formatSprintResult(
+        score: 420,
+        puzzlesSolved: 3,
+        wordsSolved: 14,
+        maxCombo: 4,
+        isNewRecord: true,
+      );
+      expect(sprintShare, contains('Yeni Rekor'));
+      expect(sprintShare, contains('420 Puan'));
+      controller.dispose();
+
+      // 3) ClueBanner swipe left triggers onNext, swipe right triggers onPrevious
+      var nextHits = 0;
+      var prevHits = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ClueBanner(
+              entry: entry,
+              primaryColor: const Color(0xFFA85513),
+              onPrevious: () => prevHits++,
+              onNext: () => nextHits++,
+              onOpenAllClues: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.fling(find.byType(ClueBanner), const Offset(-200, 0), 800);
+      await tester.pump();
+      await tester.fling(find.byType(ClueBanner), const Offset(200, 0), 800);
+      await tester.pump();
+      expect(nextHits, 1);
+      expect(prevHits, 1);
+
+      // 4) DailyArchiveScreen opens cleanly when online
+      await tester.pumpWidget(
+        MaterialApp(home: DailyArchiveScreen(appState: appState)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Günlük Arşiv'), findsOneWidget);
+      expect(find.textContaining('Bugün'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      appState.dispose();
     });
   });
 }

@@ -27,8 +27,15 @@ abstract class CloudSyncService {
   Future<void> deleteCloudProfile(String uid);
 
   /// Firestore `daily_puzzles/{dateKey}` belgesinde o güne özel canlı bulmaca varsa
-  /// ham JSON olarak döndürür; yoksa veya çevrimdışıysa `null` döner (yerel havuz kullanılır).
+  /// ham JSON olarak döndürür; yoksa veya çevrimdışıysa `null` döner.
   Future<Map<String, dynamic>?> fetchLiveDailyPuzzleJson(String dateKey);
+
+  /// Firestore `daily_puzzles` koleksiyonundan `upToDateKey` tarihine kadar
+  /// yayınlanmış günlük bulmacaları en yeniden eskiye döndürür (çevrimdışıysa `null`).
+  Future<Map<String, Map<String, dynamic>>?> fetchDailyArchiveJson({
+    required String upToDateKey,
+    int limit = 31,
+  });
 }
 
 class FirestoreCloudSyncService implements CloudSyncService {
@@ -121,6 +128,36 @@ class FirestoreCloudSyncService implements CloudSyncService {
       return null;
     }
   }
+
+  @override
+  Future<Map<String, Map<String, dynamic>>?> fetchDailyArchiveJson({
+    required String upToDateKey,
+    int limit = 31,
+  }) async {
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection(_dailyCollection)
+          .where('dateKey', isLessThanOrEqualTo: upToDateKey)
+          .orderBy('dateKey', descending: true)
+          .limit(limit)
+          .get(const GetOptions(source: Source.server))
+          .timeout(_timeout);
+      final out = <String, Map<String, dynamic>>{};
+      for (final doc in snap.docs) {
+        final data = doc.data();
+        final dateKey = (data['dateKey'] as String?) ?? doc.id;
+        final raw = data['puzzle'];
+        if (raw is Map<String, dynamic>) {
+          out[dateKey] = raw;
+        } else if (data.containsKey('rows') && data.containsKey('entries')) {
+          out[dateKey] = data;
+        }
+      }
+      return out;
+    } catch (_) {
+      return null;
+    }
+  }
 }
 
 class NoOpCloudSyncService implements CloudSyncService {
@@ -139,4 +176,23 @@ class NoOpCloudSyncService implements CloudSyncService {
   @override
   Future<Map<String, dynamic>?> fetchLiveDailyPuzzleJson(String dateKey) async =>
       null;
+
+  @override
+  Future<Map<String, Map<String, dynamic>>?> fetchDailyArchiveJson({
+    required String upToDateKey,
+    int limit = 31,
+  }) async =>
+      null;
+}
+
+class DailyArchiveEntry {
+  const DailyArchiveEntry({
+    required this.dateKey,
+    required this.puzzle,
+    required this.isFromCloud,
+  });
+
+  final String dateKey;
+  final CrosswordPuzzle puzzle;
+  final bool isFromCloud;
 }

@@ -15,6 +15,18 @@ class HintFeedback {
   final String message;
 }
 
+class _UndoSnapshot {
+  const _UndoSnapshot({
+    required this.letters,
+    required this.selectedCell,
+    required this.direction,
+  });
+
+  final Map<String, String> letters;
+  final CellCoord selectedCell;
+  final WordDirection direction;
+}
+
 class GameController extends ChangeNotifier {
   GameController({
     required this.puzzle,
@@ -22,6 +34,7 @@ class GameController extends ChangeNotifier {
     required this.language,
     required this.isDaily,
     required this.appState,
+    this.dailyDateKey,
     this.rewardMultiplier = 1,
     this.persistSession = true,
     this.enableInternalTimer = true,
@@ -42,6 +55,7 @@ class GameController extends ChangeNotifier {
   final String storageKey;
   final String language;
   final bool isDaily;
+  final String? dailyDateKey;
   final int rewardMultiplier;
   final bool persistSession;
   final bool enableInternalTimer;
@@ -57,6 +71,8 @@ class GameController extends ChangeNotifier {
   final Set<String> _wrongEntryIds = {};
   final Set<String> _solvedEntryIds = {};
   final Set<String> _awardedEntryIds = {};
+  final List<_UndoSnapshot> _undoStack = [];
+  static const int _maxUndoSteps = 30;
 
   late CellCoord _selectedCell;
   WordDirection _direction = WordDirection.across;
@@ -107,6 +123,50 @@ class GameController extends ChangeNotifier {
   String? letterAt(int r, int c) => _letters['$r,$c'];
   bool isLocked(int r, int c) => _lockedCells.contains('$r,$c');
   bool isWrong(int r, int c) => _wrongCells.contains('$r,$c');
+  bool get canUndo => !_isCompleted && _undoStack.isNotEmpty;
+  Set<String> get lockedCellsSnapshot => Set<String>.unmodifiable(_lockedCells);
+
+  void _pushUndoSnapshot() {
+    _undoStack.add(
+      _UndoSnapshot(
+        letters: Map<String, String>.from(_letters),
+        selectedCell: _selectedCell,
+        direction: _direction,
+      ),
+    );
+    if (_undoStack.length > _maxUndoSteps) {
+      _undoStack.removeAt(0);
+    }
+  }
+
+  /// Son harf yazma veya silme hamlesini geri alır; kilitli ve çözülmüş kareleri korur.
+  void undo() {
+    if (!canUndo) return;
+    final snap = _undoStack.removeLast();
+    final protectedKeys = <String>{
+      ..._lockedCells,
+      for (final entry in puzzle.entries)
+        if (_solvedEntryIds.contains(entry.id))
+          for (final c in entry.cells) c.key,
+    };
+    final preserved = <String, String>{
+      for (final k in protectedKeys)
+        if (_letters.containsKey(k)) k: _letters[k]!,
+    };
+    _letters
+      ..clear()
+      ..addAll(snap.letters)
+      ..addAll(preserved);
+    _wrongCells.clear();
+    _selectedCell = snap.selectedCell;
+    _direction = snap.direction;
+    _recomputeSolvedEntries();
+    _recomputeWrongEntries();
+    _clearErrorBanner();
+    appState.feedback.backspaceTap();
+    notifyListeners();
+    if (persistSession) unawaited(_persistProgress());
+  }
 
   /// Başlangıç/ipucu ile açılan kareler VEYA zaten doğru çözülmüş (yeşil)
   /// kesişen bir kelimeye ait kareler korunur; başka kelimede silme/yazma
@@ -381,6 +441,7 @@ class GameController extends ChangeNotifier {
       }
     }
 
+    _pushUndoSnapshot();
     _letters[target.key] = letter;
     _wrongCells.remove(target.key);
 
@@ -468,6 +529,7 @@ class GameController extends ChangeNotifier {
     final curKey = _selectedCell.key;
     if (!isCellProtected(_selectedCell.row, _selectedCell.col) &&
         (_letters[curKey]?.isNotEmpty ?? false)) {
+      _pushUndoSnapshot();
       _letters.remove(curKey);
       _wrongCells.remove(curKey);
       _recomputeSolvedEntries();
@@ -485,6 +547,7 @@ class GameController extends ChangeNotifier {
       for (var i = idx - 1; i >= 0; i--) {
         final prevCell = entry.cells[i];
         if (!isCellProtected(prevCell.row, prevCell.col)) {
+          _pushUndoSnapshot();
           _selectedCell = prevCell;
           _letters.remove(prevCell.key);
           _wrongCells.remove(prevCell.key);
@@ -504,6 +567,15 @@ class GameController extends ChangeNotifier {
     if (_isCompleted) return;
     final entry = activeEntry;
     if (entry == null) return;
+
+    final hasRemovable = entry.cells.any(
+      (cell) =>
+          !isCellProtected(cell.row, cell.col) &&
+          (_letters[cell.key]?.isNotEmpty ?? false),
+    );
+    if (hasRemovable) {
+      _pushUndoSnapshot();
+    }
 
     var removedAny = false;
     CellCoord? firstEditable;
@@ -1003,6 +1075,7 @@ class GameController extends ChangeNotifier {
         storageKey: storageKey,
         finalState: _buildSaveState(completed: true),
         isDaily: isDaily,
+        dailyDateKey: dailyDateKey,
         rewardMultiplier: rewardMultiplier,
         sessionComboCoins: _sessionComboCoins,
         sessionComboScore: _sessionComboScore,

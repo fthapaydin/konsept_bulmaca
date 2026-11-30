@@ -118,6 +118,12 @@ class ProfileMerger {
       wordHintTickets: mergedWordTickets,
       checkHintTickets: mergedCheckTickets,
       dailyStreak: math.max(local.dailyStreak, cloud.dailyStreak),
+      streakFreezeCount:
+          math.max(local.streakFreezeCount, cloud.streakFreezeCount),
+      lastStreakFreezeDate: _latestIsoDate(
+        local.lastStreakFreezeDate,
+        cloud.lastStreakFreezeDate,
+      ),
       lastDailyDate: _latestIsoDate(local.lastDailyDate, cloud.lastDailyDate),
       lastDailyGiftDate:
           _latestIsoDate(local.lastDailyGiftDate, cloud.lastDailyGiftDate),

@@ -1,7 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/theme/app_theme.dart';
+import '../core/utils/share_card_formatter.dart';
 import '../models/puzzle_models.dart';
+import '../services/external_url_service.dart';
 import '../state/app_state.dart';
 import '../state/game_controller.dart';
 import '../utils/turkish_text.dart';
@@ -26,6 +28,7 @@ class GameScreen extends StatefulWidget {
     required this.surfaceColor,
     required this.isDaily,
     required this.appState,
+    this.dailyDateKey,
     this.rewardMultiplier = 1,
     this.pack,
     this.levelIndex,
@@ -39,6 +42,7 @@ class GameScreen extends StatefulWidget {
   final Color secondaryColor;
   final Color surfaceColor;
   final bool isDaily;
+  final String? dailyDateKey;
   final int rewardMultiplier;
   final AppState appState;
   final ConceptPack? pack;
@@ -66,6 +70,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       storageKey: widget.storageKey,
       language: widget.language,
       isDaily: widget.isDaily,
+      dailyDateKey: widget.dailyDateKey,
       rewardMultiplier: widget.rewardMultiplier,
       appState: widget.appState,
       onPuzzleCompleted: _handlePuzzleCompleted,
@@ -131,6 +136,41 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           onBackToMap: () {
             Navigator.of(dCtx).pop();
             Navigator.of(context).pop();
+          },
+          onShare: () async {
+            final header = widget.isDaily
+                ? (widget.dailyDateKey != null
+                    ? 'Günün Bulmacası (${widget.dailyDateKey})'
+                    : 'Günün Bulmacası')
+                : '${widget.packTitle} • Sv. ${widget.puzzle.level}';
+            final shareText = ShareCardFormatter.formatPuzzleResult(
+              headerLabel: header,
+              puzzle: widget.puzzle,
+              hintOrLockedCells: _controller.lockedCellsSnapshot,
+              elapsedSeconds: reward.elapsedSeconds,
+              stars: reward.stars,
+              maxCombo: reward.maxCombo,
+              hintsUsed: _controller.hintsUsed,
+              dailyStreak: widget.isDaily ? widget.appState.dailyStreak : null,
+            );
+            final opened = await ExternalUrlService.shareText(
+              shareText,
+              subject: 'Kareli • $header',
+            );
+            if (!opened && mounted) {
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'Gazete küpürü skor kartı panoya kopyalandı!',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    backgroundColor: AppPalette.ink,
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+            }
           },
           onApplyBackground: (bg) async {
             await widget.appState.selectBackground(bg.id);
@@ -543,6 +583,16 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 ),
               ),
             ),
+          ),
+          IconButton(
+            onPressed: _controller.canUndo ? _controller.undo : null,
+            icon: const Icon(Icons.undo_rounded, size: 19),
+            color: isDark ? Colors.white70 : AppPalette.inkSoft,
+            disabledColor: isDark
+                ? Colors.white24
+                : AppPalette.inkMuted.withValues(alpha: 0.4),
+            tooltip: 'Geri Al',
+            visualDensity: VisualDensity.compact,
           ),
           IconButton(
             onPressed: () {

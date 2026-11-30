@@ -23,15 +23,16 @@ Yeşilçam, İngilizce ve Türkiye temalı çevrimdışı kare bulmaca ve 90sn h
 ```text
 Gazetelerin klasik pazar bulmaca keyfini modern, sade ve tematik bir deneyimle cebinize taşıyın!
 
-Kareli; Yeşilçam nostaljisinden günlük hayatta kullanılan A1–B1 İngilizce kelimelere, Türkiye'nin şehirleri ve mutfağından bilim ve genel kültüre kadar özenle hazırlanmış 4 farklı konsept dünyasıyla tamamen çevrimdışı oynanabilen Türkçe kare bulmaca oyunudur.
+Kareli; Yeşilçam nostaljisinden günlük hayatta kullanılan A1–B1 İngilizce kelimelere, Türkiye'nin şehirleri ve mutfağından bilim, genel kültür ve atasözleri-deyimler dünyasına kadar özenle hazırlanmış 5 farklı konsept paketiyle oynanabilen Türkçe kare bulmaca oyunudur.
 
 ÖNE ÇIKAN ÖZELLİKLER
 
-• 4 Konsept Dünyası & 0 Kelime Tekrarı (80 Özgün Bölüm)
+• 5 Konsept Dünyası & 0 Kelime Tekrarı (100 Özgün Bölüm)
   - Yeşilçam Klasikleri: Unutulmaz filmler, karakterler ve replikler
   - İngilizce Kelime Avı: Türkiye'de herkesin keyifle çözebileceği A1, A2 ve temel B1 kelimeler
   - Türkiye & Mutfak: Şehirler, yöresel lezzetler, tarih ve coğrafya
   - Genel Kültür & Bilim: Uzay, sanat, spor, teknoloji ve tarih
+  - Atasözleri & Deyimler: Türkçenin kadim halk bilgeliği ve deyimleri
   Her pakette 5×5 kolay tahtalardan 8×8 usta bulmacalarına doğru kademeli zorluk ve paket içi %0 kelime tekrarı!
 
 • 90 Saniye Mini Sprint (Hız Modu)
@@ -46,7 +47,8 @@ Kareli; Yeşilçam nostaljisinden günlük hayatta kullanılan A1–B1 İngilizc
 • Akıllı Kontrol, Kombo & Özelleştirme
   - Yanlış doldurulan kelimelerde anında kırmızı uyarı ve tek dokunuşla hatalı harfleri işaretleyen Kontrol özelliği
   - İpucusuz ardışık doğru kelimelerde 2×, 3×, 4× katlanarak artan altın ve puan ödülleri
-  - Günün Bulmacası, günlük seri takibi ve 10 sanatsal arka plan teması (gece modu dahil)
+  - Çevrimiçi Günün Bulmacası, geçmiş günler Günlük Arşiv, Seri Kalkanı ve 10 sanatsal arka plan teması (gece modu dahil)
+  - Gazete küpürü spoilersız skor paylaşımı, ipucu çubuğu kaydırma (swipe) ve hamle Geri Al (Undo)
   - 29 harfli Türkçe Q / F ve İngilizce QWERTY özel oyun klavyesi, Klasik Gazete Modu ve gizlenebilir kronometre
   - Tamamen internetsiz (çevrimdışı) ve misafir olarak oynanır; dilerseniz isteğe bağlı Google ile bulut yedekleme yapabilirsiniz.
 

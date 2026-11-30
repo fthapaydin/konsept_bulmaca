@@ -2,15 +2,17 @@
 
 Tamamen Türkçe arayüzlü, modüler mimarili, **0 kelime tekrarlı** tematik kare bulmacalar (`5×5 – 8×8`), **90 Saniyelik Mini Sprint (Hız Modu)**, **İngilizce Kelime Defteri (A1–B1 + Kart Tekrarı)**, **Dinamik Artan İpucu Fiyatlandırması (`10 → 15 → 25 → 40 → 60...`)**, **Dev Bulmacalar (`12×12`, `15×15`, `20×20`)**, **Katlanarak Artan Kombo Sistemi**, **Özel Uygulama İkonu + Açılış Ekranı + 8 Parçalı Ses Paketi** ve **10 sanatsal arka plan** içeren çevrimdışı Android bulmaca oyunu.
 
-## İçerik Özeti (Toplam 117 Doğrulanmış Bulmaca — Paket İçi %0 Kelime Tekrarı!)
-- **4 Konsept Paketi × 20 Seviye = 80 Benzersiz Bulmaca** (`5×5 → 6×6 → 7×7 → 8×8`):
+## İçerik Özeti (Toplam 137 Doğrulanmış Bulmaca — Paket İçi %0 Kelime Tekrarı!)
+- **5 Konsept Paketi × 20 Seviye = 100 Benzersiz Bulmaca** (`5×5 → 6×6 → 7×7 → 8×8`):
   1. **Yeşilçam Klasikleri** (`TR` — 146 benzersiz kelime, 0 tekrar)
   2. **İngilizce Kelime Avı** (`EN` — 143 benzersiz A1–A2–B1 kelime, 0 tekrar)
   3. **Türkiye & Mutfak** (`TR` — 138 benzersiz kelime, 0 tekrar)
   4. **Genel Kültür & Bilim** (`TR` — 143 benzersiz kelime, 0 tekrar)
-- **90sn Mini Sprint (Hız Modu):** 16 adet `5×5` hızlı bulmaca (`+5sn` kelime bonusu, `+15sn` tahta bonusu, `-5sn` pas, canlı kombo & rekor takibi)
+  5. **Atasözleri & Deyimler** (`TR` — 152 benzersiz kelime, 0 tekrar)
+- **90sn Mini Sprint (Hız Modu):** 16 adet `5×5` hızlı bulmaca (`+5sn` kelime bonusu, `+15sn` tahta bonusu, `-5sn` pas, canlı kombo, rekor & skor paylaşımı)
 - **İngilizce Kelime Defteri:** Çözülen tüm İngilizce kelimeleri Türkçe anlamı ve CEFR seviyesi (`A1/A2/B1`) ile otomatik kaydeder; arama, seviye/favori filtresi ve **Kart Tekrarı (Flashcard)** modu sunar.
-- **Günün Bulmacası:** 15 karma günlük bulmaca, seri (streak) takibi ve `2×` altın ödülü
+- **Çevrimiçi Günün Bulmacası & Günlük Arşiv:** Firebase Firestore (`daily_puzzles/{YYYY-MM-DD}`) canlı günlük bulmaca, geçmiş günler arşivi, seri takibi, otomatik **Seri Kalkanı (Streak Freeze)** ve `2×` altın ödülü (yalnızca çevrimiçi açılır)
+- **Gazete Küpürü Skor Paylaşımı, Swipe & Geri Al (Undo):** Wordle tarzı spoilersız skor kartı paylaşımı, ipucu çubuğunda kaydırma (swipe), Türkçe Q/F klavye, Klasik Gazete Modu ve hamle geri alma
 - **Dev Bulmacalar Arenası (6 Büyük Bulmaca):** `12×12` (×2), `15×15` (×3), `20×20` (46 bağlantılı kelime, yakınlaştır/kaydır + otomatik odak)
 
 ## Ekonomi & Dinamik İpucu Fiyatlandırması
