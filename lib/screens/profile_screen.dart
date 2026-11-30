@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/brand/brand_config.dart';
 import '../core/models/sync_basket.dart';
 import '../core/theme/app_theme.dart';
+import '../services/external_url_service.dart';
 import '../state/app_state.dart';
 
 /// eKare Bulmaca tam ekran Profil, Hesap, Çevrimiçi/Çevrimdışı Ayarlar ve İstatistikler sayfası.
@@ -242,7 +243,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
 
-                        // 6. SES & TİTREŞİM TERCİHLERİ
+                        // 5. OYUN TERCİHLERİ (Klavye, Klasik Gazete Modu, Kronometre, Titreşim, Ses)
                         const _SectionHeader(title: 'Oyun Tercihleri'),
                         const SizedBox(height: 8),
                         Material(
@@ -254,6 +255,89 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           child: Column(
                             children: [
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                                child: Row(
+                                  children: [
+                                    const Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Türkçe Klavye',
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w800,
+                                              color: AppPalette.ink,
+                                            ),
+                                          ),
+                                          SizedBox(height: 1),
+                                          Text(
+                                            'Türkçe bulmacalarda Q veya F düzeni',
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: AppPalette.inkMuted,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    _KeyboardLayoutToggle(
+                                      useF: appState.useTurkishFKeyboard,
+                                      onChanged:
+                                          appState.toggleTurkishFKeyboard,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const Divider(
+                                height: 1,
+                                color: AppPalette.hairline,
+                              ),
+                              SwitchListTile(
+                                dense: true,
+                                activeThumbColor: AppPalette.brass,
+                                value: appState.instantWrongAlertEnabled,
+                                onChanged: appState.toggleInstantWrongAlert,
+                                title: const Text(
+                                  'Anında Hata Uyarısı',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    color: AppPalette.ink,
+                                  ),
+                                ),
+                                subtitle: const Text(
+                                  'Kapalıyken Klasik Gazete Modu: yalnızca Kontrol ile uyarır',
+                                  style: TextStyle(color: AppPalette.inkMuted),
+                                ),
+                              ),
+                              const Divider(
+                                height: 1,
+                                color: AppPalette.hairline,
+                              ),
+                              SwitchListTile(
+                                dense: true,
+                                activeThumbColor: AppPalette.brass,
+                                value: appState.showTimerEnabled,
+                                onChanged: appState.toggleShowTimer,
+                                title: const Text(
+                                  'Kronometreyi Göster',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    color: AppPalette.ink,
+                                  ),
+                                ),
+                                subtitle: const Text(
+                                  'Oyun üst çubuğunda geçen süreyi göster',
+                                  style: TextStyle(color: AppPalette.inkMuted),
+                                ),
+                              ),
+                              const Divider(
+                                height: 1,
+                                color: AppPalette.hairline,
+                              ),
                               SwitchListTile(
                                 dense: true,
                                 activeThumbColor: AppPalette.brass,
@@ -297,14 +381,11 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
 
-                        // 7. HAKKINDA & İLETİŞİM (3. ve son izinli logo konumu)
+                        // 6. HAKKINDA, GİZLİLİK & İLETİŞİM (3. ve son izinli logo konumu)
                         const _SectionHeader(title: 'Uygulama Hakkında'),
                         const SizedBox(height: 8),
                         _AboutCard(
-                          onCopied: () => _showToast(
-                            context,
-                            '${BrandConfig.contactEmail} panoya kopyalandı!',
-                          ),
+                          onToast: (msg) => _showToast(context, msg),
                         ),
                         const SizedBox(height: 12),
 
@@ -742,39 +823,6 @@ class _AccountCloudCard extends StatelessWidget {
                           ),
                   ),
                 ),
-                if (BrandConfig.enableFacebookSignIn) ...[
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton(
-                      onPressed: busy
-                          ? null
-                          : () async {
-                              final res =
-                                  await appState.signInWithFacebookAndSync();
-                              onToast(res.message, isError: !res.success);
-                            },
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppPalette.ink,
-                        backgroundColor: AppPalette.paper,
-                        side: const BorderSide(
-                          color: AppPalette.hairlineStrong,
-                        ),
-                        padding: const EdgeInsets.symmetric(vertical: 11),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: const Text(
-                        'Facebook ile Bağla',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
               ],
             )
           : Column(
@@ -828,9 +876,9 @@ class _AccountCloudCard extends StatelessWidget {
                                   color: AppPalette.cardMuted,
                                   borderRadius: BorderRadius.circular(5),
                                 ),
-                                child: Text(
-                                  user.provider.labelTr,
-                                  style: const TextStyle(
+                                child: const Text(
+                                  'Google',
+                                  style: TextStyle(
                                     fontSize: 9.5,
                                     fontWeight: FontWeight.w800,
                                     color: AppPalette.inkSoft,
@@ -1105,10 +1153,89 @@ class _PackProgressCard extends StatelessWidget {
   }
 }
 
-class _AboutCard extends StatelessWidget {
-  const _AboutCard({required this.onCopied});
+class _KeyboardLayoutToggle extends StatelessWidget {
+  const _KeyboardLayoutToggle({
+    required this.useF,
+    required this.onChanged,
+  });
 
-  final VoidCallback onCopied;
+  final bool useF;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: AppPalette.cardMuted,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppPalette.hairline),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _LayoutOption(
+            label: 'Q Klavye',
+            selected: !useF,
+            onTap: () => onChanged(false),
+          ),
+          const SizedBox(width: 3),
+          _LayoutOption(
+            label: 'F Klavye',
+            selected: useF,
+            onTap: () => onChanged(true),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LayoutOption extends StatelessWidget {
+  const _LayoutOption({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: selected ? AppPalette.ink : Colors.transparent,
+          borderRadius: BorderRadius.circular(7),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w800,
+            color: selected ? AppPalette.brassBright : AppPalette.inkSoft,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AboutCard extends StatelessWidget {
+  const _AboutCard({required this.onToast});
+
+  final ValueChanged<String> onToast;
+
+  Future<void> _openLegalLink(String title, String url) async {
+    final opened = await ExternalUrlService.openOrCopy(url);
+    if (!opened) {
+      onToast('$title bağlantısı panoya kopyalandı.');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1200,7 +1327,7 @@ class _AboutCard extends StatelessWidget {
                   await Clipboard.setData(
                     const ClipboardData(text: BrandConfig.contactEmail),
                   );
-                  onCopied();
+                  onToast('${BrandConfig.contactEmail} panoya kopyalandı!');
                 },
                 style: TextButton.styleFrom(
                   foregroundColor: AppPalette.brass,
@@ -1220,6 +1347,58 @@ class _AboutCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const Divider(height: 18, color: AppPalette.hairline),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => _openLegalLink(
+                    'Gizlilik Politikası',
+                    BrandConfig.privacyPolicyUrl,
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppPalette.ink,
+                    side: const BorderSide(color: AppPalette.hairlineStrong),
+                    padding: const EdgeInsets.symmetric(vertical: 9),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text(
+                    'Gizlilik Politikası',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => _openLegalLink(
+                    'Hesap ve Veri Silme',
+                    BrandConfig.deleteAccountUrl,
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppPalette.inkSoft,
+                    side: const BorderSide(color: AppPalette.hairline),
+                    padding: const EdgeInsets.symmetric(vertical: 9),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text(
+                    'Hesap ve Veri Silme',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ),

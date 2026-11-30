@@ -122,9 +122,12 @@ class ProfileMerger {
       lastDailyGiftDate:
           _latestIsoDate(local.lastDailyGiftDate, cloud.lastDailyGiftDate),
       completedDailyDates: mergedDailyDates,
-      // Aktif cihazın ses/titreşim/tema ve bağlantı tercihleri korunur
+      // Aktif cihazın ses/titreşim/oyun/tema ve bağlantı tercihleri korunur
       soundEnabled: local.soundEnabled,
       hapticsEnabled: local.hapticsEnabled,
+      instantWrongAlertEnabled: local.instantWrongAlertEnabled,
+      showTimerEnabled: local.showTimerEnabled,
+      useTurkishFKeyboard: local.useTurkishFKeyboard,
       offlineOnlyMode: local.offlineOnlyMode,
       autoCloudSyncEnabled: local.autoCloudSyncEnabled,
       liveDailyEnabled: local.liveDailyEnabled,

@@ -579,6 +579,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
                             primaryColor: AppPalette.brass,
                             activeDirection: ctrl.direction,
                             isDark: isDark,
+                            useTurkishF: widget.appState.useTurkishFKeyboard,
                             onLetter: ctrl.inputLetter,
                             onBackspace: ctrl.backspace,
                             onClearWord: ctrl.clearActiveWordEditableCells,

@@ -13,6 +13,7 @@ class GameKeyboard extends StatelessWidget {
     this.onClearWord,
     this.activeDirection,
     this.isDark = false,
+    this.useTurkishF = false,
   });
 
   final String language;
@@ -23,6 +24,7 @@ class GameKeyboard extends StatelessWidget {
   final VoidCallback? onClearWord;
   final WordDirection? activeDirection;
   final bool isDark;
+  final bool useTurkishF;
 
   static const List<String> _trRow1 = [
     'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'Ğ', 'Ü',
@@ -32,6 +34,17 @@ class GameKeyboard extends StatelessWidget {
   ];
   static const List<String> _trRow3 = [
     'Z', 'C', 'V', 'B', 'N', 'M', 'Ö', 'Ç',
+  ];
+
+  // Resmi 29 harfli Türkçe F Klavye yerleşimi (10 + 11 + 8 harf)
+  static const List<String> _trFRow1 = [
+    'F', 'G', 'Ğ', 'I', 'O', 'D', 'R', 'N', 'H', 'P',
+  ];
+  static const List<String> _trFRow2 = [
+    'U', 'İ', 'E', 'A', 'Ü', 'T', 'K', 'M', 'L', 'Y', 'Ş',
+  ];
+  static const List<String> _trFRow3 = [
+    'J', 'Ö', 'V', 'C', 'Ç', 'Z', 'S', 'B',
   ];
 
   static const List<String> _enRow1 = [
@@ -47,9 +60,9 @@ class GameKeyboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isEn = language == 'en';
-    final row1 = isEn ? _enRow1 : _trRow1;
-    final row2 = isEn ? _enRow2 : _trRow2;
-    final row3 = isEn ? _enRow3 : _trRow3;
+    final row1 = isEn ? _enRow1 : (useTurkishF ? _trFRow1 : _trRow1);
+    final row2 = isEn ? _enRow2 : (useTurkishF ? _trFRow2 : _trRow2);
+    final row3 = isEn ? _enRow3 : (useTurkishF ? _trFRow3 : _trRow3);
     final maxCols = isEn ? 10 : 11;
 
     final screenH = MediaQuery.of(context).size.height;

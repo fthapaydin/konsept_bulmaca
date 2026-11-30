@@ -13,9 +13,10 @@ class BrandConfig {
   static const String contactEmail = 'fatalsoft.inc@gmail.com';
   static const String androidPackageId = 'fatalsoft.kbulmaca';
   static const String iconAssetPath = 'assets/branding/ekare_icon.png';
-
-  /// Facebook ile giriş Meta Developers üzerinden aktifleştirildiğinde true yapılabilir.
-  static const bool enableFacebookSignIn = false;
+  static const String privacyPolicyUrl =
+      'https://fthapaydin.github.io/konsept_bulmaca/privacy-policy.html';
+  static const String deleteAccountUrl =
+      'https://fthapaydin.github.io/konsept_bulmaca/delete-account.html';
 
   static const Color newsprintPaper = Color(0xFFF3EEE2);
   static const Color newsprintInk = Color(0xFF141210);

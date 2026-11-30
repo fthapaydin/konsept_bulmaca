@@ -391,10 +391,10 @@ void main() {
       matchesGoldenFile('screenshots/screen_12_profile_page.png'),
     );
 
-    // 7c) Profil Sayfası alt bölüm (Konsept İlerlemesi + İstatistikler + Hakkında/İletişim)
+    // 7c) Profil Sayfası alt bölüm (Oyun Tercihleri: Q/F Klavye, Klasik Gazete Modu, Kronometre + Hakkında & Gizlilik Linkleri)
     await tester.drag(
       find.byType(SingleChildScrollView),
-      const Offset(0, -680),
+      const Offset(0, -820),
     );
     await tester.pumpAndSettle();
     await expectLater(
@@ -541,13 +541,9 @@ class _PreviewAuthService implements AuthService {
       uid: 'preview_uid',
       displayName: 'Fatih Apaydın',
       email: 'fatalsoft.inc@gmail.com',
-      provider: AuthProviderKind.google,
     );
     return AuthResult(success: true, message: 'OK', user: _user);
   }
-
-  @override
-  Future<AuthResult> signInWithFacebook() async => signInWithGoogle();
 
   @override
   Future<void> signOut() async => _user = null;

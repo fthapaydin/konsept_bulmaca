@@ -2,17 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-/// Desteklenen isteğe bağlı bulut giriş sağlayıcıları.
-enum AuthProviderKind {
-  google,
-  facebook;
-
-  String get labelTr => switch (this) {
-        AuthProviderKind.google => 'Google',
-        AuthProviderKind.facebook => 'Facebook',
-      };
-}
-
 /// Giriş yapmış kullanıcının sade profil özeti.
 class AuthUserInfo {
   const AuthUserInfo({
@@ -20,14 +9,12 @@ class AuthUserInfo {
     this.displayName,
     this.email,
     this.photoUrl,
-    this.provider = AuthProviderKind.google,
   });
 
   final String uid;
   final String? displayName;
   final String? email;
   final String? photoUrl;
-  final AuthProviderKind provider;
 
   String get label {
     if (displayName != null && displayName!.trim().isNotEmpty) {
@@ -36,12 +23,12 @@ class AuthUserInfo {
     if (email != null && email!.trim().isNotEmpty) {
       return email!.trim();
     }
-    return '${provider.labelTr} Oyuncusu';
+    return 'Google Oyuncusu';
   }
 
   String get initials {
     final source = label.trim();
-    if (source.isEmpty) return provider == AuthProviderKind.facebook ? 'F' : 'G';
+    if (source.isEmpty) return 'G';
     final parts = source.split(RegExp(r'\s+'));
     if (parts.length >= 2 && parts[0].isNotEmpty && parts[1].isNotEmpty) {
       return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
@@ -64,7 +51,7 @@ class AuthResult {
   final bool cancelled;
 }
 
-/// İsteğe bağlı Google & Facebook ile Giriş + Hesap Silme soyutlaması.
+/// İsteğe bağlı Google ile Giriş + Hesap Silme soyutlaması.
 /// İlk açılışı asla kilitlemez; misafir modunu 1. sınıf destekler.
 abstract class AuthService {
   bool get isCloudAvailable;
@@ -72,13 +59,11 @@ abstract class AuthService {
 
   Future<void> initialize();
   Future<AuthResult> signInWithGoogle();
-  Future<AuthResult> signInWithFacebook();
   Future<void> signOut();
   Future<AuthResult> deleteCurrentUser();
 }
 
-/// Firebase Auth + Google Sign-In v7 + yerel Facebook OAuth (`signInWithProvider`)
-/// gerçek implementasyonu.
+/// Firebase Auth + Google Sign-In v7 gerçek implementasyonu.
 /// google-services.json henüz eklenmemişse çökmeden çevrimdışı misafir modunda kalır.
 class FirebaseGoogleAuthService implements AuthService {
   bool _cloudAvailable = false;
@@ -86,11 +71,6 @@ class FirebaseGoogleAuthService implements AuthService {
 
   @override
   bool get isCloudAvailable => _cloudAvailable;
-
-  static AuthProviderKind _detectProvider(User user) {
-    final isFb = user.providerData.any((p) => p.providerId == 'facebook.com');
-    return isFb ? AuthProviderKind.facebook : AuthProviderKind.google;
-  }
 
   @override
   AuthUserInfo? get currentUser {
@@ -103,7 +83,6 @@ class FirebaseGoogleAuthService implements AuthService {
         displayName: user.displayName,
         email: user.email,
         photoUrl: user.photoURL,
-        provider: _detectProvider(user),
       );
     } catch (_) {
       return null;
@@ -176,7 +155,6 @@ class FirebaseGoogleAuthService implements AuthService {
           displayName: fbUser.displayName ?? account.displayName,
           email: fbUser.email ?? account.email,
           photoUrl: fbUser.photoURL ?? account.photoUrl,
-          provider: AuthProviderKind.google,
         ),
       );
     } on GoogleSignInException catch (e) {
@@ -192,13 +170,6 @@ class FirebaseGoogleAuthService implements AuthService {
         message: 'Google girişi başarısız oldu (${e.code.name}).',
       );
     } on FirebaseAuthException catch (e) {
-      if (e.code == 'account-exists-with-different-credential') {
-        return const AuthResult(
-          success: false,
-          message:
-              'Bu e-posta zaten başka bir giriş yöntemiyle kayıtlı. Önceki giriş yönteminle devam et.',
-        );
-      }
       return AuthResult(
         success: false,
         message: 'Hesap bağlanamadı (${e.code}). İnternet bağlantını kontrol et.',
@@ -207,80 +178,6 @@ class FirebaseGoogleAuthService implements AuthService {
       return const AuthResult(
         success: false,
         message: 'Giriş sırasında beklenmedik bir sorun oluştu.',
-      );
-    }
-  }
-
-  @override
-  Future<AuthResult> signInWithFacebook() async {
-    if (!_cloudAvailable) {
-      return const AuthResult(
-        success: false,
-        message:
-            'Facebook girişi için Firebase yapılandırması (google-services.json) henüz aktif değil.',
-      );
-    }
-
-    try {
-      final provider = FacebookAuthProvider()
-        ..addScope('email')
-        ..addScope('public_profile')
-        ..setCustomParameters({'display': 'popup'});
-
-      final userCred =
-          await FirebaseAuth.instance.signInWithProvider(provider);
-      final fbUser = userCred.user;
-      if (fbUser == null) {
-        return const AuthResult(
-          success: false,
-          message: 'Facebook girişi tamamlanamadı. Lütfen tekrar deneyin.',
-        );
-      }
-
-      return AuthResult(
-        success: true,
-        message: 'Facebook hesabın bağlandı ve bulut yedekleme aktif!',
-        user: AuthUserInfo(
-          uid: fbUser.uid,
-          displayName: fbUser.displayName,
-          email: fbUser.email,
-          photoUrl: fbUser.photoURL,
-          provider: AuthProviderKind.facebook,
-        ),
-      );
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'web-context-canceled' ||
-          e.code == 'canceled' ||
-          e.code == 'user-cancelled') {
-        return const AuthResult(
-          success: false,
-          cancelled: true,
-          message: 'Facebook girişi iptal edildi.',
-        );
-      }
-      if (e.code == 'account-exists-with-different-credential') {
-        return const AuthResult(
-          success: false,
-          message:
-              'Bu e-posta zaten başka bir yöntemle (ör. Google) kayıtlı. Lütfen önceki giriş yönteminle devam et.',
-        );
-      }
-      if (e.code == 'operation-not-allowed') {
-        return const AuthResult(
-          success: false,
-          message:
-              'Facebook ile giriş Firebase Console üzerinde henüz etkinleştirilmemiş.',
-        );
-      }
-      return AuthResult(
-        success: false,
-        message:
-            'Facebook hesabı bağlanamadı (${e.code}). İnternet bağlantını kontrol et.',
-      );
-    } catch (_) {
-      return const AuthResult(
-        success: false,
-        message: 'Facebook girişi sırasında beklenmedik bir sorun oluştu.',
       );
     }
   }
@@ -320,26 +217,18 @@ class FirebaseGoogleAuthService implements AuthService {
         await user.delete();
       } on FirebaseAuthException catch (e) {
         if (e.code == 'requires-recent-login') {
-          if (_detectProvider(user) == AuthProviderKind.facebook) {
-            final fbProvider = FacebookAuthProvider()
-              ..addScope('email')
-              ..addScope('public_profile');
-            await user.reauthenticateWithProvider(fbProvider);
+          await _ensureGoogleSignInInitialized();
+          final account = await GoogleSignIn.instance.authenticate();
+          final idToken = account.authentication.idToken;
+          if (idToken != null && idToken.isNotEmpty) {
+            final cred = GoogleAuthProvider.credential(idToken: idToken);
+            await user.reauthenticateWithCredential(cred);
             await user.delete();
           } else {
-            await _ensureGoogleSignInInitialized();
-            final account = await GoogleSignIn.instance.authenticate();
-            final idToken = account.authentication.idToken;
-            if (idToken != null && idToken.isNotEmpty) {
-              final cred = GoogleAuthProvider.credential(idToken: idToken);
-              await user.reauthenticateWithCredential(cred);
-              await user.delete();
-            } else {
-              return const AuthResult(
-                success: false,
-                message: 'Güvenlik doğrulaması tamamlanamadı. Tekrar deneyin.',
-              );
-            }
+            return const AuthResult(
+              success: false,
+              message: 'Güvenlik doğrulaması tamamlanamadı. Tekrar deneyin.',
+            );
           }
         } else {
           rethrow;
@@ -394,12 +283,6 @@ class OfflineAuthService implements AuthService {
   Future<AuthResult> signInWithGoogle() async => const AuthResult(
         success: false,
         message: 'Çevrimdışı modda Google girişi kullanılamıyor.',
-      );
-
-  @override
-  Future<AuthResult> signInWithFacebook() async => const AuthResult(
-        success: false,
-        message: 'Çevrimdışı modda Facebook girişi kullanılamıyor.',
       );
 
   @override

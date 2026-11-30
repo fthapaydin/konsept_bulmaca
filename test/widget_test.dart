@@ -59,26 +59,10 @@ class _FakeAuthService implements AuthService {
       uid: 'uid_test_1',
       displayName: 'Fatih Test',
       email: 'fatih@example.com',
-      provider: AuthProviderKind.google,
     );
     return AuthResult(
       success: true,
       message: 'Google hesabın bağlandı!',
-      user: _user,
-    );
-  }
-
-  @override
-  Future<AuthResult> signInWithFacebook() async {
-    _user = const AuthUserInfo(
-      uid: 'uid_fb_1',
-      displayName: 'Fatih FB',
-      email: 'fatih.fb@example.com',
-      provider: AuthProviderKind.facebook,
-    );
-    return AuthResult(
-      success: true,
-      message: 'Facebook hesabın bağlandı!',
       user: _user,
     );
   }
@@ -747,9 +731,15 @@ void main() {
       expect(find.text('Çevrimdışı Mod (Yalnız Yerel)'), findsNothing);
       await tester.drag(
         find.byType(SingleChildScrollView),
-        const Offset(0, -900),
+        const Offset(0, -1000),
       );
       await tester.pumpAndSettle();
+      expect(find.text('Q Klavye'), findsOneWidget);
+      expect(find.text('F Klavye'), findsOneWidget);
+      expect(find.text('Anında Hata Uyarısı'), findsOneWidget);
+      expect(find.text('Kronometreyi Göster'), findsOneWidget);
+      expect(find.text('Gizlilik Politikası'), findsOneWidget);
+      expect(find.text('Hesap ve Veri Silme'), findsOneWidget);
       expect(find.text(BrandConfig.contactEmail), findsOneWidget);
       expect(find.text('Geliştirici: ${BrandConfig.developerName}'), findsOneWidget);
       await tester.tap(find.byTooltip('Kapat'));
@@ -1333,74 +1323,77 @@ void main() {
       appState.dispose();
     });
 
-    test(
-        'supports optional Facebook sign-in, merges offline guest progress, and deletes account cleanly',
-        () async {
-      final fakeAuth = _FakeAuthService();
-      final fakeCloud = _FakeCloudSyncService(
-        initial: {
-          'uid_fb_1': const PlayerProfile(
-            coins: 360,
-            score: 820,
-            puzzleStates: {
-              'yesilcam_04': PuzzleSaveState(
-                puzzleId: 'yesilcam_04',
-                completed: true,
-                stars: 3,
-                bestTimeSeconds: 41,
-              ),
-            },
-          ),
-        },
-      );
-      final connectivity = StaticConnectivityService(initialOnline: false);
+    testWidgets(
+        'supports Classic Newspaper Mode, Timer hide toggle, and 29-letter Turkish F-Keyboard',
+        (tester) async {
+      tester.view.physicalSize = const Size(412, 892);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-      final appState = _createSilentAppState(
-        authService: fakeAuth,
-        cloudSyncService: fakeCloud,
-        connectivityService: connectivity,
-      );
-      await appState.initialize();
+      final appState = _createSilentAppState();
+      await tester.runAsync(() => appState.initialize());
 
-      // 1) Solve 1 level offline as guest
-      final lvl1 = appState.packs.first.levels.first;
-      await appState.completePuzzle(
-        storageKey: lvl1.id,
-        finalState: PuzzleSaveState(
-          puzzleId: lvl1.id,
-          elapsedSeconds: 50,
-          completed: true,
-        ),
+      // 1) Classic Newspaper Mode disables automatic wrong-word highlight/banner
+      await tester.runAsync(() => appState.toggleInstantWrongAlert(false));
+      expect(appState.instantWrongAlertEnabled, isFalse);
+
+      final puzzle = appState.packs.first.levels.first;
+      final controller = GameController(
+        puzzle: puzzle,
+        storageKey: 'test_classic_${puzzle.id}',
+        language: 'tr',
         isDaily: false,
+        appState: appState,
+        persistSession: false,
       );
-      expect(appState.hasPendingSync, isTrue);
+      final entry = puzzle.acrossEntries.first;
+      controller.selectEntry(entry);
+      for (final c in entry.cells) {
+        if (!controller.isCellProtected(c.row, c.col)) {
+          controller.selectCell(c.row, c.col);
+          await tester.runAsync(() => controller.inputLetter('Z'));
+        }
+      }
+      expect(controller.activeErrorBanner, isNull);
+      expect(
+        controller.isCellInWrongEntry(entry.cells.first.row, entry.cells.first.col),
+        isFalse,
+      );
+      // Explicit Kontrol still pinpoints wrong cells!
+      final checkRes = await tester.runAsync(() => controller.checkMistakes());
+      expect(checkRes?.status, HintStatus.ok);
+      expect(
+        entry.cells.any((c) => controller.isWrong(c.row, c.col)),
+        isTrue,
+      );
+      controller.dispose();
 
-      // 2) Attempt Facebook sign-in offline -> clear guidance, no data loss
-      final offlineFb = await appState.signInWithFacebookAndSync();
-      expect(offlineFb.success, isFalse);
-      expect(offlineFb.message, contains('İnternet bağlantısı yok'));
+      // 2) Switch to Turkish F-Keyboard + Hide Timer and verify live in GameScreen
+      await tester.runAsync(() => appState.toggleTurkishFKeyboard(true));
+      await tester.runAsync(() => appState.toggleShowTimer(false));
 
-      // 3) Reconnect and sign in with Facebook -> merges guest + cloud cleanly
-      connectivity.setOnline(true);
-      final fbRes = await appState.signInWithFacebookAndSync();
-      expect(fbRes.success, isTrue);
-      expect(fbRes.message, contains('Facebook'));
-      expect(appState.isSignedIn, isTrue);
-      expect(appState.signedInUser!.provider, AuthProviderKind.facebook);
-      expect(appState.signedInUser!.provider.labelTr, 'Facebook');
-      expect(appState.totalSolvedPuzzles, 2);
-      expect(appState.coins, 360);
-      expect(appState.score, 820);
-      expect(appState.hasPendingSync, isFalse);
-      expect(fakeCloud.store['uid_fb_1']!.puzzleStates.length, 2);
+      await tester.pumpWidget(KonseptBulmacaApp(appState: appState));
+      await tester.pumpAndSettle();
 
-      // 4) Delete Facebook-linked account wipes both cloud & local cleanly
-      final delRes = await appState.deleteAccountAndCloudData();
-      expect(delRes.success, isTrue);
-      expect(appState.isSignedIn, isFalse);
-      expect(fakeCloud.store.containsKey('uid_fb_1'), isFalse);
-      expect(appState.totalSolvedPuzzles, 0);
+      await tester.tap(find.text('Yeşilçam Klasikleri'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('İlk Perde'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
 
+      // Timer pill is hidden
+      expect(find.text('00:00'), findsNothing);
+      // Authentic Turkish F-Keyboard has F at top-left (left of G)
+      final kb = find.byType(GameKeyboard);
+      expect(kb, findsOneWidget);
+      final fRect = tester.getRect(find.descendant(of: kb, matching: find.text('F')));
+      final gRect = tester.getRect(find.descendant(of: kb, matching: find.text('G')));
+      expect(fRect.left, lessThan(gRect.left));
+      expect(fRect.top, equals(gRect.top));
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
       appState.dispose();
     });
 

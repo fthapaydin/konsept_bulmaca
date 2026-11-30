@@ -232,6 +232,9 @@ class AppState extends ChangeNotifier {
   int get dailyStreak => _profile.dailyStreak;
   bool get soundEnabled => _profile.soundEnabled;
   bool get hapticsEnabled => _profile.hapticsEnabled;
+  bool get instantWrongAlertEnabled => _profile.instantWrongAlertEnabled;
+  bool get showTimerEnabled => _profile.showTimerEnabled;
+  bool get useTurkishFKeyboard => _profile.useTurkishFKeyboard;
 
   List<LearnedWord> get learnedEnglishWords {
     final list = _profile.learnedEnglishWords.values.toList();
@@ -1216,6 +1219,36 @@ class AppState extends ChangeNotifier {
     );
   }
 
+  Future<void> toggleInstantWrongAlert(bool enabled) async {
+    _profile = _profile.copyWith(instantWrongAlertEnabled: enabled);
+    _notifySafe();
+    await _persistProfile(
+      dedupeKey: 'prefs_gameplay',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: enabled ? 'Anında hata uyarısı açık' : 'Klasik gazete modu',
+    );
+  }
+
+  Future<void> toggleShowTimer(bool enabled) async {
+    _profile = _profile.copyWith(showTimerEnabled: enabled);
+    _notifySafe();
+    await _persistProfile(
+      dedupeKey: 'prefs_gameplay',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: enabled ? 'Kronometre açık' : 'Kronometre gizli',
+    );
+  }
+
+  Future<void> toggleTurkishFKeyboard(bool useF) async {
+    _profile = _profile.copyWith(useTurkishFKeyboard: useF);
+    _notifySafe();
+    await _persistProfile(
+      dedupeKey: 'prefs_keyboard',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: useF ? 'Türkçe F klavye' : 'Türkçe Q klavye',
+    );
+  }
+
   Future<void> updateDisplayName(String? rawName) async {
     final cleaned = rawName?.trim();
     _profile = (cleaned == null || cleaned.isEmpty)
@@ -1319,6 +1352,9 @@ class AppState extends ChangeNotifier {
       displayName: _profile.displayName,
       soundEnabled: _profile.soundEnabled,
       hapticsEnabled: _profile.hapticsEnabled,
+      instantWrongAlertEnabled: _profile.instantWrongAlertEnabled,
+      showTimerEnabled: _profile.showTimerEnabled,
+      useTurkishFKeyboard: _profile.useTurkishFKeyboard,
       offlineOnlyMode: _profile.offlineOnlyMode,
       autoCloudSyncEnabled: _profile.autoCloudSyncEnabled,
       liveDailyEnabled: _profile.liveDailyEnabled,
@@ -1516,16 +1552,7 @@ class AppState extends ChangeNotifier {
   }
 
   /// İsteğe bağlı Google ile Giriş + akıllı yerel–bulut ilerleme birleştirme.
-  Future<ActionOutcome> signInWithGoogleAndSync() =>
-      _signInWithProviderAndSync(AuthProviderKind.google);
-
-  /// İsteğe bağlı Facebook ile Giriş + akıllı yerel–bulut ilerleme birleştirme.
-  Future<ActionOutcome> signInWithFacebookAndSync() =>
-      _signInWithProviderAndSync(AuthProviderKind.facebook);
-
-  Future<ActionOutcome> _signInWithProviderAndSync(
-    AuthProviderKind provider,
-  ) async {
+  Future<ActionOutcome> signInWithGoogleAndSync() async {
     if (_authBusy) {
       return const ActionOutcome(
         success: false,
@@ -1539,7 +1566,7 @@ class AppState extends ChangeNotifier {
         return const ActionOutcome(
           success: false,
           message:
-              'Çevrimdışı Mod açık. Hesap bağlamak için önce Bağlantı Ayarlarından Çevrimdışı Modu kapat.',
+              'Çevrimdışı Mod açık. Hesap bağlamak için internet bağlantısı gerekli.',
         );
       }
       if (_auth.isCloudAvailable) {
@@ -1557,23 +1584,20 @@ class AppState extends ChangeNotifier {
         }
       }
 
-      final res = provider == AuthProviderKind.facebook
-          ? await _auth.signInWithFacebook()
-          : await _auth.signInWithGoogle();
+      final res = await _auth.signInWithGoogle();
       if (!res.success || res.user == null) {
         return ActionOutcome(success: false, message: res.message);
       }
 
-      final providerName = provider.labelTr;
       _signedInUser = res.user;
       final fetchResult = await _cloudSync.fetchProfileResult(res.user!.uid);
       if (!fetchResult.isReachable) {
         _lastSyncFailed = true;
         _connectivity.startReconnectWatch();
-        return ActionOutcome(
+        return const ActionOutcome(
           success: true,
           message:
-              '$providerName hesabın bağlandı; çevrimdışı değişikliklerin sepette, bağlantı düzelince otomatik yedeklenecek.',
+              'Google hesabın bağlandı; çevrimdışı değişikliklerin sepette, bağlantı düzelince otomatik yedeklenecek.',
         );
       }
 
@@ -1615,8 +1639,8 @@ class AppState extends ChangeNotifier {
       return ActionOutcome(
         success: true,
         message: hasRemote
-            ? '$providerName hesabın bağlandı ve yerel + bulut ilerlemen kayıpsız birleştirildi!'
-            : '$providerName hesabın bağlandı ve ilerlemen buluta yedeklendi!',
+            ? 'Google hesabın bağlandı ve yerel + bulut ilerlemen kayıpsız birleştirildi!'
+            : 'Google hesabın bağlandı ve ilerlemen buluta yedeklendi!',
       );
     } finally {
       _authBusy = false;

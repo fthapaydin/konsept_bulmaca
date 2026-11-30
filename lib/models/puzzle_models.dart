@@ -487,6 +487,9 @@ class PlayerProfile {
     this.completedDailyDates = const {},
     this.soundEnabled = true,
     this.hapticsEnabled = true,
+    this.instantWrongAlertEnabled = true,
+    this.showTimerEnabled = true,
+    this.useTurkishFKeyboard = false,
     this.offlineOnlyMode = false,
     this.autoCloudSyncEnabled = true,
     this.liveDailyEnabled = true,
@@ -513,6 +516,9 @@ class PlayerProfile {
   final Set<String> completedDailyDates;
   final bool soundEnabled;
   final bool hapticsEnabled;
+  final bool instantWrongAlertEnabled;
+  final bool showTimerEnabled;
+  final bool useTurkishFKeyboard;
   final bool offlineOnlyMode;
   final bool autoCloudSyncEnabled;
   final bool liveDailyEnabled;
@@ -540,6 +546,9 @@ class PlayerProfile {
     Set<String>? completedDailyDates,
     bool? soundEnabled,
     bool? hapticsEnabled,
+    bool? instantWrongAlertEnabled,
+    bool? showTimerEnabled,
+    bool? useTurkishFKeyboard,
     bool? offlineOnlyMode,
     bool? autoCloudSyncEnabled,
     bool? liveDailyEnabled,
@@ -566,6 +575,10 @@ class PlayerProfile {
       completedDailyDates: completedDailyDates ?? this.completedDailyDates,
       soundEnabled: soundEnabled ?? this.soundEnabled,
       hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+      instantWrongAlertEnabled:
+          instantWrongAlertEnabled ?? this.instantWrongAlertEnabled,
+      showTimerEnabled: showTimerEnabled ?? this.showTimerEnabled,
+      useTurkishFKeyboard: useTurkishFKeyboard ?? this.useTurkishFKeyboard,
       offlineOnlyMode: offlineOnlyMode ?? this.offlineOnlyMode,
       autoCloudSyncEnabled: autoCloudSyncEnabled ?? this.autoCloudSyncEnabled,
       liveDailyEnabled: liveDailyEnabled ?? this.liveDailyEnabled,
@@ -595,6 +608,9 @@ class PlayerProfile {
         'completedDailyDates': completedDailyDates.toList(),
         'soundEnabled': soundEnabled,
         'hapticsEnabled': hapticsEnabled,
+        'instantWrongAlertEnabled': instantWrongAlertEnabled,
+        'showTimerEnabled': showTimerEnabled,
+        'useTurkishFKeyboard': useTurkishFKeyboard,
         'offlineOnlyMode': offlineOnlyMode,
         'autoCloudSyncEnabled': autoCloudSyncEnabled,
         'liveDailyEnabled': liveDailyEnabled,
@@ -631,6 +647,10 @@ class PlayerProfile {
       completedDailyDates: dailyRaw.map((e) => e as String).toSet(),
       soundEnabled: json['soundEnabled'] as bool? ?? true,
       hapticsEnabled: json['hapticsEnabled'] as bool? ?? true,
+      instantWrongAlertEnabled:
+          json['instantWrongAlertEnabled'] as bool? ?? true,
+      showTimerEnabled: json['showTimerEnabled'] as bool? ?? true,
+      useTurkishFKeyboard: json['useTurkishFKeyboard'] as bool? ?? false,
       offlineOnlyMode: json['offlineOnlyMode'] as bool? ?? false,
       autoCloudSyncEnabled: json['autoCloudSyncEnabled'] as bool? ?? true,
       liveDailyEnabled: json['liveDailyEnabled'] as bool? ?? true,

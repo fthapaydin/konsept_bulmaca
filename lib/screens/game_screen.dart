@@ -422,6 +422,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                             primaryColor: AppPalette.brass,
                             activeDirection: _controller.direction,
                             isDark: isDark,
+                            useTurkishF: widget.appState.useTurkishFKeyboard,
                             onLetter: _controller.inputLetter,
                             onBackspace: _controller.backspace,
                             onClearWord: _controller.clearActiveWordEditableCells,
@@ -489,28 +490,30 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               ],
             ),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.10)
-                  : AppPalette.cardMuted,
-              borderRadius: BorderRadius.circular(11),
-              border: Border.all(
-                color: isDark ? Colors.white12 : AppPalette.hairline,
+          if (widget.appState.showTimerEnabled) ...[
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+              decoration: BoxDecoration(
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.10)
+                    : AppPalette.cardMuted,
+                borderRadius: BorderRadius.circular(11),
+                border: Border.all(
+                  color: isDark ? Colors.white12 : AppPalette.hairline,
+                ),
+              ),
+              child: Text(
+                TurkishText.formatDuration(_controller.elapsedSeconds),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                  color: isDark ? Colors.white : AppPalette.ink,
+                ),
               ),
             ),
-            child: Text(
-              TurkishText.formatDuration(_controller.elapsedSeconds),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                fontFeatures: const [FontFeature.tabularFigures()],
-                color: isDark ? Colors.white : AppPalette.ink,
-              ),
-            ),
-          ),
-          const SizedBox(width: 5),
+            const SizedBox(width: 5),
+          ],
           InkWell(
             onTap: () => showRewardsCenterSheet(
               context,

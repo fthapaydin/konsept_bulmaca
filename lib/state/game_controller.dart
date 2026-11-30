@@ -140,8 +140,10 @@ class GameController extends ChangeNotifier {
     return false;
   }
 
-  /// Kelimenin tüm kareleri dolmuş ama en az bir harf yanlışsa anında uyarır.
+  /// Kelimenin tüm kareleri dolmuş ama en az bir harf yanlışsa anında uyarır
+  /// (Klasik Gazete Modunda yalnızca Kontrol butonuna basıldığında hatalar görünür).
   bool isCellInWrongEntry(int r, int c) {
+    if (!appState.instantWrongAlertEnabled) return false;
     final across = puzzle.entryAt(r, c, WordDirection.across);
     if (across != null && _wrongEntryIds.contains(across.id)) return true;
     final down = puzzle.entryAt(r, c, WordDirection.down);
@@ -903,6 +905,7 @@ class GameController extends ChangeNotifier {
 
   void _recomputeWrongEntries() {
     _wrongEntryIds.clear();
+    if (!appState.instantWrongAlertEnabled) return;
     for (final entry in puzzle.entries) {
       if (isEntryCompletelyFilled(entry) && !isEntrySolved(entry)) {
         _wrongEntryIds.add(entry.id);
@@ -911,6 +914,10 @@ class GameController extends ChangeNotifier {
   }
 
   void _checkCompletedWrongEntries(CellCoord coord) {
+    if (!appState.instantWrongAlertEnabled) {
+      _wrongEntryIds.clear();
+      return;
+    }
     var worstWrongLetters = 0;
     for (final dir in [WordDirection.across, WordDirection.down]) {
       final entry = puzzle.entryAt(coord.row, coord.col, dir);
