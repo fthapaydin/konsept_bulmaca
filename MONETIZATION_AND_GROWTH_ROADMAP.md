@@ -1,4 +1,4 @@
-# eKare Bulmaca (`com.fatalsoft.kbulmaca`) — Gelir Modeli ve 90 Günlük Büyüme Yol Haritası
+# eKare Bulmaca (`fatalsoft.kbulmaca`) — Gelir Modeli ve 90 Günlük Büyüme Yol Haritası
 
 **Geliştirici:** FatalSoft Inc. (`fatalsoft.inc@gmail.com`)  
 **Mevcut Durum:** `v1.0.0+1` imzalı `.aab` hazır, 117 doğrulanmış bulmaca (paket içi %0 tekrar), 90sn Mini Sprint, İki Sütunlu EN–TR Sözlük, 12×12–20×20 Dev Bulmacalar, sade gazete editoryal tasarım ve hazır `RewardAdService` arayüzü.

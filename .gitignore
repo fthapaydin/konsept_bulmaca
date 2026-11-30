@@ -51,6 +51,7 @@ app.*.map.json
 # Android Release Signing Secrets (ASLA Git'e eklenmez!)
 android/key.properties
 android/keystore/
+android/app/google-services.json
 *.jks
 *.keystore
 *.p12

@@ -1,7 +1,7 @@
-# Gizlilik Politikası — eKare Bulmaca (`com.fatalsoft.kbulmaca`)
+# Gizlilik Politikası — eKare Bulmaca (`fatalsoft.kbulmaca`)
 
 **Uygulama:** eKare Bulmaca  
-**Paket Adı:** `com.fatalsoft.kbulmaca`  
+**Paket Adı:** `fatalsoft.kbulmaca`  
 **Geliştirici:** FatalSoft Inc.  
 **İletişim:** `fatalsoft.inc@gmail.com`  
 **Son Güncelleme:** 30 Kasım 2026  

@@ -11,7 +11,7 @@ class BrandConfig {
   static const String versionLabel = 'v2.0';
   static const String developerName = 'FatalSoft Inc.';
   static const String contactEmail = 'fatalsoft.inc@gmail.com';
-  static const String androidPackageId = 'com.fatalsoft.kbulmaca';
+  static const String androidPackageId = 'fatalsoft.kbulmaca';
   static const String iconAssetPath = 'assets/branding/ekare_icon.png';
 
   static const Color newsprintPaper = Color(0xFFF3EEE2);

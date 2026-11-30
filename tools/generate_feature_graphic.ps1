@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    eKare Bulmaca (com.fatalsoft.kbulmaca) icin Google Play 1024x500 Ozellik Grafigi
+    eKare Bulmaca (fatalsoft.kbulmaca) icin Google Play 1024x500 Ozellik Grafigi
     (Feature Graphic) ve magaza yukleme paketini uretir.
 #>
 
