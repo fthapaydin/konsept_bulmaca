@@ -3,9 +3,25 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../core/brand/brand_config.dart';
 import '../models/puzzle_models.dart';
 
+enum CloudFetchStatus { found, notFound, offlineOrError }
+
+class CloudFetchResult {
+  const CloudFetchResult({
+    required this.status,
+    this.profile,
+    this.errorMessage,
+  });
+
+  final CloudFetchStatus status;
+  final PlayerProfile? profile;
+  final String? errorMessage;
+
+  bool get isReachable => status != CloudFetchStatus.offlineOrError;
+}
+
 /// Cloud Firestore üzerinde kullanıcı profilini (`users/{uid}`) yedekleyen servis.
 abstract class CloudSyncService {
-  Future<PlayerProfile?> fetchProfile(String uid);
+  Future<CloudFetchResult> fetchProfileResult(String uid);
   Future<bool> pushProfile(String uid, PlayerProfile profile);
   Future<void> deleteCloudProfile(String uid);
 }
@@ -18,19 +34,31 @@ class FirestoreCloudSyncService implements CloudSyncService {
       FirebaseFirestore.instance.collection(_collection).doc(uid);
 
   @override
-  Future<PlayerProfile?> fetchProfile(String uid) async {
+  Future<CloudFetchResult> fetchProfileResult(String uid) async {
     try {
-      final snap = await _doc(uid).get().timeout(_timeout);
-      if (!snap.exists) return null;
+      final snap = await _doc(uid)
+          .get(const GetOptions(source: Source.server))
+          .timeout(_timeout);
+      if (!snap.exists) {
+        return const CloudFetchResult(status: CloudFetchStatus.notFound);
+      }
       final data = snap.data();
-      if (data == null) return null;
+      if (data == null) {
+        return const CloudFetchResult(status: CloudFetchStatus.notFound);
+      }
       final rawProfile = data['profile'];
       if (rawProfile is Map<String, dynamic>) {
-        return PlayerProfile.fromJson(rawProfile);
+        return CloudFetchResult(
+          status: CloudFetchStatus.found,
+          profile: PlayerProfile.fromJson(rawProfile),
+        );
       }
-      return null;
-    } catch (_) {
-      return null;
+      return const CloudFetchResult(status: CloudFetchStatus.notFound);
+    } catch (e) {
+      return CloudFetchResult(
+        status: CloudFetchStatus.offlineOrError,
+        errorMessage: e.toString(),
+      );
     }
   }
 
@@ -68,7 +96,8 @@ class NoOpCloudSyncService implements CloudSyncService {
   const NoOpCloudSyncService();
 
   @override
-  Future<PlayerProfile?> fetchProfile(String uid) async => null;
+  Future<CloudFetchResult> fetchProfileResult(String uid) async =>
+      const CloudFetchResult(status: CloudFetchStatus.offlineOrError);
 
   @override
   Future<bool> pushProfile(String uid, PlayerProfile profile) async => false;

@@ -278,9 +278,15 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
             Expanded(
               child: _QuickCoinCard(
                 title: 'Ödüllü Video',
-                subtitle: '+${MissionCatalog.rewardedAdCoins} altın (Yakında)',
-                buttonLabel: 'Hazırlanıyor',
-                enabled: appState.rewardAdService.isAvailable,
+                subtitle: !appState.isOnline
+                    ? '+${MissionCatalog.rewardedAdCoins} altın • İnternet gerekli'
+                    : '+${MissionCatalog.rewardedAdCoins} altın (Yakında)',
+                buttonLabel: !appState.isOnline
+                    ? 'İnternet Gerekli'
+                    : (appState.rewardAdService.isAvailable
+                        ? 'İzle'
+                        : 'Hazırlanıyor'),
+                enabled: appState.isOnline && appState.rewardAdService.isAvailable,
                 onTap: () async {
                   final earned = await appState.watchRewardedAdForCoins();
                   if (earned > 0) {

@@ -6,6 +6,7 @@ import 'package:konsept_bulmaca/core/brand/brand_config.dart';
 import 'package:konsept_bulmaca/core/economy/hint_pricing.dart';
 import 'package:konsept_bulmaca/core/models/notebook_models.dart';
 import 'package:konsept_bulmaca/core/models/profile_merger.dart';
+import 'package:konsept_bulmaca/core/models/sync_basket.dart';
 import 'package:konsept_bulmaca/features/notebook/word_notebook_screen.dart';
 import 'package:konsept_bulmaca/features/sprint/mini_sprint_screen.dart';
 import 'package:konsept_bulmaca/main.dart';
@@ -14,6 +15,7 @@ import 'package:konsept_bulmaca/models/puzzle_models.dart';
 import 'package:konsept_bulmaca/models/retention_models.dart';
 import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
+import 'package:konsept_bulmaca/services/connectivity_service.dart';
 import 'package:konsept_bulmaca/services/feedback_service.dart';
 import 'package:konsept_bulmaca/services/puzzle_repository.dart';
 import 'package:konsept_bulmaca/state/app_state.dart';
@@ -25,11 +27,15 @@ import 'package:konsept_bulmaca/widgets/game_keyboard.dart';
 AppState _createSilentAppState({
   AuthService? authService,
   CloudSyncService? cloudSyncService,
+  ConnectivityService? connectivityService,
 }) =>
     AppState(
       feedback: FeedbackService(enableAudioEngine: false),
       authService: authService ?? const OfflineAuthService(),
       cloudSyncService: cloudSyncService ?? const NoOpCloudSyncService(),
+      connectivityService:
+          connectivityService ?? StaticConnectivityService(initialOnline: true),
+      cloudPushDebounce: const Duration(milliseconds: 20),
     );
 
 class _FakeAuthService implements AuthService {
@@ -88,18 +94,36 @@ class _FakeCloudSyncService implements CloudSyncService {
       : store = Map<String, PlayerProfile>.from(initial ?? const {});
 
   final Map<String, PlayerProfile> store;
+  bool failNetwork = false;
 
   @override
-  Future<PlayerProfile?> fetchProfile(String uid) async => store[uid];
+  Future<CloudFetchResult> fetchProfileResult(String uid) async {
+    if (failNetwork) {
+      return const CloudFetchResult(
+        status: CloudFetchStatus.offlineOrError,
+        errorMessage: 'simulated offline',
+      );
+    }
+    final existing = store[uid];
+    if (existing == null) {
+      return const CloudFetchResult(status: CloudFetchStatus.notFound);
+    }
+    return CloudFetchResult(
+      status: CloudFetchStatus.found,
+      profile: existing,
+    );
+  }
 
   @override
   Future<bool> pushProfile(String uid, PlayerProfile profile) async {
+    if (failNetwork) return false;
     store[uid] = profile;
     return true;
   }
 
   @override
   Future<void> deleteCloudProfile(String uid) async {
+    if (failNetwork) return;
     store.remove(uid);
   }
 }
@@ -1021,6 +1045,256 @@ void main() {
       expect(appState.totalSolvedPuzzles, 0);
       expect(fakeCloud.store.containsKey('uid_test_1'), isFalse);
 
+      appState.dispose();
+    });
+
+    test(
+        'Sync Basket queues offline progress & spending, reconciles multi-device cloud, and auto-flushes when internet returns',
+        () async {
+      final fakeAuth = _FakeAuthService();
+      final fakeCloud = _FakeCloudSyncService(
+        initial: {
+          'uid_test_1': const PlayerProfile(
+            coins: 400,
+            score: 500,
+            puzzleStates: {
+              'yesilcam_01': PuzzleSaveState(
+                puzzleId: 'yesilcam_01',
+                completed: true,
+                stars: 3,
+                bestTimeSeconds: 50,
+              ),
+            },
+          ),
+        },
+      );
+      final connectivity = StaticConnectivityService(initialOnline: true);
+
+      final appState = _createSilentAppState(
+        authService: fakeAuth,
+        cloudSyncService: fakeCloud,
+        connectivityService: connectivity,
+      );
+      await appState.initialize();
+
+      // 1) Sign in online -> baseline synced cleanly, basket empty
+      final signIn = await appState.signInWithGoogleAndSync();
+      expect(signIn.success, isTrue);
+      expect(appState.coins, 400);
+      expect(appState.score, 500);
+      expect(appState.hasPendingSync, isFalse);
+      expect(appState.syncStatus, SyncStatus.synced);
+
+      // 2) Drop internet -> play offline (solve level + buy theme)
+      connectivity.setOnline(false);
+      fakeCloud.failNetwork = true;
+      expect(appState.isOnline, isFalse);
+
+      final yesilcam = appState.packs.firstWhere((p) => p.id == 'yesilcam');
+      final lvl2 = yesilcam.levels[1];
+      await appState.completePuzzle(
+        storageKey: lvl2.id,
+        finalState: PuzzleSaveState(
+          puzzleId: lvl2.id,
+          elapsedSeconds: 55,
+          completed: true,
+        ),
+        isDaily: false,
+      ); // +40 coins, +120 score
+      final yesilcamBg = BackgroundCatalog.byId('yesilcam_sinema');
+      final buyBg = await appState.unlockBackgroundWithCoins(yesilcamBg); // -100 coins
+      expect(buyBg.success, isTrue);
+
+      // Wait past debounce & let offline flush attempt settle cleanly
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      while (appState.isSyncing) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      expect(appState.hasPendingSync, isTrue);
+      expect(appState.pendingSyncCount, greaterThanOrEqualTo(2));
+      expect(appState.syncBasket.coinDelta, -60); // +40 - 100
+      expect(appState.syncBasket.scoreDelta, 120);
+      expect(appState.syncStatus, SyncStatus.offlinePending);
+      expect(connectivity.isWatching, isTrue);
+
+      // 3) Meanwhile another device synced +60 coins, +100 score & yesilcam_05 to cloud
+      fakeCloud.store['uid_test_1'] = const PlayerProfile(
+        coins: 460,
+        score: 600,
+        puzzleStates: {
+          'yesilcam_01': PuzzleSaveState(
+            puzzleId: 'yesilcam_01',
+            completed: true,
+            stars: 3,
+            bestTimeSeconds: 50,
+          ),
+          'yesilcam_05': PuzzleSaveState(
+            puzzleId: 'yesilcam_05',
+            completed: true,
+            stars: 3,
+            bestTimeSeconds: 45,
+          ),
+        },
+      );
+
+      // 4) Internet returns -> Sync Basket auto-flushes without user tapping anything!
+      fakeCloud.failNetwork = false;
+      connectivity.setOnline(true);
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      while (appState.isSyncing) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+
+      expect(appState.hasPendingSync, isFalse);
+      expect(appState.syncStatus, SyncStatus.synced);
+      expect(connectivity.isWatching, isFalse);
+      // Both devices' earnings AND offline purchase reconciled:
+      // coins: 460 (cloud) + (-60 offline net) = 400
+      // score: 600 (cloud) + (+120 offline net) = 720
+      expect(appState.coins, 400);
+      expect(appState.score, 720);
+      expect(appState.isBackgroundUnlocked(yesilcamBg), isTrue);
+      expect(appState.totalSolvedPuzzles, 3); // yesilcam_01, lvl2, yesilcam_05
+      expect(fakeCloud.store['uid_test_1']!.coins, 400);
+      expect(fakeCloud.store['uid_test_1']!.score, 720);
+      expect(fakeCloud.store['uid_test_1']!.puzzleStates.length, 3);
+
+      appState.dispose();
+    });
+
+    test(
+        'preserves offline progress across app restart and merges cleanly on later Google re-login',
+        () async {
+      final fakeAuth = _FakeAuthService();
+      final fakeCloud = _FakeCloudSyncService(
+        initial: {
+          'uid_test_1': const PlayerProfile(
+            coins: 250,
+            score: 400,
+            puzzleStates: {
+              'yesilcam_01': PuzzleSaveState(
+                puzzleId: 'yesilcam_01',
+                completed: true,
+                stars: 3,
+                bestTimeSeconds: 44,
+              ),
+            },
+          ),
+        },
+      );
+      final conn1 = StaticConnectivityService(initialOnline: false);
+
+      // 1) User plays completely offline as Guest, solves 2 levels & learns English words
+      final session1 = _createSilentAppState(
+        authService: fakeAuth,
+        cloudSyncService: fakeCloud,
+        connectivityService: conn1,
+      );
+      await session1.initialize();
+      final yesilcam = session1.packs.firstWhere((p) => p.id == 'yesilcam');
+      await session1.completePuzzle(
+        storageKey: yesilcam.levels[1].id,
+        finalState: PuzzleSaveState(
+          puzzleId: yesilcam.levels[1].id,
+          elapsedSeconds: 50,
+          completed: true,
+        ),
+        isDaily: false,
+      );
+      await session1.completePuzzle(
+        storageKey: yesilcam.levels[2].id,
+        finalState: PuzzleSaveState(
+          puzzleId: yesilcam.levels[2].id,
+          elapsedSeconds: 52,
+          completed: true,
+        ),
+        isDaily: false,
+      );
+      // Attempting Google sign-in while offline returns graceful Turkish guidance & keeps local data
+      final offlineSignIn = await session1.signInWithGoogleAndSync();
+      expect(offlineSignIn.success, isFalse);
+      expect(offlineSignIn.message, contains('İnternet bağlantısı yok'));
+      expect(session1.hasPendingSync, isTrue);
+      session1.dispose();
+
+      // 2) Simulate app close & reopen later when internet is back!
+      final conn2 = StaticConnectivityService(initialOnline: true);
+      final session2 = _createSilentAppState(
+        authService: fakeAuth,
+        cloudSyncService: fakeCloud,
+        connectivityService: conn2,
+      );
+      await session2.initialize();
+      // Basket survived app restart!
+      expect(session2.hasPendingSync, isTrue);
+      expect(session2.totalSolvedPuzzles, 2);
+
+      // 3) User connects Google -> offline levels + cloud levels merge with ZERO loss!
+      final loginRes = await session2.signInWithGoogleAndSync();
+      expect(loginRes.success, isTrue);
+      expect(session2.hasPendingSync, isFalse);
+      expect(session2.totalSolvedPuzzles, 3);
+      expect(session2.coins, 250);
+      expect(session2.score, 400);
+      expect(fakeCloud.store['uid_test_1']!.puzzleStates.length, 3);
+
+      session2.dispose();
+    });
+
+    testWidgets(
+        'renders offline Sync Basket strip on Home and detail panel in Settings without overflow',
+        (tester) async {
+      tester.view.physicalSize = const Size(412, 892);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final fakeAuth = _FakeAuthService();
+      final fakeCloud = _FakeCloudSyncService();
+      final connectivity = StaticConnectivityService(initialOnline: true);
+
+      final appState = _createSilentAppState(
+        authService: fakeAuth,
+        cloudSyncService: fakeCloud,
+        connectivityService: connectivity,
+      );
+      await tester.runAsync(() => appState.initialize());
+      await tester.runAsync(() => appState.signInWithGoogleAndSync());
+
+      // Go offline and complete a level so Sync Basket has pending changes
+      connectivity.setOnline(false);
+      fakeCloud.failNetwork = true;
+      final lvl1 = appState.packs.first.levels.first;
+      await tester.runAsync(
+        () => appState.completePuzzle(
+          storageKey: lvl1.id,
+          finalState: PuzzleSaveState(
+            puzzleId: lvl1.id,
+            elapsedSeconds: 42,
+            completed: true,
+          ),
+          isDaily: false,
+        ),
+      );
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+
+      await tester.pumpWidget(KonseptBulmacaApp(appState: appState));
+      await tester.pumpAndSettle();
+
+      // Home screen shows subtle editorial offline basket strip
+      expect(find.textContaining('Sepette'), findsOneWidget);
+      expect(find.text('Eşitle'), findsOneWidget);
+
+      // Open Settings sheet -> shows Sync Basket panel & 'Sepeti Eşitle' button
+      await tester.tap(find.byTooltip('İstatistikler ve Ayarlar'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('SENKRONİZASYON SEPETİ'), findsOneWidget);
+      expect(find.text('Sepeti Eşitle'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
       appState.dispose();
     });
   });

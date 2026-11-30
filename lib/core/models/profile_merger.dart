@@ -2,17 +2,36 @@ import 'dart:math' as math;
 
 import '../../models/puzzle_models.dart';
 import 'notebook_models.dart';
+import 'sync_basket.dart';
 
-/// Yerel misafir ilerlemesi ile Google hesabındaki bulut ilerlemesini hiçbir
-/// kazanımı kaybetmeden akıllıca birleştirir (yüksek yıldız, rekor, çözülen
-/// bölümler, kazanılan temalar ve İngilizce sözlük kelimeleri daima korunur).
+/// Yerel misafir/çevrimdışı ilerlemesi ile Google hesabındaki bulut ilerlemesini
+/// hiçbir kazanımı kaybetmeden akıllıca birleştirir:
+///
+/// 1) Aynı hesap (`activeUid == basket.ownerUid`) çevrimdışı oynayıp tekrar
+///    bağlandığında: sepette biriken net altın/puan/bilet deltaları bulutun
+///    güncel bakiyesine eklenir (çoklu cihazda kazançlar toplanır, çevrimdışı
+///    harcamalar tutarlı işlenir).
+/// 2) İlk kez misafir oturumundan hesaba bağlanıldığında (`ownerUid != activeUid`):
+///    tüm çözülen bölümler, yıldızlar, temalar ve sözlük kelimeleri birleştirilir,
+///    bakiye ve rekorlarda yüksek olan korunur.
 class ProfileMerger {
   const ProfileMerger._();
 
   static PlayerProfile merge({
     required PlayerProfile local,
     required PlayerProfile cloud,
+    SyncBasket? basket,
+    String? activeUid,
   }) {
+    final isSameAccountBaseline = activeUid != null &&
+        basket != null &&
+        basket.ownerUid == activeUid;
+
+    // Kullanıcı çevrimdışıyken açıkça "Tüm İlerlemeyi Sıfırla" dediyse eski bulutu geri diriltme
+    if (isSameAccountBaseline && basket.hasExplicitReset) {
+      return local;
+    }
+
     final mergedDailyDates = <String>{
       ...local.completedDailyDates,
       ...cloud.completedDailyDates,
@@ -58,18 +77,43 @@ class ProfileMerger {
       }
     }
 
+    final int mergedCoins;
+    final int mergedScore;
+    final int mergedLetterTickets;
+    final int mergedWordTickets;
+    final int mergedCheckTickets;
+
+    if (isSameAccountBaseline) {
+      // Aynı hesaba ait çevrimdışı sepet deltalarını buluta eksiksiz uygula
+      mergedCoins = math.max(0, cloud.coins + basket.coinDelta);
+      mergedScore = math.max(0, cloud.score + basket.scoreDelta);
+      mergedLetterTickets =
+          math.max(0, cloud.letterHintTickets + basket.letterTicketDelta);
+      mergedWordTickets =
+          math.max(0, cloud.wordHintTickets + basket.wordTicketDelta);
+      mergedCheckTickets =
+          math.max(0, cloud.checkHintTickets + basket.checkTicketDelta);
+    } else {
+      mergedCoins = math.max(local.coins, cloud.coins);
+      mergedScore = math.max(local.score, cloud.score);
+      mergedLetterTickets =
+          math.max(local.letterHintTickets, cloud.letterHintTickets);
+      mergedWordTickets =
+          math.max(local.wordHintTickets, cloud.wordHintTickets);
+      mergedCheckTickets =
+          math.max(local.checkHintTickets, cloud.checkHintTickets);
+    }
+
     return PlayerProfile(
-      coins: math.max(local.coins, cloud.coins),
-      score: math.max(local.score, cloud.score),
+      coins: mergedCoins,
+      score: mergedScore,
       bestCombo: math.max(local.bestCombo, cloud.bestCombo),
       bestSprintScore: math.max(local.bestSprintScore, cloud.bestSprintScore),
       bestSprintPuzzles:
           math.max(local.bestSprintPuzzles, cloud.bestSprintPuzzles),
-      letterHintTickets:
-          math.max(local.letterHintTickets, cloud.letterHintTickets),
-      wordHintTickets: math.max(local.wordHintTickets, cloud.wordHintTickets),
-      checkHintTickets:
-          math.max(local.checkHintTickets, cloud.checkHintTickets),
+      letterHintTickets: mergedLetterTickets,
+      wordHintTickets: mergedWordTickets,
+      checkHintTickets: mergedCheckTickets,
       dailyStreak: math.max(local.dailyStreak, cloud.dailyStreak),
       lastDailyDate: _latestIsoDate(local.lastDailyDate, cloud.lastDailyDate),
       lastDailyGiftDate:

@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/brand/brand_config.dart';
+import '../core/models/sync_basket.dart';
 import '../core/theme/app_theme.dart';
 import '../state/app_state.dart';
 
@@ -375,7 +376,18 @@ class _AccountCloudCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = appState.signedInUser;
-    final busy = appState.isAuthBusy;
+    final busy = appState.isAuthBusy || appState.isSyncing;
+    final status = appState.syncStatus;
+    final pendingItems = appState.syncBasket.recentItems(limit: 3);
+
+    final statusColor = switch (status) {
+      SyncStatus.synced => AppPalette.correct,
+      SyncStatus.offlinePending ||
+      SyncStatus.pendingOnline ||
+      SyncStatus.syncing =>
+        AppPalette.brass,
+      _ => AppPalette.inkMuted,
+    };
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -411,11 +423,11 @@ class _AccountCloudCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 11),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             'Misafir Modu',
                             style: TextStyle(
                               fontSize: 14.5,
@@ -424,13 +436,13 @@ class _AccountCloudCard extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'İsteğe bağlı Google ile bağla, ilerlemeni buluta yedekle',
+                            appState.syncStatusLabelTr,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w600,
-                              color: AppPalette.inkMuted,
+                              color: statusColor,
                             ),
                           ),
                         ],
@@ -438,6 +450,30 @@ class _AccountCloudCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (appState.hasPendingSync) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppPalette.paper,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppPalette.hairline),
+                    ),
+                    child: Text(
+                      'Cihazda ${appState.pendingSyncCount} yerel kayıt saklanıyor. Giriş yaptığında tüm ilerlemen kaybolmadan buluta aktarılır.',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: AppPalette.inkSoft,
+                        height: 1.35,
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 SizedBox(
                   width: double.infinity,
@@ -515,13 +551,13 @@ class _AccountCloudCard extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            user.email ?? 'Google ile bağlı • Bulut yedekleme aktif',
-                            maxLines: 1,
+                            appState.syncStatusLabelTr,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                              color: AppPalette.correct,
+                              fontWeight: FontWeight.w700,
+                              color: statusColor,
                             ),
                           ),
                         ],
@@ -529,6 +565,57 @@ class _AccountCloudCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (appState.hasPendingSync) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.fromLTRB(11, 9, 11, 9),
+                    decoration: BoxDecoration(
+                      color: AppPalette.brassSoft,
+                      borderRadius: BorderRadius.circular(11),
+                      border: Border.all(color: AppPalette.brassBorder),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'SENKRONİZASYON SEPETİ • ${appState.pendingSyncCount} BEKLEYEN',
+                          style: const TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.6,
+                            color: AppPalette.brass,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        ...pendingItems.map(
+                          (item) => Padding(
+                            padding: const EdgeInsets.only(bottom: 2),
+                            child: Text(
+                              '• ${item.summaryTr}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppPalette.ink,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        const Text(
+                          'İnternet bağlantısı sağlandığında ilerlemen kaybolmadan otomatik buluta aktarılır.',
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppPalette.inkSoft,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 11),
                 Row(
                   children: [
@@ -548,9 +635,11 @@ class _AccountCloudCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        child: const Text(
-                          'Şimdi Yedekle',
-                          style: TextStyle(
+                        child: Text(
+                          appState.hasPendingSync
+                              ? 'Sepeti Eşitle'
+                              : 'Şimdi Yedekle',
+                          style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
                           ),

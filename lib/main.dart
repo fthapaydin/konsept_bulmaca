@@ -29,13 +29,15 @@ class KonseptBulmacaApp extends StatefulWidget {
   State<KonseptBulmacaApp> createState() => _KonseptBulmacaAppState();
 }
 
-class _KonseptBulmacaAppState extends State<KonseptBulmacaApp> {
+class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
+    with WidgetsBindingObserver {
   late final AppState _appState;
   late final bool _ownsAppState;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _ownsAppState = widget.appState == null;
     _appState = widget.appState ?? AppState();
     if (_appState.isLoading) {
@@ -44,7 +46,15 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _appState.handleAppResumed();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     if (_ownsAppState) {
       _appState.dispose();
     }

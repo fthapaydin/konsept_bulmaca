@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/brand/brand_config.dart';
+import '../core/models/sync_basket.dart';
 import '../core/theme/app_theme.dart';
 import '../features/notebook/word_notebook_screen.dart';
 import '../features/sprint/mini_sprint_screen.dart';
@@ -50,6 +51,40 @@ class HomeScreen extends StatelessWidget {
                         child: _buildHeader(context, isDark: isDark),
                       ),
                     ),
+                    if (appState.isSignedIn &&
+                        appState.hasPendingSync &&
+                        appState.syncStatus == SyncStatus.offlinePending)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(18, 0, 18, 10),
+                          child: _OfflineSyncBasketStrip(
+                            pendingCount: appState.pendingSyncCount,
+                            isDark: isDark,
+                            isSyncing: appState.isSyncing,
+                            onRetrySync: () async {
+                              final res = await appState.syncCloudNow();
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context)
+                                  ..hideCurrentSnackBar()
+                                  ..showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        res.message,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      backgroundColor: res.success
+                                          ? AppPalette.ink
+                                          : AppPalette.error,
+                                      behavior: SnackBarBehavior.floating,
+                                    ),
+                                  );
+                              }
+                            },
+                          ),
+                        ),
+                      ),
                     if (dailyPuzzle != null)
                       SliverToBoxAdapter(
                         child: Padding(
@@ -175,7 +210,8 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     if (appState.shouldShowCloudBackupBanner &&
-                        appState.isCloudAvailable)
+                        appState.isCloudAvailable &&
+                        appState.isOnline)
                       SliverToBoxAdapter(
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
@@ -1098,6 +1134,82 @@ class _GentleBackupStrip extends StatelessWidget {
             ),
             visualDensity: VisualDensity.compact,
             tooltip: 'Kapat',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OfflineSyncBasketStrip extends StatelessWidget {
+  const _OfflineSyncBasketStrip({
+    required this.pendingCount,
+    required this.isDark,
+    required this.isSyncing,
+    required this.onRetrySync,
+  });
+
+  final int pendingCount;
+  final bool isDark;
+  final bool isSyncing;
+  final VoidCallback onRetrySync;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(13, 10, 10, 10),
+      decoration: BoxDecoration(
+        color: isDark ? Colors.white.withValues(alpha: 0.1) : AppPalette.brassSoft,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isDark ? Colors.white12 : AppPalette.brassBorder,
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Çevrimdışı • Sepette $pendingCount değişiklik',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w900,
+                    color: isDark ? AppPalette.brassBright : AppPalette.ink,
+                  ),
+                ),
+                Text(
+                  'İnternet gelince otomatik buluta aktarılır',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white70 : AppPalette.inkSoft,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          TextButton(
+            onPressed: isSyncing ? null : onRetrySync,
+            style: TextButton.styleFrom(
+              foregroundColor: AppPalette.brassBright,
+              backgroundColor: AppPalette.ink,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              minimumSize: Size.zero,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(9),
+              ),
+            ),
+            child: Text(
+              isSyncing ? '...' : 'Eşitle',
+              style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
+            ),
           ),
         ],
       ),

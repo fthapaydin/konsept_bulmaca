@@ -3,11 +3,13 @@ import 'package:flutter/foundation.dart';
 import '../core/economy/hint_pricing.dart';
 import '../core/models/notebook_models.dart';
 import '../core/models/profile_merger.dart';
+import '../core/models/sync_basket.dart';
 import '../models/background_models.dart';
 import '../models/puzzle_models.dart';
 import '../models/retention_models.dart';
 import '../services/auth_service.dart';
 import '../services/cloud_sync_service.dart';
+import '../services/connectivity_service.dart';
 import '../services/feedback_service.dart';
 import '../services/puzzle_repository.dart';
 import '../services/reward_ad_service.dart';
@@ -69,12 +71,15 @@ class AppState extends ChangeNotifier {
     RewardAdService? rewardAdService,
     AuthService? authService,
     CloudSyncService? cloudSyncService,
+    ConnectivityService? connectivityService,
+    this.cloudPushDebounce = const Duration(seconds: 3),
   })  : _repository = repository ?? PuzzleRepository(),
         _storage = storage ?? StorageService(),
         feedback = feedback ?? FeedbackService(),
         rewardAdService = rewardAdService ?? const PlaceholderRewardAdService(),
         _auth = authService ?? FirebaseGoogleAuthService(),
-        _cloudSync = cloudSyncService ?? FirestoreCloudSyncService();
+        _cloudSync = cloudSyncService ?? FirestoreCloudSyncService(),
+        _connectivity = connectivityService ?? DnsConnectivityService();
 
   static const int letterHintCost = 10;
   static const int wordHintCost = 25;
@@ -86,6 +91,8 @@ class AppState extends ChangeNotifier {
   final RewardAdService rewardAdService;
   final AuthService _auth;
   final CloudSyncService _cloudSync;
+  final ConnectivityService _connectivity;
+  final Duration cloudPushDebounce;
 
   bool _loading = true;
   String? _error;
@@ -94,12 +101,25 @@ class AppState extends ChangeNotifier {
   MegaBank? _megaBank;
   SprintBank? _sprintBank;
   PlayerProfile _profile = const PlayerProfile();
+  SyncBasket _syncBasket = const SyncBasket();
 
   AuthUserInfo? _signedInUser;
   bool _authBusy = false;
+  bool _syncing = false;
+  bool _isOnline = true;
+  bool _lastSyncFailed = false;
+  bool _disposed = false;
   DateTime? _lastCloudSync;
   bool _backupBannerDismissed = false;
   Timer? _cloudPushTimer;
+  StreamSubscription<bool>? _connectivitySub;
+  int _localMutationSeq = 0;
+
+  void _notifySafe() {
+    if (!_disposed) {
+      notifyListeners();
+    }
+  }
 
   bool get isLoading => _loading;
   String? get error => _error;
@@ -108,14 +128,60 @@ class AppState extends ChangeNotifier {
   MegaBank? get megaBank => _megaBank;
   SprintBank? get sprintBank => _sprintBank;
   PlayerProfile get profile => _profile;
+  SyncBasket get syncBasket => _syncBasket;
 
   AuthUserInfo? get signedInUser => _signedInUser;
   bool get isSignedIn => _signedInUser != null;
   bool get isCloudAvailable => _auth.isCloudAvailable;
   bool get isAuthBusy => _authBusy;
-  DateTime? get lastCloudSync => _lastCloudSync;
+  bool get isSyncing => _syncing;
+  bool get isOnline => _isOnline;
+  bool get hasPendingSync => _syncBasket.hasPendingChanges;
+  int get pendingSyncCount => _syncBasket.pendingCount;
+  DateTime? get lastCloudSync => _lastCloudSync ?? _syncBasket.lastSyncedAt;
   bool get shouldShowCloudBackupBanner =>
       !isSignedIn && !_backupBannerDismissed && totalSolvedPuzzles >= 2;
+
+  SyncStatus get syncStatus {
+    if (!_auth.isCloudAvailable) {
+      return isSignedIn ? SyncStatus.cloudNotConfigured : SyncStatus.guestLocal;
+    }
+    if (!isSignedIn) {
+      return _isOnline ? SyncStatus.guestLocal : SyncStatus.guestOffline;
+    }
+    if (_syncing) return SyncStatus.syncing;
+    if (!_isOnline || _lastSyncFailed) {
+      return SyncStatus.offlinePending;
+    }
+    if (hasPendingSync) return SyncStatus.pendingOnline;
+    return SyncStatus.synced;
+  }
+
+  String get syncStatusLabelTr {
+    switch (syncStatus) {
+      case SyncStatus.synced:
+        final t = lastCloudSync;
+        if (t != null) {
+          final hh = t.hour.toString().padLeft(2, '0');
+          final mm = t.minute.toString().padLeft(2, '0');
+          return 'Bulutta güncel • Son yedek $hh:$mm';
+        }
+        return 'Bulut yedekleme aktif';
+      case SyncStatus.syncing:
+        return 'Senkronizasyon sepeti buluta aktarılıyor...';
+      case SyncStatus.pendingOnline:
+        return 'Sepette $pendingSyncCount değişiklik eşitlenmeye hazır';
+      case SyncStatus.offlinePending:
+        return hasPendingSync
+            ? 'Çevrimdışı • Sepette $pendingSyncCount değişiklik bekliyor'
+            : 'Çevrimdışı mod • İlerlemen cihazda güvende';
+      case SyncStatus.guestOffline:
+        return 'Çevrimdışı misafir modu • İlerlemen cihazda güvende';
+      case SyncStatus.guestLocal:
+      case SyncStatus.cloudNotConfigured:
+        return 'İsteğe bağlı Google ile bağla, ilerlemeni buluta yedekle';
+    }
+  }
 
   int get coins => _profile.coins;
   int get score => _profile.score;
@@ -157,28 +223,82 @@ class AppState extends ChangeNotifier {
       final results = await Future.wait([
         _repository.loadAll(),
         _storage.loadProfile(),
+        _storage.loadSyncBasket(),
       ]);
       final content = results[0] as LoadedPuzzleContent;
       final loadedProfile = results[1] as PlayerProfile;
+      final loadedBasket = results[2] as SyncBasket;
 
       _packs = content.packs;
       _dailyBank = content.dailyBank;
       _megaBank = content.megaBank;
       _sprintBank = content.sprintBank;
       _profile = loadedProfile;
+      _syncBasket = loadedBasket;
+      _lastCloudSync = loadedBasket.lastSyncedAt;
+      _isOnline = _connectivity.isOnline;
       _syncFeedbackPrefs();
+
+      await _connectivitySub?.cancel();
+      _connectivitySub = _connectivity.onStatusChanged.listen(_onConnectivityChanged);
 
       // Misafir açılışını ASLA bloklamadan opsiyonel Firebase oturumunu kontrol et
       await _auth.initialize();
       _signedInUser = _auth.currentUser;
-      if (_signedInUser != null) {
-        unawaited(_pullAndMergeCloudSilently(_signedInUser!.uid));
+      if (_auth.isCloudAvailable) {
+        unawaited(_refreshConnectivityAndInitialSync());
       }
     } catch (e) {
       _error = 'Bulmacalar yüklenirken bir sorun oluştu: $e';
     } finally {
       _loading = false;
       notifyListeners();
+    }
+  }
+
+  Future<void> _refreshConnectivityAndInitialSync() async {
+    final online = await _connectivity.checkOnline();
+    if (_disposed) return;
+    _isOnline = online;
+    _notifySafe();
+    if (_signedInUser != null) {
+      if (online) {
+        await flushSyncBasket(silent: true, forcePull: true);
+      } else {
+        _connectivity.startReconnectWatch();
+      }
+    }
+  }
+
+  void _onConnectivityChanged(bool online) {
+    if (_disposed) return;
+    final wasOffline = !_isOnline;
+    _isOnline = online;
+    if (online) {
+      _lastSyncFailed = false;
+      if (_signedInUser != null && _auth.isCloudAvailable) {
+        if (hasPendingSync || wasOffline) {
+          unawaited(flushSyncBasket(silent: true, forcePull: wasOffline));
+        }
+      }
+    } else if (_signedInUser != null && _auth.isCloudAvailable) {
+      _connectivity.startReconnectWatch();
+    }
+    _notifySafe();
+  }
+
+  /// Uygulama arka plandan tekrar açıldığında bağlantıyı kontrol eder ve
+  /// çevrimdışı biriken Senkronizasyon Sepeti varsa buluta aktarır.
+  Future<void> handleAppResumed() async {
+    if (_disposed || !_auth.isCloudAvailable) return;
+    final online = await _connectivity.checkOnline();
+    if (_disposed) return;
+    _isOnline = online;
+    _notifySafe();
+    if (online && _signedInUser != null && (hasPendingSync || _lastSyncFailed)) {
+      await flushSyncBasket(silent: true, forcePull: true);
+    } else if (!online && _signedInUser != null && hasPendingSync) {
+      _connectivity.startReconnectWatch();
     }
   }
 
@@ -281,14 +401,23 @@ class AppState extends ChangeNotifier {
     if (notify) {
       notifyListeners();
     }
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'puzzle:$storageKey',
+      kind: SyncActionKind.puzzleProgress,
+      summaryTr: 'Bulmaca ilerlemesi kaydedildi',
+    );
   }
 
   Future<bool> spendCoins(int amount) async {
     if (_profile.coins < amount) return false;
     _profile = _profile.copyWith(coins: _profile.coins - amount);
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'spend_coins',
+      kind: SyncActionKind.hintUsed,
+      summaryTr: 'Altın harcaması',
+      coinDelta: -amount,
+    );
     return true;
   }
 
@@ -307,7 +436,12 @@ class AppState extends ChangeNotifier {
             letterHintTickets: _profile.letterHintTickets - 1,
           );
           notifyListeners();
-          await _persistProfile();
+          await _persistProfile(
+            dedupeKey: 'hint_letter',
+            kind: SyncActionKind.hintUsed,
+            summaryTr: 'Harf ipucu bileti kullanıldı',
+            letterTicketDelta: -1,
+          );
           return const HintChargeResult(
             paid: true,
             usedTicket: true,
@@ -321,7 +455,12 @@ class AppState extends ChangeNotifier {
             wordHintTickets: _profile.wordHintTickets - 1,
           );
           notifyListeners();
-          await _persistProfile();
+          await _persistProfile(
+            dedupeKey: 'hint_word',
+            kind: SyncActionKind.hintUsed,
+            summaryTr: 'Kelime ipucu bileti kullanıldı',
+            wordTicketDelta: -1,
+          );
           return const HintChargeResult(
             paid: true,
             usedTicket: true,
@@ -335,7 +474,12 @@ class AppState extends ChangeNotifier {
             checkHintTickets: _profile.checkHintTickets - 1,
           );
           notifyListeners();
-          await _persistProfile();
+          await _persistProfile(
+            dedupeKey: 'hint_check',
+            kind: SyncActionKind.hintUsed,
+            summaryTr: 'Kontrol bileti kullanıldı',
+            checkTicketDelta: -1,
+          );
           return const HintChargeResult(
             paid: true,
             usedTicket: true,
@@ -349,7 +493,12 @@ class AppState extends ChangeNotifier {
     if (_profile.coins >= coinCost) {
       _profile = _profile.copyWith(coins: _profile.coins - coinCost);
       notifyListeners();
-      await _persistProfile();
+      await _persistProfile(
+        dedupeKey: 'hint_${type.name}',
+        kind: SyncActionKind.hintUsed,
+        summaryTr: 'İpucu kullanıldı (-$coinCost Altın)',
+        coinDelta: -coinCost,
+      );
       return HintChargeResult(
         paid: true,
         usedTicket: false,
@@ -362,7 +511,12 @@ class AppState extends ChangeNotifier {
     if (_profile.score >= scoreCost) {
       _profile = _profile.copyWith(score: _profile.score - scoreCost);
       notifyListeners();
-      await _persistProfile();
+      await _persistProfile(
+        dedupeKey: 'hint_${type.name}',
+        kind: SyncActionKind.hintUsed,
+        summaryTr: 'İpucu kullanıldı (-$scoreCost Puan)',
+        scoreDelta: -scoreCost,
+      );
       return HintChargeResult(
         paid: true,
         usedTicket: false,
@@ -409,7 +563,11 @@ class AppState extends ChangeNotifier {
     if (changed) {
       _profile = _profile.copyWith(learnedEnglishWords: updated);
       notifyListeners();
-      await _persistProfile();
+      await _persistProfile(
+        dedupeKey: 'words_learned',
+        kind: SyncActionKind.wordsLearned,
+        summaryTr: 'Kelime Defteri (${updated.length} kelime)',
+      );
     }
   }
 
@@ -422,7 +580,11 @@ class AppState extends ChangeNotifier {
     _profile = _profile.copyWith(learnedEnglishWords: updated);
     feedback.cellSelect();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'word_fav:$key',
+      kind: SyncActionKind.wordFavorite,
+      summaryTr: '$key favori güncellendi',
+    );
   }
 
   /// 90 saniyelik Mini Sprint tur sonu rekor ve ödüllerini kaydeder.
@@ -444,7 +606,13 @@ class AppState extends ChangeNotifier {
       bestCombo: maxCombo > _profile.bestCombo ? maxCombo : _profile.bestCombo,
     );
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'sprint:$todayDateKey',
+      kind: SyncActionKind.sprintResult,
+      summaryTr: 'Mini Sprint ($sprintScore puan)',
+      coinDelta: coinsBonus,
+      scoreDelta: sprintScore,
+    );
     return isNewRecord;
   }
 
@@ -462,7 +630,13 @@ class AppState extends ChangeNotifier {
       bestCombo: newBestCombo,
     );
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'combo',
+      kind: SyncActionKind.wordCombo,
+      summaryTr: '$comboCount× kelime kombosu',
+      coinDelta: coinsEarned,
+      scoreDelta: scoreEarned,
+    );
   }
 
   AppBackground get selectedBackground =>
@@ -524,7 +698,12 @@ class AppState extends ChangeNotifier {
     );
     feedback.wordSolved();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'daily_gift:$todayDateKey',
+      kind: SyncActionKind.dailyGift,
+      summaryTr: 'Günlük hediye (+$reward Altın)',
+      coinDelta: reward,
+    );
     return reward;
   }
 
@@ -538,19 +717,29 @@ class AppState extends ChangeNotifier {
     );
     feedback.wordSolved();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'mission:${mission.id}',
+      kind: SyncActionKind.missionClaimed,
+      summaryTr: '${mission.title} ödülü (+${mission.rewardCoins} Altın)',
+      coinDelta: mission.rewardCoins,
+    );
     return mission.rewardCoins;
   }
 
   Future<int> watchRewardedAdForCoins() async {
-    if (!rewardAdService.isAvailable) return 0;
+    if (!rewardAdService.isAvailable || !_isOnline) return 0;
     final rewarded = await rewardAdService.showRewardedAd();
     if (!rewarded) return 0;
     const bonus = MissionCatalog.rewardedAdCoins;
     _profile = _profile.copyWith(coins: _profile.coins + bonus);
     feedback.wordSolved();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'rewarded_ad',
+      kind: SyncActionKind.dailyGift,
+      summaryTr: 'Ödüllü video (+$bonus Altın)',
+      coinDelta: bonus,
+    );
     return bonus;
   }
 
@@ -588,16 +777,25 @@ class AppState extends ChangeNotifier {
     var letterT = _profile.letterHintTickets;
     var wordT = _profile.wordHintTickets;
     var checkT = _profile.checkHintTickets;
+    var coinDelta = useScore ? 0 : -bundle.coinCost;
+    final scoreDelta = useScore ? -bundle.scoreCost : 0;
+    var letterDelta = 0;
+    var wordDelta = 0;
+    var checkDelta = 0;
 
     switch (bundle.type) {
       case ShopBundleType.letterPack:
         letterT += bundle.quantity;
+        letterDelta += bundle.quantity;
       case ShopBundleType.wordPack:
         wordT += bundle.quantity;
+        wordDelta += bundle.quantity;
       case ShopBundleType.checkPack:
         checkT += bundle.quantity;
+        checkDelta += bundle.quantity;
       case ShopBundleType.scoreToCoins:
         newCoins += bundle.quantity;
+        coinDelta += bundle.quantity;
     }
 
     _profile = _profile.copyWith(
@@ -609,7 +807,16 @@ class AppState extends ChangeNotifier {
     );
     feedback.wordSolved();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'shop:${bundle.id}',
+      kind: SyncActionKind.shopPurchase,
+      summaryTr: '${bundle.title} alındı',
+      coinDelta: coinDelta,
+      scoreDelta: scoreDelta,
+      letterTicketDelta: letterDelta,
+      wordTicketDelta: wordDelta,
+      checkTicketDelta: checkDelta,
+    );
     return ActionOutcome(
       success: true,
       message: '${bundle.title} hesabına eklendi!',
@@ -653,7 +860,13 @@ class AppState extends ChangeNotifier {
     );
     feedback.wordSolved();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'mega:${item.puzzle.id}',
+      kind: SyncActionKind.unlockMega,
+      summaryTr: '${item.puzzle.title} açıldı',
+      coinDelta: useScore ? 0 : -item.earlyUnlockCoins,
+      scoreDelta: useScore ? -item.earlyUnlockScore : 0,
+    );
     return ActionOutcome(
       success: true,
       message: '${item.puzzle.title} açıldı! İyi oyunlar!',
@@ -692,7 +905,11 @@ class AppState extends ChangeNotifier {
     _profile = _profile.copyWith(selectedBackgroundId: bg.id);
     feedback.cellSelect();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'pref_bg',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: 'Tema: ${bg.name}',
+    );
     return true;
   }
 
@@ -717,7 +934,12 @@ class AppState extends ChangeNotifier {
     );
     feedback.wordSolved();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'bg:${bg.id}',
+      kind: SyncActionKind.unlockBackground,
+      summaryTr: '${bg.name} teması açıldı',
+      coinDelta: -bg.coinCost,
+    );
     return ActionOutcome(
       success: true,
       message: '${bg.name} altınla açıldı ve uygulandı!',
@@ -745,7 +967,12 @@ class AppState extends ChangeNotifier {
     );
     feedback.wordSolved();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'bg:${bg.id}',
+      kind: SyncActionKind.unlockBackground,
+      summaryTr: '${bg.name} teması açıldı',
+      scoreDelta: -bg.scoreCost,
+    );
     return ActionOutcome(
       success: true,
       message: '${bg.name} puanla açıldı ve uygulandı!',
@@ -852,7 +1079,15 @@ class AppState extends ChangeNotifier {
     }
 
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'complete:$storageKey',
+      kind: SyncActionKind.puzzleCompleted,
+      summaryTr: isDaily
+          ? 'Günün Bulmacası ($stars yıldız)'
+          : 'Bulmaca tamamlandı ($stars yıldız)',
+      coinDelta: coinsEarned,
+      scoreDelta: completionBonusScore,
+    );
 
     return CompletionReward(
       stars: stars,
@@ -880,14 +1115,22 @@ class AppState extends ChangeNotifier {
     _profile = _profile.copyWith(soundEnabled: enabled);
     _syncFeedbackPrefs();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'prefs_feedback',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: 'Ses / titreşim ayarı',
+    );
   }
 
   Future<void> toggleHaptics(bool enabled) async {
     _profile = _profile.copyWith(hapticsEnabled: enabled);
     _syncFeedbackPrefs();
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'prefs_feedback',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: 'Ses / titreşim ayarı',
+    );
   }
 
   Future<void> resetAllProgress() async {
@@ -896,7 +1139,12 @@ class AppState extends ChangeNotifier {
       hapticsEnabled: _profile.hapticsEnabled,
     );
     notifyListeners();
-    await _persistProfile();
+    await _persistProfile(
+      dedupeKey: 'reset_all',
+      kind: SyncActionKind.progressReset,
+      summaryTr: 'Tüm ilerleme sıfırlandı',
+      markExplicitReset: true,
+    );
   }
 
   void dismissCloudBackupBanner() {
@@ -904,38 +1152,169 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _persistProfile() async {
-    await _storage.saveProfile(_profile);
+  Future<void> _persistProfile({
+    required String dedupeKey,
+    required SyncActionKind kind,
+    required String summaryTr,
+    int coinDelta = 0,
+    int scoreDelta = 0,
+    int letterTicketDelta = 0,
+    int wordTicketDelta = 0,
+    int checkTicketDelta = 0,
+    bool markExplicitReset = false,
+  }) async {
+    _localMutationSeq++;
+    _syncBasket = _syncBasket.record(
+      dedupeKey: dedupeKey,
+      kind: kind,
+      summaryTr: summaryTr,
+      activeUid: _signedInUser?.uid,
+      coinDelta: coinDelta,
+      scoreDelta: scoreDelta,
+      letterTicketDelta: letterTicketDelta,
+      wordTicketDelta: wordTicketDelta,
+      checkTicketDelta: checkTicketDelta,
+      markExplicitReset: markExplicitReset,
+    );
+    await Future.wait([
+      _storage.saveProfile(_profile),
+      _storage.saveSyncBasket(_syncBasket),
+    ]);
+    if (_disposed) return;
+    _notifySafe();
     _scheduleCloudPush();
   }
 
   void _scheduleCloudPush() {
     final user = _signedInUser;
-    if (user == null || !_auth.isCloudAvailable) return;
+    if (_disposed || user == null || !_auth.isCloudAvailable) return;
     _cloudPushTimer?.cancel();
-    _cloudPushTimer = Timer(const Duration(seconds: 3), () {
-      unawaited(() async {
-        final ok = await _cloudSync.pushProfile(user.uid, _profile);
-        if (ok) {
-          _lastCloudSync = DateTime.now();
-          notifyListeners();
-        }
-      }());
+    _cloudPushTimer = Timer(cloudPushDebounce, () {
+      if (!_disposed) {
+        unawaited(flushSyncBasket(silent: true));
+      }
     });
   }
 
-  Future<void> _pullAndMergeCloudSilently(String uid) async {
-    final remote = await _cloudSync.fetchProfile(uid);
-    if (remote != null) {
-      _profile = ProfileMerger.merge(local: _profile, cloud: remote);
-      _syncFeedbackPrefs();
-      await _storage.saveProfile(_profile);
+  /// Senkronizasyon Sepeti'ni bulutla güvenli biçimde (Çek -> Birleştir -> Gönder -> Sepeti Boşalt)
+  /// eşitler. Çevrimdışıysa veya sunucuya ulaşılamazsa sepeti ASLA silmez; bağlantı
+  /// geri geldiğinde otomatik tekrar dener.
+  Future<ActionOutcome> flushSyncBasket({
+    bool silent = false,
+    bool forcePull = false,
+  }) async {
+    final user = _signedInUser;
+    if (user == null) {
+      return const ActionOutcome(
+        success: false,
+        message: 'Önce Google hesabını bağlamalısın.',
+      );
     }
-    final pushed = await _cloudSync.pushProfile(uid, _profile);
-    if (pushed) {
-      _lastCloudSync = DateTime.now();
+    if (!_auth.isCloudAvailable) {
+      return const ActionOutcome(
+        success: false,
+        message: 'Bulut yedekleme bu derlemede henüz yapılandırılmamış.',
+      );
     }
-    notifyListeners();
+    if (!forcePull && !hasPendingSync && !_lastSyncFailed) {
+      return const ActionOutcome(
+        success: true,
+        message: 'İlerlemen zaten bulutta güncel.',
+      );
+    }
+    if (_syncing) {
+      return const ActionOutcome(
+        success: false,
+        message: 'Senkronizasyon zaten sürüyor...',
+      );
+    }
+
+    _syncing = true;
+    if (!silent) _notifySafe();
+    try {
+      final online = await _connectivity.checkOnline();
+      if (_disposed) {
+        return const ActionOutcome(success: false, message: 'Oturum kapandı.');
+      }
+      _isOnline = online;
+      if (!online) {
+        _lastSyncFailed = true;
+        _connectivity.startReconnectWatch();
+        return ActionOutcome(
+          success: false,
+          message: hasPendingSync
+              ? 'İnternet yok. $pendingSyncCount değişiklik sepette güvenle bekliyor; bağlantı gelince otomatik yedeklenir.'
+              : 'İnternet bağlantısı yok. Çevrimdışı oynamaya devam edebilirsin.',
+        );
+      }
+
+      final fetchResult = await _cloudSync.fetchProfileResult(user.uid);
+      if (_disposed) {
+        return const ActionOutcome(success: false, message: 'Oturum kapandı.');
+      }
+      if (!fetchResult.isReachable) {
+        _lastSyncFailed = true;
+        _connectivity.startReconnectWatch();
+        return const ActionOutcome(
+          success: false,
+          message:
+              'Bulut sunucusuna ulaşılamadı. Değişikliklerin sepette güvenle saklanıyor.',
+        );
+      }
+
+      if (fetchResult.status == CloudFetchStatus.found &&
+          fetchResult.profile != null) {
+        _profile = ProfileMerger.merge(
+          local: _profile,
+          cloud: fetchResult.profile!,
+          basket: _syncBasket,
+          activeUid: user.uid,
+        );
+        _syncFeedbackPrefs();
+        await _storage.saveProfile(_profile);
+      }
+
+      final postMergeSeq = _localMutationSeq;
+      final pushed = await _cloudSync.pushProfile(user.uid, _profile);
+      if (_disposed) {
+        return const ActionOutcome(success: false, message: 'Oturum kapandı.');
+      }
+      if (!pushed) {
+        _lastSyncFailed = true;
+        _connectivity.startReconnectWatch();
+        return const ActionOutcome(
+          success: false,
+          message:
+              'Yedekleme tamamlanamadı. Değişikliklerin sepette güvenle bekliyor.',
+        );
+      }
+
+      _lastSyncFailed = false;
+      final syncedNow = DateTime.now();
+      _lastCloudSync = syncedNow;
+      if (_localMutationSeq == postMergeSeq) {
+        _syncBasket = _syncBasket.clearedAfterSync(
+          uid: user.uid,
+          syncedAt: syncedNow,
+        );
+        await _storage.saveSyncBasket(_syncBasket);
+        _connectivity.stopReconnectWatch();
+      } else {
+        // Gönderim sırasında yeni hamle yapıldıysa kaybolmasın, hemen yeniden planla
+        _scheduleCloudPush();
+      }
+
+      if (!silent) {
+        feedback.wordSolved();
+      }
+      return const ActionOutcome(
+        success: true,
+        message: 'İlerlemen ve bekleyen değişikliklerin buluta eşitlendi!',
+      );
+    } finally {
+      _syncing = false;
+      _notifySafe();
+    }
   }
 
   /// İsteğe bağlı Google ile Giriş + akıllı yerel–bulut ilerleme birleştirme.
@@ -949,27 +1328,74 @@ class AppState extends ChangeNotifier {
     _authBusy = true;
     notifyListeners();
     try {
+      if (_auth.isCloudAvailable) {
+        final online = await _connectivity.checkOnline();
+        _isOnline = online;
+        if (!online) {
+          return const ActionOutcome(
+            success: false,
+            message:
+                'İnternet bağlantısı yok. Çevrimdışı oynamaya devam edebilirsin; internet gelince bağlandığında tüm ilerlemen otomatik aktarılır.',
+          );
+        }
+      }
+
       final res = await _auth.signInWithGoogle();
       if (!res.success || res.user == null) {
         return ActionOutcome(success: false, message: res.message);
       }
 
       _signedInUser = res.user;
-      final remote = await _cloudSync.fetchProfile(res.user!.uid);
-      if (remote != null) {
-        _profile = ProfileMerger.merge(local: _profile, cloud: remote);
+      final fetchResult = await _cloudSync.fetchProfileResult(res.user!.uid);
+      if (!fetchResult.isReachable) {
+        _lastSyncFailed = true;
+        _connectivity.startReconnectWatch();
+        return const ActionOutcome(
+          success: true,
+          message:
+              'Google hesabın bağlandı; çevrimdışı değişikliklerin sepette, bağlantı düzelince otomatik yedeklenecek.',
+        );
+      }
+
+      final hasRemote = fetchResult.status == CloudFetchStatus.found &&
+          fetchResult.profile != null;
+      if (hasRemote) {
+        _profile = ProfileMerger.merge(
+          local: _profile,
+          cloud: fetchResult.profile!,
+          basket: _syncBasket,
+          activeUid: res.user!.uid,
+        );
         _syncFeedbackPrefs();
         await _storage.saveProfile(_profile);
       }
+
+      final postMergeSeq = _localMutationSeq;
       final pushed = await _cloudSync.pushProfile(res.user!.uid, _profile);
       if (pushed) {
-        _lastCloudSync = DateTime.now();
+        _lastSyncFailed = false;
+        final syncedNow = DateTime.now();
+        _lastCloudSync = syncedNow;
+        if (_localMutationSeq == postMergeSeq) {
+          _syncBasket = _syncBasket.clearedAfterSync(
+            uid: res.user!.uid,
+            syncedAt: syncedNow,
+          );
+          await _storage.saveSyncBasket(_syncBasket);
+        } else {
+          _scheduleCloudPush();
+        }
+        _connectivity.stopReconnectWatch();
+      } else {
+        _lastSyncFailed = true;
+        _connectivity.startReconnectWatch();
       }
+
       feedback.wordSolved();
       return ActionOutcome(
         success: true,
-        message: remote != null
-            ? 'Google hesabın bağlandı ve önceki bulut ilerlemen birleştirildi!'
+        message: hasRemote
+            ? 'Google hesabın bağlandı ve yerel + bulut ilerlemen kayıpsız birleştirildi!'
             : 'Google hesabın bağlandı ve ilerlemen buluta yedeklendi!',
       );
     } finally {
@@ -978,58 +1404,30 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  /// Manuel tek dokunuş bulut yedekleme.
+  /// Manuel tek dokunuş bulut yedekleme (Sepeti hemen bulutla eşitler).
   Future<ActionOutcome> syncCloudNow() async {
-    final user = _signedInUser;
-    if (user == null) {
-      return const ActionOutcome(
-        success: false,
-        message: 'Önce Google hesabını bağlamalısın.',
-      );
-    }
     if (_authBusy) {
       return const ActionOutcome(
         success: false,
-        message: 'Yedekleme zaten sürüyor...',
+        message: 'İşlem devam ediyor...',
       );
     }
-    _authBusy = true;
-    notifyListeners();
-    try {
-      final remote = await _cloudSync.fetchProfile(user.uid);
-      if (remote != null) {
-        _profile = ProfileMerger.merge(local: _profile, cloud: remote);
-        await _storage.saveProfile(_profile);
-      }
-      final ok = await _cloudSync.pushProfile(user.uid, _profile);
-      if (ok) {
-        _lastCloudSync = DateTime.now();
-        feedback.wordSolved();
-        return const ActionOutcome(
-          success: true,
-          message: 'İlerlemen buluta başarıyla yedeklendi!',
-        );
-      }
-      return const ActionOutcome(
-        success: false,
-        message: 'Buluta bağlanılamadı. İnternet bağlantını kontrol et.',
-      );
-    } finally {
-      _authBusy = false;
-      notifyListeners();
-    }
+    return flushSyncBasket(silent: false, forcePull: true);
   }
 
-  /// Hesaptan çıkış yapar; cihazdaki mevcut ilerleme korunur (misafir olarak devam eder).
+  /// Hesaptan çıkış yapar; cihazdaki mevcut ilerleme ve sepet korunur (misafir olarak devam eder).
   Future<ActionOutcome> signOutGoogle() async {
     _cloudPushTimer?.cancel();
+    _connectivity.stopReconnectWatch();
     await _auth.signOut();
     _signedInUser = null;
     _lastCloudSync = null;
+    _lastSyncFailed = false;
     notifyListeners();
     return const ActionOutcome(
       success: true,
-      message: 'Hesaptan çıkış yapıldı. Misafir olarak oynamaya devam edebilirsin.',
+      message:
+          'Hesaptan çıkış yapıldı. İlerlemen cihazda güvende; tekrar giriş yaptığında otomatik birleştirilir.',
     );
   }
 
@@ -1044,7 +1442,19 @@ class AppState extends ChangeNotifier {
     _authBusy = true;
     notifyListeners();
     try {
+      if (_auth.isCloudAvailable && _signedInUser != null) {
+        final online = await _connectivity.checkOnline();
+        _isOnline = online;
+        if (!online) {
+          return const ActionOutcome(
+            success: false,
+            message: 'Hesap ve bulut verilerini silmek için internet bağlantısı gerekli.',
+          );
+        }
+      }
+
       _cloudPushTimer?.cancel();
+      _connectivity.stopReconnectWatch();
       final uid = _signedInUser?.uid;
       if (uid != null) {
         await _cloudSync.deleteCloudProfile(uid);
@@ -1059,6 +1469,8 @@ class AppState extends ChangeNotifier {
       }
       _signedInUser = null;
       _lastCloudSync = null;
+      _lastSyncFailed = false;
+      _syncBasket = const SyncBasket();
       _profile = PlayerProfile(
         soundEnabled: _profile.soundEnabled,
         hapticsEnabled: _profile.hapticsEnabled,
@@ -1076,7 +1488,10 @@ class AppState extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     _cloudPushTimer?.cancel();
+    _connectivitySub?.cancel();
+    _connectivity.dispose();
     feedback.dispose();
     super.dispose();
   }

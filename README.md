@@ -24,7 +24,9 @@ lib/
 ├── core/
 │   ├── brand/brand_config.dart       # Merkezi marka (eKare Bulmaca) & modül tanımları
 │   ├── economy/hint_pricing.dart     # Artan ipucu fiyatlandırma eğrisi
-│   └── models/notebook_models.dart   # Kelime Defteri & CEFR ayrıştırıcı
+│   ├── models/notebook_models.dart   # Kelime Defteri & CEFR ayrıştırıcı
+│   ├── models/profile_merger.dart    # Kayıpsız yerel + bulut birleştirme motoru
+│   └── models/sync_basket.dart       # Çevrimdışı Senkronizasyon Sepeti (Outbox)
 ├── features/
 │   ├── sprint/mini_sprint_screen.dart      # 90sn Mini Sprint hız modu
 │   └── notebook/word_notebook_screen.dart  # İngilizce Kelime Defteri & Kart Tekrarı
