@@ -59,10 +59,26 @@ class _FakeAuthService implements AuthService {
       uid: 'uid_test_1',
       displayName: 'Fatih Test',
       email: 'fatih@example.com',
+      provider: AuthProviderKind.google,
     );
     return AuthResult(
       success: true,
       message: 'Google hesabın bağlandı!',
+      user: _user,
+    );
+  }
+
+  @override
+  Future<AuthResult> signInWithFacebook() async {
+    _user = const AuthUserInfo(
+      uid: 'uid_fb_1',
+      displayName: 'Fatih FB',
+      email: 'fatih.fb@example.com',
+      provider: AuthProviderKind.facebook,
+    );
+    return AuthResult(
+      success: true,
+      message: 'Facebook hesabın bağlandı!',
       user: _user,
     );
   }
@@ -715,6 +731,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Misafir Modu'), findsOneWidget);
       expect(find.text('Google ile Bağla & Yedekle'), findsOneWidget);
+      expect(find.text('Facebook ile Bağla & Yedekle'), findsOneWidget);
       expect(find.text(BrandConfig.contactEmail), findsOneWidget);
       expect(find.text('Geliştirici: ${BrandConfig.developerName}'), findsOneWidget);
       await tester.tap(find.byTooltip('Kapat'));
@@ -1295,6 +1312,77 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
+      appState.dispose();
+    });
+
+    test(
+        'supports optional Facebook sign-in, merges offline guest progress, and deletes account cleanly',
+        () async {
+      final fakeAuth = _FakeAuthService();
+      final fakeCloud = _FakeCloudSyncService(
+        initial: {
+          'uid_fb_1': const PlayerProfile(
+            coins: 360,
+            score: 820,
+            puzzleStates: {
+              'yesilcam_04': PuzzleSaveState(
+                puzzleId: 'yesilcam_04',
+                completed: true,
+                stars: 3,
+                bestTimeSeconds: 41,
+              ),
+            },
+          ),
+        },
+      );
+      final connectivity = StaticConnectivityService(initialOnline: false);
+
+      final appState = _createSilentAppState(
+        authService: fakeAuth,
+        cloudSyncService: fakeCloud,
+        connectivityService: connectivity,
+      );
+      await appState.initialize();
+
+      // 1) Solve 1 level offline as guest
+      final lvl1 = appState.packs.first.levels.first;
+      await appState.completePuzzle(
+        storageKey: lvl1.id,
+        finalState: PuzzleSaveState(
+          puzzleId: lvl1.id,
+          elapsedSeconds: 50,
+          completed: true,
+        ),
+        isDaily: false,
+      );
+      expect(appState.hasPendingSync, isTrue);
+
+      // 2) Attempt Facebook sign-in offline -> clear guidance, no data loss
+      final offlineFb = await appState.signInWithFacebookAndSync();
+      expect(offlineFb.success, isFalse);
+      expect(offlineFb.message, contains('İnternet bağlantısı yok'));
+
+      // 3) Reconnect and sign in with Facebook -> merges guest + cloud cleanly
+      connectivity.setOnline(true);
+      final fbRes = await appState.signInWithFacebookAndSync();
+      expect(fbRes.success, isTrue);
+      expect(fbRes.message, contains('Facebook'));
+      expect(appState.isSignedIn, isTrue);
+      expect(appState.signedInUser!.provider, AuthProviderKind.facebook);
+      expect(appState.signedInUser!.provider.labelTr, 'Facebook');
+      expect(appState.totalSolvedPuzzles, 2);
+      expect(appState.coins, 360);
+      expect(appState.score, 820);
+      expect(appState.hasPendingSync, isFalse);
+      expect(fakeCloud.store['uid_fb_1']!.puzzleStates.length, 2);
+
+      // 4) Delete Facebook-linked account wipes both cloud & local cleanly
+      final delRes = await appState.deleteAccountAndCloudData();
+      expect(delRes.success, isTrue);
+      expect(appState.isSignedIn, isFalse);
+      expect(fakeCloud.store.containsKey('uid_fb_1'), isFalse);
+      expect(appState.totalSolvedPuzzles, 0);
+
       appState.dispose();
     });
   });

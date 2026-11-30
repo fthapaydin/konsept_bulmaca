@@ -217,25 +217,8 @@ class HomeScreen extends StatelessWidget {
                           padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
                           child: _GentleBackupStrip(
                             isDark: isDark,
-                            onConnect: () async {
-                              final res =
-                                  await appState.signInWithGoogleAndSync();
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context)
-                                  ..hideCurrentSnackBar()
-                                  ..showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        res.message,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                      behavior: SnackBarBehavior.floating,
-                                    ),
-                                  );
-                              }
-                            },
+                            onConnect: () =>
+                                showStatsAndSettingsSheet(context, appState),
                             onDismiss: appState.dismissCloudBackupBanner,
                           ),
                         ),
@@ -1077,29 +1060,9 @@ class _GentleBackupStrip extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 30,
-            height: 30,
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.14)
-                  : AppPalette.brassSoft,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              'G',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w900,
-                color: isDark ? AppPalette.brassBright : AppPalette.brass,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'İlerlemeni Google ile buluta yedekle',
+              'İlerlemeni buluta yedekle (Google / Facebook)',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

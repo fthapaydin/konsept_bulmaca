@@ -179,7 +179,7 @@ class AppState extends ChangeNotifier {
         return 'Çevrimdışı misafir modu • İlerlemen cihazda güvende';
       case SyncStatus.guestLocal:
       case SyncStatus.cloudNotConfigured:
-        return 'İsteğe bağlı Google ile bağla, ilerlemeni buluta yedekle';
+        return 'İsteğe bağlı Google veya Facebook ile bağla, ilerlemeni buluta yedekle';
     }
   }
 
@@ -1318,7 +1318,16 @@ class AppState extends ChangeNotifier {
   }
 
   /// İsteğe bağlı Google ile Giriş + akıllı yerel–bulut ilerleme birleştirme.
-  Future<ActionOutcome> signInWithGoogleAndSync() async {
+  Future<ActionOutcome> signInWithGoogleAndSync() =>
+      _signInWithProviderAndSync(AuthProviderKind.google);
+
+  /// İsteğe bağlı Facebook ile Giriş + akıllı yerel–bulut ilerleme birleştirme.
+  Future<ActionOutcome> signInWithFacebookAndSync() =>
+      _signInWithProviderAndSync(AuthProviderKind.facebook);
+
+  Future<ActionOutcome> _signInWithProviderAndSync(
+    AuthProviderKind provider,
+  ) async {
     if (_authBusy) {
       return const ActionOutcome(
         success: false,
@@ -1326,10 +1335,13 @@ class AppState extends ChangeNotifier {
       );
     }
     _authBusy = true;
-    notifyListeners();
+    _notifySafe();
     try {
       if (_auth.isCloudAvailable) {
         final online = await _connectivity.checkOnline();
+        if (_disposed) {
+          return const ActionOutcome(success: false, message: 'Oturum kapandı.');
+        }
         _isOnline = online;
         if (!online) {
           return const ActionOutcome(
@@ -1340,20 +1352,23 @@ class AppState extends ChangeNotifier {
         }
       }
 
-      final res = await _auth.signInWithGoogle();
+      final res = provider == AuthProviderKind.facebook
+          ? await _auth.signInWithFacebook()
+          : await _auth.signInWithGoogle();
       if (!res.success || res.user == null) {
         return ActionOutcome(success: false, message: res.message);
       }
 
+      final providerName = provider.labelTr;
       _signedInUser = res.user;
       final fetchResult = await _cloudSync.fetchProfileResult(res.user!.uid);
       if (!fetchResult.isReachable) {
         _lastSyncFailed = true;
         _connectivity.startReconnectWatch();
-        return const ActionOutcome(
+        return ActionOutcome(
           success: true,
           message:
-              'Google hesabın bağlandı; çevrimdışı değişikliklerin sepette, bağlantı düzelince otomatik yedeklenecek.',
+              '$providerName hesabın bağlandı; çevrimdışı değişikliklerin sepette, bağlantı düzelince otomatik yedeklenecek.',
         );
       }
 
@@ -1395,12 +1410,12 @@ class AppState extends ChangeNotifier {
       return ActionOutcome(
         success: true,
         message: hasRemote
-            ? 'Google hesabın bağlandı ve yerel + bulut ilerlemen kayıpsız birleştirildi!'
-            : 'Google hesabın bağlandı ve ilerlemen buluta yedeklendi!',
+            ? '$providerName hesabın bağlandı ve yerel + bulut ilerlemen kayıpsız birleştirildi!'
+            : '$providerName hesabın bağlandı ve ilerlemen buluta yedeklendi!',
       );
     } finally {
       _authBusy = false;
-      notifyListeners();
+      _notifySafe();
     }
   }
 
@@ -1416,6 +1431,8 @@ class AppState extends ChangeNotifier {
   }
 
   /// Hesaptan çıkış yapar; cihazdaki mevcut ilerleme ve sepet korunur (misafir olarak devam eder).
+  Future<ActionOutcome> signOutAccount() => signOutGoogle();
+
   Future<ActionOutcome> signOutGoogle() async {
     _cloudPushTimer?.cancel();
     _connectivity.stopReconnectWatch();

@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    eKare Bulmaca (fatalsoft.bulmaca) imzali Google Play AAB ve Release APK derleme betigi.
+    eKare Bulmaca (com.fatalsoft.kbulmaca) imzali Google Play AAB ve Release APK derleme betigi.
 .DESCRIPTION
     1) android/key.properties ve upload keystore varligini dogrular (imzasiz yayin engellenir).
     2) Windows Turkce 'Ş' karakter kisiti icin ust klasoru gecici ASCII surucuye baglar.

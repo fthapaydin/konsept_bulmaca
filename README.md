@@ -59,7 +59,7 @@ powershell -ExecutionPolicy Bypass -File tools/build_release.ps1
 
 ## Geliştirici & İletişim
 - **Geliştirici:** FatalSoft Inc.
-- **Android Paket Adı (`applicationId`):** `fatalsoft.bulmaca`
+- **Android Paket Adı (`applicationId`):** `com.fatalsoft.kbulmaca`
 - **İletişim E-posta:** `fatalsoft.inc@gmail.com`
 - **Gizlilik Politikası:** https://fthapaydin.github.io/konsept_bulmaca/privacy-policy.html
 - **Hesap ve Veri Silme:** https://fthapaydin.github.io/konsept_bulmaca/delete-account.html

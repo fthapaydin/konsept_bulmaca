@@ -1,4 +1,4 @@
-package fatalsoft.bulmaca
+package com.fatalsoft.kbulmaca
 
 import io.flutter.embedding.android.FlutterActivity
 

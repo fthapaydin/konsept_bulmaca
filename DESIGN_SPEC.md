@@ -1,6 +1,6 @@
 # eKare Bulmaca — Spec-Driven Design Specification (`v2.1`)
 
-Bu belge, **eKare Bulmaca (`fatalsoft.bulmaca`)** uygulamasının tüm ekranları için bağlayıcı tasarım sözleşmesidir (Spec-Driven Development). Her yeni ekran, bileşen ve görsel güncelleme aşağıdaki kurallara uymak zorundadır.
+Bu belge, **eKare Bulmaca (`com.fatalsoft.kbulmaca`)** uygulamasının tüm ekranları için bağlayıcı tasarım sözleşmesidir (Spec-Driven Development). Her yeni ekran, bileşen ve görsel güncelleme aşağıdaki kurallara uymak zorundadır.
 
 ---
 

@@ -1,4 +1,4 @@
-# eKare Bulmaca (`fatalsoft.bulmaca`) — Google Play Mağaza Metinleri
+# eKare Bulmaca (`com.fatalsoft.kbulmaca`) — Google Play Mağaza Metinleri
 
 Aşağıdaki metinler Google Play Console karakter sınırlarına ve mağaza politikalarına birebir uyumludur; doğrudan kopyalayıp yapıştırabilirsiniz.
 

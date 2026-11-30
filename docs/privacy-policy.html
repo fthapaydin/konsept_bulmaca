@@ -177,7 +177,7 @@
       </div>
       <div>
         <span class="meta-label">Paket Adı / Package ID</span>
-        <span class="meta-value">fatalsoft.bulmaca</span>
+        <span class="meta-value">com.fatalsoft.kbulmaca</span>
       </div>
       <div>
         <span class="meta-label">Geliştirici / Developer</span>
@@ -185,7 +185,7 @@
       </div>
       <div>
         <span class="meta-label">Son Güncelleme / Updated</span>
-        <span class="meta-value">26 Kasım 2026</span>
+        <span class="meta-value">30 Kasım 2026</span>
       </div>
     </section>
 
@@ -194,14 +194,14 @@
       <h1>Gizlilik Politikası (Türkçe)</h1>
       <p>
         <strong>FatalSoft Inc.</strong> tarafından geliştirilen <strong>eKare Bulmaca</strong>
-        (paket adı: <code>fatalsoft.bulmaca</code>) mobil uygulamasının kullanıcı gizliliğine
+        (paket adı: <code>com.fatalsoft.kbulmaca</code>) mobil uygulamasının kullanıcı gizliliğine
         verdiği önem bu Gizlilik Politikası ile açıklanmaktadır.
       </p>
 
       <div class="callout">
         <strong>Özet:</strong> eKare Bulmaca misafir olarak tamamen çevrimdışı oynanır
         ve giriş zorunlu değildir. Yalnızca kullanıcı kendi isteğiyle
-        <strong>Google ile Bağla</strong> seçeneğini kullanırsa, oyun ilerlemesini buluta
+        <strong>Google veya Facebook ile Bağla</strong> seçeneğini kullanırsa, oyun ilerlemesini buluta
         yedeklemek amacıyla Firebase Authentication ve Cloud Firestore kullanılır.
       </div>
 
@@ -211,8 +211,8 @@
         kişisel veri toplanmaz ve cihaz dışına veri aktarılmaz.
       </p>
       <p>
-        <strong>İsteğe Bağlı Google ile Giriş:</strong> İlerlemenizi cihazlar arasında
-        yedeklemek için Google hesabınızı bağlarsanız yalnızca Google kullanıcı kimliği (UID),
+        <strong>İsteğe Bağlı Google veya Facebook ile Giriş:</strong> İlerlemenizi cihazlar arasında
+        yedeklemek için Google veya Facebook hesabınızı bağlarsanız yalnızca kullanıcı kimliği (UID),
         görünen ad, e-posta adresi ve oyun ilerleme yedeğiniz Firebase üzerinde saklanır.
         Konum, kamera, mikrofon veya rehber gibi hassas veriler asla toplanmaz; verileriniz
         üçüncü taraflara satılmaz.
@@ -234,7 +234,7 @@
       <h2>3. Veri ve Hesap Silme Hakkı</h2>
       <p>
         Cihazınızdaki yerel verileri <em>İstatistikler ve Ayarlar → Tüm İlerlemeyi Sıfırla</em>
-        ile, Google hesabınızla eşleşen bulut hesabınızı ve tüm bulut kayıtlarınızı ise
+        ile, Google veya Facebook hesabınızla eşleşen bulut hesabınızı ve tüm bulut kayıtlarınızı ise
         <em>İstatistikler ve Ayarlar → Hesabı ve Bulut Verilerini Sil</em> seçeneğiyle
         anında kalıcı olarak silebilirsiniz. Ayrıntılar ve e-posta ile silme talebi için
         <a class="mail" href="delete-account.html">Hesap ve Veri Silme Sayfasını</a> ziyaret edin.
@@ -243,8 +243,8 @@
       <h2>4. Üçüncü Taraf Hizmetler ve Reklamlar</h2>
       <p>
         Uygulama içerisinde hiçbir üçüncü taraf reklam veya takip (tracking) SDK'sı
-        yer almamaktadır. Yalnızca kullanıcı kendi isteğiyle Google ile giriş yaptığında
-        Google Firebase Authentication ve Cloud Firestore bulut yedekleme amacıyla
+        yer almamaktadır. Yalnızca kullanıcı kendi isteğiyle Google veya Facebook ile giriş yaptığında
+        Google Firebase Authentication (OAuth) ve Cloud Firestore bulut yedekleme amacıyla
         kullanılır. Gelecek sürümlerde isteğe bağlı ödüllü reklam eklenmesi durumunda,
         bu gizlilik politikası ve Google Play Veri Güvenliği beyanı güncelleme öncesinde
         şeffaf biçimde güncellenecektir.
@@ -281,12 +281,12 @@
       <p>
         This Privacy Policy describes how <strong>FatalSoft Inc.</strong> handles
         information in the <strong>eKare Bulmaca</strong> mobile application
-        (Android package ID: <code>fatalsoft.bulmaca</code>).
+        (Android package ID: <code>com.fatalsoft.kbulmaca</code>).
       </p>
 
       <div class="callout">
         <strong>Summary:</strong> eKare Bulmaca is playable fully offline as a guest
-        with no login required. Only if you optionally choose <strong>Sign in with Google</strong>
+        with no login required. Only if you optionally choose <strong>Sign in with Google or Facebook</strong>
         to back up progress across devices, Firebase Authentication and Cloud Firestore store
         your account identifier and game progress backup.
       </div>
@@ -296,7 +296,7 @@
         <strong>Guest Mode:</strong> Zero personal information is collected or transmitted.
       </p>
       <p>
-        <strong>Optional Google Sign-In:</strong> If you link a Google account, only your
+        <strong>Optional Google or Facebook Sign-In:</strong> If you link a Google or Facebook account, only your
         Firebase UID, display name, email address, and gameplay progress backup are stored
         solely for cross-device cloud sync. We never sell personal data or collect location,
         contacts, camera, or microphone data.
@@ -317,7 +317,7 @@
       <h2>3. Account &amp; Data Deletion</h2>
       <p>
         You can delete local progress via <em>Settings → Reset All Progress</em>, or
-        permanently delete your Google-linked Firebase account and cloud backup via
+        permanently delete your Google/Facebook-linked Firebase account and cloud backup via
         <em>Settings → Delete Account &amp; Cloud Data</em> inside the app. See our
         <a class="mail" href="delete-account.html">Account &amp; Data Deletion page</a>
         for full instructions and email requests.
@@ -325,11 +325,11 @@
 
       <h2>4. Third-Party Services &amp; Advertising</h2>
       <p>
-        The app does not include third-party advertising or tracking SDKs. Google
-        Firebase Authentication and Cloud Firestore are used strictly when a user
-        opts into cross-device cloud backup. Should optional rewarded ads be
-        introduced in a future update, this policy and our Google Play Data Safety
-        declaration will be updated accordingly beforehand.
+        The app does not include third-party advertising or tracking SDKs (including no
+        native Facebook Analytics/Ads SDK). Google Firebase Authentication (OAuth) and
+        Cloud Firestore are used strictly when a user opts into cross-device cloud backup.
+        Should optional rewarded ads be introduced in a future update, this policy and our
+        Google Play Data Safety declaration will be updated accordingly beforehand.
       </p>
 
       <h2>5. Children's Privacy</h2>
@@ -348,7 +348,7 @@
     </section>
 
     <footer>
-      <span>© 2026 FatalSoft Inc. — eKare Bulmaca (fatalsoft.bulmaca)</span>
+      <span>© 2026 FatalSoft Inc. — eKare Bulmaca (com.fatalsoft.kbulmaca)</span>
       <span><a class="mail" href="mailto:fatalsoft.inc@gmail.com">fatalsoft.inc@gmail.com</a></span>
     </footer>
   </main>

@@ -402,53 +402,24 @@ class _AccountCloudCard extends StatelessWidget {
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: AppPalette.cardMuted,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppPalette.hairline),
-                      ),
-                      alignment: Alignment.center,
-                      child: const Text(
-                        'G',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w900,
-                          color: AppPalette.ink,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 11),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Misafir Modu',
-                            style: TextStyle(
-                              fontSize: 14.5,
-                              fontWeight: FontWeight.w900,
-                              color: AppPalette.ink,
-                            ),
-                          ),
-                          Text(
-                            appState.syncStatusLabelTr,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                              color: statusColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                const Text(
+                  'Misafir Modu',
+                  style: TextStyle(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w900,
+                    color: AppPalette.ink,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  appState.syncStatusLabelTr,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: statusColor,
+                  ),
                 ),
                 if (appState.hasPendingSync) ...[
                   const SizedBox(height: 10),
@@ -511,6 +482,35 @@ class _AccountCloudCard extends StatelessWidget {
                           ),
                   ),
                 ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: busy
+                        ? null
+                        : () async {
+                            final res =
+                                await appState.signInWithFacebookAndSync();
+                            _showToast(res.message, isError: !res.success);
+                          },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppPalette.ink,
+                      backgroundColor: AppPalette.paper,
+                      side: const BorderSide(color: AppPalette.hairlineStrong),
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text(
+                      'Facebook ile Bağla & Yedekle',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                ),
               ],
             )
           : Column(
@@ -540,15 +540,40 @@ class _AccountCloudCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            user.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 14.5,
-                              fontWeight: FontWeight.w900,
-                              color: AppPalette.ink,
-                            ),
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  user.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w900,
+                                    color: AppPalette.ink,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppPalette.cardMuted,
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                child: Text(
+                                  user.provider.labelTr,
+                                  style: const TextStyle(
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppPalette.inkSoft,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                           Text(
                             appState.syncStatusLabelTr,
@@ -686,7 +711,7 @@ class _AccountCloudCard extends StatelessWidget {
                               builder: (dCtx) => AlertDialog(
                                 title: const Text('Hesabı Kalıcı Olarak Sil?'),
                                 content: const Text(
-                                  'Google hesap bağlantın, buluttaki oyun yedeğin ve cihazdaki verilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.',
+                                  'Google veya Facebook hesap bağlantın, buluttaki oyun yedeğin ve cihazdaki verilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.',
                                 ),
                                 actions: [
                                   TextButton(
