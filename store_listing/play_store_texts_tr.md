@@ -60,6 +60,55 @@ FatalSoft Inc.
 - **Önerilen Etiketler (5 adet):** `Kelime`, `Kare Bulmaca`, `Çevrimdışı`, `Tek Oyunculu`, `Eğitici`
 - **Geliştirici İletişim E-postası:** `fatalsoft.inc@gmail.com`
 - **Gizlilik Politikası URL:** `https://fthapaydin.github.io/konsept_bulmaca/privacy-policy.html`
+- **Hesap & Veri Silme URL:** `https://fthapaydin.github.io/konsept_bulmaca/delete-account.html`
 - **Fiyat:** Ücretsiz
 - **İçerik Derecelendirmesi:** Herkes (3+)
-- **Veri Güvenliği (Data Safety):** Veri toplamıyor / paylaşmıyor (`Hayır`)
+- **Veri Güvenliği (Data Safety):** Misafir modunda veri toplamaz; yalnızca isteğe bağlı Google/Facebook bulut yedekleme kullanıldığında hesap kimliği (UID/e-posta/ad) ve oyun yedeği şifreli olarak saklanır, üçüncü taraflarla paylaşılmaz.
+
+---
+
+## 5. Sürüm Notları (`v1.0.0` — Play Console Maks. 500 Karakter)
+
+### Türkçe (`tr-TR` — 451/500 karakter)
+```text
+eKare Bulmaca ilk sürümüyle yayında!
+
+• 4 Konsept Dünyası (Yeşilçam, İngilizce A1–B1, Türkiye & Mutfak, Genel Kültür) ve 0 kelime tekrarlı 117 bulmaca
+• 90sn Mini Sprint hız modu, 12×12–20×20 Dev Bulmacalar ve Günün Bulmacası
+• İki sütunlu İngilizce–Türkçe Kelime Defteri ve Kart Tekrarı
+• Sakin gazete-bulmaca tasarımı, yeni Türkçe/İngilizce klavye ve çözülmüş harf koruması
+• İnternetsiz misafir oynama + isteğe bağlı Google/Facebook bulut yedekleme
+```
+
+### İngilizce (`en-US` — 468/500 karakter)
+```text
+Welcome to the first release of eKare Bulmaca!
+
+• 117 zero-repeat crosswords across 4 themed packs (Turkish Cinema, English A1–B1, Turkey & Cuisine, General Knowledge)
+• 90-second Mini Sprint mode, 12×12–20×20 Mega Boards, and Daily Puzzle
+• Built-in English–Turkish Word Notebook with Flashcard review
+• Calm editorial newspaper design, custom TR/EN keyboard, and solved crossing-letter protection
+• Full offline guest play + optional Google & Facebook cloud backup
+```
+
+### Play Console Tek Seferde Kopyala-Yapıştır Formatı (`tr-TR` + `en-US`)
+```xml
+<tr-TR>
+eKare Bulmaca ilk sürümüyle yayında!
+
+• 4 Konsept Dünyası (Yeşilçam, İngilizce A1–B1, Türkiye & Mutfak, Genel Kültür) ve 0 kelime tekrarlı 117 bulmaca
+• 90sn Mini Sprint hız modu, 12×12–20×20 Dev Bulmacalar ve Günün Bulmacası
+• İki sütunlu İngilizce–Türkçe Kelime Defteri ve Kart Tekrarı
+• Sakin gazete-bulmaca tasarımı, yeni Türkçe/İngilizce klavye ve çözülmüş harf koruması
+• İnternetsiz misafir oynama + isteğe bağlı Google/Facebook bulut yedekleme
+</tr-TR>
+<en-US>
+Welcome to the first release of eKare Bulmaca!
+
+• 117 zero-repeat crosswords across 4 themed packs (Turkish Cinema, English A1–B1, Turkey & Cuisine, General Knowledge)
+• 90-second Mini Sprint mode, 12×12–20×20 Mega Boards, and Daily Puzzle
+• Built-in English–Turkish Word Notebook with Flashcard review
+• Calm editorial newspaper design, custom TR/EN keyboard, and solved crossing-letter protection
+• Full offline guest play + optional Google & Facebook cloud backup
+</en-US>
+```
