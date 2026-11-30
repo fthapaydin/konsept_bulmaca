@@ -172,9 +172,11 @@ class ProfileScreen extends StatelessWidget {
                         const SizedBox(height: 14),
 
                         // 2. HESAP & İLERLEME KORUMA (Opsiyonel Google + Senkronizasyon Sepeti)
-                        const _SectionHeader(
-                          title: 'Hesap ve İlerleme Koruma',
-                          trailing: 'Opsiyonel',
+                        _SectionHeader(
+                          title: appState.isSignedIn
+                              ? 'Bağlı Hesap'
+                              : 'Hesabını Bağla',
+                          trailing: appState.isSignedIn ? null : 'Opsiyonel',
                         ),
                         const SizedBox(height: 8),
                         _AccountCloudCard(
@@ -184,50 +186,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
 
-                        // 3. ÇEVRİMDIŞI & ÇEVRİMİÇİ BAĞLANTI AYARLARI
-                        Row(
-                          children: [
-                            const Expanded(
-                              child: _SectionHeader(
-                                title: 'Çevrimdışı ve Çevrimiçi Ayarlar',
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: () async {
-                                final res = await appState
-                                    .refreshConnectivityAndDaily();
-                                if (context.mounted) {
-                                  _showToast(
-                                    context,
-                                    res.message,
-                                    isError: !res.success,
-                                  );
-                                }
-                              },
-                              style: TextButton.styleFrom(
-                                foregroundColor: AppPalette.brass,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
-                                ),
-                                minimumSize: Size.zero,
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              ),
-                              child: const Text(
-                                'Bağlantıyı Yenile',
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        _ConnectivitySettingsCard(appState: appState),
-                        const SizedBox(height: 16),
-
-                        // 4. KONSEPT PAKETLERİ İLERLEMESİ
+                        // 3. KONSEPT PAKETLERİ İLERLEMESİ
                         const _SectionHeader(title: 'Konsept İlerlemesi'),
                         const SizedBox(height: 8),
                         _PackProgressCard(appState: appState),
@@ -736,7 +695,7 @@ class _AccountCloudCard extends StatelessWidget {
                       border: Border.all(color: AppPalette.hairline),
                     ),
                     child: Text(
-                      'Cihazda ${appState.pendingSyncCount} yerel kayıt saklanıyor. Google ile bağlandığında tüm ilerlemen kaybolmadan buluta aktarılır.',
+                      'Cihazda ${appState.pendingSyncCount} yerel kayıt saklanıyor. Giriş yaptığında tüm ilerlemen kaybolmadan aktarılır.',
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -775,7 +734,7 @@ class _AccountCloudCard extends StatelessWidget {
                             ),
                           )
                         : const Text(
-                            'Google ile Bağla & Yedekle',
+                            'Google ile Bağla',
                             style: TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 13,
@@ -807,7 +766,7 @@ class _AccountCloudCard extends StatelessWidget {
                         ),
                       ),
                       child: const Text(
-                        'Facebook ile Bağla & Yedekle',
+                        'Facebook ile Bağla',
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 13,
@@ -1058,83 +1017,6 @@ class _AccountCloudCard extends StatelessWidget {
                 ),
               ],
             ),
-    );
-  }
-}
-
-class _ConnectivitySettingsCard extends StatelessWidget {
-  const _ConnectivitySettingsCard({required this.appState});
-
-  final AppState appState;
-
-  @override
-  Widget build(BuildContext context) {
-    final offlineLocked = appState.offlineOnlyMode;
-
-    return Material(
-      color: AppPalette.card,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: AppPalette.hairline),
-      ),
-      child: Column(
-        children: [
-          SwitchListTile(
-            dense: true,
-            activeThumbColor: AppPalette.brass,
-            value: appState.offlineOnlyMode,
-            onChanged: appState.toggleOfflineOnlyMode,
-            title: const Text(
-              'Çevrimdışı Mod (Yalnız Yerel)',
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                color: AppPalette.ink,
-              ),
-            ),
-            subtitle: const Text(
-              'Tüm bulut isteklerini durdur; ilerleme cihazdaki sepette birikir',
-              style: TextStyle(color: AppPalette.inkMuted),
-            ),
-          ),
-          const Divider(height: 1, color: AppPalette.hairline),
-          SwitchListTile(
-            dense: true,
-            activeThumbColor: AppPalette.brass,
-            value: appState.autoCloudSyncEnabled,
-            onChanged: offlineLocked ? null : appState.toggleAutoCloudSync,
-            title: Text(
-              'Otomatik Bulut Eşitleme',
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                color: offlineLocked ? AppPalette.inkMuted : AppPalette.ink,
-              ),
-            ),
-            subtitle: const Text(
-              'İnternet gelince Senkronizasyon Sepeti otomatik buluta gönderilir',
-              style: TextStyle(color: AppPalette.inkMuted),
-            ),
-          ),
-          const Divider(height: 1, color: AppPalette.hairline),
-          SwitchListTile(
-            dense: true,
-            activeThumbColor: AppPalette.brass,
-            value: appState.liveDailyEnabled,
-            onChanged: offlineLocked ? null : appState.toggleLiveDaily,
-            title: Text(
-              'Canlı Günün Bulmacası',
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                color: offlineLocked ? AppPalette.inkMuted : AppPalette.ink,
-              ),
-            ),
-            subtitle: Text(
-              'Aktif kaynak: ${appState.dailySourceLabelTr} (çevrimdışıysa yerel havuz kullanılır)',
-              style: const TextStyle(color: AppPalette.inkMuted),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

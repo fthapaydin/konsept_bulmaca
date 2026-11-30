@@ -737,15 +737,14 @@ void main() {
       expect(find.text('Kelime Defteri'), findsOneWidget);
       expect(find.text('Yeşilçam Klasikleri'), findsOneWidget);
 
-      // 0) Open full-screen Profile & Settings page and verify Guest Mode, Connectivity Toggles & FatalSoft Inc.
+      // 0) Open full-screen Profile & Settings page and verify Guest Mode + clean Google connect
       await tester.tap(find.byTooltip('İstatistikler ve Ayarlar'));
       await tester.pumpAndSettle();
       expect(find.text('Profil ve Ayarlar'), findsOneWidget);
+      expect(find.text('Hesabını Bağla'), findsOneWidget);
       expect(find.text('Misafir Modu'), findsOneWidget);
-      expect(find.text('Google ile Bağla & Yedekle'), findsOneWidget);
-      expect(find.text('Çevrimdışı Mod (Yalnız Yerel)'), findsOneWidget);
-      expect(find.text('Otomatik Bulut Eşitleme'), findsOneWidget);
-      expect(find.text('Canlı Günün Bulmacası'), findsOneWidget);
+      expect(find.text('Google ile Bağla'), findsOneWidget);
+      expect(find.text('Çevrimdışı Mod (Yalnız Yerel)'), findsNothing);
       await tester.drag(
         find.byType(SingleChildScrollView),
         const Offset(0, -900),

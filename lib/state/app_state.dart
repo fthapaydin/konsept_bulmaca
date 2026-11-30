@@ -217,7 +217,7 @@ class AppState extends ChangeNotifier {
         return 'Çevrimdışı misafir modu • İlerlemen cihazda güvende';
       case SyncStatus.guestLocal:
       case SyncStatus.cloudNotConfigured:
-        return 'İsteğe bağlı Google ile bağla, ilerlemeni buluta yedekle';
+        return 'İlerlemeni korumak için hesabını bağla';
     }
   }
 
