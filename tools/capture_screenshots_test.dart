@@ -14,6 +14,7 @@ import 'package:konsept_bulmaca/models/puzzle_models.dart';
 import 'package:konsept_bulmaca/screens/background_gallery_screen.dart';
 import 'package:konsept_bulmaca/screens/game_screen.dart';
 import 'package:konsept_bulmaca/screens/mega_puzzles_screen.dart';
+import 'package:konsept_bulmaca/screens/profile_screen.dart';
 import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
@@ -23,7 +24,6 @@ import 'package:konsept_bulmaca/widgets/completion_dialog.dart';
 import 'package:konsept_bulmaca/widgets/confetti_overlay.dart';
 import 'package:konsept_bulmaca/widgets/game_keyboard.dart';
 import 'package:konsept_bulmaca/widgets/rewards_center_sheet.dart';
-import 'package:konsept_bulmaca/widgets/stats_settings_sheet.dart';
 
 const String _fontDir = r'C:\src\flutter\bin\cache\artifacts\material_fonts';
 
@@ -373,25 +373,84 @@ void main() {
       matchesGoldenFile('screenshots/screen_09_puan_shop.png'),
     );
 
-    // 7b) İstatistikler, Ayarlar & İletişim (FatalSoft Inc. — fatalsoft.inc@gmail.com)
+    // 7b) Yeni Tam Ekran Profil & Ayarlar Sayfası (Üst görünüm: Profil Kartı + Hesap + Bağlantı Ayarları)
     await tester.pumpWidget(
       frame(
         MaterialApp(
-          key: const ValueKey<String>('stats_sheet_app'),
+          key: const ValueKey<String>('profile_screen_app'),
+          title: BrandConfig.appName,
           debugShowCheckedModeBanner: false,
           theme: ThemeData(useMaterial3: true, fontFamily: 'Roboto'),
-          home: KonseptBulmacaApp(appState: appState),
+          home: ProfileScreen(appState: appState),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    final statsCtx = tester.element(find.text(BrandConfig.appName));
-    showStatsAndSettingsSheet(statsCtx, appState);
+    await expectLater(
+      find.byKey(boundaryKey),
+      matchesGoldenFile('screenshots/screen_12_profile_page.png'),
+    );
+
+    // 7c) Profil Sayfası alt bölüm (Konsept İlerlemesi + İstatistikler + Hakkında/İletişim)
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -680),
+    );
     await tester.pumpAndSettle();
     await expectLater(
       find.byKey(boundaryKey),
       matchesGoldenFile('screenshots/screen_12_stats_contact.png'),
     );
+
+    // 7d) Google Bağlı + Çevrimdışı Senkronizasyon Sepeti Görünümü (Profil Sayfası)
+    final previewAuth = _PreviewAuthService();
+    final previewCloud = _PreviewCloudSyncService();
+    final previewConn = StaticConnectivityService(initialOnline: true);
+    final signedState = AppState(
+      feedback: FeedbackService(enableAudioEngine: false),
+      authService: previewAuth,
+      cloudSyncService: previewCloud,
+      connectivityService: previewConn,
+      cloudPushDebounce: const Duration(milliseconds: 20),
+    );
+    await tester.runAsync(() async {
+      await signedState.initialize();
+      await signedState.signInWithGoogleAndSync();
+      previewConn.setOnline(false);
+      previewCloud.failNetwork = true;
+      await signedState.completePuzzle(
+        storageKey: yesilcam.levels[0].id,
+        finalState: PuzzleSaveState(
+          puzzleId: yesilcam.levels[0].id,
+          elapsedSeconds: 48,
+          completed: true,
+        ),
+        isDaily: false,
+      );
+      await signedState.awardComboWord(
+        comboCount: 3,
+        coinsEarned: 20,
+        scoreEarned: 80,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+    });
+
+    await tester.pumpWidget(
+      frame(
+        MaterialApp(
+          key: const ValueKey<String>('profile_basket_app'),
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(useMaterial3: true, fontFamily: 'Roboto'),
+          home: ProfileScreen(appState: signedState),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byKey(boundaryKey),
+      matchesGoldenFile('screenshots/screen_13_profile_signed_in_basket.png'),
+    );
+    signedState.dispose();
 
     // 8) Arka Plan Galerisi
     await tester.pumpWidget(
@@ -462,4 +521,58 @@ void main() {
     await tester.pump();
     appState.dispose();
   });
+}
+
+class _PreviewAuthService implements AuthService {
+  AuthUserInfo? _user;
+
+  @override
+  bool get isCloudAvailable => true;
+
+  @override
+  AuthUserInfo? get currentUser => _user;
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<AuthResult> signInWithGoogle() async {
+    _user = const AuthUserInfo(
+      uid: 'preview_uid',
+      displayName: 'Fatih Apaydın',
+      email: 'fatalsoft.inc@gmail.com',
+      provider: AuthProviderKind.google,
+    );
+    return AuthResult(success: true, message: 'OK', user: _user);
+  }
+
+  @override
+  Future<AuthResult> signInWithFacebook() async => signInWithGoogle();
+
+  @override
+  Future<void> signOut() async => _user = null;
+
+  @override
+  Future<AuthResult> deleteCurrentUser() async =>
+      const AuthResult(success: true, message: 'OK');
+}
+
+class _PreviewCloudSyncService implements CloudSyncService {
+  bool failNetwork = false;
+
+  @override
+  Future<CloudFetchResult> fetchProfileResult(String uid) async => failNetwork
+      ? const CloudFetchResult(status: CloudFetchStatus.offlineOrError)
+      : const CloudFetchResult(status: CloudFetchStatus.notFound);
+
+  @override
+  Future<bool> pushProfile(String uid, PlayerProfile profile) async =>
+      !failNetwork;
+
+  @override
+  Future<void> deleteCloudProfile(String uid) async {}
+
+  @override
+  Future<Map<String, dynamic>?> fetchLiveDailyPuzzleJson(String dateKey) async =>
+      null;
 }

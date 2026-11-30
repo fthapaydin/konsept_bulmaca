@@ -100,6 +100,7 @@ class AppState extends ChangeNotifier {
   DailyBank? _dailyBank;
   MegaBank? _megaBank;
   SprintBank? _sprintBank;
+  CrosswordPuzzle? _liveDailyPuzzle;
   PlayerProfile _profile = const PlayerProfile();
   SyncBasket _syncBasket = const SyncBasket();
 
@@ -135,7 +136,33 @@ class AppState extends ChangeNotifier {
   bool get isCloudAvailable => _auth.isCloudAvailable;
   bool get isAuthBusy => _authBusy;
   bool get isSyncing => _syncing;
-  bool get isOnline => _isOnline;
+  bool get isOnline => _isOnline && !offlineOnlyMode;
+  bool get isDeviceOnline => _isOnline;
+  bool get offlineOnlyMode => _profile.offlineOnlyMode;
+  bool get autoCloudSyncEnabled => _profile.autoCloudSyncEnabled;
+  bool get liveDailyEnabled => _profile.liveDailyEnabled;
+  bool get isLiveDailyActive =>
+      _liveDailyPuzzle != null && _profile.liveDailyEnabled;
+  String get dailySourceLabelTr =>
+      isLiveDailyActive ? 'Canlı Bulut' : 'Çevrimdışı Havuz';
+
+  String get playerDisplayName {
+    final custom = _profile.displayName?.trim();
+    if (custom != null && custom.isNotEmpty) return custom;
+    if (_signedInUser != null) return _signedInUser!.label;
+    return 'Misafir Oyuncu';
+  }
+
+  String get playerInitials {
+    final source = playerDisplayName.trim();
+    if (source.isEmpty) return 'M';
+    final parts = source.split(RegExp(r'\s+'));
+    if (parts.length >= 2 && parts[0].isNotEmpty && parts[1].isNotEmpty) {
+      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+    }
+    return source[0].toUpperCase();
+  }
+
   bool get hasPendingSync => _syncBasket.hasPendingChanges;
   int get pendingSyncCount => _syncBasket.pendingCount;
   DateTime? get lastCloudSync => _lastCloudSync ?? _syncBasket.lastSyncedAt;
@@ -143,6 +170,9 @@ class AppState extends ChangeNotifier {
       !isSignedIn && !_backupBannerDismissed && totalSolvedPuzzles >= 2;
 
   SyncStatus get syncStatus {
+    if (offlineOnlyMode) {
+      return isSignedIn ? SyncStatus.offlinePending : SyncStatus.guestOffline;
+    }
     if (!_auth.isCloudAvailable) {
       return isSignedIn ? SyncStatus.cloudNotConfigured : SyncStatus.guestLocal;
     }
@@ -158,6 +188,12 @@ class AppState extends ChangeNotifier {
   }
 
   String get syncStatusLabelTr {
+    if (offlineOnlyMode) {
+      if (isSignedIn && hasPendingSync) {
+        return 'Çevrimdışı mod açık • Sepette $pendingSyncCount değişiklik';
+      }
+      return 'Çevrimdışı mod açık • İlerlemen cihazda güvende';
+    }
     switch (syncStatus) {
       case SyncStatus.synced:
         final t = lastCloudSync;
@@ -170,7 +206,9 @@ class AppState extends ChangeNotifier {
       case SyncStatus.syncing:
         return 'Senkronizasyon sepeti buluta aktarılıyor...';
       case SyncStatus.pendingOnline:
-        return 'Sepette $pendingSyncCount değişiklik eşitlenmeye hazır';
+        return autoCloudSyncEnabled
+            ? 'Sepette $pendingSyncCount değişiklik eşitlenmeye hazır'
+            : 'Manuel eşitleme bekleniyor ($pendingSyncCount değişiklik)';
       case SyncStatus.offlinePending:
         return hasPendingSync
             ? 'Çevrimdışı • Sepette $pendingSyncCount değişiklik bekliyor'
@@ -179,7 +217,7 @@ class AppState extends ChangeNotifier {
         return 'Çevrimdışı misafir modu • İlerlemen cihazda güvende';
       case SyncStatus.guestLocal:
       case SyncStatus.cloudNotConfigured:
-        return 'İsteğe bağlı Google veya Facebook ile bağla, ilerlemeni buluta yedekle';
+        return 'İsteğe bağlı Google ile bağla, ilerlemeni buluta yedekle';
     }
   }
 
@@ -207,6 +245,9 @@ class AppState extends ChangeNotifier {
   String get todayDailyStorageKey => 'daily_$todayDateKey';
 
   CrosswordPuzzle? get todayDailyPuzzle {
+    if (_profile.liveDailyEnabled && _liveDailyPuzzle != null) {
+      return _liveDailyPuzzle;
+    }
     final bank = _dailyBank;
     if (bank == null || bank.puzzles.isEmpty) return null;
     return bank.puzzleForDate(DateTime.now());
@@ -224,10 +265,12 @@ class AppState extends ChangeNotifier {
         _repository.loadAll(),
         _storage.loadProfile(),
         _storage.loadSyncBasket(),
+        _storage.loadCachedLiveDaily(todayDateKey),
       ]);
       final content = results[0] as LoadedPuzzleContent;
       final loadedProfile = results[1] as PlayerProfile;
       final loadedBasket = results[2] as SyncBasket;
+      final cachedDaily = results[3] as CrosswordPuzzle?;
 
       _packs = content.packs;
       _dailyBank = content.dailyBank;
@@ -235,6 +278,7 @@ class AppState extends ChangeNotifier {
       _sprintBank = content.sprintBank;
       _profile = loadedProfile;
       _syncBasket = loadedBasket;
+      _liveDailyPuzzle = cachedDaily;
       _lastCloudSync = loadedBasket.lastSyncedAt;
       _isOnline = _connectivity.isOnline;
       _syncFeedbackPrefs();
@@ -245,7 +289,7 @@ class AppState extends ChangeNotifier {
       // Misafir açılışını ASLA bloklamadan opsiyonel Firebase oturumunu kontrol et
       await _auth.initialize();
       _signedInUser = _auth.currentUser;
-      if (_auth.isCloudAvailable) {
+      if (_auth.isCloudAvailable && !offlineOnlyMode) {
         unawaited(_refreshConnectivityAndInitialSync());
       }
     } catch (e) {
@@ -257,16 +301,37 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> _refreshConnectivityAndInitialSync() async {
+    if (offlineOnlyMode) return;
     final online = await _connectivity.checkOnline();
     if (_disposed) return;
     _isOnline = online;
     _notifySafe();
+    if (online && liveDailyEnabled) {
+      unawaited(_refreshLiveDailySilently());
+    }
     if (_signedInUser != null) {
-      if (online) {
+      if (online && autoCloudSyncEnabled) {
         await flushSyncBasket(silent: true, forcePull: true);
-      } else {
+      } else if (!online && autoCloudSyncEnabled) {
         _connectivity.startReconnectWatch();
       }
+    }
+  }
+
+  Future<void> _refreshLiveDailySilently() async {
+    if (_disposed || offlineOnlyMode || !liveDailyEnabled || !_auth.isCloudAvailable) {
+      return;
+    }
+    final dateKey = todayDateKey;
+    final json = await _cloudSync.fetchLiveDailyPuzzleJson(dateKey);
+    if (_disposed || json == null) return;
+    try {
+      final parsed = CrosswordPuzzle.fromJson(json);
+      _liveDailyPuzzle = parsed;
+      await _storage.saveCachedLiveDaily(dateKey, json);
+      _notifySafe();
+    } catch (_) {
+      // Hatalı uzak JSON gelirse sessizce yerel havuzda kal
     }
   }
 
@@ -274,14 +339,23 @@ class AppState extends ChangeNotifier {
     if (_disposed) return;
     final wasOffline = !_isOnline;
     _isOnline = online;
+    if (offlineOnlyMode) {
+      _notifySafe();
+      return;
+    }
     if (online) {
       _lastSyncFailed = false;
-      if (_signedInUser != null && _auth.isCloudAvailable) {
+      if (liveDailyEnabled && _auth.isCloudAvailable && _liveDailyPuzzle == null) {
+        unawaited(_refreshLiveDailySilently());
+      }
+      if (_signedInUser != null && _auth.isCloudAvailable && autoCloudSyncEnabled) {
         if (hasPendingSync || wasOffline) {
           unawaited(flushSyncBasket(silent: true, forcePull: wasOffline));
         }
       }
-    } else if (_signedInUser != null && _auth.isCloudAvailable) {
+    } else if (_signedInUser != null &&
+        _auth.isCloudAvailable &&
+        autoCloudSyncEnabled) {
       _connectivity.startReconnectWatch();
     }
     _notifySafe();
@@ -290,14 +364,23 @@ class AppState extends ChangeNotifier {
   /// Uygulama arka plandan tekrar açıldığında bağlantıyı kontrol eder ve
   /// çevrimdışı biriken Senkronizasyon Sepeti varsa buluta aktarır.
   Future<void> handleAppResumed() async {
-    if (_disposed || !_auth.isCloudAvailable) return;
+    if (_disposed || !_auth.isCloudAvailable || offlineOnlyMode) return;
     final online = await _connectivity.checkOnline();
     if (_disposed) return;
     _isOnline = online;
     _notifySafe();
-    if (online && _signedInUser != null && (hasPendingSync || _lastSyncFailed)) {
+    if (online && liveDailyEnabled) {
+      unawaited(_refreshLiveDailySilently());
+    }
+    if (online &&
+        _signedInUser != null &&
+        autoCloudSyncEnabled &&
+        (hasPendingSync || _lastSyncFailed)) {
       await flushSyncBasket(silent: true, forcePull: true);
-    } else if (!online && _signedInUser != null && hasPendingSync) {
+    } else if (!online &&
+        _signedInUser != null &&
+        autoCloudSyncEnabled &&
+        hasPendingSync) {
       _connectivity.startReconnectWatch();
     }
   }
@@ -1133,10 +1216,112 @@ class AppState extends ChangeNotifier {
     );
   }
 
+  Future<void> updateDisplayName(String? rawName) async {
+    final cleaned = rawName?.trim();
+    _profile = (cleaned == null || cleaned.isEmpty)
+        ? _profile.copyWith(clearDisplayName: true)
+        : _profile.copyWith(displayName: cleaned);
+    _notifySafe();
+    await _persistProfile(
+      dedupeKey: 'profile_name',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: 'Oyuncu adı güncellendi',
+    );
+  }
+
+  /// Çevrimdışı Mod açıldığında tüm otomatik bulut çağrıları durdurulur;
+  /// ilerleme cihazda ve Senkronizasyon Sepeti'nde güvenle birikmeye devam eder.
+  Future<void> toggleOfflineOnlyMode(bool enabled) async {
+    _profile = _profile.copyWith(offlineOnlyMode: enabled);
+    if (enabled) {
+      _cloudPushTimer?.cancel();
+      _connectivity.stopReconnectWatch();
+    }
+    _notifySafe();
+    await _persistProfile(
+      dedupeKey: 'prefs_connectivity',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: enabled ? 'Çevrimdışı mod açıldı' : 'Çevrimiçi mod açıldı',
+    );
+    if (!enabled && _auth.isCloudAvailable) {
+      unawaited(_refreshConnectivityAndInitialSync());
+    }
+  }
+
+  /// Otomatik bulut yedeklemeyi açar veya kapatır (kapalıyken yalnızca manuel eşitlenir).
+  Future<void> toggleAutoCloudSync(bool enabled) async {
+    _profile = _profile.copyWith(autoCloudSyncEnabled: enabled);
+    if (!enabled) {
+      _cloudPushTimer?.cancel();
+      _connectivity.stopReconnectWatch();
+    }
+    _notifySafe();
+    await _persistProfile(
+      dedupeKey: 'prefs_connectivity',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: enabled ? 'Otomatik eşitleme açık' : 'Manuel eşitleme modu',
+    );
+    if (enabled && !offlineOnlyMode && _signedInUser != null && hasPendingSync) {
+      unawaited(flushSyncBasket(silent: true));
+    }
+  }
+
+  /// İnternet bağlıyken Firestore'daki canlı Günün Bulmacası kaynağını kullanır.
+  Future<void> toggleLiveDaily(bool enabled) async {
+    _profile = _profile.copyWith(liveDailyEnabled: enabled);
+    _notifySafe();
+    await _persistProfile(
+      dedupeKey: 'prefs_daily_source',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: enabled ? 'Canlı günlük bulmaca açık' : 'Yerel günlük havuz',
+    );
+    if (enabled && !offlineOnlyMode && _auth.isCloudAvailable) {
+      unawaited(_refreshLiveDailySilently());
+    }
+  }
+
+  /// Kullanıcının isteğiyle internet bağlantısını ve canlı günün bulmacasını yeniler.
+  Future<ActionOutcome> refreshConnectivityAndDaily() async {
+    if (offlineOnlyMode) {
+      return const ActionOutcome(
+        success: false,
+        message: 'Çevrimdışı Mod açık. Bağlantıyı denetlemek için önce Çevrimdışı Modu kapat.',
+      );
+    }
+    final online = await _connectivity.checkOnline();
+    if (_disposed) {
+      return const ActionOutcome(success: false, message: 'Oturum kapandı.');
+    }
+    _isOnline = online;
+    _notifySafe();
+    if (!online) {
+      return const ActionOutcome(
+        success: false,
+        message: 'İnternet bağlantısı bulunamadı. Çevrimdışı oynamaya devam edebilirsin.',
+      );
+    }
+    if (liveDailyEnabled && _auth.isCloudAvailable) {
+      await _refreshLiveDailySilently();
+    }
+    if (_signedInUser != null && autoCloudSyncEnabled && hasPendingSync) {
+      await flushSyncBasket(silent: true, forcePull: true);
+    }
+    return ActionOutcome(
+      success: true,
+      message: isLiveDailyActive
+          ? 'Çevrimiçi • Canlı Günün Bulmacası güncel!'
+          : 'Çevrimiçi bağlantı doğrulandı.',
+    );
+  }
+
   Future<void> resetAllProgress() async {
     _profile = PlayerProfile(
+      displayName: _profile.displayName,
       soundEnabled: _profile.soundEnabled,
       hapticsEnabled: _profile.hapticsEnabled,
+      offlineOnlyMode: _profile.offlineOnlyMode,
+      autoCloudSyncEnabled: _profile.autoCloudSyncEnabled,
+      liveDailyEnabled: _profile.liveDailyEnabled,
     );
     notifyListeners();
     await _persistProfile(
@@ -1187,10 +1372,16 @@ class AppState extends ChangeNotifier {
 
   void _scheduleCloudPush() {
     final user = _signedInUser;
-    if (_disposed || user == null || !_auth.isCloudAvailable) return;
+    if (_disposed ||
+        user == null ||
+        !_auth.isCloudAvailable ||
+        offlineOnlyMode ||
+        !autoCloudSyncEnabled) {
+      return;
+    }
     _cloudPushTimer?.cancel();
     _cloudPushTimer = Timer(cloudPushDebounce, () {
-      if (!_disposed) {
+      if (!_disposed && !offlineOnlyMode && autoCloudSyncEnabled) {
         unawaited(flushSyncBasket(silent: true));
       }
     });
@@ -1203,6 +1394,13 @@ class AppState extends ChangeNotifier {
     bool silent = false,
     bool forcePull = false,
   }) async {
+    if (offlineOnlyMode) {
+      return const ActionOutcome(
+        success: false,
+        message:
+            'Çevrimdışı Mod açık. Eşitlemek için Bağlantı Ayarlarından Çevrimdışı Modu kapat.',
+      );
+    }
     final user = _signedInUser;
     if (user == null) {
       return const ActionOutcome(
@@ -1337,6 +1535,13 @@ class AppState extends ChangeNotifier {
     _authBusy = true;
     _notifySafe();
     try {
+      if (offlineOnlyMode) {
+        return const ActionOutcome(
+          success: false,
+          message:
+              'Çevrimdışı Mod açık. Hesap bağlamak için önce Bağlantı Ayarlarından Çevrimdışı Modu kapat.',
+        );
+      }
       if (_auth.isCloudAvailable) {
         final online = await _connectivity.checkOnline();
         if (_disposed) {

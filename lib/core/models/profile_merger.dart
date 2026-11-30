@@ -105,6 +105,9 @@ class ProfileMerger {
     }
 
     return PlayerProfile(
+      displayName: (local.displayName != null && local.displayName!.trim().isNotEmpty)
+          ? local.displayName
+          : cloud.displayName,
       coins: mergedCoins,
       score: mergedScore,
       bestCombo: math.max(local.bestCombo, cloud.bestCombo),
@@ -119,9 +122,12 @@ class ProfileMerger {
       lastDailyGiftDate:
           _latestIsoDate(local.lastDailyGiftDate, cloud.lastDailyGiftDate),
       completedDailyDates: mergedDailyDates,
-      // Aktif cihazın ses/titreşim/tema tercihleri korunur
+      // Aktif cihazın ses/titreşim/tema ve bağlantı tercihleri korunur
       soundEnabled: local.soundEnabled,
       hapticsEnabled: local.hapticsEnabled,
+      offlineOnlyMode: local.offlineOnlyMode,
+      autoCloudSyncEnabled: local.autoCloudSyncEnabled,
+      liveDailyEnabled: local.liveDailyEnabled,
       selectedBackgroundId: local.selectedBackgroundId,
       unlockedBackgroundIds: mergedBgs,
       unlockedMegaIds: mergedMegas,

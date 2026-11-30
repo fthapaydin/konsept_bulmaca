@@ -472,6 +472,7 @@ class PuzzleSaveState {
 
 class PlayerProfile {
   const PlayerProfile({
+    this.displayName,
     this.coins = 150,
     this.score = 0,
     this.bestCombo = 0,
@@ -486,6 +487,9 @@ class PlayerProfile {
     this.completedDailyDates = const {},
     this.soundEnabled = true,
     this.hapticsEnabled = true,
+    this.offlineOnlyMode = false,
+    this.autoCloudSyncEnabled = true,
+    this.liveDailyEnabled = true,
     this.selectedBackgroundId = 'concept_auto',
     this.unlockedBackgroundIds = const {},
     this.unlockedMegaIds = const {},
@@ -494,6 +498,7 @@ class PlayerProfile {
     this.puzzleStates = const {},
   });
 
+  final String? displayName;
   final int coins;
   final int score;
   final int bestCombo;
@@ -508,6 +513,9 @@ class PlayerProfile {
   final Set<String> completedDailyDates;
   final bool soundEnabled;
   final bool hapticsEnabled;
+  final bool offlineOnlyMode;
+  final bool autoCloudSyncEnabled;
+  final bool liveDailyEnabled;
   final String selectedBackgroundId;
   final Set<String> unlockedBackgroundIds;
   final Set<String> unlockedMegaIds;
@@ -516,6 +524,8 @@ class PlayerProfile {
   final Map<String, PuzzleSaveState> puzzleStates;
 
   PlayerProfile copyWith({
+    String? displayName,
+    bool clearDisplayName = false,
     int? coins,
     int? score,
     int? bestCombo,
@@ -530,6 +540,9 @@ class PlayerProfile {
     Set<String>? completedDailyDates,
     bool? soundEnabled,
     bool? hapticsEnabled,
+    bool? offlineOnlyMode,
+    bool? autoCloudSyncEnabled,
+    bool? liveDailyEnabled,
     String? selectedBackgroundId,
     Set<String>? unlockedBackgroundIds,
     Set<String>? unlockedMegaIds,
@@ -538,6 +551,7 @@ class PlayerProfile {
     Map<String, PuzzleSaveState>? puzzleStates,
   }) {
     return PlayerProfile(
+      displayName: clearDisplayName ? null : (displayName ?? this.displayName),
       coins: coins ?? this.coins,
       score: score ?? this.score,
       bestCombo: bestCombo ?? this.bestCombo,
@@ -552,6 +566,9 @@ class PlayerProfile {
       completedDailyDates: completedDailyDates ?? this.completedDailyDates,
       soundEnabled: soundEnabled ?? this.soundEnabled,
       hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+      offlineOnlyMode: offlineOnlyMode ?? this.offlineOnlyMode,
+      autoCloudSyncEnabled: autoCloudSyncEnabled ?? this.autoCloudSyncEnabled,
+      liveDailyEnabled: liveDailyEnabled ?? this.liveDailyEnabled,
       selectedBackgroundId: selectedBackgroundId ?? this.selectedBackgroundId,
       unlockedBackgroundIds:
           unlockedBackgroundIds ?? this.unlockedBackgroundIds,
@@ -563,6 +580,7 @@ class PlayerProfile {
   }
 
   Map<String, dynamic> toJson() => {
+        'displayName': displayName,
         'coins': coins,
         'score': score,
         'bestCombo': bestCombo,
@@ -577,6 +595,9 @@ class PlayerProfile {
         'completedDailyDates': completedDailyDates.toList(),
         'soundEnabled': soundEnabled,
         'hapticsEnabled': hapticsEnabled,
+        'offlineOnlyMode': offlineOnlyMode,
+        'autoCloudSyncEnabled': autoCloudSyncEnabled,
+        'liveDailyEnabled': liveDailyEnabled,
         'selectedBackgroundId': selectedBackgroundId,
         'unlockedBackgroundIds': unlockedBackgroundIds.toList(),
         'unlockedMegaIds': unlockedMegaIds.toList(),
@@ -595,6 +616,7 @@ class PlayerProfile {
     final megaRaw = (json['unlockedMegaIds'] as List<dynamic>? ?? []);
     final missionRaw = (json['claimedMissionIds'] as List<dynamic>? ?? []);
     return PlayerProfile(
+      displayName: json['displayName'] as String?,
       coins: json['coins'] as int? ?? 150,
       score: json['score'] as int? ?? 0,
       bestCombo: json['bestCombo'] as int? ?? 0,
@@ -609,6 +631,9 @@ class PlayerProfile {
       completedDailyDates: dailyRaw.map((e) => e as String).toSet(),
       soundEnabled: json['soundEnabled'] as bool? ?? true,
       hapticsEnabled: json['hapticsEnabled'] as bool? ?? true,
+      offlineOnlyMode: json['offlineOnlyMode'] as bool? ?? false,
+      autoCloudSyncEnabled: json['autoCloudSyncEnabled'] as bool? ?? true,
+      liveDailyEnabled: json['liveDailyEnabled'] as bool? ?? true,
       selectedBackgroundId:
           json['selectedBackgroundId'] as String? ?? 'concept_auto',
       unlockedBackgroundIds: bgRaw.map((e) => e as String).toSet(),

@@ -6,6 +6,7 @@ import '../models/puzzle_models.dart';
 class StorageService {
   static const String _profileKey = 'konsept_bulmaca_profile_v1';
   static const String _syncBasketKey = 'konsept_bulmaca_sync_basket_v1';
+  static const String _cachedLiveDailyKey = 'konsept_bulmaca_live_daily_v1';
 
   Future<PlayerProfile> loadProfile() async {
     final prefs = await SharedPreferences.getInstance();
@@ -45,9 +46,38 @@ class StorageService {
     await prefs.setString(_syncBasketKey, jsonEncode(basket.toJson()));
   }
 
+  /// Firestore'dan indirilen bugüne özel canlı günlük bulmacayı çevrimdışı
+  /// oynamak üzere cihaz önbelleğinde saklar.
+  Future<CrosswordPuzzle?> loadCachedLiveDaily(String dateKey) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_cachedLiveDailyKey);
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      if (decoded['dateKey'] != dateKey) return null;
+      final puzzleJson = decoded['puzzle'] as Map<String, dynamic>?;
+      if (puzzleJson == null) return null;
+      return CrosswordPuzzle.fromJson(puzzleJson);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> saveCachedLiveDaily(
+    String dateKey,
+    Map<String, dynamic> puzzleJson,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _cachedLiveDailyKey,
+      jsonEncode({'dateKey': dateKey, 'puzzle': puzzleJson}),
+    );
+  }
+
   Future<void> clearAll() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_profileKey);
     await prefs.remove(_syncBasketKey);
+    await prefs.remove(_cachedLiveDailyKey);
   }
 }

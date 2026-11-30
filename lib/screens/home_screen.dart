@@ -93,6 +93,7 @@ class HomeScreen extends StatelessWidget {
                             puzzle: dailyPuzzle,
                             completed: dailyDone,
                             streak: appState.dailyStreak,
+                            isLiveDaily: appState.isLiveDailyActive,
                             onPlay: () {
                               Navigator.of(context).push(
                                 MaterialPageRoute<void>(
@@ -381,7 +382,7 @@ class HomeScreen extends StatelessWidget {
         ),
         const SizedBox(width: 6),
         _HeaderIconButton(
-          icon: Icons.tune_rounded,
+          icon: Icons.person_outline_rounded,
           tooltip: 'İstatistikler ve Ayarlar',
           bg: btnBg,
           border: btnBorder,
@@ -439,12 +440,14 @@ class _DailyChallengeCard extends StatelessWidget {
     required this.puzzle,
     required this.completed,
     required this.streak,
+    required this.isLiveDaily,
     required this.onPlay,
   });
 
   final CrosswordPuzzle puzzle;
   final bool completed;
   final int streak;
+  final bool isLiveDaily;
   final VoidCallback onPlay;
 
   @override
@@ -471,7 +474,9 @@ class _DailyChallengeCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    todayLabel.toUpperCase(),
+                    isLiveDaily
+                        ? '${todayLabel.toUpperCase()} • CANLI'
+                        : todayLabel.toUpperCase(),
                     style: const TextStyle(
                       color: AppPalette.brassBright,
                       fontSize: 10.5,
@@ -1062,7 +1067,7 @@ class _GentleBackupStrip extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              'İlerlemeni buluta yedekle (Google / Facebook)',
+              'İlerlemeni Google ile buluta yedekle',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

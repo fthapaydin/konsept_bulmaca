@@ -106,10 +106,15 @@ class _FakeAuthService implements AuthService {
 }
 
 class _FakeCloudSyncService implements CloudSyncService {
-  _FakeCloudSyncService({Map<String, PlayerProfile>? initial})
-      : store = Map<String, PlayerProfile>.from(initial ?? const {});
+  _FakeCloudSyncService({
+    Map<String, PlayerProfile>? initial,
+    Map<String, Map<String, dynamic>>? liveDailies,
+  })  : store = Map<String, PlayerProfile>.from(initial ?? const {}),
+        liveDailies =
+            Map<String, Map<String, dynamic>>.from(liveDailies ?? const {});
 
   final Map<String, PlayerProfile> store;
+  final Map<String, Map<String, dynamic>> liveDailies;
   bool failNetwork = false;
 
   @override
@@ -141,6 +146,12 @@ class _FakeCloudSyncService implements CloudSyncService {
   Future<void> deleteCloudProfile(String uid) async {
     if (failNetwork) return;
     store.remove(uid);
+  }
+
+  @override
+  Future<Map<String, dynamic>?> fetchLiveDailyPuzzleJson(String dateKey) async {
+    if (failNetwork) return null;
+    return liveDailies[dateKey];
   }
 }
 
@@ -726,12 +737,20 @@ void main() {
       expect(find.text('Kelime Defteri'), findsOneWidget);
       expect(find.text('Yeşilçam Klasikleri'), findsOneWidget);
 
-      // 0) Open Stats & Settings sheet and verify Guest Mode + FatalSoft Inc. contact email
+      // 0) Open full-screen Profile & Settings page and verify Guest Mode, Connectivity Toggles & FatalSoft Inc.
       await tester.tap(find.byTooltip('İstatistikler ve Ayarlar'));
       await tester.pumpAndSettle();
+      expect(find.text('Profil ve Ayarlar'), findsOneWidget);
       expect(find.text('Misafir Modu'), findsOneWidget);
       expect(find.text('Google ile Bağla & Yedekle'), findsOneWidget);
-      expect(find.text('Facebook ile Bağla & Yedekle'), findsOneWidget);
+      expect(find.text('Çevrimdışı Mod (Yalnız Yerel)'), findsOneWidget);
+      expect(find.text('Otomatik Bulut Eşitleme'), findsOneWidget);
+      expect(find.text('Canlı Günün Bulmacası'), findsOneWidget);
+      await tester.drag(
+        find.byType(SingleChildScrollView),
+        const Offset(0, -900),
+      );
+      await tester.pumpAndSettle();
       expect(find.text(BrandConfig.contactEmail), findsOneWidget);
       expect(find.text('Geliştirici: ${BrandConfig.developerName}'), findsOneWidget);
       await tester.tap(find.byTooltip('Kapat'));
@@ -1384,6 +1403,80 @@ void main() {
       expect(appState.totalSolvedPuzzles, 0);
 
       appState.dispose();
+    });
+
+    test(
+        'respects Offline-Only mode, Auto-Sync toggle, and caches Live Daily Puzzle for offline play',
+        () async {
+      final todayKey = TurkishText.dateKey(DateTime.now());
+      final fakeAuth = _FakeAuthService();
+      final fakeCloud = _FakeCloudSyncService(
+        liveDailies: {
+          todayKey: {
+            'id': 'live_daily_custom',
+            'level': 1,
+            'title': 'Canlı Özel Günlük',
+            'difficulty': 'Orta',
+            'rows': 3,
+            'cols': 3,
+            'revealed': <List<int>>[],
+            'entries': [
+              {
+                'number': 1,
+                'direction': 'across',
+                'row': 0,
+                'col': 0,
+                'answer': 'EKA',
+                'clue': 'Canlı günlük test kelimesi',
+              },
+            ],
+          },
+        },
+      );
+      final connectivity = StaticConnectivityService(initialOnline: true);
+
+      // 1) Online launch fetches today's live Firestore daily and caches it
+      final s1 = _createSilentAppState(
+        authService: fakeAuth,
+        cloudSyncService: fakeCloud,
+        connectivityService: connectivity,
+      );
+      await s1.initialize();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(s1.isLiveDailyActive, isTrue);
+      expect(s1.todayDailyPuzzle!.title, 'Canlı Özel Günlük');
+      expect(s1.dailySourceLabelTr, 'Canlı Bulut');
+
+      // 2) Enable Offline-Only Mode -> blocks Google sign-in & cloud push safely
+      await s1.toggleOfflineOnlyMode(true);
+      expect(s1.offlineOnlyMode, isTrue);
+      expect(s1.isOnline, isFalse);
+      final blockedSignIn = await s1.signInWithGoogleAndSync();
+      expect(blockedSignIn.success, isFalse);
+      expect(blockedSignIn.message, contains('Çevrimdışı Mod'));
+
+      // 3) Disable Live Daily -> immediately falls back to local offline pool
+      await s1.toggleLiveDaily(false);
+      expect(s1.isLiveDailyActive, isFalse);
+      expect(s1.dailySourceLabelTr, 'Çevrimdışı Havuz');
+      await s1.toggleLiveDaily(true);
+      await s1.updateDisplayName('Fatih');
+      expect(s1.playerDisplayName, 'Fatih');
+      expect(s1.playerInitials, 'F');
+      s1.dispose();
+
+      // 4) Reopen completely offline -> cached live daily & custom nickname persist!
+      fakeCloud.failNetwork = true;
+      final s2 = _createSilentAppState(
+        authService: fakeAuth,
+        cloudSyncService: fakeCloud,
+        connectivityService: StaticConnectivityService(initialOnline: false),
+      );
+      await s2.initialize();
+      expect(s2.offlineOnlyMode, isTrue);
+      expect(s2.playerDisplayName, 'Fatih');
+      expect(s2.todayDailyPuzzle!.title, 'Canlı Özel Günlük');
+      s2.dispose();
     });
   });
 }

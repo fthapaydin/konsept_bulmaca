@@ -2,8 +2,15 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Kullanıcı ilerleme yedeği — yalnızca oturum açmış kendi kullanıcısı okuyup yazabilir
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Canlı Günün Bulmacası — herkes okuyabilir (misafir dahil), yalnızca admin panel/CLI yazar
+    match /daily_puzzles/{dateKey} {
+      allow read: if true;
+      allow write: if false;
     }
 
     match /{document=**} {

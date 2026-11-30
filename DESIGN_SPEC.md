@@ -44,10 +44,10 @@ Tüm UI bileşenleri yalnızca `lib/core/theme/app_theme.dart` içindeki `AppPal
 Uygulama logosu **yalnızca şu 3 yerde** kullanılabilir:
 1. Açılış ekranı (`EkareSplashView`)
 2. Ana ekran üst başlığı (`HomeScreen` sol üst `38×38`)
-3. Ayarlar → Hakkında bloğu (`StatsAndSettingsSheet`)
+3. Profil & Ayarlar → Uygulama Hakkında bloğu (`ProfileScreen`)
 
 ### 3.2 İzin Verilen İkonlar (Yalnızca İşlevsel Gezinme / Kontrol)
-- Geri (`arrow_back_ios_new_rounded`), Kapat (`close_rounded`), Ayarlar (`tune_rounded`), Tema (`palette_outlined`), Sıfırla (`refresh_rounded`), İleri/Geri ok (`chevron_left/right_rounded`), Arama (`search_rounded`), Klavye Sil (`backspace_outlined`), Klavye Yön (`swap_horiz/vert_rounded`), Kilitli durum (`lock_outline_rounded`), Yıldız puanı (`star_rounded` / `star_outline_rounded` — yalnızca kazanılan yıldız gösteriminde).
+- Geri (`arrow_back_ios_new_rounded`), Kapat (`close_rounded`), Profil (`person_outline_rounded`), Tema (`palette_outlined`), Sıfırla (`refresh_rounded`), İleri/Geri ok (`chevron_left/right_rounded`), Arama (`search_rounded`), Klavye Sil (`backspace_outlined`), Klavye Yön (`swap_horiz/vert_rounded`), Kilitli durum (`lock_outline_rounded`), Yıldız puanı (`star_rounded` / `star_outline_rounded` — yalnızca kazanılan yıldız gösteriminde).
 
 ### 3.3 Kaldırılan Süs İkonları & Amblemleri
 - Ana ekran kartlarındaki kutulu amblem/logo blokları kaldırılır; yerine yalın tipografik etiketler (`01`..`04`, `90 SN`, `A1–B1`, `12×12–20×20`) kullanılır.

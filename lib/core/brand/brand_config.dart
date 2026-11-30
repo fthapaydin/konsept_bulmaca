@@ -14,6 +14,9 @@ class BrandConfig {
   static const String androidPackageId = 'fatalsoft.kbulmaca';
   static const String iconAssetPath = 'assets/branding/ekare_icon.png';
 
+  /// Facebook ile giriş Meta Developers üzerinden aktifleştirildiğinde true yapılabilir.
+  static const bool enableFacebookSignIn = false;
+
   static const Color newsprintPaper = Color(0xFFF3EEE2);
   static const Color newsprintInk = Color(0xFF141210);
   static const Color primaryAmber = Color(0xFFA85513);
