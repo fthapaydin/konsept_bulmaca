@@ -11,6 +11,11 @@ class ClueBanner extends StatelessWidget {
     required this.onPrevious,
     required this.onNext,
     required this.onOpenAllClues,
+    this.crossingEntry,
+    this.letterPattern,
+    this.solvedCount,
+    this.totalCount,
+    this.onSelectCrossing,
   });
 
   final PuzzleEntry? entry;
@@ -18,10 +23,17 @@ class ClueBanner extends StatelessWidget {
   final VoidCallback onPrevious;
   final VoidCallback onNext;
   final VoidCallback onOpenAllClues;
+  final PuzzleEntry? crossingEntry;
+  final String? letterPattern;
+  final int? solvedCount;
+  final int? totalCount;
+  final VoidCallback? onSelectCrossing;
 
   @override
   Widget build(BuildContext context) {
     final current = entry;
+    final crossing = crossingEntry;
+
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onHorizontalDragEnd: (details) {
@@ -34,111 +46,210 @@ class ClueBanner extends StatelessWidget {
       },
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        color: AppPalette.card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppPalette.hairlineStrong),
-        boxShadow: [
-          BoxShadow(
-            color: AppPalette.ink.withValues(alpha: 0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
+        decoration: BoxDecoration(
+          color: AppPalette.ink,
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(
+            color: AppPalette.brassBright.withValues(alpha: 0.36),
+            width: 1.2,
           ),
-        ],
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: onPrevious,
-            icon: Icon(Icons.chevron_left_rounded, color: primaryColor, size: 28),
-            tooltip: 'Önceki İpucu',
-            visualDensity: VisualDensity.compact,
-          ),
-          Expanded(
-            child: InkWell(
-              onTap: onOpenAllClues,
-              borderRadius: BorderRadius.circular(10),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 2),
-                child: current == null
-                    ? const Text(
-                        'Bir kare seçin',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: AppPalette.inkMuted),
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 7,
-                                  vertical: 2,
+          boxShadow: [
+            BoxShadow(
+              color: AppPalette.ink.withValues(alpha: 0.16),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                IconButton(
+                  onPressed: onPrevious,
+                  icon: const Icon(
+                    Icons.chevron_left_rounded,
+                    color: AppPalette.brassBright,
+                    size: 26,
+                  ),
+                  tooltip: 'Önceki İpucu',
+                  visualDensity: VisualDensity.compact,
+                ),
+                Expanded(
+                  child: InkWell(
+                    onTap: onOpenAllClues,
+                    borderRadius: BorderRadius.circular(10),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 10,
+                        horizontal: 2,
+                      ),
+                      child: current == null
+                          ? const Text(
+                              'Bir kare seçin',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 7,
+                                        vertical: 2.5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppPalette.brassBright,
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                      child: Text(
+                                        '${current.number} ${current.direction.labelTr}',
+                                        style: const TextStyle(
+                                          color: AppPalette.ink,
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w900,
+                                          letterSpacing: 0.4,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 7),
+                                    Expanded(
+                                      child: Text(
+                                        letterPattern != null &&
+                                                letterPattern!.isNotEmpty
+                                            ? '${current.length} harf  •  $letterPattern'
+                                            : '${current.length} harf',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w800,
+                                          color: AppPalette.brassBright,
+                                          letterSpacing: 0.4,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 7,
+                                        vertical: 2.5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white
+                                            .withValues(alpha: 0.11),
+                                        borderRadius: BorderRadius.circular(6),
+                                        border: Border.all(
+                                          color: Colors.white
+                                              .withValues(alpha: 0.2),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        solvedCount != null &&
+                                                totalCount != null
+                                            ? '$solvedCount/$totalCount'
+                                            : 'Tümü',
+                                        style: const TextStyle(
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w800,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                decoration: BoxDecoration(
-                                  color: primaryColor,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Text(
-                                  '${current.number} ${current.direction.labelTr}',
+                                const SizedBox(height: 6),
+                                Text(
+                                  current.clue,
+                                  maxLines: 4,
+                                  overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
+                                    fontSize: 15.0,
+                                    fontWeight: FontWeight.w700,
                                     color: Colors.white,
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 0.4,
+                                    height: 1.3,
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                '${current.length} harf',
-                                style: const TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppPalette.inkMuted,
-                                ),
-                              ),
-                              const Spacer(),
-                              Icon(
-                                Icons.format_list_bulleted_rounded,
-                                size: 15,
-                                color: primaryColor.withValues(alpha: 0.75),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            current.clue,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w600,
-                              color: AppPalette.ink,
-                              height: 1.25,
+                              ],
                             ),
-                          ),
-                        ],
-                      ),
-              ),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: onNext,
+                  icon: const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppPalette.brassBright,
+                    size: 26,
+                  ),
+                  tooltip: 'Sonraki İpucu',
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
             ),
-          ),
-          IconButton(
-            onPressed: onNext,
-            icon: Icon(Icons.chevron_right_rounded, color: primaryColor, size: 28),
-            tooltip: 'Sonraki İpucu',
-            visualDensity: VisualDensity.compact,
-          ),
-        ],
+            if (crossing != null)
+              InkWell(
+                onTap: onSelectCrossing,
+                borderRadius: const BorderRadius.vertical(
+                  bottom: Radius.circular(14),
+                ),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(14, 6, 14, 7),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.06),
+                    border: Border(
+                      top: BorderSide(
+                        color: Colors.white.withValues(alpha: 0.12),
+                      ),
+                    ),
+                    borderRadius: const BorderRadius.vertical(
+                      bottom: Radius.circular(14),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        '${crossing.number} ${crossing.direction.labelTr}: ',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                          color: AppPalette.brassBright,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          crossing.clue,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white.withValues(alpha: 0.78),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
-    ),
     );
   }
 }
 
-enum _ClueFilterTab { all, across, down }
+enum _ClueFilterTab { all, across, down, unsolved }
 
 Future<void> showAllCluesSheet({
   required BuildContext context,
@@ -333,14 +444,30 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                         Text(
                           entry.clue,
                           style: TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 14.5,
                             fontWeight:
-                                isActive ? FontWeight.w700 : FontWeight.w600,
+                                isActive ? FontWeight.w800 : FontWeight.w600,
                             color: solved ? AppPalette.inkMuted : AppPalette.ink,
+                            height: 1.32,
                             decoration:
                                 solved ? TextDecoration.lineThrough : null,
                           ),
                         ),
+                        if (!solved && !isActive)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Text(
+                              _progressPreview(entry),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                color: AppPalette.brass,
+                                letterSpacing: 0.6,
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
@@ -420,12 +547,16 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
               padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
               child: Row(
                 children: [
-                  const Text(
-                    'Sorular',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                      color: AppPalette.ink,
+                  const Flexible(
+                    child: Text(
+                      'Tüm İpuçları',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 17.5,
+                        fontWeight: FontWeight.w900,
+                        color: AppPalette.ink,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -439,7 +570,7 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
-                      '${controller.solvedWordsCount}/${puzzle.entries.length} çözüldü',
+                      '${controller.solvedWordsCount}/${puzzle.entries.length}',
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800,
@@ -482,6 +613,15 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                   ),
                   const SizedBox(width: 6),
                   _TabChip(
+                    label: 'Kalanlar',
+                    selected: _selectedTab == _ClueFilterTab.unsolved,
+                    onTap: () {
+                      setState(() => _selectedTab = _ClueFilterTab.unsolved);
+                      _scheduleScrollToActive(animate: true);
+                    },
+                  ),
+                  const SizedBox(width: 6),
+                  _TabChip(
                     label: 'Tümü',
                     selected: _selectedTab == _ClueFilterTab.all,
                     onTap: () {
@@ -503,7 +643,26 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                       buildSection('YATAY', puzzle.acrossEntries)
                     else if (_selectedTab == _ClueFilterTab.down)
                       buildSection('DİKEY', puzzle.downEntries)
-                    else ...[
+                    else if (_selectedTab == _ClueFilterTab.unsolved) ...[
+                      if (puzzle.acrossEntries
+                          .any((e) => !controller.isEntrySolved(e)))
+                        buildSection(
+                          'KALAN YATAY',
+                          puzzle.acrossEntries
+                              .where((e) => !controller.isEntrySolved(e))
+                              .toList(),
+                        ),
+                      if (puzzle.downEntries
+                          .any((e) => !controller.isEntrySolved(e))) ...[
+                        const SizedBox(height: 8),
+                        buildSection(
+                          'KALAN DİKEY',
+                          puzzle.downEntries
+                              .where((e) => !controller.isEntrySolved(e))
+                              .toList(),
+                        ),
+                      ],
+                    ] else ...[
                       buildSection('YATAY', puzzle.acrossEntries),
                       const SizedBox(height: 8),
                       buildSection('DİKEY', puzzle.downEntries),

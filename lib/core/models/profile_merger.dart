@@ -47,6 +47,11 @@ class ProfileMerger {
       ...cloud.unlockedMegaIds,
     };
 
+    final mergedUnlockedLevels = <String>{
+      ...local.unlockedLevelIds,
+      ...cloud.unlockedLevelIds,
+    };
+
     final mergedMissions = <String>{
       ...local.claimedMissionIds,
       ...cloud.claimedMissionIds,
@@ -140,6 +145,7 @@ class ProfileMerger {
       selectedBackgroundId: local.selectedBackgroundId,
       unlockedBackgroundIds: mergedBgs,
       unlockedMegaIds: mergedMegas,
+      unlockedLevelIds: mergedUnlockedLevels,
       claimedMissionIds: mergedMissions,
       learnedEnglishWords: mergedWords,
       puzzleStates: mergedPuzzles,

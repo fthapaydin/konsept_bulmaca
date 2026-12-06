@@ -498,6 +498,7 @@ class PlayerProfile {
     this.selectedBackgroundId = 'concept_auto',
     this.unlockedBackgroundIds = const {},
     this.unlockedMegaIds = const {},
+    this.unlockedLevelIds = const {},
     this.claimedMissionIds = const {},
     this.learnedEnglishWords = const {},
     this.puzzleStates = const {},
@@ -529,6 +530,7 @@ class PlayerProfile {
   final String selectedBackgroundId;
   final Set<String> unlockedBackgroundIds;
   final Set<String> unlockedMegaIds;
+  final Set<String> unlockedLevelIds;
   final Set<String> claimedMissionIds;
   final Map<String, LearnedWord> learnedEnglishWords;
   final Map<String, PuzzleSaveState> puzzleStates;
@@ -561,6 +563,7 @@ class PlayerProfile {
     String? selectedBackgroundId,
     Set<String>? unlockedBackgroundIds,
     Set<String>? unlockedMegaIds,
+    Set<String>? unlockedLevelIds,
     Set<String>? claimedMissionIds,
     Map<String, LearnedWord>? learnedEnglishWords,
     Map<String, PuzzleSaveState>? puzzleStates,
@@ -594,6 +597,7 @@ class PlayerProfile {
       unlockedBackgroundIds:
           unlockedBackgroundIds ?? this.unlockedBackgroundIds,
       unlockedMegaIds: unlockedMegaIds ?? this.unlockedMegaIds,
+      unlockedLevelIds: unlockedLevelIds ?? this.unlockedLevelIds,
       claimedMissionIds: claimedMissionIds ?? this.claimedMissionIds,
       learnedEnglishWords: learnedEnglishWords ?? this.learnedEnglishWords,
       puzzleStates: puzzleStates ?? this.puzzleStates,
@@ -627,6 +631,7 @@ class PlayerProfile {
         'selectedBackgroundId': selectedBackgroundId,
         'unlockedBackgroundIds': unlockedBackgroundIds.toList(),
         'unlockedMegaIds': unlockedMegaIds.toList(),
+        'unlockedLevelIds': unlockedLevelIds.toList(),
         'claimedMissionIds': claimedMissionIds.toList(),
         'learnedEnglishWords':
             learnedEnglishWords.map((k, v) => MapEntry(k, v.toJson())),
@@ -640,6 +645,7 @@ class PlayerProfile {
     final dailyRaw = (json['completedDailyDates'] as List<dynamic>? ?? []);
     final bgRaw = (json['unlockedBackgroundIds'] as List<dynamic>? ?? []);
     final megaRaw = (json['unlockedMegaIds'] as List<dynamic>? ?? []);
+    final levelRaw = (json['unlockedLevelIds'] as List<dynamic>? ?? []);
     final missionRaw = (json['claimedMissionIds'] as List<dynamic>? ?? []);
     return PlayerProfile(
       displayName: json['displayName'] as String?,
@@ -670,6 +676,7 @@ class PlayerProfile {
           json['selectedBackgroundId'] as String? ?? 'concept_auto',
       unlockedBackgroundIds: bgRaw.map((e) => e as String).toSet(),
       unlockedMegaIds: megaRaw.map((e) => e as String).toSet(),
+      unlockedLevelIds: levelRaw.map((e) => e as String).toSet(),
       claimedMissionIds: missionRaw.map((e) => e as String).toSet(),
       learnedEnglishWords: wordsRaw.map(
         (k, v) => MapEntry(k, LearnedWord.fromJson(v as Map<String, dynamic>)),

@@ -85,6 +85,7 @@ class AppState extends ChangeNotifier {
   static const int wordHintCost = 25;
   static const int checkMistakesCost = 10;
   static const int maxStreakFreezes = 3;
+  static const int maxOpenLevelsPerPack = 3;
 
   final PuzzleRepository _repository;
   final StorageService _storage;
@@ -489,10 +490,117 @@ class AppState extends ChangeNotifier {
   bool isLevelCompleted(CrosswordPuzzle puzzle) =>
       _profile.puzzleStates[puzzle.id]?.completed ?? false;
 
+  /// Her kategoride aynı anda en fazla 3 açık (çözülmemiş) bulmaca bulunabilir:
+  /// - 1. bölüm ve önceki bölümü tamamlanan sıradaki bölüm otomatik açıktır.
+  /// - Kilitli bölümler Altın (veya Puan) ile açılabilir (açık çözülmemiş sayısı < 3 iken).
+  /// - Tamamlanan bölümler sınırsız tekrar oynanabilir ve 3 açık kotasından düşmez.
   bool isLevelUnlocked(ConceptPack pack, int levelIndex) {
-    if (levelIndex <= 0) return true;
-    if (levelIndex >= pack.levels.length) return false;
+    if (levelIndex < 0 || levelIndex >= pack.levels.length) return false;
+    final level = pack.levels[levelIndex];
+    if (levelIndex == 0) return true;
+    if (isLevelCompleted(level)) return true;
+    if (_profile.unlockedLevelIds.contains(level.id)) return true;
     return isLevelCompleted(pack.levels[levelIndex - 1]);
+  }
+
+  /// Bu kategoride şu an açık olan ancak henüz tamamlanmamış bulmaca sayısı.
+  int openUnsolvedCountForPack(ConceptPack pack) {
+    var count = 0;
+    for (var i = 0; i < pack.levels.length; i++) {
+      if (isLevelUnlocked(pack, i) && !isLevelCompleted(pack.levels[i])) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  bool canUnlockMoreLevelsInPack(ConceptPack pack) =>
+      openUnsolvedCountForPack(pack) < maxOpenLevelsPerPack;
+
+  static int coinCostForLevel(CrosswordPuzzle puzzle) {
+    switch (puzzle.difficulty) {
+      case 'Başlangıç':
+        return 25;
+      case 'Kolay':
+        return 35;
+      case 'Orta':
+        return 45;
+      case 'Zorlu':
+        return 55;
+      case 'Usta':
+        return 70;
+      default:
+        return 35;
+    }
+  }
+
+  static int scoreCostForLevel(CrosswordPuzzle puzzle) =>
+      coinCostForLevel(puzzle) * 4;
+
+  Future<ActionOutcome> unlockLevelWithCurrency(
+    ConceptPack pack,
+    int levelIndex, {
+    bool useScore = false,
+  }) async {
+    if (levelIndex < 0 || levelIndex >= pack.levels.length) {
+      return const ActionOutcome(success: false, message: 'Geçersiz seviye.');
+    }
+    final puzzle = pack.levels[levelIndex];
+    if (isLevelUnlocked(pack, levelIndex)) {
+      return const ActionOutcome(
+        success: true,
+        message: 'Bu bulmaca zaten açık.',
+      );
+    }
+    if (!canUnlockMoreLevelsInPack(pack)) {
+      feedback.errorPulse();
+      return const ActionOutcome(
+        success: false,
+        message:
+            'Bu kategoride aynı anda en fazla $maxOpenLevelsPerPack açık bulmaca olabilir. Yeni bulmaca almak için açık olanlardan birini tamamla.',
+      );
+    }
+
+    final coinCost = coinCostForLevel(puzzle);
+    final scoreCost = scoreCostForLevel(puzzle);
+
+    if (useScore) {
+      if (_profile.score < scoreCost) {
+        feedback.errorPulse();
+        return ActionOutcome(
+          success: false,
+          message: 'Yeterli puanın yok ($scoreCost puan gerekli).',
+        );
+      }
+    } else {
+      if (_profile.coins < coinCost) {
+        feedback.errorPulse();
+        return ActionOutcome(
+          success: false,
+          message: 'Yeterli altının yok ($coinCost altın gerekli).',
+        );
+      }
+    }
+
+    final updated = Set<String>.from(_profile.unlockedLevelIds)..add(puzzle.id);
+    _profile = _profile.copyWith(
+      coins: useScore ? _profile.coins : _profile.coins - coinCost,
+      score: useScore ? _profile.score - scoreCost : _profile.score,
+      unlockedLevelIds: updated,
+    );
+    feedback.wordSolved();
+    notifyListeners();
+    await _persistProfile(
+      dedupeKey: 'level_unlock:${puzzle.id}',
+      kind: SyncActionKind.shopPurchase,
+      summaryTr: '${puzzle.title} açıldı',
+      coinDelta: useScore ? 0 : -coinCost,
+      scoreDelta: useScore ? -scoreCost : 0,
+    );
+    return ActionOutcome(
+      success: true,
+      message: 'Seviye ${puzzle.level} (${puzzle.title}) açıldı!',
+    );
   }
 
   bool isMegaUnlocked(MegaPuzzleItem item) {

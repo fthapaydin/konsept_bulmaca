@@ -612,9 +612,14 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
                           ),
                           ClueBanner(
                             entry: ctrl.activeEntry,
+                            crossingEntry: ctrl.crossingEntry,
+                            letterPattern: ctrl.activeEntryPattern,
+                            solvedCount: ctrl.solvedWordsCount,
+                            totalCount: currentItem.puzzle.entries.length,
                             primaryColor: AppPalette.brass,
                             onPrevious: ctrl.previousClue,
                             onNext: ctrl.nextClue,
+                            onSelectCrossing: ctrl.toggleDirection,
                             onOpenAllClues: () => showAllCluesSheet(
                               context: context,
                               controller: ctrl,

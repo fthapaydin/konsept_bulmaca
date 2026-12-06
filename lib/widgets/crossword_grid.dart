@@ -421,7 +421,7 @@ class _CrosswordGridState extends State<CrosswordGrid> {
       textColor = widget.secondaryColor;
     }
 
-    final numberFontSize = (size * 0.23).clamp(7.5, 13.0);
+    final numberFontSize = (size * 0.26).clamp(8.5, 13.5);
     final letterFontSize = (size * 0.51).clamp(14.0, 29.0);
 
     return SizedBox(
@@ -468,11 +468,13 @@ class _CrosswordGridState extends State<CrosswordGrid> {
                     '$number',
                     style: TextStyle(
                       fontSize: numberFontSize,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w900,
                       height: 1.0,
                       color: isSelected
-                          ? Colors.white.withValues(alpha: 0.92)
-                          : const Color(0xFF57534E),
+                          ? Colors.white
+                          : inSolvedWord
+                              ? const Color(0xFF166534)
+                              : const Color(0xFF292524),
                     ),
                   ),
                 ),

@@ -445,9 +445,14 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                           ),
                           ClueBanner(
                             entry: _controller.activeEntry,
+                            crossingEntry: _controller.crossingEntry,
+                            letterPattern: _controller.activeEntryPattern,
+                            solvedCount: _controller.solvedWordsCount,
+                            totalCount: widget.puzzle.entries.length,
                             primaryColor: AppPalette.brass,
                             onPrevious: _controller.previousClue,
                             onNext: _controller.nextClue,
+                            onSelectCrossing: _controller.toggleDirection,
                             onOpenAllClues: () => showAllCluesSheet(
                               context: context,
                               controller: _controller,
@@ -703,7 +708,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           const SizedBox(width: 6),
           Expanded(
             child: _JokerButton(
-              label: 'Sorular',
+              label: 'İpuçları',
               cost: '${_controller.solvedWordsCount}/${widget.puzzle.entries.length}',
               isTicketBadge: false,
               isNeutralBadge: true,

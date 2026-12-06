@@ -196,6 +196,8 @@ class HomeScreen extends StatelessWidget {
                             isDark: isDark,
                             completedLevels:
                                 appState.completedCountForPack(pack),
+                            openUnsolvedLevels:
+                                appState.openUnsolvedCountForPack(pack),
                             earnedStars: appState.starsForPack(pack),
                             maxStars: appState.maxStarsForPack(pack),
                             onTap: () {
@@ -926,6 +928,7 @@ class _ConceptPackCard extends StatelessWidget {
     required this.pack,
     required this.isDark,
     required this.completedLevels,
+    required this.openUnsolvedLevels,
     required this.earnedStars,
     required this.maxStars,
     required this.onTap,
@@ -935,6 +938,7 @@ class _ConceptPackCard extends StatelessWidget {
   final ConceptPack pack;
   final bool isDark;
   final int completedLevels;
+  final int openUnsolvedLevels;
   final int earnedStars;
   final int maxStars;
   final VoidCallback onTap;
@@ -1067,15 +1071,19 @@ class _ConceptPackCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    '$minGrid–$maxGrid',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white54 : AppPalette.inkMuted,
+                  Expanded(
+                    child: Text(
+                      '$minGrid–$maxGrid • $openUnsolvedLevels/${AppState.maxOpenLevelsPerPack} açık',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? Colors.white54 : AppPalette.inkMuted,
+                      ),
                     ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 6),
                   Text(
                     '$earnedStars/$maxStars Yıldız',
                     style: TextStyle(

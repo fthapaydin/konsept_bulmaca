@@ -178,6 +178,32 @@ class GameController extends ChangeNotifier {
       puzzle.entryAt(_selectedCell.row, _selectedCell.col, _direction) ??
       puzzle.entryAt(_selectedCell.row, _selectedCell.col, _direction.opposite);
 
+  /// Seçili karede aktif kelimenin dik kesiştiği diğer ipucu (varsa).
+  PuzzleEntry? get crossingEntry {
+    final active = activeEntry;
+    if (active == null) return null;
+    final other = puzzle.entryAt(
+      _selectedCell.row,
+      _selectedCell.col,
+      active.direction.opposite,
+    );
+    if (other == null || other.id == active.id) return null;
+    return other;
+  }
+
+  /// Aktif kelimedeki mevcut dolu/boş harf deseni (ör. "S · H N E").
+  String? get activeEntryPattern {
+    final entry = activeEntry;
+    if (entry == null) return null;
+    final buf = StringBuffer();
+    for (var i = 0; i < entry.cells.length; i++) {
+      final ch = _letters[entry.cells[i].key];
+      buf.write((ch != null && ch.isNotEmpty) ? ch : '·');
+      if (i < entry.cells.length - 1) buf.write(' ');
+    }
+    return buf.toString();
+  }
+
   bool isInActiveEntry(int r, int c) {
     final entry = activeEntry;
     return entry != null && entry.containsCell(r, c);

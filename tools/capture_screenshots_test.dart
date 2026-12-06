@@ -15,6 +15,7 @@ import 'package:konsept_bulmaca/screens/background_gallery_screen.dart';
 import 'package:konsept_bulmaca/screens/daily_archive_screen.dart';
 import 'package:konsept_bulmaca/screens/game_screen.dart';
 import 'package:konsept_bulmaca/screens/mega_puzzles_screen.dart';
+import 'package:konsept_bulmaca/screens/pack_levels_screen.dart';
 import 'package:konsept_bulmaca/screens/profile_screen.dart';
 import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
@@ -229,9 +230,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     // Tap 'Harf' twice (1st uses free ticket, 2nd pays 10 coins -> next badge shows 15!)
     await tester.tap(find.text('Harf'));
-    await tester.pump(const Duration(milliseconds: 120));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 220));
     await tester.tap(find.text('Harf'));
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pump(const Duration(milliseconds: 250));
     await expectLater(
       find.byKey(boundaryKey),
       matchesGoldenFile('screenshots/screen_02_yesilcam_game.png'),
@@ -533,6 +537,23 @@ void main() {
     await expectLater(
       find.byKey(boundaryKey),
       matchesGoldenFile('screenshots/screen_14_daily_archive.png'),
+    );
+
+    // 11) Kategori Bölümleri — En Fazla 3 Açık Kota & Altınla Bölüm Açma
+    await tester.runAsync(() => appState.unlockLevelWithCurrency(yesilcam, 4));
+    await tester.pumpWidget(
+      frame(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(useMaterial3: true, fontFamily: 'Roboto'),
+          home: PackLevelsScreen(pack: yesilcam, appState: appState),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byKey(boundaryKey),
+      matchesGoldenFile('screenshots/screen_15_pack_levels_unlock.png'),
     );
 
     await tester.pumpWidget(const SizedBox.shrink());

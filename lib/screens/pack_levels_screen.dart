@@ -5,6 +5,7 @@ import '../models/puzzle_models.dart';
 import '../state/app_state.dart';
 import '../utils/turkish_text.dart';
 import '../widgets/background_canvas.dart';
+import '../widgets/rewards_center_sheet.dart';
 import 'background_gallery_screen.dart';
 import 'game_screen.dart';
 
@@ -26,6 +27,9 @@ class PackLevelsScreen extends StatelessWidget {
         final completed = appState.completedCountForPack(pack);
         final earnedStars = appState.starsForPack(pack);
         final maxStars = appState.maxStarsForPack(pack);
+        final openUnsolved = appState.openUnsolvedCountForPack(pack);
+        final canUnlockMore = appState.canUnlockMoreLevelsInPack(pack);
+        final hasLockedLevels = completed + openUnsolved < pack.levels.length;
 
         int? nextPlayableIdx;
         for (var i = 0; i < pack.levels.length; i++) {
@@ -58,6 +62,38 @@ class PackLevelsScreen extends StatelessWidget {
                     ),
                   ),
                   actions: [
+                    Center(
+                      child: InkWell(
+                        onTap: () => showRewardsCenterSheet(
+                          context,
+                          appState,
+                          initialTab: 1,
+                        ),
+                        borderRadius: BorderRadius.circular(14),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 9,
+                            vertical: 4.5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: AppPalette.brassBright
+                                  .withValues(alpha: 0.45),
+                            ),
+                          ),
+                          child: Text(
+                            '${appState.coins} Altın',
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w900,
+                              color: AppPalette.brassBright,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                     if (pack.language == 'en')
                       TextButton(
                         onPressed: () {
@@ -122,12 +158,12 @@ class PackLevelsScreen extends StatelessWidget {
                                     label: '$completed/${pack.levels.length} Seviye',
                                   ),
                                   _HeaderTag(
-                                    label: '$earnedStars/$maxStars Yıldız',
+                                    label:
+                                        '$openUnsolved/${AppState.maxOpenLevelsPerPack} Açık',
+                                    highlight: !canUnlockMore,
                                   ),
                                   _HeaderTag(
-                                    label: pack.language == 'en'
-                                        ? 'EN Klavye'
-                                        : 'TR Klavye',
+                                    label: '$earnedStars/$maxStars Yıldız',
                                   ),
                                 ],
                               ),
@@ -172,6 +208,42 @@ class PackLevelsScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                if (hasLockedLevels)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 13,
+                          vertical: 9,
+                        ),
+                        decoration: BoxDecoration(
+                          color: canUnlockMore
+                              ? AppPalette.card
+                              : AppPalette.brassSoft,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: canUnlockMore
+                                ? AppPalette.hairline
+                                : AppPalette.brassBorder,
+                          ),
+                        ),
+                        child: Text(
+                          canUnlockMore
+                              ? 'Aynı anda en fazla ${AppState.maxOpenLevelsPerPack} açık bulmaca olabilir ($openUnsolved/${AppState.maxOpenLevelsPerPack}). Kilitli bir bölüme dokunup Altın ile hemen açabilirsin.'
+                              : 'Bu kategoride $openUnsolved/${AppState.maxOpenLevelsPerPack} açık bulmaca dolu. Yeni bölüm açmak için açık olanlardan birini tamamla.',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: canUnlockMore
+                                ? AppPalette.inkSoft
+                                : AppPalette.brass,
+                            height: 1.35,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
                   sliver: SliverGrid.builder(
@@ -181,30 +253,30 @@ class PackLevelsScreen extends StatelessWidget {
                       crossAxisCount: 2,
                       mainAxisSpacing: 11,
                       crossAxisSpacing: 11,
-                      childAspectRatio: 1.08,
+                      childAspectRatio: 1.05,
                     ),
                     itemBuilder: (context, index) {
                       final puzzle = pack.levels[index];
                       final unlocked = appState.isLevelUnlocked(pack, index);
                       final saved = appState.stateFor(puzzle.id);
                       final isNext = index == nextPlayableIdx;
+                      final coinCost = AppState.coinCostForLevel(puzzle);
 
                       return _LevelTile(
                         puzzle: puzzle,
                         unlocked: unlocked,
                         saved: saved,
                         isHighlighted: isNext,
+                        canUnlockMore: canUnlockMore,
+                        coinCost: coinCost,
                         onTap: () {
                           if (!unlocked) {
-                            ScaffoldMessenger.of(context)
-                              ..hideCurrentSnackBar()
-                              ..showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    'Seviye ${puzzle.level} için önce Seviye ${puzzle.level - 1} tamamlanmalı.',
-                                  ),
-                                ),
-                              );
+                            _handleLockedTap(
+                              context,
+                              index: index,
+                              openUnsolved: openUnsolved,
+                              canUnlockMore: canUnlockMore,
+                            );
                             return;
                           }
                           _openLevel(context, index);
@@ -219,6 +291,171 @@ class PackLevelsScreen extends StatelessWidget {
         );
       },
     );
+  }
+
+  Future<void> _handleLockedTap(
+    BuildContext context, {
+    required int index,
+    required int openUnsolved,
+    required bool canUnlockMore,
+  }) async {
+    final puzzle = pack.levels[index];
+    if (!canUnlockMore) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Bu kategoride aynı anda en fazla ${AppState.maxOpenLevelsPerPack} açık bulmaca olabilir. Yeni bulmaca almak için açık olanlardan birini tamamla.',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            backgroundColor: AppPalette.ink,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      return;
+    }
+
+    final coinCost = AppState.coinCostForLevel(puzzle);
+    final scoreCost = AppState.scoreCostForLevel(puzzle);
+
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (dCtx) => Dialog(
+        backgroundColor: AppPalette.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: AppPalette.hairline),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'SEVİYE ${puzzle.level} • ${puzzle.difficulty.toUpperCase()}',
+                style: const TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.0,
+                  color: AppPalette.brass,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                puzzle.title,
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w900,
+                  color: AppPalette.ink,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '${puzzle.gridSizeLabel} • ${puzzle.entries.length} kelime • Açık kota: $openUnsolved/${AppState.maxOpenLevelsPerPack} → ${openUnsolved + 1}/${AppState.maxOpenLevelsPerPack}',
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: AppPalette.inkSoft,
+                  height: 1.35,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Bakiyen: ${appState.coins} Altın • ${appState.score} Puan',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: AppPalette.inkMuted,
+                ),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => Navigator.of(dCtx).pop('coins'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppPalette.ink,
+                    foregroundColor: AppPalette.brassBright,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: Text(
+                    '$coinCost Altın ile Aç',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () => Navigator.of(dCtx).pop('score'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppPalette.ink,
+                    side: const BorderSide(color: AppPalette.hairlineStrong),
+                    padding: const EdgeInsets.symmetric(vertical: 11),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: Text(
+                    '$scoreCost Puan ile Aç',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              SizedBox(
+                width: double.infinity,
+                child: TextButton(
+                  onPressed: () => Navigator.of(dCtx).pop(),
+                  child: const Text(
+                    'Vazgeç',
+                    style: TextStyle(
+                      color: AppPalette.inkMuted,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (choice == null || !context.mounted) return;
+    final res = await appState.unlockLevelWithCurrency(
+      pack,
+      index,
+      useScore: choice == 'score',
+    );
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            res.message,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          backgroundColor: res.success ? AppPalette.ink : AppPalette.error,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    if (res.success) {
+      _openLevel(context, index);
+    }
   }
 
   void _openLevel(BuildContext context, int index) {
@@ -244,23 +481,30 @@ class PackLevelsScreen extends StatelessWidget {
 }
 
 class _HeaderTag extends StatelessWidget {
-  const _HeaderTag({required this.label});
+  const _HeaderTag({required this.label, this.highlight = false});
 
   final String label;
+  final bool highlight;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.1),
+        color: highlight
+            ? AppPalette.brassBright.withValues(alpha: 0.18)
+            : Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
+        border: Border.all(
+          color: highlight
+              ? AppPalette.brassBright.withValues(alpha: 0.55)
+              : Colors.white.withValues(alpha: 0.16),
+        ),
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: Colors.white,
+        style: TextStyle(
+          color: highlight ? AppPalette.brassBright : Colors.white,
           fontSize: 11,
           fontWeight: FontWeight.w700,
         ),
@@ -275,6 +519,8 @@ class _LevelTile extends StatelessWidget {
     required this.unlocked,
     required this.saved,
     required this.isHighlighted,
+    required this.canUnlockMore,
+    required this.coinCost,
     required this.onTap,
   });
 
@@ -282,6 +528,8 @@ class _LevelTile extends StatelessWidget {
   final bool unlocked;
   final PuzzleSaveState? saved;
   final bool isHighlighted;
+  final bool canUnlockMore;
+  final int coinCost;
   final VoidCallback onTap;
 
   @override
@@ -450,11 +698,33 @@ class _LevelTile extends StatelessWidget {
                     color: isHighlighted ? AppPalette.brass : AppPalette.inkSoft,
                   ),
                 )
+              else if (canUnlockMore)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppPalette.brassSoft,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppPalette.brassBorder),
+                  ),
+                  child: Text(
+                    '$coinCost Altın ile Aç',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: AppPalette.brass,
+                    ),
+                  ),
+                )
               else
                 const Text(
-                  'Kilitli',
+                  'Maks. ${AppState.maxOpenLevelsPerPack} açık',
                   style: TextStyle(
-                    fontSize: 11.5,
+                    fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: AppPalette.inkMuted,
                   ),

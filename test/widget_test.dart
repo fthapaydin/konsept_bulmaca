@@ -15,6 +15,7 @@ import 'package:konsept_bulmaca/models/background_models.dart';
 import 'package:konsept_bulmaca/models/puzzle_models.dart';
 import 'package:konsept_bulmaca/models/retention_models.dart';
 import 'package:konsept_bulmaca/screens/daily_archive_screen.dart';
+import 'package:konsept_bulmaca/screens/pack_levels_screen.dart';
 import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
@@ -1635,6 +1636,105 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Günlük Arşiv'), findsOneWidget);
       expect(find.textContaining('Bugün'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      appState.dispose();
+    });
+
+    testWidgets(
+        'enforces max 3 open puzzles per category, supports Altın level unlock, and shows crossing clue peek',
+        (tester) async {
+      tester.view.physicalSize = const Size(412, 892);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final appState = _createSilentAppState();
+      await tester.runAsync(() => appState.initialize());
+      final yesilcam = appState.packs.first; // 150 starting coins
+
+      // Initially only Level 1 is open (1/3)
+      expect(appState.openUnsolvedCountForPack(yesilcam), 1);
+      expect(appState.canUnlockMoreLevelsInPack(yesilcam), isTrue);
+
+      // Buy Level 2 (Başlangıç = 25 Altın) -> 2/3 open
+      final u1 = await tester.runAsync(
+        () => appState.unlockLevelWithCurrency(yesilcam, 1),
+      );
+      expect(u1?.success, isTrue);
+      expect(appState.openUnsolvedCountForPack(yesilcam), 2);
+      expect(appState.coins, 125);
+
+      // Buy Level 5 (Kolay = 35 Altın) -> 3/3 open (MAX reached!)
+      final u2 = await tester.runAsync(
+        () => appState.unlockLevelWithCurrency(yesilcam, 4),
+      );
+      expect(u2?.success, isTrue);
+      expect(appState.openUnsolvedCountForPack(yesilcam), 3);
+      expect(appState.canUnlockMoreLevelsInPack(yesilcam), isFalse);
+      expect(appState.coins, 90);
+
+      // Buying a 4th open level is strictly blocked!
+      final blocked = await tester.runAsync(
+        () => appState.unlockLevelWithCurrency(yesilcam, 5),
+      );
+      expect(blocked?.success, isFalse);
+      expect(blocked?.message, contains('en fazla 3 açık bulmaca'));
+
+      // Completing Level 1 frees a slot (Level 2 already open -> 2/3 open: L2 & L5)
+      await tester.runAsync(
+        () => appState.completePuzzle(
+          storageKey: yesilcam.levels[0].id,
+          finalState: PuzzleSaveState(
+            puzzleId: yesilcam.levels[0].id,
+            elapsedSeconds: 40,
+            completed: true,
+          ),
+          isDaily: false,
+        ),
+      );
+      expect(appState.openUnsolvedCountForPack(yesilcam), 2);
+      expect(appState.canUnlockMoreLevelsInPack(yesilcam), isTrue);
+
+      // Render PackLevelsScreen -> shows '2/3 Açık' and 'Altın ile Aç' without overflow
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PackLevelsScreen(pack: yesilcam, appState: appState),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('2/3 Açık'), findsOneWidget);
+      expect(find.textContaining('Altın ile Aç'), findsWidgets);
+
+      // Crossing clue peek inside ClueBanner switches direction on tap
+      final puzzle = yesilcam.levels.first;
+      final across = puzzle.acrossEntries.first;
+      final down = puzzle.downEntries.first;
+      var crossingTapped = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ClueBanner(
+              entry: across,
+              crossingEntry: down,
+              letterPattern: 'S · K · K',
+              solvedCount: 1,
+              totalCount: puzzle.entries.length,
+              primaryColor: const Color(0xFFA85513),
+              onPrevious: () {},
+              onNext: () {},
+              onOpenAllClues: () {},
+              onSelectCrossing: () => crossingTapped++,
+            ),
+          ),
+        ),
+      );
+      expect(find.textContaining('S · K · K'), findsOneWidget);
+      expect(find.textContaining(down.clue), findsOneWidget);
+      await tester.tap(find.textContaining(down.clue));
+      await tester.pump();
+      expect(crossingTapped, 1);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
