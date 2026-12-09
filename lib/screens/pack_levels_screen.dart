@@ -208,7 +208,9 @@ class PackLevelsScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (hasLockedLevels)
+                // Açıklama yalnızca kota dolduğunda gösterilir; aksi halde
+                // kilitli kartlardaki "Altın ile Aç" etiketi kendini anlatıyor.
+                if (hasLockedLevels && !canUnlockMore)
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
@@ -218,26 +220,16 @@ class PackLevelsScreen extends StatelessWidget {
                           vertical: 9,
                         ),
                         decoration: BoxDecoration(
-                          color: canUnlockMore
-                              ? AppPalette.card
-                              : AppPalette.brassSoft,
+                          color: AppPalette.brassSoft,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: canUnlockMore
-                                ? AppPalette.hairline
-                                : AppPalette.brassBorder,
-                          ),
+                          border: Border.all(color: AppPalette.brassBorder),
                         ),
                         child: Text(
-                          canUnlockMore
-                              ? 'Aynı anda en fazla ${AppState.maxOpenLevelsPerPack} açık bulmaca olabilir ($openUnsolved/${AppState.maxOpenLevelsPerPack}). Kilitli bir bölüme dokunup Altın ile hemen açabilirsin.'
-                              : 'Bu kategoride $openUnsolved/${AppState.maxOpenLevelsPerPack} açık bulmaca dolu. Yeni bölüm açmak için açık olanlardan birini tamamla.',
-                          style: TextStyle(
+                          'Bu kategoride $openUnsolved/${AppState.maxOpenLevelsPerPack} açık bulmaca dolu. Yeni bölüm açmak için açık olanlardan birini tamamla.',
+                          style: const TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
-                            color: canUnlockMore
-                                ? AppPalette.inkSoft
-                                : AppPalette.brass,
+                            color: AppPalette.brass,
                             height: 1.35,
                           ),
                         ),

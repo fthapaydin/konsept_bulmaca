@@ -324,6 +324,149 @@ void main() {
       appState.dispose();
     });
 
+    test('replaying a completed puzzle gives no combo coins or score',
+        () async {
+      final appState = _createSilentAppState();
+      await appState.initialize();
+
+      final lvl1 = appState.packs.first.levels.first;
+      Future<void> solveAll(GameController controller) async {
+        for (final entry in lvl1.entries) {
+          final chars = entry.answer.characters.toList();
+          for (var i = 0; i < entry.cells.length; i++) {
+            if (controller.isCompleted) return;
+            final cell = entry.cells[i];
+            if (controller.letterAt(cell.row, cell.col) != chars[i]) {
+              controller.selectCell(cell.row, cell.col);
+              await controller.inputLetter(chars[i]);
+            }
+          }
+        }
+      }
+
+      final first = GameController(
+        puzzle: lvl1,
+        storageKey: lvl1.id,
+        language: 'tr',
+        isDaily: false,
+        appState: appState,
+        enableInternalTimer: false,
+      );
+      expect(first.isReplay, isFalse);
+      await solveAll(first);
+      expect(first.isCompleted, isTrue);
+      first.dispose();
+
+      final coinsAfterFirst = appState.coins;
+      final replay = GameController(
+        puzzle: lvl1,
+        storageKey: lvl1.id,
+        language: 'tr',
+        isDaily: false,
+        appState: appState,
+        enableInternalTimer: false,
+      );
+      expect(replay.isReplay, isTrue);
+      await solveAll(replay);
+      expect(replay.isCompleted, isTrue);
+      expect(replay.sessionComboCoins, 0);
+      expect(replay.sessionComboScore, 0);
+      // Tekrar oyunda en fazla yıldız iyileştirme bonusu (10) verilebilir.
+      expect(appState.coins - coinsAfterFirst, lessThanOrEqualTo(10));
+
+      replay.dispose();
+      appState.dispose();
+    });
+
+    test('paid hint price does not reset when leaving and re-entering',
+        () async {
+      final appState = _createSilentAppState();
+      await appState.initialize();
+      final lvl = appState.packs.first.levels[4];
+
+      GameController open() => GameController(
+            puzzle: lvl,
+            storageKey: lvl.id,
+            language: 'tr',
+            isDaily: false,
+            appState: appState,
+            enableInternalTimer: false,
+          );
+
+      final c1 = open();
+      // Ücretsiz bilet hakkını tüket, sonra 1 ücretli harf ipucu al
+      while (appState.letterHintTickets > 0) {
+        await c1.revealSelectedCell();
+      }
+      expect(c1.nextLetterHintCoins, 10);
+      await c1.revealSelectedCell();
+      expect(c1.nextLetterHintCoins, 15);
+      c1.pauseTimer(silent: true);
+      c1.dispose();
+
+      final c2 = open();
+      expect(c2.nextLetterHintCoins, 15);
+      await c2.resetBoard();
+      expect(c2.nextLetterHintCoins, 15);
+
+      c2.dispose();
+      appState.dispose();
+    });
+
+    test('double-tapping a hint charges only once', () async {
+      final appState = _createSilentAppState();
+      await appState.initialize();
+      final lvl = appState.packs.first.levels[4];
+      final c = GameController(
+        puzzle: lvl,
+        storageKey: lvl.id,
+        language: 'tr',
+        isDaily: false,
+        appState: appState,
+        enableInternalTimer: false,
+      );
+      final ticketsBefore = appState.letterHintTickets;
+      expect(ticketsBefore, greaterThan(0));
+      final results = await Future.wait([
+        c.revealSelectedCell(),
+        c.revealSelectedCell(),
+      ]);
+      expect(appState.letterHintTickets, ticketsBefore - 1);
+      expect(results[1].status, HintStatus.nothingToDo);
+      expect(c.hintsUsed, 1);
+
+      c.dispose();
+      appState.dispose();
+    });
+
+    test('arrow-key moveSelection skips black cells and follows the axis',
+        () async {
+      final appState = _createSilentAppState();
+      await appState.initialize();
+      final lvl = appState.packs.first.levels.first;
+      final c = GameController(
+        puzzle: lvl,
+        storageKey: lvl.id,
+        language: 'tr',
+        isDaily: false,
+        appState: appState,
+        persistSession: false,
+        enableInternalTimer: false,
+      );
+      final down = lvl.downEntries.first;
+      c.selectCell(down.row, down.col);
+      c.moveSelection(1, 0);
+      expect(c.selectedCell, down.cells[1]);
+      expect(c.direction, WordDirection.down);
+      // Izgara dışına taşan hareket seçimi değiştirmez
+      final before = c.selectedCell;
+      c.moveSelection(-lvl.rows, 0);
+      expect(c.selectedCell, before);
+
+      c.dispose();
+      appState.dispose();
+    });
+
     test(
         'escalates hint price 10 -> 15 -> 25 -> 40 after free ticket and falls back to Puan when coins run out',
         () async {
@@ -1730,7 +1873,9 @@ void main() {
           ),
         ),
       );
-      expect(find.textContaining('S · K · K'), findsOneWidget);
+      // Harf deseni ızgarada göründüğü için kartta tekrarlanmaz; yalnızca uzunluk
+      expect(find.textContaining('S · K · K'), findsNothing);
+      expect(find.text('${across.length} harf'), findsOneWidget);
       expect(find.textContaining(down.clue), findsOneWidget);
       await tester.tap(find.textContaining(down.clue));
       await tester.pump();

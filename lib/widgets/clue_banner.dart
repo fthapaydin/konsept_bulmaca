@@ -123,11 +123,10 @@ class ClueBanner extends StatelessWidget {
                                     ),
                                     const SizedBox(width: 7),
                                     Expanded(
+                                      // Harf deseni ızgarada zaten görünüyor;
+                                      // burada yalnızca uzunluk yeterli.
                                       child: Text(
-                                        letterPattern != null &&
-                                                letterPattern!.isNotEmpty
-                                            ? '${current.length} harf  •  $letterPattern'
-                                            : '${current.length} harf',
+                                        '${current.length} harf',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
@@ -138,39 +137,12 @@ class ClueBanner extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(width: 6),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 7,
-                                        vertical: 2.5,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: Colors.white
-                                            .withValues(alpha: 0.11),
-                                        borderRadius: BorderRadius.circular(6),
-                                        border: Border.all(
-                                          color: Colors.white
-                                              .withValues(alpha: 0.2),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        solvedCount != null &&
-                                                totalCount != null
-                                            ? '$solvedCount/$totalCount'
-                                            : 'Tümü',
-                                        style: const TextStyle(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w800,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
                                   ],
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
                                   current.clue,
-                                  maxLines: 4,
+                                  maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontSize: 15.0,

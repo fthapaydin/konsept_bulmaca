@@ -7,6 +7,8 @@ class StorageService {
   static const String _profileKey = 'konsept_bulmaca_profile_v1';
   static const String _syncBasketKey = 'konsept_bulmaca_sync_basket_v1';
   static const String _cachedLiveDailyKey = 'konsept_bulmaca_live_daily_v1';
+  static const String _corruptProfileBackupKey =
+      'konsept_bulmaca_profile_corrupt_backup';
 
   Future<PlayerProfile> loadProfile() async {
     final prefs = await SharedPreferences.getInstance();
@@ -18,6 +20,9 @@ class StorageService {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
       return PlayerProfile.fromJson(decoded);
     } catch (_) {
+      // Okunamayan kaydı silmeden önce yedekle: bir sonraki kayıt bozuk
+      // profilin üzerine yazacağı için oyuncunun ilerlemesi kurtarılabilsin.
+      await prefs.setString(_corruptProfileBackupKey, raw);
       return const PlayerProfile();
     }
   }
@@ -79,5 +84,6 @@ class StorageService {
     await prefs.remove(_profileKey);
     await prefs.remove(_syncBasketKey);
     await prefs.remove(_cachedLiveDailyKey);
+    await prefs.remove(_corruptProfileBackupKey);
   }
 }

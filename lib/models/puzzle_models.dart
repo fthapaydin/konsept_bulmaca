@@ -404,6 +404,10 @@ class PuzzleSaveState {
     this.completed = false,
     this.stars = 0,
     this.bestTimeSeconds,
+    this.awardedEntryIds = const {},
+    this.letterPaidHints = 0,
+    this.wordPaidHints = 0,
+    this.checkPaidHints = 0,
   });
 
   final String puzzleId;
@@ -416,6 +420,16 @@ class PuzzleSaveState {
   final int stars;
   final int? bestTimeSeconds;
 
+  /// Bu oturumda kombo ödülü zaten verilmiş kelimeler (sıfırla/çık-gir ile
+  /// aynı kelimeden tekrar altın kazanılmasını engeller).
+  final Set<String> awardedEntryIds;
+
+  /// Bölüm içinde ücretli kullanılan ipucu sayıları: çıkıp tekrar girince
+  /// artan ipucu fiyatı başa (10 altın) dönmesin.
+  final int letterPaidHints;
+  final int wordPaidHints;
+  final int checkPaidHints;
+
   bool get hasProgress => !completed && letters.isNotEmpty;
 
   PuzzleSaveState copyWith({
@@ -427,6 +441,10 @@ class PuzzleSaveState {
     bool? completed,
     int? stars,
     int? bestTimeSeconds,
+    Set<String>? awardedEntryIds,
+    int? letterPaidHints,
+    int? wordPaidHints,
+    int? checkPaidHints,
   }) {
     return PuzzleSaveState(
       puzzleId: puzzleId,
@@ -438,6 +456,10 @@ class PuzzleSaveState {
       completed: completed ?? this.completed,
       stars: stars ?? this.stars,
       bestTimeSeconds: bestTimeSeconds ?? this.bestTimeSeconds,
+      awardedEntryIds: awardedEntryIds ?? this.awardedEntryIds,
+      letterPaidHints: letterPaidHints ?? this.letterPaidHints,
+      wordPaidHints: wordPaidHints ?? this.wordPaidHints,
+      checkPaidHints: checkPaidHints ?? this.checkPaidHints,
     );
   }
 
@@ -451,6 +473,11 @@ class PuzzleSaveState {
         'completed': completed,
         'stars': stars,
         'bestTimeSeconds': bestTimeSeconds,
+        if (awardedEntryIds.isNotEmpty)
+          'awardedEntryIds': awardedEntryIds.toList(),
+        if (letterPaidHints > 0) 'letterPaidHints': letterPaidHints,
+        if (wordPaidHints > 0) 'wordPaidHints': wordPaidHints,
+        if (checkPaidHints > 0) 'checkPaidHints': checkPaidHints,
       };
 
   factory PuzzleSaveState.fromJson(Map<String, dynamic> json) {
@@ -466,6 +493,12 @@ class PuzzleSaveState {
       completed: json['completed'] as bool? ?? false,
       stars: json['stars'] as int? ?? 0,
       bestTimeSeconds: json['bestTimeSeconds'] as int?,
+      awardedEntryIds: (json['awardedEntryIds'] as List<dynamic>? ?? [])
+          .map((e) => e as String)
+          .toSet(),
+      letterPaidHints: json['letterPaidHints'] as int? ?? 0,
+      wordPaidHints: json['wordPaidHints'] as int? ?? 0,
+      checkPaidHints: json['checkPaidHints'] as int? ?? 0,
     );
   }
 }

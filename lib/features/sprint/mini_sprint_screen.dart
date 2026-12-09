@@ -27,7 +27,8 @@ class MiniSprintScreen extends StatefulWidget {
   State<MiniSprintScreen> createState() => _MiniSprintScreenState();
 }
 
-class _MiniSprintScreenState extends State<MiniSprintScreen> {
+class _MiniSprintScreenState extends State<MiniSprintScreen>
+    with WidgetsBindingObserver {
   static const int _initialSeconds = 90;
   static const int _wordBonusSeconds = 5;
   static const int _boardBonusSeconds = 15;
@@ -46,6 +47,10 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
   int _currentCombo = 0;
   int _maxCombo = 0;
   bool _isFinished = false;
+  /// Çözülen tahtadan sonrakine geçiş (350 ms) sürerken pas/yazma engellenir.
+  bool _transitioning = false;
+  /// Uygulama arka plandayken veya çıkış onayı açıkken süre durur.
+  bool _paused = false;
   String? _bonusFlashText;
   Timer? _bonusFlashTimer;
   final FocusNode _focusNode = FocusNode();
@@ -53,7 +58,69 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _startNewRun();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.hidden) {
+      _pauseCountdown();
+    } else if (state == AppLifecycleState.resumed) {
+      _resumeCountdown();
+    }
+  }
+
+  void _pauseCountdown() {
+    if (_isFinished || _paused) return;
+    _paused = true;
+    _countdownTimer?.cancel();
+  }
+
+  void _resumeCountdown() {
+    if (_isFinished || !_paused || _deck.isEmpty) return;
+    _paused = false;
+    _startCountdown();
+  }
+
+  bool get _hasRunProgress => _sprintScore > 0 || _wordsSolved > 0;
+
+  /// Tur ortasında çıkarken kazanılanlar kaybolmasın diye onay ister.
+  Future<void> _confirmExit() async {
+    if (_isFinished || !_hasRunProgress) {
+      Navigator.of(context).pop();
+      return;
+    }
+    _pauseCountdown();
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Sprintten çıkılsın mı?'),
+        content: Text(
+          'Bu turda kazandığın $_sprintScore puan ve $_sprintCoins altın kaydedilmeyecek.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Devam Et'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppPalette.ink),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Çık'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (leave == true) {
+      _isFinished = true;
+      Navigator.of(context).pop();
+    } else {
+      _resumeCountdown();
+    }
   }
 
   void _startNewRun() {
@@ -64,10 +131,13 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
     final bankItems = List<SprintPuzzleItem>.from(
       widget.appState.sprintBank?.items ?? const [],
     );
-    // Ayrıca konsept paketlerinin 5×5 başlangıç bulmacalarını da havuza ekleyerek zenginleştir
+    // Havuzu, oyuncunun ZATEN ÇÖZDÜĞÜ 5×5 paket bölümleriyle zenginleştir
+    // (çözülmemiş/kilitli bölümlerin cevapları sprintte ele verilmesin).
     for (final pack in widget.appState.packs) {
       for (final lvl in pack.levels) {
-        if (lvl.rows == 5 && lvl.cols == 5) {
+        if (lvl.rows == 5 &&
+            lvl.cols == 5 &&
+            widget.appState.isLevelCompleted(lvl)) {
           bankItems.add(
             SprintPuzzleItem(
               language: pack.language,
@@ -92,10 +162,12 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
     _currentCombo = 0;
     _maxCombo = 0;
     _isFinished = false;
+    _transitioning = false;
+    _paused = false;
     _bonusFlashText = null;
 
     _loadCurrentBoard();
-    _startCountdown();
+    if (_deck.isNotEmpty) _startCountdown();
   }
 
   void _loadCurrentBoard() {
@@ -132,11 +204,15 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
           _remainingSeconds =
               (_remainingSeconds + _boardBonusSeconds).clamp(0, 180);
           _deckIndex++;
+          _transitioning = true;
         });
         _showBonusFlash('Bölüm Bitti! +$_boardBonusSeconds sn • +100 Puan');
         Future<void>.delayed(const Duration(milliseconds: 350), () {
           if (!mounted || _isFinished) return;
-          setState(_loadCurrentBoard);
+          setState(() {
+            _transitioning = false;
+            _loadCurrentBoard();
+          });
         });
       },
     );
@@ -145,7 +221,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
   void _startCountdown() {
     _countdownTimer?.cancel();
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (!mounted || _isFinished) return;
+      if (!mounted || _isFinished || _paused) return;
       if (_remainingSeconds <= 1) {
         setState(() {
           _remainingSeconds = 0;
@@ -173,10 +249,14 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
       maxCombo: _maxCombo,
     );
     if (!mounted) return;
+    final sprintRoute = ModalRoute.of(context);
     showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (dCtx) => Dialog(
+      // Sistem geri tuşu sonuç penceresini kapatıp turu ölü bırakmasın
+      builder: (dCtx) => PopScope(
+        canPop: false,
+        child: Dialog(
         backgroundColor: AppPalette.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
@@ -324,8 +404,15 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
                 width: double.infinity,
                 child: OutlinedButton(
                   onPressed: () {
-                    Navigator.of(dCtx).pop();
-                    Navigator.of(context).pop();
+                    // Süre dolarken açık kalan Sorular sayfasını da kapatıp
+                    // sprint ekranından çık.
+                    final nav = Navigator.of(context);
+                    nav.popUntil(
+                      (route) => route == sprintRoute || route.isFirst,
+                    );
+                    if (sprintRoute != null && sprintRoute.isCurrent) {
+                      nav.pop();
+                    }
                   },
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 12),
@@ -342,12 +429,13 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
             ],
           ),
         ),
+        ),
       ),
     );
   }
 
   void _skipCurrentBoard() {
-    if (_isFinished || _deck.isEmpty) return;
+    if (_isFinished || _transitioning || _deck.isEmpty) return;
     widget.appState.feedback.errorPulse();
     setState(() {
       _currentCombo = 0;
@@ -368,11 +456,23 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
   }
 
   void _onPhysicalKey(KeyEvent event) {
-    if (event is! KeyDownEvent || _isFinished) return;
+    if (_isFinished || _transitioning) return;
     final ctrl = _boardController;
     if (ctrl == null) return;
-    if (event.logicalKey == LogicalKeyboardKey.backspace) {
+    if (event.logicalKey == LogicalKeyboardKey.backspace &&
+        (event is KeyDownEvent || event is KeyRepeatEvent)) {
       ctrl.backspace();
+      return;
+    }
+    if (event is! KeyDownEvent) return;
+    if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
+      ctrl.moveSelection(-1, 0);
+    } else if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
+      ctrl.moveSelection(1, 0);
+    } else if (event.logicalKey == LogicalKeyboardKey.arrowLeft) {
+      ctrl.moveSelection(0, -1);
+    } else if (event.logicalKey == LogicalKeyboardKey.arrowRight) {
+      ctrl.moveSelection(0, 1);
     } else if (event.logicalKey == LogicalKeyboardKey.space) {
       ctrl.toggleDirection();
     } else if (event.character != null && event.character!.isNotEmpty) {
@@ -382,6 +482,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _countdownTimer?.cancel();
     _bonusFlashTimer?.cancel();
     _boardController?.dispose();
@@ -403,7 +504,12 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
     final isDark = activeBg.isDark;
     final lowTime = _remainingSeconds <= 15;
 
-    return KeyboardListener(
+    return PopScope(
+      canPop: _isFinished || !_hasRunProgress,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmExit();
+      },
+      child: KeyboardListener(
       focusNode: _focusNode,
       autofocus: true,
       onKeyEvent: _onPhysicalKey,
@@ -434,7 +540,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
                             child: Row(
                               children: [
                                 IconButton(
-                                  onPressed: () => Navigator.of(context).pop(),
+                                  onPressed: _confirmExit,
                                   icon: const Icon(
                                     Icons.close_rounded,
                                     size: 21,
@@ -648,6 +754,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen> {
             ],
           ),
         ),
+      ),
       ),
     );
   }

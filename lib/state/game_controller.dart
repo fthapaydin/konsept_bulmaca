@@ -95,6 +95,26 @@ class GameController extends ChangeNotifier {
   Timer? _errorBannerTimer;
   bool _disposed = false;
 
+  /// Daha önce tamamlanmış bir bulmaca tekrar oynanıyorsa kelime kombosu
+  /// altın/puan vermez (sınırsız tekrar ile ekonomi sömürüsünü engeller).
+  bool _isReplay = false;
+
+  /// İpucu ödemesi sürerken ikinci dokunuşu reddeder (çift ücret engeli).
+  bool _hintInFlight = false;
+  static const HintFeedback _hintBusyFeedback =
+      HintFeedback(HintStatus.nothingToDo, 'İpucu işleniyor...');
+
+  Future<HintFeedback> _guardHint(Future<HintFeedback> Function() action) async {
+    if (_hintInFlight) return _hintBusyFeedback;
+    _hintInFlight = true;
+    try {
+      return await action();
+    } finally {
+      _hintInFlight = false;
+    }
+  }
+  bool get isReplay => _isReplay;
+
   CellCoord get selectedCell => _selectedCell;
   WordDirection get direction => _direction;
   int get elapsedSeconds => _elapsedSeconds;
@@ -271,12 +291,17 @@ class GameController extends ChangeNotifier {
 
     if (persistSession) {
       final saved = appState.stateFor(storageKey);
+      _isReplay = saved?.completed ?? false;
       if (saved != null && !saved.completed) {
         _letters.addAll(saved.letters);
         _lockedCells.addAll(saved.lockedCells);
         _elapsedSeconds = saved.elapsedSeconds;
         _hintsUsed = saved.hintsUsed;
         _mistakesCount = saved.mistakesCount;
+        _awardedEntryIds.addAll(saved.awardedEntryIds);
+        _letterPaidHints = saved.letterPaidHints;
+        _wordPaidHints = saved.wordPaidHints;
+        _checkPaidHints = saved.checkPaidHints;
       }
     }
 
@@ -350,6 +375,30 @@ class GameController extends ChangeNotifier {
       }
     }
     notifyListeners();
+  }
+
+  /// Ok tuşlarıyla seçimi bir sonraki aktif kareye taşır (siyah kareleri
+  /// atlar). Hareket ekseninde kelime varsa yön de o eksene döner.
+  void moveSelection(int dRow, int dCol) {
+    if (dRow == 0 && dCol == 0) return;
+    final axis = dRow != 0 ? WordDirection.down : WordDirection.across;
+    var r = _selectedCell.row + dRow;
+    var c = _selectedCell.col + dCol;
+    while (r >= 0 && r < puzzle.rows && c >= 0 && c < puzzle.cols) {
+      if (puzzle.isActiveCell(r, c)) {
+        _selectedCell = CellCoord(r, c);
+        if (puzzle.entryAt(r, c, axis) != null) {
+          _direction = axis;
+        } else if (puzzle.entryAt(r, c, _direction) == null) {
+          _direction = _direction.opposite;
+        }
+        appState.feedback.cellSelect();
+        notifyListeners();
+        return;
+      }
+      r += dRow;
+      c += dCol;
+    }
   }
 
   void toggleDirection() {
@@ -508,6 +557,7 @@ class GameController extends ChangeNotifier {
       if (_wordComboCount > _maxComboInSession) {
         _maxComboInSession = _wordComboCount;
       }
+      if (_isReplay) continue;
       final reward = ComboEconomy.rewardFor(_wordComboCount);
       totalCoins += reward.coins;
       totalScore += reward.score;
@@ -543,8 +593,17 @@ class GameController extends ChangeNotifier {
         appState.feedback.wordSolved();
       }
     } else if (lastFlash != null) {
-      _triggerWordSolvedFlash(lastFlash.id, banner: 'Süper! Kelime Doğru!');
-      appState.feedback.wordSolved();
+      _triggerWordSolvedFlash(
+        lastFlash.id,
+        banner: _isReplay && _wordComboCount >= 2
+            ? '$_wordComboCount× KOMBO! (Tekrar oyunu)'
+            : 'Süper! Kelime Doğru!',
+      );
+      if (_isReplay && _wordComboCount >= 2) {
+        appState.feedback.comboSolved();
+      } else {
+        appState.feedback.wordSolved();
+      }
     }
   }
 
@@ -627,7 +686,9 @@ class GameController extends ChangeNotifier {
     }
   }
 
-  Future<HintFeedback> revealSelectedCell() async {
+  Future<HintFeedback> revealSelectedCell() => _guardHint(_revealSelectedCell);
+
+  Future<HintFeedback> _revealSelectedCell() async {
     if (_isCompleted) {
       return const HintFeedback(
         HintStatus.nothingToDo,
@@ -722,7 +783,9 @@ class GameController extends ChangeNotifier {
     return HintFeedback(HintStatus.ok, msg);
   }
 
-  Future<HintFeedback> revealActiveWord() async {
+  Future<HintFeedback> revealActiveWord() => _guardHint(_revealActiveWord);
+
+  Future<HintFeedback> _revealActiveWord() async {
     if (_isCompleted) {
       return const HintFeedback(
         HintStatus.nothingToDo,
@@ -798,7 +861,9 @@ class GameController extends ChangeNotifier {
     return HintFeedback(HintStatus.ok, msg);
   }
 
-  Future<HintFeedback> checkMistakes() async {
+  Future<HintFeedback> checkMistakes() => _guardHint(_checkMistakes);
+
+  Future<HintFeedback> _checkMistakes() async {
     if (_isCompleted) {
       return const HintFeedback(
         HintStatus.nothingToDo,
@@ -830,9 +895,13 @@ class GameController extends ChangeNotifier {
     );
     if (!charge.paid) {
       appState.feedback.errorPulse();
+      final needScore = HintPricingCurve.scoreCostFor(
+        HintTicketType.check,
+        _checkPaidHints,
+      );
       return HintFeedback(
         HintStatus.insufficientCoins,
-        'Yeterli bakiye yok (${charge.amountPaid} altın gerekli).',
+        'Yeterli bakiye yok (${charge.amountPaid} altın veya $needScore puan gerekli).',
       );
     }
 
@@ -885,13 +954,12 @@ class GameController extends ChangeNotifier {
     _wrongEntryIds.clear();
     _clearErrorBanner();
     _solvedEntryIds.clear();
-    _awardedEntryIds.clear();
+    // Ödül verilmiş kelimeler ve ücretli ipucu sayaçları bilinçli olarak
+    // korunur: temizle-tekrar çöz ile kombo altını veya ucuz ipucu kazanılamaz.
+    _undoStack.clear();
     _isCompleted = false;
     _elapsedSeconds = 0;
     _hintsUsed = 0;
-    _letterPaidHints = 0;
-    _wordPaidHints = 0;
-    _checkPaidHints = 0;
     _mistakesCount = 0;
     _wordComboCount = 0;
     _maxComboInSession = 0;
@@ -1135,6 +1203,10 @@ class GameController extends ChangeNotifier {
       hintsUsed: _hintsUsed,
       mistakesCount: _mistakesCount,
       completed: completed,
+      awardedEntryIds: Set<String>.from(_awardedEntryIds),
+      letterPaidHints: _letterPaidHints,
+      wordPaidHints: _wordPaidHints,
+      checkPaidHints: _checkPaidHints,
     );
   }
 
@@ -1145,6 +1217,14 @@ class GameController extends ChangeNotifier {
       _buildSaveState(completed: false),
       notify: notify,
     );
+  }
+
+  /// Async işlemler (ödül kaydı vb.) sürerken ekran kapanırsa
+  /// "used after dispose" hatası oluşmasın.
+  @override
+  void notifyListeners() {
+    if (_disposed) return;
+    super.notifyListeners();
   }
 
   @override

@@ -143,12 +143,6 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
 
-                        // 3. KONSEPT PAKETLERİ İLERLEMESİ
-                        const _SectionHeader(title: 'Konsept İlerlemesi'),
-                        const SizedBox(height: 8),
-                        _PackProgressCard(appState: appState),
-                        const SizedBox(height: 16),
-
                         // 5. DETAYLI İSTATİSTİKLER
                         const _SectionHeader(title: 'Oyun İstatistikleri'),
                         const SizedBox(height: 8),
@@ -161,10 +155,6 @@ class ProfileScreen extends StatelessWidget {
                           childAspectRatio: 2.7,
                           children: [
                             _MetricTile(
-                              label: 'Çözülen Bulmaca',
-                              value: '${appState.totalSolvedPuzzles}',
-                            ),
-                            _MetricTile(
                               label: 'Toplam Yıldız',
                               value: '${appState.totalStars}',
                               highlight: true,
@@ -172,11 +162,6 @@ class ProfileScreen extends StatelessWidget {
                             _MetricTile(
                               label: 'Günlük Seri',
                               value: '${appState.dailyStreak} gün',
-                            ),
-                            _MetricTile(
-                              label: 'Toplam Puan',
-                              value: '${appState.score}',
-                              highlight: true,
                             ),
                             _MetricTile(
                               label: 'En İyi Kombo',
@@ -912,90 +897,6 @@ class _AccountCloudCard extends StatelessWidget {
                 ),
               ],
             ),
-    );
-  }
-}
-
-class _PackProgressCard extends StatelessWidget {
-  const _PackProgressCard({required this.appState});
-
-  final AppState appState;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(
-        color: AppPalette.card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppPalette.hairline),
-      ),
-      child: Column(
-        children: List.generate(appState.packs.length, (index) {
-          final pack = appState.packs[index];
-          final done = appState.completedCountForPack(pack);
-          final total = pack.levels.length;
-          final stars = appState.starsForPack(pack);
-          final maxStars = appState.maxStarsForPack(pack);
-          final progress = total == 0 ? 0.0 : done / total;
-          final numLabel = (index + 1).toString().padLeft(2, '0');
-
-          return Padding(
-            padding: EdgeInsets.only(
-              bottom: index == appState.packs.length - 1 ? 0 : 11,
-            ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      numLabel,
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w900,
-                        color: AppPalette.brass,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        pack.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          color: AppPalette.ink,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      '$done/$total • $stars/$maxStars Yıldız',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: AppPalette.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 5),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: progress,
-                    minHeight: 4.5,
-                    backgroundColor: AppPalette.cardMuted,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      AppPalette.brass,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        }),
-      ),
     );
   }
 }

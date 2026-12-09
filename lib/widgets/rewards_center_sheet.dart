@@ -274,6 +274,8 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                 },
               ),
             ),
+            // Reklam altyapısı bağlanana kadar kullanılamayan kartı gösterme
+            if (appState.rewardAdService.isAvailable) ...[
             const SizedBox(width: 10),
             Expanded(
               child: _QuickCoinCard(
@@ -295,6 +297,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                 },
               ),
             ),
+            ],
           ],
         ),
         const SizedBox(height: 16),

@@ -214,7 +214,21 @@ class AppState extends ChangeNotifier {
   int get letterHintTickets => _profile.letterHintTickets;
   int get wordHintTickets => _profile.wordHintTickets;
   int get checkHintTickets => _profile.checkHintTickets;
-  int get dailyStreak => _profile.dailyStreak;
+  /// Güncel (canlı) günlük seri: son çözülen günlük bugün veya dün değilse
+  /// seri kopmuştur ve 0 gösterilir. (Kayıtlı değer bir sonraki günlük
+  /// çözümde zaten 1'e sıfırlanır; burada yalnızca ekranda bayat seri
+  /// gösterilmesini engelliyoruz.)
+  int get dailyStreak {
+    final last = _profile.lastDailyDate;
+    if (last == null || _profile.dailyStreak <= 0) return 0;
+    final now = DateTime.now();
+    final yesterday = TurkishText.dateKey(now.subtract(const Duration(days: 1)));
+    if (last == todayDateKey || last == yesterday) return _profile.dailyStreak;
+    return 0;
+  }
+
+  /// Ulaşılmış en yüksek kayıtlı seri (görev / tema kilidi ilerlemesi için).
+  int get _achievedDailyStreak => _profile.dailyStreak;
   int get streakFreezeCount => _profile.streakFreezeCount;
   String? get lastStreakFreezeNotice => _lastStreakFreezeNotice;
   bool get soundEnabled => _profile.soundEnabled;
@@ -941,7 +955,7 @@ class AppState extends ChangeNotifier {
       case MissionMetric.totalStars:
         return totalStars;
       case MissionMetric.dailyStreak:
-        return dailyStreak;
+        return _achievedDailyStreak;
       case MissionMetric.perfectThreeStars:
         return perfectThreeStarCount;
       case MissionMetric.bestCombo:
@@ -1179,7 +1193,7 @@ class AppState extends ChangeNotifier {
       case UnlockMetric.totalStars:
         return totalStars;
       case UnlockMetric.dailyStreak:
-        return dailyStreak;
+        return _achievedDailyStreak;
     }
   }
 

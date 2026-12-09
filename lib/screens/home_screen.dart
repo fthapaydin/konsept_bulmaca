@@ -65,10 +65,15 @@ class HomeScreen extends StatelessWidget {
                           onPlay: dailyPuzzle == null
                               ? null
                               : () {
+                                  // Gece yarısını geçen açık uygulamada dünkü
+                                  // bulmaca bugünün sayılmasın: dokunuşta tazele.
+                                  final todayPuzzle =
+                                      appState.todayDailyPuzzle;
+                                  if (todayPuzzle == null) return;
                                   Navigator.of(context).push(
                                     MaterialPageRoute<void>(
                                       builder: (_) => GameScreen(
-                                        puzzle: dailyPuzzle,
+                                        puzzle: todayPuzzle,
                                         storageKey:
                                             appState.todayDailyStorageKey,
                                         language: 'tr',
@@ -196,10 +201,6 @@ class HomeScreen extends StatelessWidget {
                             isDark: isDark,
                             completedLevels:
                                 appState.completedCountForPack(pack),
-                            openUnsolvedLevels:
-                                appState.openUnsolvedCountForPack(pack),
-                            earnedStars: appState.starsForPack(pack),
-                            maxStars: appState.maxStarsForPack(pack),
                             onTap: () {
                               Navigator.of(context).push(
                                 MaterialPageRoute<void>(
@@ -343,29 +344,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              if (appState.pendingRewardCount > 0)
-                Positioned(
-                  top: -4,
-                  right: -4,
-                  child: Container(
-                    width: 16,
-                    height: 16,
-                    decoration: BoxDecoration(
-                      color: AppPalette.ink,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppPalette.card, width: 1.5),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '${appState.pendingRewardCount}',
-                      style: const TextStyle(
-                        color: AppPalette.brassBright,
-                        fontSize: 8.5,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ),
-                ),
+              // Bekleyen ödül sayısı zaten Rütbe şeridindeki "Ödül (n)" butonunda.
             ],
           ),
         ),
@@ -580,7 +559,9 @@ class _DailyChallengeCard extends StatelessWidget {
                         Text(
                           canPlay
                               ? 'Karma konsept • ${puzzle!.gridSizeLabel} • ${puzzle!.entries.length} kelime • 2× Altın'
-                              : 'İnternet bağlantısı gerekli • Günlük bulmaca ve arşiv yalnızca çevrimiçi açılır.',
+                              : !isOnline
+                                  ? 'İnternet bağlantısı gerekli • Günlük bulmaca ve arşiv yalnızca çevrimiçi açılır.'
+                                  : 'Bugünün bulmacası hazırlanıyor • Yenilemek için dokun.',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.72),
                             fontSize: 12,
@@ -928,9 +909,6 @@ class _ConceptPackCard extends StatelessWidget {
     required this.pack,
     required this.isDark,
     required this.completedLevels,
-    required this.openUnsolvedLevels,
-    required this.earnedStars,
-    required this.maxStars,
     required this.onTap,
   });
 
@@ -938,17 +916,12 @@ class _ConceptPackCard extends StatelessWidget {
   final ConceptPack pack;
   final bool isDark;
   final int completedLevels;
-  final int openUnsolvedLevels;
-  final int earnedStars;
-  final int maxStars;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final totalLevels = pack.levels.length;
     final progress = totalLevels == 0 ? 0.0 : completedLevels / totalLevels;
-    final minGrid = pack.levels.first.gridSizeLabel;
-    final maxGrid = pack.levels.last.gridSizeLabel;
     final indexLabel = indexNumber.toString().padLeft(2, '0');
 
     return Material(
@@ -1052,49 +1025,20 @@ class _ConceptPackCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    color: isDark ? Colors.white54 : AppPalette.inkMuted,
-                    size: 20,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 11),
-              Row(
-                children: [
+                  // Sade ilerleme: tek sayı + çubuk (boyut, açık kota ve
+                  // yıldız detayları seviye haritasında).
                   Text(
-                    '$completedLevels/$totalLevels Seviye',
+                    '$completedLevels/$totalLevels',
                     style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w900,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                       color: isDark ? Colors.white : AppPalette.inkSoft,
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      '$minGrid–$maxGrid • $openUnsolvedLevels/${AppState.maxOpenLevelsPerPack} açık',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white54 : AppPalette.inkMuted,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    '$earnedStars/$maxStars Yıldız',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w800,
-                      color: isDark ? Colors.white70 : AppPalette.inkSoft,
-                    ),
-                  ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 10),
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: LinearProgressIndicator(

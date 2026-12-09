@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/theme/app_theme.dart';
@@ -56,6 +58,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   late final GameController _controller;
   final FocusNode _focusNode = FocusNode();
 
+  /// İpucu geri bildirimi: klavyeyi kapatan alt bildirim (SnackBar) yerine
+  /// ızgaranın üstündeki kısa şeritte gösterilir.
+  HintFeedback? _hintToast;
+  Timer? _hintToastTimer;
+
   bool get _hasNextLevel =>
       widget.pack != null &&
       widget.levelIndex != null &&
@@ -92,6 +99,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _controller.pauseTimer(silent: true);
     _controller.dispose();
+    _hintToastTimer?.cancel();
     _focusNode.dispose();
     super.dispose();
   }
@@ -192,38 +200,85 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   void _showHintFeedback(HintFeedback fb) {
     if (!mounted) return;
-    final bg = fb.status == HintStatus.insufficientCoins
-        ? AppPalette.error
-        : fb.status == HintStatus.nothingToDo
-            ? AppPalette.inkSoft
-            : AppPalette.ink;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            fb.message,
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              color: AppPalette.card,
-            ),
+    _hintToastTimer?.cancel();
+    setState(() => _hintToast = fb);
+    _hintToastTimer = Timer(const Duration(milliseconds: 2000), () {
+      if (mounted) setState(() => _hintToast = null);
+    });
+  }
+
+  /// Izgara üstündeki tek bildirim şeridi. Öncelik: hata > ipucu > doğru kelime.
+  Widget _buildFloatingBanner() {
+    final error = _controller.activeErrorBanner;
+    final toast = _hintToast;
+    final solved = _controller.recentSolvedBanner;
+
+    String? text;
+    Color color = AppPalette.ink;
+    if (error != null) {
+      text = error;
+      color = AppPalette.error;
+    } else if (toast != null) {
+      text = toast.message;
+      color = toast.status == HintStatus.insufficientCoins
+          ? AppPalette.error
+          : AppPalette.ink;
+    } else if (solved != null) {
+      text = solved;
+      color = AppPalette.correct;
+    }
+    if (text == null) return const SizedBox.shrink();
+
+    return Container(
+      key: ValueKey<String>('banner_$text'),
+      margin: const EdgeInsets.symmetric(horizontal: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.25),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
           ),
-          backgroundColor: bg,
-          duration: const Duration(milliseconds: 1800),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
+        ],
+      ),
+      child: Text(
+        text,
+        maxLines: 2,
+        textAlign: TextAlign.center,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.w800,
+          fontSize: 12.5,
         ),
-      );
+      ),
+    );
   }
 
   void _onPhysicalKey(KeyEvent event) {
-    if (event is! KeyDownEvent) return;
-    if (event.logicalKey == LogicalKeyboardKey.backspace) {
+    final key = event.logicalKey;
+    // Silme basılı tutulunca tekrarlasın (KeyRepeatEvent)
+    if (key == LogicalKeyboardKey.backspace &&
+        (event is KeyDownEvent || event is KeyRepeatEvent)) {
       _controller.backspace();
       return;
     }
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return;
+    final arrow = switch (key) {
+      LogicalKeyboardKey.arrowUp => (-1, 0),
+      LogicalKeyboardKey.arrowDown => (1, 0),
+      LogicalKeyboardKey.arrowLeft => (0, -1),
+      LogicalKeyboardKey.arrowRight => (0, 1),
+      _ => null,
+    };
+    if (arrow != null) {
+      _controller.moveSelection(arrow.$1, arrow.$2);
+      return;
+    }
+    if (event is! KeyDownEvent) return;
     if (event.logicalKey == LogicalKeyboardKey.tab) {
       _controller.nextClue();
       return;
@@ -238,8 +293,23 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     }
   }
 
+  /// Oyuncu tahtadan uzaklaşan bir pencere (mağaza, tema, onay) açtığında
+  /// kronometreyi durdurur; en iyi süreler bu bekleme ile bozulmaz.
+  Future<T?> _withTimerPaused<T>(Future<T?> Function() open) async {
+    _controller.pauseTimer(silent: true);
+    try {
+      return await open();
+    } finally {
+      if (mounted) {
+        _controller.resumeTimer();
+        // Pencere kapanınca fiziksel klavye odağı oyuna geri dönsün
+        _focusNode.requestFocus();
+      }
+    }
+  }
+
   Future<void> _confirmReset() async {
-    final yes = await showDialog<bool>(
+    final yes = await _withTimerPaused(() => showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Bulmacayı Temizle?'),
@@ -258,7 +328,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           ),
         ],
       ),
-    );
+    ));
     if (yes == true) {
       await _controller.resetBoard();
     }
@@ -337,105 +407,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                                             child: child,
                                           ),
                                         ),
-                                        child: _controller.activeErrorBanner !=
-                                                null
-                                            ? Container(
-                                                key: ValueKey<String>(
-                                                  'err_${_controller.activeErrorBanner!}',
-                                                ),
-                                                margin:
-                                                    const EdgeInsets.symmetric(
-                                                  horizontal: 18,
-                                                ),
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                  horizontal: 13,
-                                                  vertical: 7,
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  color: AppPalette.error,
-                                                  borderRadius:
-                                                      BorderRadius.circular(18),
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                      color: Colors.black
-                                                          .withValues(
-                                                              alpha: 0.25),
-                                                      blurRadius: 10,
-                                                      offset:
-                                                          const Offset(0, 4),
-                                                    ),
-                                                  ],
-                                                ),
-                                                child: Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    const Icon(
-                                                      Icons
-                                                          .error_outline_rounded,
-                                                      size: 16,
-                                                      color: Colors.white,
-                                                    ),
-                                                    const SizedBox(width: 6),
-                                                    Flexible(
-                                                      child: Text(
-                                                        _controller
-                                                            .activeErrorBanner!,
-                                                        maxLines: 1,
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
-                                                        style: const TextStyle(
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.w800,
-                                                          fontSize: 12,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              )
-                                            : _controller.recentSolvedBanner ==
-                                                    null
-                                                ? const SizedBox.shrink()
-                                                : Container(
-                                                    key: ValueKey<String>(
-                                                      _controller
-                                                          .recentSolvedBanner!,
-                                                    ),
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                      horizontal: 14,
-                                                      vertical: 7,
-                                                    ),
-                                                    decoration: BoxDecoration(
-                                                      color: AppPalette.correct,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              20),
-                                                      boxShadow: [
-                                                        BoxShadow(
-                                                          color: Colors.black
-                                                              .withValues(
-                                                                  alpha: 0.25),
-                                                          blurRadius: 10,
-                                                          offset: const Offset(
-                                                              0, 4),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    child: Text(
-                                                      _controller
-                                                          .recentSolvedBanner!,
-                                                      style: const TextStyle(
-                                                        color: Colors.white,
-                                                        fontWeight:
-                                                            FontWeight.w900,
-                                                        fontSize: 12.5,
-                                                      ),
-                                                    ),
-                                                  ),
+                                        child: _buildFloatingBanner(),
                                       ),
                                     ),
                                   ),
@@ -559,36 +531,6 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             ),
             const SizedBox(width: 5),
           ],
-          InkWell(
-            onTap: () => showRewardsCenterSheet(
-              context,
-              widget.appState,
-              initialTab: 1,
-            ),
-            borderRadius: BorderRadius.circular(11),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.12)
-                    : AppPalette.brassSoft,
-                borderRadius: BorderRadius.circular(11),
-                border: Border.all(
-                  color: isDark
-                      ? AppPalette.brassBright.withValues(alpha: 0.35)
-                      : AppPalette.brassBorder,
-                ),
-              ),
-              child: Text(
-                '${widget.appState.coins} Altın',
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w900,
-                  color: isDark ? AppPalette.brassBright : AppPalette.brass,
-                ),
-              ),
-            ),
-          ),
           IconButton(
             onPressed: _controller.canUndo ? _controller.undo : null,
             icon: const Icon(Icons.undo_rounded, size: 19),
@@ -599,26 +541,56 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             tooltip: 'Geri Al',
             visualDensity: VisualDensity.compact,
           ),
-          IconButton(
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) =>
-                      BackgroundGalleryScreen(appState: widget.appState),
-                ),
-              );
+          // Sık kullanılmayan işlemler tek menüde: üst çubuk sade kalsın
+          PopupMenuButton<_GameMenuAction>(
+            tooltip: 'Diğer',
+            icon: Icon(
+              Icons.more_vert_rounded,
+              size: 20,
+              color: isDark ? Colors.white70 : AppPalette.inkSoft,
+            ),
+            color: AppPalette.card,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: AppPalette.hairline),
+            ),
+            onSelected: (action) {
+              switch (action) {
+                case _GameMenuAction.shop:
+                  _withTimerPaused(
+                    () => showRewardsCenterSheet(
+                      context,
+                      widget.appState,
+                      initialTab: 1,
+                    ),
+                  );
+                case _GameMenuAction.background:
+                  _withTimerPaused(
+                    () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            BackgroundGalleryScreen(appState: widget.appState),
+                      ),
+                    ),
+                  );
+                case _GameMenuAction.reset:
+                  _confirmReset();
+              }
             },
-            icon: const Icon(Icons.palette_outlined, size: 19),
-            color: isDark ? Colors.white70 : AppPalette.inkSoft,
-            tooltip: 'Arka Planlar',
-            visualDensity: VisualDensity.compact,
-          ),
-          IconButton(
-            onPressed: _confirmReset,
-            icon: const Icon(Icons.refresh_rounded, size: 19),
-            color: isDark ? Colors.white70 : AppPalette.inkSoft,
-            tooltip: 'Temizle',
-            visualDensity: VisualDensity.compact,
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: _GameMenuAction.shop,
+                child: Text('Mağaza • ${widget.appState.coins} Altın'),
+              ),
+              const PopupMenuItem(
+                value: _GameMenuAction.background,
+                child: Text('Arka Plan'),
+              ),
+              const PopupMenuItem(
+                value: _GameMenuAction.reset,
+                child: Text('Bulmacayı Temizle'),
+              ),
+            ],
           ),
         ],
       ),
@@ -634,9 +606,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       color: AppPalette.ink,
       child: Text(
-        combo >= 2
-            ? '$combo× KOMBO • Sonraki doğru kelime: +${next.coins} Altın & +${next.score} Puan'
-            : '1. Kelime Doğru • 2× Kombo için sıradakini ipucusuz bil (+${next.coins} Altın)',
+        _controller.isReplay
+            ? '$combo× KOMBO • Tekrar oyunu'
+            : combo >= 2
+                ? '$combo× KOMBO • Sıradaki kelime +${next.coins} Altın'
+                : 'Seri başladı • Sıradaki kelime +${next.coins} Altın',
         textAlign: TextAlign.center,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -708,7 +682,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           const SizedBox(width: 6),
           Expanded(
             child: _JokerButton(
-              label: 'İpuçları',
+              label: 'Sorular',
               cost: '${_controller.solvedWordsCount}/${widget.puzzle.entries.length}',
               isTicketBadge: false,
               isNeutralBadge: true,
@@ -815,3 +789,5 @@ class _JokerButton extends StatelessWidget {
     );
   }
 }
+
+enum _GameMenuAction { shop, background, reset }
