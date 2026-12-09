@@ -114,7 +114,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         builder: (dCtx) => CompletionDialog(
           title: widget.isDaily
               ? 'Günün Bulmacası'
-              : '${widget.packTitle} • Seviye ${widget.puzzle.level}',
+              : '${widget.packTitle} · Seviye ${widget.puzzle.level}',
           wordCount: widget.puzzle.entries.length,
           reward: reward,
           primaryColor: widget.primaryColor,
@@ -171,7 +171,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 ..showSnackBar(
                   const SnackBar(
                     content: Text(
-                      'Gazete küpürü skor kartı panoya kopyalandı!',
+                      'Sonuç panoya kopyalandı.',
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                     backgroundColor: AppPalette.ink,
@@ -187,7 +187,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 ..hideCurrentSnackBar()
                 ..showSnackBar(
                   SnackBar(
-                    content: Text('${bg.name} arka planı uygulandı!'),
+                    content: Text('${bg.name} seçildi.'),
                     behavior: SnackBarBehavior.floating,
                   ),
                 );
@@ -314,7 +314,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       builder: (ctx) => AlertDialog(
         title: const Text('Bulmacayı Temizle?'),
         content: const Text(
-          'Yazdığın harfler ve süre sıfırlanacak. Emin misin?',
+          'Yazdığın harfler ve süre silinecek.',
         ),
         actions: [
           TextButton(
@@ -461,8 +461,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   Widget _buildTopBar({required bool isDark}) {
     final subtitle = widget.isDaily
-        ? '${widget.puzzle.gridSizeLabel} • 2× Altın'
-        : 'Sv. ${widget.puzzle.level} • ${widget.puzzle.title} (${widget.puzzle.gridSizeLabel})';
+        ? widget.puzzle.gridSizeLabel
+        : 'Seviye ${widget.puzzle.level} · ${widget.puzzle.title}';
 
     return Container(
       padding: const EdgeInsets.fromLTRB(4, 6, 6, 6),
@@ -607,10 +607,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       color: AppPalette.ink,
       child: Text(
         _controller.isReplay
-            ? '$combo× KOMBO • Tekrar oyunu'
+            ? '$combo× kombo (tekrar oyunu)'
             : combo >= 2
-                ? '$combo× KOMBO • Sıradaki kelime +${next.coins} Altın'
-                : 'Seri başladı • Sıradaki kelime +${next.coins} Altın',
+                ? '$combo× kombo · sıradaki +${next.coins} Altın'
+                : 'Seri başladı · sıradaki +${next.coins} Altın',
         textAlign: TextAlign.center,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

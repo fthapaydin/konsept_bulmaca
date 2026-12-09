@@ -137,23 +137,6 @@ class KareliSplashView extends StatelessWidget {
                     letterSpacing: -0.7,
                   ),
                 ),
-                const SizedBox(height: 8),
-                Container(
-                  width: 54,
-                  height: 1.5,
-                  color: BrandConfig.newsprintInk.withValues(alpha: 0.7),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  BrandConfig.tagline.toUpperCase(),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.8,
-                    color: AppPalette.inkSoft,
-                  ),
-                ),
                 const SizedBox(height: 28),
                 const SizedBox(
                   width: 136,
@@ -174,16 +157,6 @@ class KareliSplashView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: AppPalette.inkMuted,
-                  ),
-                ),
-                const SizedBox(height: 36),
-                const Text(
-                  '${BrandConfig.developerName} • ${BrandConfig.versionLabel}',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.4,
                     color: AppPalette.inkMuted,
                   ),
                 ),

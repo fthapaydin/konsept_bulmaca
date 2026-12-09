@@ -193,7 +193,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
           _sprintCoins += coins;
           _remainingSeconds = (_remainingSeconds + _wordBonusSeconds).clamp(0, 180);
         });
-        _showBonusFlash('+$_wordBonusSeconds sn • $newCombo× Kombo! +$score Puan');
+        _showBonusFlash('+$_wordBonusSeconds sn · $newCombo× kombo · +$score puan');
       },
       onPuzzleCompleted: (_) {
         if (!mounted || _isFinished) return;
@@ -206,7 +206,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
           _deckIndex++;
           _transitioning = true;
         });
-        _showBonusFlash('Bölüm Bitti! +$_boardBonusSeconds sn • +100 Puan');
+        _showBonusFlash('Tahta bitti! +$_boardBonusSeconds sn, +100 puan');
         Future<void>.delayed(const Duration(milliseconds: 350), () {
           if (!mounted || _isFinished) return;
           setState(() {
@@ -276,13 +276,12 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                 ),
                 child: Text(
                   isNewRecord && _sprintScore > 0
-                      ? 'YENİ SPRINT REKORU'
-                      : 'Süre Doldu • Mini Sprint',
+                      ? 'Yeni rekor'
+                      : 'Süre doldu',
                   style: const TextStyle(
                     color: AppPalette.brass,
                     fontWeight: FontWeight.w900,
-                    fontSize: 11.5,
-                    letterSpacing: 0.4,
+                    fontSize: 12,
                   ),
                 ),
               ),
@@ -324,7 +323,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
               ),
               const SizedBox(height: 12),
               Text(
-                '$_wordsSolved kelime çözüldü • Rekorun: ${widget.appState.bestSprintScore} Puan',
+                '$_wordsSolved kelime · rekorun ${widget.appState.bestSprintScore} puan',
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -348,7 +347,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                     ),
                   ),
                   child: const Text(
-                    'Tekrar Yarış (90 sn)',
+                    'Tekrar Oyna',
                     style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5),
                   ),
                 ),
@@ -375,7 +374,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                         ..showSnackBar(
                           const SnackBar(
                             content: Text(
-                              'Sprint skor kartı panoya kopyalandı!',
+                              'Sonuç panoya kopyalandı.',
                               style: TextStyle(fontWeight: FontWeight.w700),
                             ),
                             backgroundColor: AppPalette.ink,
@@ -495,7 +494,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
     final ctrl = _boardController;
     if (ctrl == null || _deck.isEmpty) {
       return const Scaffold(
-        body: Center(child: Text('Mini Sprint bulmacası yüklenemedi.')),
+        body: Center(child: Text('Mini Sprint için önce paketlerden birkaç 5×5 bulmaca çöz.')),
       );
     }
 

@@ -5,6 +5,7 @@ import '../state/app_state.dart';
 import '../utils/turkish_text.dart';
 import '../widgets/rewards_center_sheet.dart';
 import 'game_screen.dart';
+import '../widgets/screen_header.dart';
 
 /// Yalnızca çevrimiçi çalışan Günlük Bulmaca Arşivi.
 /// İnternet bağlantısı yokken günlük bulmacalar ve geçmiş günler kilitlidir.
@@ -45,7 +46,7 @@ class _DailyArchiveScreenState extends State<DailyArchiveScreen> {
     if (parsed == null) return dateKey;
     final label = TurkishText.formatTurkishDate(parsed);
     if (dateKey == widget.appState.todayDateKey) {
-      return '$label • Bugün';
+      return '$label (bugün)';
     }
     return label;
   }
@@ -67,47 +68,20 @@ class _DailyArchiveScreenState extends State<DailyArchiveScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                Container(
-                  padding: const EdgeInsets.fromLTRB(6, 8, 14, 10),
-                  decoration: const BoxDecoration(
-                    color: AppPalette.paper,
-                    border: Border(
-                      bottom: BorderSide(color: AppPalette.hairline),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(
-                          Icons.arrow_back_ios_new_rounded,
-                          size: 19,
-                          color: AppPalette.ink,
-                        ),
-                        tooltip: 'Geri',
-                      ),
-                      const Expanded(
-                        child: Text(
-                          'Günlük Arşiv',
-                          style: TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w900,
-                            color: AppPalette.ink,
-                            letterSpacing: -0.3,
-                          ),
+                ScreenHeader(
+                  title: 'Günlük Arşiv',
+                  showDivider: true,
+                  trailing: [
+                    if (online)
+                      Text(
+                        '$solvedCount/${entries.length} çözüldü',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: AppPalette.brass,
                         ),
                       ),
-                      if (online)
-                        Text(
-                          '$solvedCount/${entries.length} Çözüldü',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: AppPalette.brass,
-                          ),
-                        ),
-                    ],
-                  ),
+                  ],
                 ),
                 Expanded(
                   child: !online
@@ -212,7 +186,7 @@ class _OfflineLockedBody extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               const Text(
-                'İnternet Bağlantısı Gerekli',
+                'İnternet bağlantısı yok',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 17,
@@ -222,7 +196,7 @@ class _OfflineLockedBody extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               const Text(
-                'Günün Bulmacası ve geçmiş günler arşivi yalnızca çevrimiçiyken buluttan yüklenir. Konsept paketlerini çevrimdışı oynamaya devam edebilirsin.',
+                'Günlük bulmacalar internetten gelir. Paketleri internetsiz oynayabilirsin.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12.5,
@@ -246,7 +220,7 @@ class _OfflineLockedBody extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  checking ? 'Kontrol Ediliyor...' : 'Tekrar Dene',
+                  checking ? 'Bakılıyor...' : 'Tekrar Dene',
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
@@ -295,18 +269,10 @@ class _ArchiveSummaryCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'GÜNLÜK SERİ & KALKAN',
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1.1,
-                        color: AppPalette.brassBright,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
                     Text(
-                      '$streak Gün Seri • $freezeCount Seri Kalkanı',
+                      freezeCount > 0
+                          ? '$streak gün seri, $freezeCount kalkan'
+                          : '$streak gün seri',
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
@@ -341,7 +307,7 @@ class _ArchiveSummaryCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             freezeNotice ??
-                'Kaçırdığın geçmiş günleri istediğin zaman çözüp 2× altın kazanabilirsin.',
+                'Kaçırdığın günleri istediğin zaman çözebilirsin.',
             style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w600,
@@ -410,7 +376,7 @@ class _ArchiveDayTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${entry.puzzle.gridSizeLabel} • ${entry.puzzle.entries.length} kelime • ${entry.puzzle.difficulty}',
+                        '${entry.puzzle.gridSizeLabel} · ${entry.puzzle.difficulty}',
                         style: const TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w600,

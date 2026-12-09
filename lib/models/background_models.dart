@@ -53,7 +53,7 @@ class AppBackground {
   String get unlockRequirementLabel {
     switch (unlockMetric) {
       case UnlockMetric.none:
-        return 'Başlangıçta Açık';
+        return 'Baştan açık';
       case UnlockMetric.solvedPuzzles:
         return '$unlockTarget bulmaca çöz';
       case UnlockMetric.totalStars:
@@ -71,7 +71,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'concept_auto',
       name: 'Konsept Atmosferi',
-      subtitle: 'Her temanın kendi yumuşak renk tonuna uyum sağlar',
+      subtitle: 'Oynadığın paketin renklerini alır',
       artwork: BackgroundArtworkType.conceptAuto,
       gradientColors: [Color(0xFFFDFBF7), Color(0xFFF3EFE6)],
       accentColor: Color(0xFFB45309),
@@ -80,7 +80,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'gazete_krem',
       name: 'Pazar Gazetesi',
-      subtitle: 'Klasik kare bulmaca sıcak kâğıt dokusu',
+      subtitle: 'Gazete kâğıdı dokusu',
       artwork: BackgroundArtworkType.newspaperCream,
       gradientColors: [Color(0xFFFAF6EC), Color(0xFFF1E7D2)],
       accentColor: Color(0xFF78716C),
@@ -89,7 +89,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'gece_yarisi',
       name: 'Gece Yarısı',
-      subtitle: 'Göz yormayan koyu lacivert gece modu',
+      subtitle: 'Koyu lacivert, gece için',
       artwork: BackgroundArtworkType.midnightStars,
       gradientColors: [Color(0xFF0F172A), Color(0xFF1E293B), Color(0xFF172038)],
       accentColor: Color(0xFF93C5FD),
@@ -98,7 +98,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'yesilcam_sinema',
       name: 'Yeşilçam Perdesi',
-      subtitle: 'Nostaljik sinema ışıkları ve film şeridi dokusu',
+      subtitle: 'Film şeridi ve eski sinema ışıkları',
       artwork: BackgroundArtworkType.yesilcamCinema,
       gradientColors: [Color(0xFF3B120C), Color(0xFF6B2111), Color(0xFF270E0A)],
       accentColor: Color(0xFFFBBF24),
@@ -111,7 +111,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'osmanli_cini',
       name: 'İznik Çinisi',
-      subtitle: 'Kobalt ve turkuaz geleneksel geometrik çini deseni',
+      subtitle: 'Kobalt ve turkuaz çini deseni',
       artwork: BackgroundArtworkType.iznikTiles,
       gradientColors: [Color(0xFFEFF6FF), Color(0xFFDBEAFE), Color(0xFFBAE6FD)],
       accentColor: Color(0xFF2C4A73),
@@ -124,7 +124,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'ege_kiyisi',
       name: 'Ege Kıyısı',
-      subtitle: 'Ferah turkuaz dalgalar ve Akdeniz güneşi',
+      subtitle: 'Turkuaz deniz ve yaz güneşi',
       artwork: BackgroundArtworkType.aegeanCoast,
       gradientColors: [Color(0xFFE0F7FA), Color(0xFFB2EBF2), Color(0xFF4DD0E1)],
       accentColor: Color(0xFF0E7490),
@@ -137,7 +137,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'kapadokya_safak',
       name: 'Kapadokya Şafağı',
-      subtitle: 'Gün doğumu gökyüzünde süzülen sıcak hava balonları',
+      subtitle: 'Gün doğarken uçan balonlar',
       artwork: BackgroundArtworkType.cappadociaDawn,
       gradientColors: [Color(0xFFFFEDD5), Color(0xFFFDBA74), Color(0xFFFB7185)],
       accentColor: Color(0xFF9A3412),
@@ -150,7 +150,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'sonbahar_ormani',
       name: 'Sonbahar Akşamı',
-      subtitle: 'Sıcak kızıl yapraklar ve dingin akşam güneşi',
+      subtitle: 'Kızıl yapraklar ve akşam güneşi',
       artwork: BackgroundArtworkType.autumnForest,
       gradientColors: [Color(0xFF451A03), Color(0xFF7C2D12), Color(0xFF9A3412)],
       accentColor: Color(0xFFFDBA74),
@@ -163,7 +163,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'kuzey_isiklari',
       name: 'Kuzey Işıkları',
-      subtitle: 'Gece göğünde parlayan zümrüt ve mor aurora şeritleri',
+      subtitle: 'Gece göğünde yeşil ve mor ışıklar',
       artwork: BackgroundArtworkType.auroraNight,
       gradientColors: [Color(0xFF041C2C), Color(0xFF0B3B49), Color(0xFF14243A)],
       accentColor: Color(0xFF34D399),
@@ -176,7 +176,7 @@ class BackgroundCatalog {
     AppBackground(
       id: 'altin_galaksi',
       name: 'Altın Galaksi',
-      subtitle: 'Usta oyuncular için altın takımyıldızlı gece göğü',
+      subtitle: 'Altın yıldızlarla dolu gece göğü',
       artwork: BackgroundArtworkType.goldenGalaxy,
       gradientColors: [Color(0xFF09090B), Color(0xFF18181B), Color(0xFF271F11)],
       accentColor: Color(0xFFFCD34D),

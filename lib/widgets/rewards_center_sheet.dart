@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../core/theme/app_theme.dart';
 import '../models/retention_models.dart';
-import '../screens/background_gallery_screen.dart';
 import '../state/app_state.dart';
 
 Future<void> showRewardsCenterSheet(
@@ -91,7 +90,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                     children: [
                       const Expanded(
                         child: Text(
-                          'Ödül & Mağaza',
+                          'Ödüller ve Mağaza',
                           style: TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w900,
@@ -100,43 +99,12 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                           ),
                         ),
                       ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 9,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppPalette.card,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppPalette.hairline),
-                        ),
-                        child: Text(
-                          '${appState.score} P',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w900,
-                            color: AppPalette.ink,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 9,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppPalette.brassSoft,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppPalette.brassBorder),
-                        ),
-                        child: Text(
-                          '${appState.coins} Altın',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w900,
-                            color: AppPalette.brass,
-                          ),
+                      Text(
+                        '${appState.score} Puan · ${appState.coins} Altın',
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800,
+                          color: AppPalette.brass,
                         ),
                       ),
                     ],
@@ -165,7 +133,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                         const SizedBox(width: 4),
                         Expanded(
                           child: _TabPill(
-                            label: 'Puan Mağazası',
+                            label: 'Mağaza',
                             selected: _tabIndex == 1,
                             onTap: () => setState(() => _tabIndex = 1),
                           ),
@@ -191,71 +159,12 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
     ScrollController scrollController,
     AppState appState,
   ) {
-    final rank = appState.currentRank;
-    final stars = appState.totalStars;
     final canGift = appState.canClaimDailyGift;
 
     return ListView(
       controller: scrollController,
       padding: const EdgeInsets.fromLTRB(16, 2, 16, 26),
       children: [
-        Container(
-          padding: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            color: AppPalette.ink,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppPalette.brassBright.withValues(alpha: 0.25),
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'RÜTBE ${rank.level}',
-                style: const TextStyle(
-                  color: AppPalette.brassBright,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.0,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                rank.title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 17,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                rank.nextStars == null
-                    ? 'En yüksek ustalık seviyesine ulaştın!'
-                    : 'Sonraki rütbe için $stars/${rank.nextStars} yıldız • En iyi kombo: ${appState.bestCombo}×',
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.76),
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 10),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(5),
-                child: LinearProgressIndicator(
-                  value: rank.progressFor(stars),
-                  minHeight: 5.5,
-                  backgroundColor: Colors.white.withValues(alpha: 0.16),
-                  valueColor: const AlwaysStoppedAnimation<Color>(
-                    AppPalette.brassBright,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
         Row(
           children: [
             Expanded(
@@ -269,7 +178,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                 onTap: () async {
                   final earned = await appState.claimDailyGift();
                   if (earned > 0) {
-                    _toast('+$earned günlük hediye altın eklendi!');
+                    _toast('+$earned Altın aldın.');
                   }
                 },
               ),
@@ -281,7 +190,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
               child: _QuickCoinCard(
                 title: 'Ödüllü Video',
                 subtitle: !appState.isOnline
-                    ? '+${MissionCatalog.rewardedAdCoins} altın • İnternet gerekli'
+                    ? '+${MissionCatalog.rewardedAdCoins} altın, internet gerekli'
                     : '+${MissionCatalog.rewardedAdCoins} altın (Yakında)',
                 buttonLabel: !appState.isOnline
                     ? 'İnternet Gerekli'
@@ -302,7 +211,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
         ),
         const SizedBox(height: 16),
         const Text(
-          'İlerleme Görevleri',
+          'Görevler',
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w900,
@@ -459,10 +368,16 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
     ScrollController scrollController,
     AppState appState,
   ) {
+    final hasTickets = appState.letterHintTickets +
+            appState.wordHintTickets +
+            appState.checkHintTickets +
+            appState.streakFreezeCount >
+        0;
     return ListView(
       controller: scrollController,
       padding: const EdgeInsets.fromLTRB(16, 2, 16, 26),
       children: [
+        if (hasTickets) ...[
         Container(
           padding: const EdgeInsets.all(13),
           decoration: BoxDecoration(
@@ -474,7 +389,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Mevcut İpucu Hakların',
+                'Hakların',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w900,
@@ -516,61 +431,10 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
             ],
           ),
         ),
-        const SizedBox(height: 11),
-        Material(
-          color: AppPalette.ink,
-          borderRadius: BorderRadius.circular(14),
-          child: InkWell(
-            onTap: () {
-              Navigator.of(context).pop();
-              Navigator.of(widget.parentContext).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => BackgroundGalleryScreen(appState: appState),
-                ),
-              );
-            },
-            borderRadius: BorderRadius.circular(14),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
-              child: Row(
-                children: [
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Arka Plan Temaları',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 14.5,
-                          ),
-                        ),
-                        SizedBox(height: 2),
-                        Text(
-                          'Puan veya altınla 10 farklı temanın kilidini aç',
-                          style: TextStyle(
-                            color: Colors.white70,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppPalette.brassBright,
-                    size: 20,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
         const SizedBox(height: 14),
+        ],
         const Text(
-          'İpucu Paketleri & Puan Takası',
+          'İpucu Paketleri',
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w900,
@@ -748,7 +612,7 @@ class _TicketPill extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            '×$count',
+            '$count',
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w900,

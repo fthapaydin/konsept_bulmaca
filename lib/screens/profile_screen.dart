@@ -5,6 +5,7 @@ import '../core/models/sync_basket.dart';
 import '../core/theme/app_theme.dart';
 import '../services/external_url_service.dart';
 import '../state/app_state.dart';
+import '../widgets/screen_header.dart';
 
 /// Kareli tam ekran Profil, Hesap, Oyun Tercihleri ve İstatistikler sayfası.
 /// DESIGN_SPEC.md editoryal palet ve ikon kurallarına %100 uyumludur.
@@ -76,39 +77,9 @@ class ProfileScreen extends StatelessWidget {
           body: SafeArea(
             child: Column(
               children: [
-                // Üst gezinme çubuğu
-                Container(
-                  padding: const EdgeInsets.fromLTRB(6, 8, 14, 10),
-                  decoration: const BoxDecoration(
-                    color: AppPalette.paper,
-                    border: Border(
-                      bottom: BorderSide(color: AppPalette.hairline),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(
-                          Icons.arrow_back_ios_new_rounded,
-                          size: 19,
-                          color: AppPalette.ink,
-                        ),
-                        tooltip: 'Kapat',
-                      ),
-                      const Expanded(
-                        child: Text(
-                          'Profil ve Ayarlar',
-                          style: TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w900,
-                            color: AppPalette.ink,
-                            letterSpacing: -0.3,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                const ScreenHeader(
+                  title: 'Profil ve Ayarlar',
+                  showDivider: true,
                 ),
                 Expanded(
                   child: SingleChildScrollView(
@@ -133,7 +104,7 @@ class ProfileScreen extends StatelessWidget {
                           title: appState.isSignedIn
                               ? 'Bağlı Hesap'
                               : 'Hesabını Bağla',
-                          trailing: appState.isSignedIn ? null : 'Opsiyonel',
+                          trailing: null,
                         ),
                         const SizedBox(height: 8),
                         _AccountCloudCard(
@@ -155,29 +126,19 @@ class ProfileScreen extends StatelessWidget {
                           childAspectRatio: 2.7,
                           children: [
                             _MetricTile(
-                              label: 'Toplam Yıldız',
-                              value: '${appState.totalStars}',
-                              highlight: true,
-                            ),
-                            _MetricTile(
-                              label: 'Günlük Seri',
+                              label: 'Günlük seri',
                               value: '${appState.dailyStreak} gün',
                             ),
                             _MetricTile(
-                              label: 'En İyi Kombo',
+                              label: 'En iyi kombo',
                               value: '${appState.bestCombo}×',
                             ),
                             _MetricTile(
-                              label: 'Dev Bulmaca',
-                              value: '${appState.completedMegaCount}',
-                            ),
-                            _MetricTile(
-                              label: 'Sprint Rekoru',
+                              label: 'Sprint rekoru',
                               value: '${appState.bestSprintScore}',
-                              highlight: true,
                             ),
                             _MetricTile(
-                              label: 'EN Sözlük',
+                              label: 'Öğrenilen kelime',
                               value: '${appState.learnedEnglishCount}',
                             ),
                           ],
@@ -250,7 +211,7 @@ class ProfileScreen extends StatelessWidget {
                                   ),
                                 ),
                                 subtitle: const Text(
-                                  'Kapalıyken Klasik Gazete Modu: yalnızca Kontrol ile uyarır',
+                                  'Kapalıysa hatalar yalnızca Kontrol ile gösterilir',
                                   style: TextStyle(color: AppPalette.inkMuted),
                                 ),
                               ),
@@ -271,7 +232,7 @@ class ProfileScreen extends StatelessWidget {
                                   ),
                                 ),
                                 subtitle: const Text(
-                                  'Oyun üst çubuğunda geçen süreyi göster',
+                                  'Oynarken süreyi göster',
                                   style: TextStyle(color: AppPalette.inkMuted),
                                 ),
                               ),
@@ -285,7 +246,7 @@ class ProfileScreen extends StatelessWidget {
                                 value: appState.hapticsEnabled,
                                 onChanged: appState.toggleHaptics,
                                 title: const Text(
-                                  'Titreşim (Haptik)',
+                                  'Titreşim',
                                   style: TextStyle(
                                     fontWeight: FontWeight.w800,
                                     color: AppPalette.ink,
@@ -322,7 +283,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
 
-                        // 6. HAKKINDA, GİZLİLİK & İLETİŞİM (3. ve son izinli logo konumu)
+                        // 6. HAKKINDA, GİZLİLİK & İLETİŞİM 
                         const _SectionHeader(title: 'Uygulama Hakkında'),
                         const SizedBox(height: 8),
                         _AboutCard(
@@ -340,7 +301,7 @@ class ProfileScreen extends StatelessWidget {
                                 builder: (dCtx) => AlertDialog(
                                   title: const Text('İlerlemeyi Sıfırla?'),
                                   content: const Text(
-                                    'Tüm çözülen seviyeler, yıldızlar ve günlük seri başlangıç durumuna dönecektir.',
+                                    'Çözdüğün seviyeler, yıldızların ve serin silinecek.',
                                   ),
                                   actions: [
                                     TextButton(
@@ -364,7 +325,7 @@ class ProfileScreen extends StatelessWidget {
                                 if (context.mounted) {
                                   _showToast(
                                     context,
-                                    'Yerel ilerleme sıfırlandı.',
+                                    'İlerleme sıfırlandı.',
                                   );
                                 }
                               }
@@ -526,7 +487,7 @@ class _ProfileHeroCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      'S$rankLevel • $rankTitle • ${appState.isSignedIn ? "Bulut Bağlı" : "Misafir"}',
+                      rankTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -997,48 +958,21 @@ class _AboutCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppPalette.ink, width: 1.0),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(9),
-                  child: Image.asset(
-                    BrandConfig.iconAssetPath,
-                    width: 38,
-                    height: 38,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 11),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${BrandConfig.appName} ${BrandConfig.versionLabel}',
-                      style: TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w900,
-                        color: AppPalette.ink,
-                      ),
-                    ),
-                    Text(
-                      'Geliştirici: ${BrandConfig.developerName}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppPalette.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          const Text(
+            '${BrandConfig.appName} ${BrandConfig.versionLabel}',
+            style: TextStyle(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w900,
+              color: AppPalette.ink,
+            ),
+          ),
+          const Text(
+            'Geliştirici: ${BrandConfig.developerName}',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppPalette.inkMuted,
+            ),
           ),
           const Divider(height: 18, color: AppPalette.hairline),
           Row(
@@ -1048,11 +982,10 @@ class _AboutCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'İLETİŞİM & DESTEK',
+                      'İletişim',
                       style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.7,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
                         color: AppPalette.inkMuted,
                       ),
                     ),
@@ -1075,7 +1008,7 @@ class _AboutCard extends StatelessWidget {
                   await Clipboard.setData(
                     const ClipboardData(text: BrandConfig.contactEmail),
                   );
-                  onToast('${BrandConfig.contactEmail} panoya kopyalandı!');
+                  onToast('E-posta adresi kopyalandı.');
                 },
                 style: TextButton.styleFrom(
                   foregroundColor: AppPalette.brass,
@@ -1162,12 +1095,10 @@ class _MetricTile extends StatelessWidget {
   const _MetricTile({
     required this.label,
     required this.value,
-    this.highlight = false,
   });
 
   final String label;
   final String value;
-  final bool highlight;
 
   @override
   Widget build(BuildContext context) {
@@ -1177,7 +1108,7 @@ class _MetricTile extends StatelessWidget {
         color: AppPalette.card,
         borderRadius: BorderRadius.circular(13),
         border: Border.all(
-          color: highlight ? AppPalette.brassBorder : AppPalette.hairline,
+          color: AppPalette.hairline,
         ),
       ),
       child: Column(
@@ -1188,10 +1119,10 @@ class _MetricTile extends StatelessWidget {
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w900,
-              color: highlight ? AppPalette.brass : AppPalette.ink,
+              color: AppPalette.ink,
               height: 1.1,
             ),
           ),

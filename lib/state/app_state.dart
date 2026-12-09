@@ -198,12 +198,12 @@ class AppState extends ChangeNotifier {
       return 'İlerlemeni korumak için hesabını bağla';
     }
     if (offlineOnlyMode || !_isOnline || _lastSyncFailed) {
-      return 'Çevrimdışı • Bağlantı gelince otomatik yedeklenir';
+      return 'İnternet yok, bağlanınca yedeklenecek';
     }
     if (_syncing) {
       return 'Bulutla eşitleniyor...';
     }
-    return 'İlerlemen bulutta otomatik korunuyor';
+    return 'İlerlemen yedekleniyor';
   }
 
   int get coins => _profile.coins;
@@ -402,7 +402,7 @@ class AppState extends ChangeNotifier {
         lastDailyDate: yesterdayKey,
       );
       _lastStreakFreezeNotice =
-          'Seri Kalkanı devrede! ${_profile.dailyStreak} günlük serin korundu.';
+          'Dün kaçırdın ama Seri Kalkanı serini korudu (${_profile.dailyStreak} gün).';
       await _storage.saveProfile(_profile);
     }
   }
@@ -571,7 +571,7 @@ class AppState extends ChangeNotifier {
       return const ActionOutcome(
         success: false,
         message:
-            'Bu kategoride aynı anda en fazla $maxOpenLevelsPerPack açık bulmaca olabilir. Yeni bulmaca almak için açık olanlardan birini tamamla.',
+            'Aynı anda en fazla $maxOpenLevelsPerPack açık bulmacan olabilir. Yenisini açmak için birini bitir.',
       );
     }
 
@@ -613,7 +613,7 @@ class AppState extends ChangeNotifier {
     );
     return ActionOutcome(
       success: true,
-      message: 'Seviye ${puzzle.level} (${puzzle.title}) açıldı!',
+      message: 'Seviye ${puzzle.level} açıldı.',
     );
   }
 
@@ -1130,7 +1130,7 @@ class AppState extends ChangeNotifier {
     );
     return ActionOutcome(
       success: true,
-      message: '${bundle.title} hesabına eklendi!',
+      message: '${bundle.title} alındı.',
     );
   }
 
@@ -1180,7 +1180,7 @@ class AppState extends ChangeNotifier {
     );
     return ActionOutcome(
       success: true,
-      message: '${item.puzzle.title} açıldı! İyi oyunlar!',
+      message: '${item.puzzle.title} açıldı.',
     );
   }
 
@@ -1227,7 +1227,7 @@ class AppState extends ChangeNotifier {
   Future<ActionOutcome> unlockBackgroundWithCoins(AppBackground bg) async {
     if (isBackgroundUnlocked(bg)) {
       await selectBackground(bg.id);
-      return ActionOutcome(success: true, message: '${bg.name} aktif edildi!');
+      return ActionOutcome(success: true, message: '${bg.name} seçildi.');
     }
     if (_profile.coins < bg.coinCost) {
       feedback.errorPulse();
@@ -1253,14 +1253,14 @@ class AppState extends ChangeNotifier {
     );
     return ActionOutcome(
       success: true,
-      message: '${bg.name} altınla açıldı ve uygulandı!',
+      message: '${bg.name} açıldı.',
     );
   }
 
   Future<ActionOutcome> unlockBackgroundWithScore(AppBackground bg) async {
     if (isBackgroundUnlocked(bg)) {
       await selectBackground(bg.id);
-      return ActionOutcome(success: true, message: '${bg.name} aktif edildi!');
+      return ActionOutcome(success: true, message: '${bg.name} seçildi.');
     }
     if (_profile.score < bg.scoreCost) {
       feedback.errorPulse();
@@ -1286,7 +1286,7 @@ class AppState extends ChangeNotifier {
     );
     return ActionOutcome(
       success: true,
-      message: '${bg.name} puanla açıldı ve uygulandı!',
+      message: '${bg.name} açıldı.',
     );
   }
 
@@ -1547,7 +1547,7 @@ class AppState extends ChangeNotifier {
     if (offlineOnlyMode) {
       return const ActionOutcome(
         success: false,
-        message: 'Çevrimdışı Mod açık. Bağlantıyı denetlemek için önce Çevrimdışı Modu kapat.',
+        message: 'Çevrimdışı moddasın.',
       );
     }
     final online = await _connectivity.checkOnline();
@@ -1559,7 +1559,7 @@ class AppState extends ChangeNotifier {
     if (!online) {
       return const ActionOutcome(
         success: false,
-        message: 'İnternet bağlantısı bulunamadı. Çevrimdışı oynamaya devam edebilirsin.',
+        message: 'İnternet yok. Paketleri internetsiz oynayabilirsin.',
       );
     }
     if (liveDailyEnabled && _auth.isCloudAvailable) {
@@ -1571,8 +1571,8 @@ class AppState extends ChangeNotifier {
     return ActionOutcome(
       success: true,
       message: isLiveDailyActive
-          ? 'Çevrimiçi • Canlı Günün Bulmacası güncel!'
-          : 'Çevrimiçi bağlantı doğrulandı.',
+          ? 'Günün bulmacası yüklendi.'
+          : 'İnternet bağlantısı var.',
     );
   }
 
@@ -1663,32 +1663,32 @@ class AppState extends ChangeNotifier {
       return const ActionOutcome(
         success: false,
         message:
-            'Çevrimdışı Mod açık. Eşitlemek için Bağlantı Ayarlarından Çevrimdışı Modu kapat.',
+            'Çevrimdışı moddasın, yedekleme yapılamıyor.',
       );
     }
     final user = _signedInUser;
     if (user == null) {
       return const ActionOutcome(
         success: false,
-        message: 'Önce Google hesabını bağlamalısın.',
+        message: 'Önce Google hesabını bağla.',
       );
     }
     if (!_auth.isCloudAvailable) {
       return const ActionOutcome(
         success: false,
-        message: 'Bulut yedekleme bu derlemede henüz yapılandırılmamış.',
+        message: 'Yedekleme şu an kullanılamıyor.',
       );
     }
     if (!forcePull && !hasPendingSync && !_lastSyncFailed) {
       return const ActionOutcome(
         success: true,
-        message: 'İlerlemen zaten bulutta güncel.',
+        message: 'İlerlemen zaten yedekli.',
       );
     }
     if (_syncing) {
       return const ActionOutcome(
         success: false,
-        message: 'Senkronizasyon zaten sürüyor...',
+        message: 'Yedekleniyor...',
       );
     }
 
@@ -1706,8 +1706,8 @@ class AppState extends ChangeNotifier {
         return ActionOutcome(
           success: false,
           message: hasPendingSync
-              ? 'İnternet yok. $pendingSyncCount değişiklik sepette güvenle bekliyor; bağlantı gelince otomatik yedeklenir.'
-              : 'İnternet bağlantısı yok. Çevrimdışı oynamaya devam edebilirsin.',
+              ? 'İnternet yok. Değişikliklerin bağlanınca yedeklenecek.'
+              : 'İnternet yok. Paketleri internetsiz oynayabilirsin.',
         );
       }
 
@@ -1721,7 +1721,7 @@ class AppState extends ChangeNotifier {
         return const ActionOutcome(
           success: false,
           message:
-              'Bulut sunucusuna ulaşılamadı. Değişikliklerin sepette güvenle saklanıyor.',
+              'Sunucuya ulaşılamadı. Değişikliklerin daha sonra yedeklenecek.',
         );
       }
 
@@ -1748,7 +1748,7 @@ class AppState extends ChangeNotifier {
         return const ActionOutcome(
           success: false,
           message:
-              'Yedekleme tamamlanamadı. Değişikliklerin sepette güvenle bekliyor.',
+              'Yedekleme yapılamadı. Daha sonra tekrar denenecek.',
         );
       }
 
@@ -1772,7 +1772,7 @@ class AppState extends ChangeNotifier {
       }
       return const ActionOutcome(
         success: true,
-        message: 'İlerlemen ve bekleyen değişikliklerin buluta eşitlendi!',
+        message: 'İlerlemen yedeklendi.',
       );
     } finally {
       _syncing = false;
@@ -1785,7 +1785,7 @@ class AppState extends ChangeNotifier {
     if (_authBusy) {
       return const ActionOutcome(
         success: false,
-        message: 'İşlem devam ediyor, lütfen bekleyin...',
+        message: 'Biraz bekle...',
       );
     }
     _authBusy = true;
@@ -1795,7 +1795,7 @@ class AppState extends ChangeNotifier {
         return const ActionOutcome(
           success: false,
           message:
-              'Çevrimdışı Mod açık. Hesap bağlamak için internet bağlantısı gerekli.',
+              'Hesap bağlamak için internet gerekli.',
         );
       }
       if (_auth.isCloudAvailable) {
@@ -1808,7 +1808,7 @@ class AppState extends ChangeNotifier {
           return const ActionOutcome(
             success: false,
             message:
-                'İnternet bağlantısı yok. Çevrimdışı oynamaya devam edebilirsin; internet gelince bağlandığında tüm ilerlemen otomatik aktarılır.',
+                'Hesap bağlamak için internet gerekli. İlerlemen kaybolmaz, sonra bağlayabilirsin.',
           );
         }
       }
@@ -1826,7 +1826,7 @@ class AppState extends ChangeNotifier {
         return const ActionOutcome(
           success: true,
           message:
-              'Google hesabın bağlandı; çevrimdışı değişikliklerin sepette, bağlantı düzelince otomatik yedeklenecek.',
+              'Google hesabın bağlandı. İnternet gelince ilerlemen yedeklenecek.',
         );
       }
 
@@ -1868,8 +1868,8 @@ class AppState extends ChangeNotifier {
       return ActionOutcome(
         success: true,
         message: hasRemote
-            ? 'Google hesabın bağlandı ve yerel + bulut ilerlemen kayıpsız birleştirildi!'
-            : 'Google hesabın bağlandı ve ilerlemen buluta yedeklendi!',
+            ? 'Google hesabın bağlandı ve ilerlemen birleştirildi.'
+            : 'Google hesabın bağlandı ve ilerlemen yedeklendi.',
       );
     } finally {
       _authBusy = false;
@@ -1902,7 +1902,7 @@ class AppState extends ChangeNotifier {
     return const ActionOutcome(
       success: true,
       message:
-          'Hesaptan çıkış yapıldı. İlerlemen cihazda güvende; tekrar giriş yaptığında otomatik birleştirilir.',
+          'Çıkış yapıldı. İlerlemen bu cihazda duruyor.',
     );
   }
 

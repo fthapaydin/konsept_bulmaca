@@ -114,7 +114,7 @@ class FirebaseGoogleAuthService implements AuthService {
       return const AuthResult(
         success: false,
         message:
-            'Bulut girişi için Firebase yapılandırması (google-services.json) henüz aktif değil.',
+            'Google ile giriş şu an kullanılamıyor.',
       );
     }
 
@@ -132,7 +132,7 @@ class FirebaseGoogleAuthService implements AuthService {
       if (idToken == null || idToken.isEmpty) {
         return const AuthResult(
           success: false,
-          message: 'Google kimlik belirteci alınamadı. Lütfen tekrar deneyin.',
+          message: 'Google girişi tamamlanamadı. Tekrar dene.',
         );
       }
 
@@ -143,13 +143,13 @@ class FirebaseGoogleAuthService implements AuthService {
       if (fbUser == null) {
         return const AuthResult(
           success: false,
-          message: 'Giriş tamamlanamadı. Lütfen tekrar deneyin.',
+          message: 'Giriş tamamlanamadı. Tekrar dene.',
         );
       }
 
       return AuthResult(
         success: true,
-        message: 'Google hesabın bağlandı ve bulut yedekleme aktif!',
+        message: 'Google hesabın bağlandı. İlerlemen yedeklenecek.',
         user: AuthUserInfo(
           uid: fbUser.uid,
           displayName: fbUser.displayName ?? account.displayName,
@@ -177,7 +177,7 @@ class FirebaseGoogleAuthService implements AuthService {
     } catch (_) {
       return const AuthResult(
         success: false,
-        message: 'Giriş sırasında beklenmedik bir sorun oluştu.',
+        message: 'Giriş yapılamadı. Tekrar dene.',
       );
     }
   }
@@ -209,7 +209,7 @@ class FirebaseGoogleAuthService implements AuthService {
       if (user == null) {
         return const AuthResult(
           success: true,
-          message: 'Aktif bulut hesabı bulunamadı.',
+          message: 'Bağlı bir hesap yok.',
         );
       }
 
@@ -227,7 +227,7 @@ class FirebaseGoogleAuthService implements AuthService {
           } else {
             return const AuthResult(
               success: false,
-              message: 'Güvenlik doğrulaması tamamlanamadı. Tekrar deneyin.',
+              message: 'Doğrulama yapılamadı. Tekrar dene.',
             );
           }
         } else {
@@ -255,7 +255,7 @@ class FirebaseGoogleAuthService implements AuthService {
       }
       return const AuthResult(
         success: false,
-        message: 'Hesap silinirken doğrulama hatası oluştu.',
+        message: 'Doğrulama yapılamadığı için hesap silinemedi.',
       );
     } catch (_) {
       return const AuthResult(

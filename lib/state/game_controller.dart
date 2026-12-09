@@ -580,11 +580,9 @@ class GameController extends ChangeNotifier {
       onWordSolved?.call(_wordComboCount, totalCoins, totalScore);
 
       if (lastFlash != null) {
-        final label = _wordComboCount >= 4
-            ? '$_wordComboCount× SÜPER KOMBO! +$totalCoins Altın • +$totalScore Puan'
-            : _wordComboCount >= 2
-                ? '$_wordComboCount× KOMBO! +$totalCoins Altın • +$totalScore Puan'
-                : 'Doğru! +$totalCoins Altın • +$totalScore Puan';
+        final label = _wordComboCount >= 2
+            ? '$_wordComboCount× kombo  +$totalCoins Altın'
+            : 'Doğru!  +$totalCoins Altın';
         _triggerWordSolvedFlash(lastFlash.id, banner: label);
       }
       if (_wordComboCount >= 2) {
@@ -596,8 +594,8 @@ class GameController extends ChangeNotifier {
       _triggerWordSolvedFlash(
         lastFlash.id,
         banner: _isReplay && _wordComboCount >= 2
-            ? '$_wordComboCount× KOMBO! (Tekrar oyunu)'
-            : 'Süper! Kelime Doğru!',
+            ? '$_wordComboCount× kombo (tekrar oyunu)'
+            : 'Doğru!',
       );
       if (_isReplay && _wordComboCount >= 2) {
         appState.feedback.comboSolved();
@@ -718,7 +716,7 @@ class GameController extends ChangeNotifier {
     if (target == null) {
       return const HintFeedback(
         HintStatus.nothingToDo,
-        'Bu kelimedeki tüm harfler zaten doğru!',
+        'Bu kelimenin harfleri zaten doğru.',
       );
     }
 
@@ -758,14 +756,14 @@ class GameController extends ChangeNotifier {
       _awardedEntryIds.add(e.id);
     }
     if (newlySolved.isNotEmpty) {
-      _triggerWordSolvedFlash(newlySolved.first.id, banner: 'Kelime Tamamlandı!');
+      _triggerWordSolvedFlash(newlySolved.first.id, banner: 'Kelime tamam.');
     }
 
     if (_isBoardCompletelyCorrect()) {
       await _finishPuzzle();
       return const HintFeedback(
         HintStatus.ok,
-        'Son harf açıldı, bulmaca tamamlandı!',
+        'Son harf açıldı, bulmaca bitti.',
       );
     }
 
@@ -776,10 +774,10 @@ class GameController extends ChangeNotifier {
 
     final nextPrice = nextLetterHintCoins;
     final msg = charge.usedTicket
-        ? 'Harf açıldı! (1 ipucu hakkı kullanıldı)'
+        ? 'Harf açıldı (1 hak kullanıldı).'
         : charge.usedScore
-            ? 'Harf açıldı! (-${charge.amountPaid} puan • Sonraki: $nextPrice altın)'
-            : 'Harf açıldı! (-${charge.amountPaid} altın • Sonraki: $nextPrice altın)';
+            ? 'Harf açıldı (-${charge.amountPaid} puan). Sonraki: $nextPrice Altın'
+            : 'Harf açıldı (-${charge.amountPaid} altın). Sonraki: $nextPrice Altın';
     return HintFeedback(HintStatus.ok, msg);
   }
 
@@ -794,12 +792,12 @@ class GameController extends ChangeNotifier {
     }
     final entry = activeEntry;
     if (entry == null) {
-      return const HintFeedback(HintStatus.nothingToDo, 'Önce bir kelime seçin.');
+      return const HintFeedback(HintStatus.nothingToDo, 'Önce bir kelime seç.');
     }
     if (isEntrySolved(entry)) {
       return const HintFeedback(
         HintStatus.nothingToDo,
-        'Seçili kelime zaten doğru çözülmüş!',
+        'Bu kelime zaten doğru.',
       );
     }
 
@@ -837,13 +835,13 @@ class GameController extends ChangeNotifier {
     if (language == 'en') {
       await appState.recordLearnedEnglishWords([entry]);
     }
-    _triggerWordSolvedFlash(entry.id, banner: 'Kelime Açıldı!');
+    _triggerWordSolvedFlash(entry.id, banner: 'Kelime açıldı.');
 
     if (_isBoardCompletelyCorrect()) {
       await _finishPuzzle();
       return const HintFeedback(
         HintStatus.ok,
-        'Kelime açıldı ve bulmaca tamamlandı!',
+        'Kelime açıldı, bulmaca bitti.',
       );
     }
 
@@ -854,10 +852,10 @@ class GameController extends ChangeNotifier {
 
     final nextPrice = nextWordHintCoins;
     final msg = charge.usedTicket
-        ? 'Kelime açıldı! (1 ipucu hakkı kullanıldı)'
+        ? 'Kelime açıldı (1 hak kullanıldı).'
         : charge.usedScore
-            ? 'Kelime açıldı! (-${charge.amountPaid} puan • Sonraki: $nextPrice altın)'
-            : 'Kelime açıldı! (-${charge.amountPaid} altın • Sonraki: $nextPrice altın)';
+            ? 'Kelime açıldı (-${charge.amountPaid} puan). Sonraki: $nextPrice Altın'
+            : 'Kelime açıldı (-${charge.amountPaid} altın). Sonraki: $nextPrice Altın';
     return HintFeedback(HintStatus.ok, msg);
   }
 
@@ -885,7 +883,7 @@ class GameController extends ChangeNotifier {
     if (editableFilled.isEmpty) {
       return const HintFeedback(
         HintStatus.nothingToDo,
-        'Kontrol edilecek harf henüz girilmedi.',
+        'Kontrol edilecek harf yok.',
       );
     }
 
@@ -924,14 +922,14 @@ class GameController extends ChangeNotifier {
       _wordComboCount = 0;
       _recomputeWrongEntries();
       _triggerErrorBanner(
-        '$wrongCount hatalı harf kırmızı ile işaretlendi — üzerine yazarak düzelt',
+        '$wrongCount harf yanlış, kırmızıyla işaretlendi.',
       );
       appState.feedback.errorPulse();
       notifyListeners();
       if (persistSession) unawaited(_persistProgress());
       return HintFeedback(
         HintStatus.ok,
-        '$wrongCount hatalı harf kırmızı ile işaretlendi.',
+        '$wrongCount harf yanlış, kırmızıyla işaretlendi.',
       );
     } else {
       _wrongEntryIds.clear();
@@ -941,8 +939,8 @@ class GameController extends ChangeNotifier {
       return HintFeedback(
         HintStatus.ok,
         charge.usedTicket
-            ? 'Harika! Tüm harfler doğru (1 kontrol hakkı kullanıldı).'
-            : 'Harika! Yazdığın tüm harfler doğru görünüyor.',
+            ? 'Yazdığın harflerin hepsi doğru (1 hak kullanıldı).'
+            : 'Yazdığın harflerin hepsi doğru.',
       );
     }
   }
@@ -1107,7 +1105,7 @@ class GameController extends ChangeNotifier {
       _wordComboCount = 0;
       appState.feedback.errorPulse();
       _triggerErrorBanner(
-        'Hatalı kelime! $worstWrongLetters harf yanlış — düzelt veya Kontrol et',
+        'Bu kelimede $worstWrongLetters harf yanlış.',
       );
     }
   }

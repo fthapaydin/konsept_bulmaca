@@ -844,7 +844,7 @@ void main() {
       await tester.tap(find.byTooltip('Arka Planlar'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Arka Plan Galerisi'), findsOneWidget);
+      expect(find.text('Arka Planlar'), findsOneWidget);
       expect(find.text('Gece Yarısı'), findsOneWidget);
 
       await tester.tap(find.text('Gece Yarısı'));
@@ -905,7 +905,7 @@ void main() {
       expect(find.text('Hesap ve Veri Silme'), findsOneWidget);
       expect(find.text(BrandConfig.contactEmail), findsOneWidget);
       expect(find.text('Geliştirici: ${BrandConfig.developerName}'), findsOneWidget);
-      await tester.tap(find.byTooltip('Kapat'));
+      await tester.tap(find.byTooltip('Geri'));
       await tester.pumpAndSettle();
 
       // 1) Launch Word Notebook + Flashcard review dialog
@@ -1005,7 +1005,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Active clue badge must be immediately visible inside the viewport!
-      final activeBadge = find.text('AKTİF • ${lateDown.number} DİKEY');
+      final activeBadge = find.text('${lateDown.number} DİKEY');
       expect(activeBadge, findsOneWidget);
       final badgeRect = tester.getRect(activeBadge);
       expect(badgeRect.top, greaterThanOrEqualTo(0));
@@ -1401,7 +1401,7 @@ void main() {
       // Attempting Google sign-in while offline returns graceful Turkish guidance & keeps local data
       final offlineSignIn = await session1.signInWithGoogleAndSync();
       expect(offlineSignIn.success, isFalse);
-      expect(offlineSignIn.message, contains('İnternet bağlantısı yok'));
+      expect(offlineSignIn.message, contains('internet gerekli'));
       expect(session1.hasPendingSync, isTrue);
       session1.dispose();
 
@@ -1479,7 +1479,7 @@ void main() {
 
       // Home screen hides noisy Sync Basket strip and locks Daily Puzzle card when offline
       expect(find.textContaining('Sepette'), findsNothing);
-      expect(find.textContaining('İnternet bağlantısı gerekli'), findsOneWidget);
+      expect(find.textContaining('internet bağlantısı gerekli'), findsOneWidget);
       expect(find.text('Arşiv'), findsNothing);
 
       // Profile screen hides noisy Sync Basket callout & manual 'Sepeti Eşitle' button
@@ -1778,7 +1778,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Günlük Arşiv'), findsOneWidget);
-      expect(find.textContaining('Bugün'), findsOneWidget);
+      expect(find.textContaining('(bugün)'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
@@ -1840,14 +1840,13 @@ void main() {
       expect(appState.openUnsolvedCountForPack(yesilcam), 2);
       expect(appState.canUnlockMoreLevelsInPack(yesilcam), isTrue);
 
-      // Render PackLevelsScreen -> shows '2/3 Açık' and 'Altın ile Aç' without overflow
+      // Render PackLevelsScreen -> shows 'Altın ile Aç' without overflow
       await tester.pumpWidget(
         MaterialApp(
           home: PackLevelsScreen(pack: yesilcam, appState: appState),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('2/3 Açık'), findsOneWidget);
       expect(find.textContaining('Altın ile Aç'), findsWidgets);
 
       // Crossing clue peek inside ClueBanner switches direction on tap

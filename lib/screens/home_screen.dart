@@ -15,6 +15,7 @@ import 'daily_archive_screen.dart';
 import 'game_screen.dart';
 import 'mega_puzzles_screen.dart';
 import 'pack_levels_screen.dart';
+import '../widgets/screen_header.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.appState});
@@ -31,7 +32,6 @@ class HomeScreen extends StatelessWidget {
         final activeBg = appState.selectedBackground;
         final isDark = activeBg.isDark;
         final headingColor = isDark ? Colors.white : AppPalette.ink;
-        final mutedColor = isDark ? Colors.white60 : AppPalette.inkMuted;
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: isDark
@@ -176,14 +176,6 @@ class HomeScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            Text(
-                              '${appState.packs.length} Paket • ${appState.totalStars} Yıldız',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: mutedColor,
-                              ),
-                            ),
                           ],
                         ),
                       ),
@@ -258,7 +250,6 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context, {required bool isDark}) {
     final titleColor = isDark ? Colors.white : AppPalette.ink;
-    final subtitleColor = isDark ? Colors.white70 : AppPalette.inkMuted;
     final btnBg =
         isDark ? Colors.white.withValues(alpha: 0.1) : AppPalette.card;
     final btnBorder =
@@ -267,86 +258,24 @@ class HomeScreen extends StatelessWidget {
 
     return Row(
       children: [
-        Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: isDark ? Colors.white30 : AppPalette.ink,
-              width: 1.2,
-            ),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(9),
-            child: Image.asset(
-              BrandConfig.iconAssetPath,
-              fit: BoxFit.cover,
-            ),
-          ),
-        ),
-        const SizedBox(width: 11),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                BrandConfig.appName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                  color: titleColor,
-                  letterSpacing: -0.5,
-                ),
-              ),
-              Text(
-                BrandConfig.tagline,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                  color: subtitleColor,
-                ),
-              ),
-            ],
+          child: Text(
+            BrandConfig.appName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w900,
+              color: titleColor,
+              letterSpacing: -0.5,
+            ),
           ),
         ),
         const SizedBox(width: 6),
-        InkWell(
+        CoinBalanceChip(
+          coins: appState.coins,
+          isDark: isDark,
           onTap: () => showRewardsCenterSheet(context, appState, initialTab: 1),
-          borderRadius: BorderRadius.circular(18),
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.12)
-                      : AppPalette.brassSoft,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: isDark
-                        ? AppPalette.brassBright.withValues(alpha: 0.38)
-                        : AppPalette.brassBorder,
-                  ),
-                ),
-                child: Text(
-                  '${appState.coins} Altın',
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? AppPalette.brassBright : AppPalette.ink,
-                  ),
-                ),
-              ),
-              // Bekleyen ödül sayısı zaten Rütbe şeridindeki "Ödül (n)" butonunda.
-            ],
-          ),
         ),
         const SizedBox(width: 6),
         _HeaderIconButton(
@@ -469,68 +398,47 @@ class _DailyChallengeCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      !isOnline
-                          ? '${todayLabel.toUpperCase()} • ÇEVRİMDIŞI'
-                          : (isLiveDaily
-                              ? '${todayLabel.toUpperCase()} • CANLI'
-                              : todayLabel.toUpperCase()),
+                      isOnline ? todayLabel : '$todayLabel · çevrimdışı',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: AppPalette.brassBright,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.0,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.14),
-                      ),
-                    ),
-                    child: Text(
-                      freezeCount > 0
-                          ? '$streak Gün • $freezeCount Kalkan'
-                          : '$streak Gün Seri',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10.5,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
+                  if (streak > 0) ...[
+                    const SizedBox(width: 8),
+                    Text(
+                      freezeCount > 0
+                          ? '$streak gün seri, $freezeCount kalkan'
+                          : '$streak gün seri',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.72),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                   if (isOnline) ...[
                     const SizedBox(width: 6),
                     InkWell(
                       onTap: onOpenArchive,
                       borderRadius: BorderRadius.circular(10),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 9,
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 6,
                           vertical: 3,
                         ),
-                        decoration: BoxDecoration(
-                          color: AppPalette.brassBright.withValues(alpha: 0.16),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: AppPalette.brassBright.withValues(alpha: 0.4),
-                          ),
-                        ),
-                        child: const Text(
+                        child: Text(
                           'Arşiv',
                           style: TextStyle(
-                            color: AppPalette.brassBright,
-                            fontSize: 10.5,
+                            color: Colors.white,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
+                            decoration: TextDecoration.underline,
+                            decorationColor: Colors.white54,
                           ),
                         ),
                       ),
@@ -558,10 +466,10 @@ class _DailyChallengeCard extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           canPlay
-                              ? 'Karma konsept • ${puzzle!.gridSizeLabel} • ${puzzle!.entries.length} kelime • 2× Altın'
+                              ? '${puzzle!.gridSizeLabel}, ${puzzle!.entries.length} kelime'
                               : !isOnline
-                                  ? 'İnternet bağlantısı gerekli • Günlük bulmaca ve arşiv yalnızca çevrimiçi açılır.'
-                                  : 'Bugünün bulmacası hazırlanıyor • Yenilemek için dokun.',
+                                  ? 'Günlük bulmaca için internet bağlantısı gerekli.'
+                                  : 'Bugünün bulmacası hazırlanıyor. Yenilemek için dokun.',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.72),
                             fontSize: 12,
@@ -652,29 +560,6 @@ class _RankAndMissionsStrip extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.14)
-                      : AppPalette.brassSoft,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: isDark ? Colors.white24 : AppPalette.brassBorder,
-                  ),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  'S${rank.level}',
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? AppPalette.brassBright : AppPalette.brass,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 11),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -692,8 +577,8 @@ class _RankAndMissionsStrip extends StatelessWidget {
                     const SizedBox(height: 1),
                     Text(
                       rank.nextStars == null
-                          ? '$stars Yıldız • ${appState.score} Puan'
-                          : '$stars/${rank.nextStars} Yıldız • ${appState.score} Puan',
+                          ? '$stars yıldız'
+                          : 'Sonraki rütbe: $stars/${rank.nextStars} yıldız',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -776,10 +661,7 @@ class _QuickModulesRow extends StatelessWidget {
         Expanded(
           child: _QuickModuleCard(
             title: 'Mini Sprint',
-            subtitle: bestSprint > 0
-                ? 'Rekor: $bestSprint puan'
-                : '5×5 Hız & Kombo',
-            badge: '90 SN',
+            subtitle: bestSprint > 0 ? 'Rekor: $bestSprint puan' : '90 saniye',
             isDark: isDark,
             onTap: onOpenSprint,
           ),
@@ -788,10 +670,7 @@ class _QuickModulesRow extends StatelessWidget {
         Expanded(
           child: _QuickModuleCard(
             title: 'Kelime Defteri',
-            subtitle: enCount > 0
-                ? '$enCount kelime • Sözlük'
-                : 'EN – TR Sözlük',
-            badge: 'A1–B1',
+            subtitle: enCount > 0 ? '$enCount kelime' : 'İngilizce kelimeler',
             isDark: isDark,
             onTap: onOpenNotebook,
           ),
@@ -805,14 +684,12 @@ class _QuickModuleCard extends StatelessWidget {
   const _QuickModuleCard({
     required this.title,
     required this.subtitle,
-    required this.badge,
     required this.isDark,
     required this.onTap,
   });
 
   final String title;
   final String subtitle;
-  final String badge;
   final bool isDark;
   final VoidCallback onTap;
 
@@ -835,44 +712,6 @@ class _QuickModuleCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 7,
-                      vertical: 2.5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.12)
-                          : AppPalette.brassSoft,
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: isDark
-                            ? Colors.white24
-                            : AppPalette.brassBorder,
-                      ),
-                    ),
-                    child: Text(
-                      badge,
-                      style: TextStyle(
-                        color:
-                            isDark ? AppPalette.brassBright : AppPalette.brass,
-                        fontSize: 9.5,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    size: 18,
-                    color: isDark ? Colors.white54 : AppPalette.inkMuted,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
               Text(
                 title,
                 maxLines: 1,
@@ -922,7 +761,6 @@ class _ConceptPackCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final totalLevels = pack.levels.length;
     final progress = totalLevels == 0 ? 0.0 : completedLevels / totalLevels;
-    final indexLabel = indexNumber.toString().padLeft(2, '0');
 
     return Material(
       color: isDark ? Colors.white.withValues(alpha: 0.1) : AppPalette.card,
@@ -942,30 +780,6 @@ class _ConceptPackCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.1)
-                          : AppPalette.cardMuted,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: isDark ? Colors.white24 : AppPalette.hairline,
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      indexLabel,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w900,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                        color: isDark ? AppPalette.brassBright : AppPalette.ink,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -982,29 +796,6 @@ class _ConceptPackCard extends StatelessWidget {
                                   fontSize: 16,
                                   fontWeight: FontWeight.w900,
                                   letterSpacing: -0.2,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isDark
-                                    ? Colors.white.withValues(alpha: 0.12)
-                                    : AppPalette.cardMuted,
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                              child: Text(
-                                pack.language.toUpperCase(),
-                                style: TextStyle(
-                                  color: isDark
-                                      ? Colors.white70
-                                      : AppPalette.inkSoft,
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.w800,
                                 ),
                               ),
                             ),
@@ -1085,7 +876,7 @@ class _GentleBackupStrip extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              'İlerlemeni Google ile buluta yedekle',
+              'İlerlemeni Google ile yedekle',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -1161,44 +952,19 @@ class _MegaArenaBanner extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        const Flexible(
-                          child: Text(
-                            'Dev Bulmacalar',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16.5,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppPalette.brassBright,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          child: const Text(
-                            '12×12–20×20',
-                            style: TextStyle(
-                              color: AppPalette.ink,
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                        ),
-                      ],
+                    const Text(
+                      'Dev Bulmacalar',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w900,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '$unlockedCount/${items.length} açık • Yakınlaştır & Kaydır • 3× Ödül',
+                      '12×12 ile 20×20 arası • $unlockedCount/${items.length} açık',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.72),
                         fontSize: 11.5,

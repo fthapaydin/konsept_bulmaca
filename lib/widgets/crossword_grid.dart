@@ -25,6 +25,9 @@ class _CrosswordGridState extends State<CrosswordGrid> {
   CellCoord? _lastFocusedCell;
   Size _lastViewportSize = Size.zero;
   double _currentScale = 1.0;
+  /// Büyük ızgarada ilk açılış ölçeği (genişliğe sığdır) uygulandı mı?
+  /// Sonraki alan değişimlerinde oyuncunun yakınlaştırması korunur.
+  bool _scaleInitialized = false;
 
   bool get _isLargeGrid =>
       widget.controller.puzzle.rows > 9 || widget.controller.puzzle.cols > 9;
@@ -53,6 +56,7 @@ class _CrosswordGridState extends State<CrosswordGrid> {
       widget.controller.addListener(_onControllerChanged);
       _lastFocusedCell = null;
       _currentScale = 1.0;
+      _scaleInitialized = false;
       _transformController.value = Matrix4.identity();
     }
   }
@@ -119,6 +123,25 @@ class _CrosswordGridState extends State<CrosswordGrid> {
     _transformController.value = m;
   }
 
+  /// Tahtayı ekran genişliğine sığdıran ölçek (en fazla 1.0).
+  double _fitWidthScale() {
+    final puzzle = widget.controller.puzzle;
+    const outerPadding = 7.0;
+    const gap = 2.6;
+    final cellSize = _largeCellSize;
+    final boardW =
+        cellSize * puzzle.cols + gap * (puzzle.cols - 1) + outerPadding * 2;
+    final boardH =
+        cellSize * puzzle.rows + gap * (puzzle.rows - 1) + outerPadding * 2;
+    final byWidth = (_lastViewportSize.width - 8) / boardW;
+    final byHeight = (_lastViewportSize.height - 8) / boardH;
+    // Genişliğe sığdır; yükseklik de neredeyse sığıyorsa tamamını göster.
+    final scale = byHeight >= byWidth * 0.9
+        ? math.min(byWidth, byHeight)
+        : byWidth;
+    return scale.clamp(0.42, 1.0);
+  }
+
   void _fitWholeBoard() {
     if (_lastViewportSize == Size.zero) return;
     final puzzle = widget.controller.puzzle;
@@ -174,7 +197,12 @@ class _CrosswordGridState extends State<CrosswordGrid> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!mounted) return;
               _lastFocusedCell = widget.controller.selectedCell;
-              _focusCell(widget.controller.selectedCell, scale: 1.0);
+              // İlk açılışta tahta ekrana sığsın; sonradan ipucu kartı veya
+              // kombo şeridi yüzünden alan değişince oyuncunun zoom'u korunsun.
+              final scale =
+                  _scaleInitialized ? _currentScale : _fitWidthScale();
+              _scaleInitialized = true;
+              _focusCell(widget.controller.selectedCell, scale: scale);
             });
           }
 
@@ -256,7 +284,12 @@ class _CrosswordGridState extends State<CrosswordGrid> {
 
         final maxCellW = (availW - gap * (puzzle.cols - 1)) / puzzle.cols;
         final maxCellH = (availH - gap * (puzzle.rows - 1)) / puzzle.rows;
-        final cellSize = math.min(maxCellW, maxCellH).clamp(26.0, 66.0);
+        // Küçük ızgaralar (5×5, 6×6) ekranı doldurmasın: kare boyutu üst
+        // sınırlı. Alt sınır yok; kısa ekranlarda tahta her zaman sığar.
+        final dim = math.max(puzzle.rows, puzzle.cols);
+        final maxCell = dim <= 6 ? 52.0 : 46.0;
+        final cellSize =
+            math.max(16.0, math.min(math.min(maxCellW, maxCellH), maxCell));
 
         return Center(
           child: _buildBoardContainer(

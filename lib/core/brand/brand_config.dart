@@ -7,8 +7,7 @@ class BrandConfig {
 
   static const String appName = 'Kareli';
   static const String shortName = 'Kareli';
-  static const String tagline = 'Konsept Kare Bulmaca';
-  static const String versionLabel = 'v2.0';
+  static const String versionLabel = 'v1.0.2';
   static const String developerName = 'FatalSoft Inc.';
   static const String contactEmail = 'fatalsoft.inc@gmail.com';
   static const String androidPackageId = 'fatalsoft.kbulmaca';
@@ -22,33 +21,4 @@ class BrandConfig {
   static const Color newsprintInk = Color(0xFF141210);
   static const Color primaryAmber = Color(0xFFA85513);
   static const Color warmPaper = Color(0xFFF6F2EA);
-}
-
-enum GameModuleId {
-  dailyPuzzle,
-  miniSprint,
-  megaArena,
-  englishNotebook,
-  backgroundGallery,
-  rewardsAndShop,
-}
-
-/// İleride yeni modüller (örn. Şans Çarkı, Turnuva, Günlük Meydan Okuma)
-/// eklemeyi kolaylaştıran genişletilebilir modül tanımlayıcı.
-class GameModuleDescriptor {
-  const GameModuleDescriptor({
-    required this.id,
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.gradientColors,
-    required this.badgeText,
-  });
-
-  final GameModuleId id;
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final List<Color> gradientColors;
-  final String badgeText;
 }

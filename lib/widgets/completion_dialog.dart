@@ -31,10 +31,10 @@ class CompletionDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final headline = reward.stars == 3
-        ? 'Mükemmel Çözüm'
+        ? 'Kusursuz'
         : reward.stars == 2
-            ? 'Harika İş'
-            : 'Bulmaca Tamamlandı';
+            ? 'Güzel çözüm'
+            : 'Tamamlandı';
 
     return Dialog(
       backgroundColor: AppPalette.card,
@@ -137,7 +137,7 @@ class CompletionDialog extends StatelessWidget {
                 ),
                 child: Text(
                   reward.maxCombo >= 2
-                      ? '+${reward.scoreEarned} Puan  •  ${reward.maxCombo}× Kombo (+${reward.comboCoinsEarned} Altın)'
+                      ? '+${reward.scoreEarned} puan · ${reward.maxCombo}× kombo (+${reward.comboCoinsEarned} Altın)'
                       : '+${reward.scoreEarned} Puan',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
@@ -159,7 +159,7 @@ class CompletionDialog extends StatelessWidget {
                   border: Border.all(color: AppPalette.brassBorder),
                 ),
                 child: Text(
-                  '${reward.newDailyStreak} Günlük Seri',
+                  '${reward.newDailyStreak} gün seri',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontWeight: FontWeight.w900,
@@ -191,11 +191,10 @@ class CompletionDialog extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Text(
-                              'YENİ ARKA PLAN AÇILDI',
+                              'Yeni arka plan açıldı',
                               style: TextStyle(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.6,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
                                 color: AppPalette.brass,
                               ),
                             ),

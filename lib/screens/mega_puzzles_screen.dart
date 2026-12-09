@@ -5,6 +5,7 @@ import '../models/puzzle_models.dart';
 import '../state/app_state.dart';
 import '../utils/turkish_text.dart';
 import '../widgets/background_canvas.dart';
+import '../widgets/screen_header.dart';
 import 'game_screen.dart';
 
 class MegaPuzzlesScreen extends StatelessWidget {
@@ -19,8 +20,6 @@ class MegaPuzzlesScreen extends StatelessWidget {
       builder: (context, _) {
         final activeBg = appState.selectedBackground;
         final isDark = activeBg.isDark;
-        final titleColor = isDark ? Colors.white : AppPalette.ink;
-        final subColor = isDark ? Colors.white70 : AppPalette.inkMuted;
         final items = appState.megaBank?.items ?? const <MegaPuzzleItem>[];
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -34,61 +33,12 @@ class MegaPuzzlesScreen extends StatelessWidget {
               child: SafeArea(
                 child: Column(
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(8, 8, 14, 8),
-                      child: Row(
-                        children: [
-                          IconButton(
-                            onPressed: () => Navigator.of(context).pop(),
-                            icon: const Icon(
-                              Icons.arrow_back_ios_new_rounded,
-                              size: 19,
-                            ),
-                            color: titleColor,
-                            tooltip: 'Geri',
-                          ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Dev Bulmacalar',
-                                  style: TextStyle(
-                                    fontSize: 19,
-                                    fontWeight: FontWeight.w900,
-                                    color: titleColor,
-                                    letterSpacing: -0.3,
-                                  ),
-                                ),
-                                Text(
-                                  '12×12–20×20 • Yakınlaştır & Kaydır destekli',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: subColor,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          _BalanceChip(
-                            label: '${appState.score} P',
-                            bg: AppPalette.card,
-                            border: AppPalette.hairline,
-                            fg: AppPalette.ink,
-                          ),
-                          const SizedBox(width: 5),
-                          _BalanceChip(
-                            label: '${appState.coins} Altın',
-                            bg: AppPalette.brassSoft,
-                            border: AppPalette.brassBorder,
-                            fg: AppPalette.brass,
-                          ),
-                        ],
-                      ),
+                    ScreenHeader(
+                      title: 'Dev Bulmacalar',
+                      isDark: isDark,
+                      trailing: [
+                        CoinBalanceChip(coins: appState.coins, isDark: isDark),
+                      ],
                     ),
                     Expanded(
                       child: ListView.separated(
@@ -148,7 +98,7 @@ class MegaPuzzlesScreen extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         title: Text('${item.puzzle.title} (${item.puzzle.gridSizeLabel})'),
         content: Text(
-          'Bu dev bulmacayı ${item.requiredSolved} bulmaca çözerek ücretsiz açabilir (${appState.totalSolvedPuzzles}/${item.requiredSolved}), ya da altın veya puanla hemen kilidini açabilirsin.',
+          '${item.requiredSolved} bulmaca çözünce ücretsiz açılır (şu an ${appState.totalSolvedPuzzles}/${item.requiredSolved}). İstersen hemen de açabilirsin.',
         ),
         actions: [
           TextButton(
@@ -194,40 +144,6 @@ class MegaPuzzlesScreen extends StatelessWidget {
             child: Text('${item.earlyUnlockCoins} Altın'),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _BalanceChip extends StatelessWidget {
-  const _BalanceChip({
-    required this.label,
-    required this.bg,
-    required this.border,
-    required this.fg,
-  });
-
-  final String label;
-  final Color bg;
-  final Color border;
-  final Color fg;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(11),
-        border: Border.all(color: border),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 11.5,
-          fontWeight: FontWeight.w900,
-          color: fg,
-        ),
       ),
     );
   }
@@ -283,28 +199,6 @@ class _MegaPuzzleCard extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(9),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.16),
-                        ),
-                      ),
-                      child: Text(
-                        puzzle.gridSizeLabel,
-                        style: const TextStyle(
-                          color: AppPalette.brassBright,
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -321,7 +215,7 @@ class _MegaPuzzleCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '${puzzle.entries.length} kelime • ${item.language.toUpperCase()} • ${item.rewardMultiplier}× Ödül',
+                            '${puzzle.gridSizeLabel} • ${puzzle.entries.length} kelime',
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.78),
                               fontSize: 11.5,
@@ -376,20 +270,11 @@ class _MegaPuzzleCard extends StatelessWidget {
                               ),
                           ] else if (inProgress)
                             const Text(
-                              'Devam Ediyor • Kaldığın yerden sürdür',
+                              'Devam ediyor',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 color: AppPalette.brass,
-                              ),
-                            )
-                          else
-                            const Text(
-                              'Açık • Yakınlaştır & Kaydır ile çöz',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: AppPalette.inkSoft,
                               ),
                             ),
                           const Spacer(),
@@ -410,7 +295,7 @@ class _MegaPuzzleCard extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                  'Ücretsiz açılış: ${totalSolved.clamp(0, item.requiredSolved)}/${item.requiredSolved} bulmaca',
+                                  '${totalSolved.clamp(0, item.requiredSolved)}/${item.requiredSolved} bulmaca çöz',
                                   style: const TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w700,
@@ -419,7 +304,7 @@ class _MegaPuzzleCard extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                '${item.earlyUnlockScore} P / ${item.earlyUnlockCoins} Altın',
+                                'veya ${item.earlyUnlockCoins} Altın',
                                 style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w800,

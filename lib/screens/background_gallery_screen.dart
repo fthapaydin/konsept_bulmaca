@@ -3,6 +3,7 @@ import '../core/theme/app_theme.dart';
 import '../models/background_models.dart';
 import '../state/app_state.dart';
 import '../widgets/background_canvas.dart';
+import '../widgets/screen_header.dart';
 
 class BackgroundGalleryScreen extends StatelessWidget {
   const BackgroundGalleryScreen({super.key, required this.appState});
@@ -16,8 +17,6 @@ class BackgroundGalleryScreen extends StatelessWidget {
       builder: (context, _) {
         final activeBg = appState.selectedBackground;
         final isDark = activeBg.isDark;
-        final titleColor = isDark ? Colors.white : AppPalette.ink;
-        final subtitleColor = isDark ? Colors.white70 : AppPalette.inkMuted;
 
         return Scaffold(
           backgroundColor: Colors.transparent,
@@ -26,87 +25,14 @@ class BackgroundGalleryScreen extends StatelessWidget {
             child: SafeArea(
               child: Column(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 8, 14, 8),
-                    child: Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(
-                            Icons.arrow_back_ios_new_rounded,
-                            size: 19,
-                          ),
-                          color: titleColor,
-                          tooltip: 'Geri',
-                        ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Arka Plan Galerisi',
-                                style: TextStyle(
-                                  fontSize: 18.5,
-                                  fontWeight: FontWeight.w900,
-                                  color: titleColor,
-                                  letterSpacing: -0.3,
-                                ),
-                              ),
-                              Text(
-                                '${appState.unlockedBackgroundCount}/${BackgroundCatalog.all.length} tema açık • İlerleyerek, puanla veya altınla aç',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: subtitleColor,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 9,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppPalette.card,
-                            borderRadius: BorderRadius.circular(11),
-                            border: Border.all(color: AppPalette.hairline),
-                          ),
-                          child: Text(
-                            '${appState.score} P',
-                            style: const TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w900,
-                              color: AppPalette.ink,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 5),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 9,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppPalette.brassSoft,
-                            borderRadius: BorderRadius.circular(11),
-                            border: Border.all(color: AppPalette.brassBorder),
-                          ),
-                          child: Text(
-                            '${appState.coins} Altın',
-                            style: const TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w900,
-                              color: AppPalette.brass,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                  ScreenHeader(
+                    title: 'Arka Planlar',
+                    subtitle:
+                        '${appState.unlockedBackgroundCount}/${BackgroundCatalog.all.length} açık',
+                    isDark: isDark,
+                    trailing: [
+                      CoinBalanceChip(coins: appState.coins, isDark: isDark),
+                    ],
                   ),
                   Expanded(
                     child: GridView.builder(
@@ -141,7 +67,7 @@ class BackgroundGalleryScreen extends StatelessWidget {
                                 ..hideCurrentSnackBar()
                                 ..showSnackBar(
                                   SnackBar(
-                                    content: Text('${bg.name} uygulandı!'),
+                                    content: Text('${bg.name} seçildi.'),
                                     duration:
                                         const Duration(milliseconds: 1400),
                                     behavior: SnackBarBehavior.floating,
@@ -171,9 +97,9 @@ class BackgroundGalleryScreen extends StatelessWidget {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('${bg.name} Temasını Aç'),
+        title: Text(bg.name),
         content: Text(
-          '${bg.subtitle}\n\n• İlerleyerek ücretsiz: ${bg.unlockRequirementLabel}\n• Puan ile hemen aç: ${bg.scoreCost} Puan\n• Altın ile hemen aç: ${bg.coinCost} Altın',
+          'Ücretsiz açmak için: ${bg.unlockRequirementLabel}\n\nYa da hemen aç:',
         ),
         actions: [
           TextButton(

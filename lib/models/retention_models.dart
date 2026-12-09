@@ -73,7 +73,7 @@ class ShopCatalog {
   static const List<ShopBundle> all = [
     ShopBundle(
       id: 'letter_pack_3',
-      title: '3× Harf İpucu',
+      title: '3 Harf İpucu',
       subtitle: 'İstediğin 3 kutuyu ücretsiz aç',
       type: ShopBundleType.letterPack,
       quantity: 3,
@@ -84,8 +84,8 @@ class ShopCatalog {
     ),
     ShopBundle(
       id: 'word_pack_2',
-      title: '2× Kelime İpucu',
-      subtitle: 'Zorlandığın 2 kelimeyi tamamen aç',
+      title: '2 Kelime İpucu',
+      subtitle: 'İstediğin 2 kelimeyi tamamen aç',
       type: ShopBundleType.wordPack,
       quantity: 2,
       coinCost: 65,
@@ -95,8 +95,8 @@ class ShopCatalog {
     ),
     ShopBundle(
       id: 'check_pack_5',
-      title: '5× Hata Kontrolü',
-      subtitle: '5 kez ücretsiz tahta kontrolü yap',
+      title: '5 Hata Kontrolü',
+      subtitle: 'Tahtayı 5 kez ücretsiz kontrol et',
       type: ShopBundleType.checkPack,
       quantity: 5,
       coinCost: 35,
@@ -106,8 +106,8 @@ class ShopCatalog {
     ),
     ShopBundle(
       id: 'streak_freeze_1',
-      title: 'Seri Kalkanı (×1)',
-      subtitle: '1 gün bulmaca unutursan günlük serin sıfırlanmaz (maks. 3)',
+      title: 'Seri Kalkanı',
+      subtitle: 'Bir gün kaçırırsan serin bozulmaz. En fazla 3 tane biriktirebilirsin.',
       type: ShopBundleType.streakFreeze,
       quantity: 1,
       coinCost: 100,
@@ -117,8 +117,8 @@ class ShopCatalog {
     ),
     ShopBundle(
       id: 'score_to_coins_50',
-      title: '+50 Altın Takası',
-      subtitle: 'Biriktirdiğin puanları altına çevir',
+      title: '50 Altın',
+      subtitle: 'Puanlarını altına çevir',
       type: ShopBundleType.scoreToCoins,
       quantity: 50,
       coinCost: 0,
@@ -128,8 +128,8 @@ class ShopCatalog {
     ),
     ShopBundle(
       id: 'score_to_coins_150',
-      title: '+150 Altın Hazinesi',
-      subtitle: 'Avantajlı puan – altın dönüşümü',
+      title: '150 Altın',
+      subtitle: 'Toplu alınca daha ucuz',
       type: ShopBundleType.scoreToCoins,
       quantity: 150,
       coinCost: 0,
@@ -271,7 +271,7 @@ class MissionCatalog {
     MissionItem(
       id: 'first_win',
       title: 'İlk Adım',
-      description: 'İlk kare bulmacanı başarıyla tamamla',
+      description: 'İlk bulmacanı bitir',
       metric: MissionMetric.solvedPuzzles,
       target: 1,
       rewardCoins: 30,
@@ -281,7 +281,7 @@ class MissionCatalog {
     MissionItem(
       id: 'combo_3',
       title: 'Kombo Ustası',
-      description: 'Hatasız ve ipucusuz 3× kelime kombosu yakala',
+      description: 'İpucu almadan art arda 3 kelime çöz',
       metric: MissionMetric.bestCombo,
       target: 3,
       rewardCoins: 50,
@@ -291,7 +291,7 @@ class MissionCatalog {
     MissionItem(
       id: 'perfect_star',
       title: 'Kusursuz Çözüm',
-      description: 'İpucu kullanmadan 3 yıldızlı bir bölüm bitir',
+      description: 'Bir bölümü ipucusuz 3 yıldızla bitir',
       metric: MissionMetric.perfectThreeStars,
       target: 1,
       rewardCoins: 40,
@@ -341,7 +341,7 @@ class MissionCatalog {
     MissionItem(
       id: 'mega_win',
       title: 'Dev Kare Fatihi',
-      description: 'İlk 12×12 veya üzeri Dev Bulmacanı tamamla',
+      description: 'İlk dev bulmacanı bitir',
       metric: MissionMetric.megaSolved,
       target: 1,
       rewardCoins: 120,
@@ -361,7 +361,7 @@ class MissionCatalog {
     MissionItem(
       id: 'sprint_200',
       title: 'Hız Tutkunu',
-      description: '90sn Mini Sprint modunda 200+ puan topla',
+      description: 'Mini Sprint’te 200 puanı geç',
       metric: MissionMetric.sprintScore,
       target: 200,
       rewardCoins: 60,
@@ -371,7 +371,7 @@ class MissionCatalog {
     MissionItem(
       id: 'english_notebook_10',
       title: 'Kelime Koleksiyoneri',
-      description: 'Kelime Defterine 10 İngilizce kelime kaydet',
+      description: 'Defterinde 10 İngilizce kelime biriktir',
       metric: MissionMetric.englishLearned,
       target: 10,
       rewardCoins: 60,

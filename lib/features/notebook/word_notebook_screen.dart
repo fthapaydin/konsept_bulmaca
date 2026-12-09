@@ -5,6 +5,7 @@ import '../../core/models/notebook_models.dart';
 import '../../core/theme/app_theme.dart';
 import '../../state/app_state.dart';
 import '../../widgets/background_canvas.dart';
+import '../../widgets/screen_header.dart';
 
 /// Çözülen tüm İngilizce kelimelerin otomatik kaydedildiği karşılıklı
 /// (İngilizce | Türkçe) iki sütunlu editoryal "Kelime Defteri & Sözlük" ekranı.
@@ -31,13 +32,9 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
       builder: (context, _) {
         final activeBg = widget.appState.selectedBackground;
         final isDark = activeBg.isDark;
-        final titleColor = isDark ? Colors.white : AppPalette.ink;
         final subColor = isDark ? Colors.white70 : AppPalette.inkMuted;
 
         final allWords = widget.appState.learnedEnglishWords;
-        final a1Count = allWords.where((w) => w.cefrLevel == 'A1').length;
-        final a2Count = allWords.where((w) => w.cefrLevel == 'A2').length;
-        final b1Count = allWords.where((w) => w.cefrLevel == 'B1').length;
 
         final filtered = allWords.where((w) {
           if (_filter == 'FAV' && !w.isFavorite) return false;
@@ -81,73 +78,37 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
               child: SafeArea(
                 child: Column(
                   children: [
-                    // Üst Editoryal Başlık
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-                      child: Row(
-                        children: [
-                          IconButton(
-                            onPressed: () => Navigator.of(context).pop(),
-                            icon: const Icon(
-                              Icons.arrow_back_ios_new_rounded,
-                              size: 20,
-                            ),
-                            color: titleColor,
-                            tooltip: 'Geri',
+                    ScreenHeader(
+                      title: 'Kelime Defterim',
+                      subtitle: '${allWords.length} kelime',
+                      isDark: isDark,
+                      trailing: [
+                      if (allWords.isNotEmpty)
+                        FilledButton(
+                          onPressed: () => _openFlashcards(
+                            context,
+                            filtered.isNotEmpty ? filtered : allWords,
                           ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Kelime Defterim',
-                                  style: TextStyle(
-                                    fontSize: 19,
-                                    fontWeight: FontWeight.w900,
-                                    color: titleColor,
-                                    letterSpacing: -0.3,
-                                  ),
-                                ),
-                                Text(
-                                  '${allWords.length} kelime • A1:$a1Count  A2:$a2Count  B1:$b1Count',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: subColor,
-                                  ),
-                                ),
-                              ],
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppPalette.ink,
+                            foregroundColor: AppPalette.brassBright,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 13,
+                              vertical: 9,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          if (allWords.isNotEmpty)
-                            FilledButton(
-                              onPressed: () => _openFlashcards(
-                                context,
-                                filtered.isNotEmpty ? filtered : allWords,
-                              ),
-                              style: FilledButton.styleFrom(
-                                backgroundColor: AppPalette.ink,
-                                foregroundColor: AppPalette.brassBright,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 13,
-                                  vertical: 9,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                              child: const Text(
-                                'Tekrar Et',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 12.5,
-                                ),
-                              ),
+                          child: const Text(
+                            'Tekrar Et',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 12.5,
                             ),
-                        ],
-                      ),
+                          ),
+                        ),
+                      ],
                     ),
                     // Arama Kutusu
                     Padding(
@@ -254,7 +215,7 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
                             const SizedBox(width: 7),
                             _MiniTogglePill(
                               label: _hideMeanings
-                                  ? 'Test: Gizli'
+                                  ? 'Anlamlar gizli'
                                   : 'Anlamı Gizle',
                               active: _hideMeanings,
                               onTap: () => setState(() {
@@ -438,7 +399,7 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Sözlüğün Henüz Boş',
+                'Henüz kelime yok',
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w900,
@@ -447,7 +408,7 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
               ),
               SizedBox(height: 8),
               Text(
-                'İngilizce Kelime Avı veya Mini Sprint oynadıkça bildiğin kelimeler İngilizce – Türkçe karşılıklarıyla buraya otomatik eklenecek.',
+                'İngilizce bulmacalarda çözdüğün kelimeler Türkçe anlamlarıyla burada birikir.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12.5,
@@ -748,7 +709,7 @@ class _FlashcardDialogState extends State<_FlashcardDialog> {
               children: [
                 Expanded(
                   child: Text(
-                    'Kart Tekrarı (${_index + 1}/${widget.words.length})',
+                    'Tekrar (${_index + 1}/${widget.words.length})',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -789,8 +750,8 @@ class _FlashcardDialogState extends State<_FlashcardDialog> {
                   children: [
                     Text(
                       _revealed
-                          ? 'İNGİLİZCE KARŞILIĞI • ${current.cefrLevel}'
-                          : 'TÜRKÇE ANLAMI • ${current.cefrLevel}',
+                          ? 'İngilizcesi · ${current.cefrLevel}'
+                          : 'Türkçesi · ${current.cefrLevel}',
                       style: TextStyle(
                         color: _revealed
                             ? AppPalette.brass

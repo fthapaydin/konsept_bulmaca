@@ -387,11 +387,10 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                                     borderRadius: BorderRadius.circular(5),
                                   ),
                                   child: Text(
-                                    'AKTİF • ${entry.number} ${entry.direction.labelTr}',
+                                    '${entry.number} ${entry.direction.labelTr}',
                                     style: const TextStyle(
-                                      fontSize: 9.5,
+                                      fontSize: 10.5,
                                       fontWeight: FontWeight.w900,
-                                      letterSpacing: 0.4,
                                       color: AppPalette.brassBright,
                                     ),
                                   ),
