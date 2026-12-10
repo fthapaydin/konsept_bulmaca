@@ -14,6 +14,7 @@ import 'package:konsept_bulmaca/main.dart';
 import 'package:konsept_bulmaca/models/background_models.dart';
 import 'package:konsept_bulmaca/models/puzzle_models.dart';
 import 'package:konsept_bulmaca/models/retention_models.dart';
+import 'package:konsept_bulmaca/screens/module_screen.dart';
 import 'package:konsept_bulmaca/screens/daily_archive_screen.dart';
 import 'package:konsept_bulmaca/screens/pack_levels_screen.dart';
 import 'package:konsept_bulmaca/services/auth_service.dart';
@@ -211,13 +212,13 @@ void main() {
 
   group('PuzzleRepository & Zero-Repeat Assets', () {
     test(
-        'loads 137 puzzles (5x20 concept + 15 daily + 16 sprint + 6 mega) with ZERO word repeats per pack',
+        'loads 117 puzzles (4x20 concept + 15 daily + 16 sprint + 6 mega) with ZERO word repeats per pack',
         () async {
       final repo = PuzzleRepository();
       final content = await repo.loadAll();
 
-      expect(content.packs.length, 5);
-      expect(content.packs.any((p) => p.id == 'atasozleri'), isTrue);
+      expect(content.packs.length, 4);
+      expect(content.packs.any((p) => p.id == 'atasozleri'), isFalse);
       expect(content.dailyBank.puzzles.length, 15);
       expect(content.sprintBank.items.length, 16);
       expect(content.megaBank.items.length, 6);
@@ -882,10 +883,12 @@ void main() {
       expect(find.text(BrandConfig.appName), findsOneWidget);
       expect(find.text('Mini Sprint'), findsOneWidget);
       expect(find.text('Kelime Defteri'), findsOneWidget);
-      expect(find.text('Yeşilçam Klasikleri'), findsOneWidget);
+      expect(find.text('Konsept Bulmaca'), findsOneWidget);
+      expect(find.text('İngilizce Bulmaca'), findsOneWidget);
+      expect(find.text('Anagram'), findsOneWidget);
 
       // 0) Open full-screen Profile & Settings page and verify Guest Mode + clean Google connect
-      await tester.tap(find.byTooltip('İstatistikler ve Ayarlar'));
+      await tester.tap(find.byTooltip('Profil ve Ayarlar'));
       await tester.pumpAndSettle();
       expect(find.text('Profil ve Ayarlar'), findsOneWidget);
       expect(find.text('Hesabını Bağla'), findsOneWidget);
@@ -930,7 +933,22 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
+      // 2b) Modules: English module lists its pack + notebook; Anagram is closed
+      await tester.tap(find.text('Anagram'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ModuleScreen), findsNothing);
+      await tester.tap(find.text('İngilizce Bulmaca'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ModuleScreen), findsOneWidget);
+      expect(find.text('İngilizce Kelime Avı'), findsOneWidget);
+      expect(find.text('Kelime Defteri'), findsOneWidget);
+      expect(find.text('Yeşilçam Klasikleri'), findsNothing);
+      await tester.tap(find.byTooltip('Geri'));
+      await tester.pumpAndSettle();
+
       // 3) Launch Yeşilçam Level 1 with Turkish keyboard
+      await tester.tap(find.text('Konsept Bulmaca'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Yeşilçam Klasikleri'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('İlk Perde'));
@@ -1483,7 +1501,7 @@ void main() {
       expect(find.text('Arşiv'), findsNothing);
 
       // Profile screen hides noisy Sync Basket callout & manual 'Sepeti Eşitle' button
-      await tester.tap(find.byTooltip('İstatistikler ve Ayarlar'));
+      await tester.tap(find.byTooltip('Profil ve Ayarlar'));
       await tester.pumpAndSettle();
       expect(find.textContaining('SENKRONİZASYON SEPETİ'), findsNothing);
       expect(find.text('Sepeti Eşitle'), findsNothing);
@@ -1547,6 +1565,8 @@ void main() {
       await tester.pumpWidget(KonseptBulmacaApp(appState: appState));
       await tester.pumpAndSettle();
 
+      await tester.tap(find.text('Konsept Bulmaca'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Yeşilçam Klasikleri'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('İlk Perde'));
@@ -1696,7 +1716,7 @@ void main() {
       await tester.runAsync(() => appState.initialize());
 
       // 1) Undo reverts typed letters without breaking locked/solved cells
-      final puzzle = appState.packs.last.levels.first; // Pack 5: Atasözleri & Deyimler!
+      final puzzle = appState.packs.last.levels.first; // Genel Kültür (TR)
       final controller = GameController(
         puzzle: puzzle,
         storageKey: 'test_undo_${puzzle.id}',
@@ -1745,7 +1765,7 @@ void main() {
         maxCombo: 4,
         isNewRecord: true,
       );
-      expect(sprintShare, contains('Yeni Rekor'));
+      expect(sprintShare, contains('yeni rekor'));
       expect(sprintShare, contains('420 Puan'));
       controller.dispose();
 

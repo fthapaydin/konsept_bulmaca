@@ -4,6 +4,7 @@ import '../core/brand/brand_config.dart';
 import '../core/theme/app_theme.dart';
 import '../features/notebook/word_notebook_screen.dart';
 import '../features/sprint/mini_sprint_screen.dart';
+import '../models/game_module.dart';
 import '../models/puzzle_models.dart';
 import '../state/app_state.dart';
 import '../utils/turkish_text.dart';
@@ -14,7 +15,7 @@ import 'background_gallery_screen.dart';
 import 'daily_archive_screen.dart';
 import 'game_screen.dart';
 import 'mega_puzzles_screen.dart';
-import 'pack_levels_screen.dart';
+import 'module_screen.dart';
 import '../widgets/screen_header.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -124,7 +125,7 @@ class HomeScreen extends StatelessWidget {
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
-                        child: _RankAndMissionsStrip(
+                        child: _RewardsStrip(
                           appState: appState,
                           isDark: isDark,
                           onTap: () => showRewardsCenterSheet(context, appState),
@@ -165,7 +166,7 @@ class HomeScreen extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                'Konsept Dünyaları',
+                                'Bulmacalar',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -183,26 +184,34 @@ class HomeScreen extends StatelessWidget {
                     SliverPadding(
                       padding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
                       sliver: SliverList.separated(
-                        itemCount: appState.packs.length,
+                        itemCount: GameModule.all.length,
                         separatorBuilder: (_, _) => const SizedBox(height: 11),
                         itemBuilder: (context, index) {
-                          final pack = appState.packs[index];
-                          return _ConceptPackCard(
-                            indexNumber: index + 1,
-                            pack: pack,
+                          final module = GameModule.all[index];
+                          final packs = appState.packsForModule(module.id);
+                          var done = 0;
+                          var total = 0;
+                          for (final p in packs) {
+                            done += appState.completedCountForPack(p);
+                            total += p.levels.length;
+                          }
+                          return _ModuleCard(
+                            module: module,
                             isDark: isDark,
-                            completedLevels:
-                                appState.completedCountForPack(pack),
-                            onTap: () {
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => PackLevelsScreen(
-                                    pack: pack,
-                                    appState: appState,
-                                  ),
-                                ),
-                              );
-                            },
+                            completed: done,
+                            total: total,
+                            onTap: module.comingSoon
+                                ? null
+                                : () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => ModuleScreen(
+                                          module: module,
+                                          appState: appState,
+                                        ),
+                                      ),
+                                    );
+                                  },
                           );
                         },
                       ),
@@ -295,7 +304,7 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(width: 6),
         _HeaderIconButton(
           icon: Icons.person_outline_rounded,
-          tooltip: 'İstatistikler ve Ayarlar',
+          tooltip: 'Profil ve Ayarlar',
           bg: btnBg,
           border: btnBorder,
           fg: btnFg,
@@ -527,8 +536,8 @@ class _DailyChallengeCard extends StatelessWidget {
   }
 }
 
-class _RankAndMissionsStrip extends StatelessWidget {
-  const _RankAndMissionsStrip({
+class _RewardsStrip extends StatelessWidget {
+  const _RewardsStrip({
     required this.appState,
     required this.isDark,
     required this.onTap,
@@ -540,7 +549,6 @@ class _RankAndMissionsStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rank = appState.currentRank;
     final stars = appState.totalStars;
     final pending = appState.pendingRewardCount;
 
@@ -565,7 +573,7 @@ class _RankAndMissionsStrip extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      rank.title,
+                      'Görevler ve Mağaza',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -576,9 +584,9 @@ class _RankAndMissionsStrip extends StatelessWidget {
                     ),
                     const SizedBox(height: 1),
                     Text(
-                      rank.nextStars == null
-                          ? '$stars yıldız'
-                          : 'Sonraki rütbe: $stars/${rank.nextStars} yıldız',
+                      pending > 0
+                          ? 'Alınacak $pending ödül var'
+                          : 'Toplam $stars yıldız',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -587,19 +595,6 @@ class _RankAndMissionsStrip extends StatelessWidget {
                         color: isDark
                             ? Colors.white60
                             : AppPalette.inkMuted,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: rank.progressFor(stars),
-                        minHeight: 4.5,
-                        backgroundColor:
-                            isDark ? Colors.white12 : AppPalette.cardMuted,
-                        valueColor: const AlwaysStoppedAnimation<Color>(
-                          AppPalette.brass,
-                        ),
                       ),
                     ),
                   ],
@@ -742,107 +737,132 @@ class _QuickModuleCard extends StatelessWidget {
   }
 }
 
-class _ConceptPackCard extends StatelessWidget {
-  const _ConceptPackCard({
-    required this.indexNumber,
-    required this.pack,
+class _ModuleCard extends StatelessWidget {
+  const _ModuleCard({
+    required this.module,
     required this.isDark,
-    required this.completedLevels,
+    required this.completed,
+    required this.total,
     required this.onTap,
   });
 
-  final int indexNumber;
-  final ConceptPack pack;
+  final GameModule module;
   final bool isDark;
-  final int completedLevels;
-  final VoidCallback onTap;
+  final int completed;
+  final int total;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final totalLevels = pack.levels.length;
-    final progress = totalLevels == 0 ? 0.0 : completedLevels / totalLevels;
+    final muted = module.comingSoon;
+    final titleColor = isDark ? Colors.white : AppPalette.ink;
+    final subColor = isDark ? Colors.white60 : AppPalette.inkMuted;
+    final progress = total == 0 ? 0.0 : completed / total;
 
-    return Material(
-      color: isDark ? Colors.white.withValues(alpha: 0.1) : AppPalette.card,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
+    return Opacity(
+      opacity: muted ? 0.6 : 1,
+      child: Material(
+        color: isDark ? Colors.white.withValues(alpha: 0.1) : AppPalette.card,
         borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: isDark ? Colors.white12 : AppPalette.hairline,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isDark ? Colors.white12 : AppPalette.hairline,
+              ),
             ),
-          ),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                pack.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: isDark ? Colors.white : AppPalette.ink,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: -0.2,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          pack.subtitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color:
-                                isDark ? Colors.white60 : AppPalette.inkMuted,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? Colors.white.withValues(alpha: 0.12)
+                            : AppPalette.cardMuted,
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: Icon(
+                        module.icon,
+                        size: 21,
+                        color: isDark ? Colors.white : AppPalette.inkSoft,
+                      ),
                     ),
-                  ),
-                  // Sade ilerleme: tek sayı + çubuk (boyut, açık kota ve
-                  // yıldız detayları seviye haritasında).
-                  Text(
-                    '$completedLevels/$totalLevels',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w900,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                      color: isDark ? Colors.white : AppPalette.inkSoft,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            module.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: titleColor,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: -0.2,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            module.subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: subColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    if (muted)
+                      Text(
+                        'Yakında',
+                        style: TextStyle(
+                          color: subColor,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      )
+                    else
+                      Text(
+                        '$completed/$total',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w900,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                          color: isDark ? Colors.white : AppPalette.inkSoft,
+                        ),
+                      ),
+                  ],
+                ),
+                if (!muted && total > 0) ...[
+                  const SizedBox(height: 11),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: progress,
+                      minHeight: 4.5,
+                      backgroundColor:
+                          isDark ? Colors.white12 : AppPalette.cardMuted,
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        AppPalette.brass,
+                      ),
                     ),
                   ),
                 ],
-              ),
-              const SizedBox(height: 10),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 4.5,
-                  backgroundColor:
-                      isDark ? Colors.white12 : AppPalette.cardMuted,
-                  valueColor: const AlwaysStoppedAnimation<Color>(
-                    AppPalette.brass,
-                  ),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

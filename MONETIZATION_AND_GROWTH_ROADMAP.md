@@ -1,13 +1,13 @@
 # Kareli (`fatalsoft.kbulmaca`) — Ürün, Gelir Modeli ve Büyüme Yol Haritası
 
 **Geliştirici:** FatalSoft Inc. (`fatalsoft.inc@gmail.com`)  
-**Mevcut Durum:** `v1.0.2+3` imzalı `.aab` ve `.apk` hazır (`Kareli`, Firebase `ekare-kbulmaca` + Google ile Giriş aktif), **137 doğrulanmış bulmaca** (5 tematik paket, paket içi %0 tekrar), 90sn Mini Sprint, İki Sütunlu EN–TR Kelime Defteri, 12×12–20×20 Dev Bulmacalar, Çevrimiçi Günün Bulmacası & Günlük Arşiv, Seri Kalkanı, Gazete Küpürü skor paylaşımı, kategori başına maks. 3 açık bulmaca + Altın ile kilit açma, yüksek kontrastlı ipucu kartı + kesişen ipucu önizlemesi, 30 adımlık Geri Al, Türkçe Q/F klavye ve hazır `RewardAdService` arayüzü.
+**Mevcut Durum:** `v1.0.2+3` imzalı `.aab` ve `.apk` hazır (`Kareli`, Firebase `ekare-kbulmaca` + Google ile Giriş aktif), **117 doğrulanmış bulmaca** (4 tematik paket, paket içi %0 tekrar), 90sn Mini Sprint, İki Sütunlu EN–TR Kelime Defteri, 12×12–20×20 Dev Bulmacalar, Çevrimiçi Günün Bulmacası & Günlük Arşiv, Seri Kalkanı, Gazete Küpürü skor paylaşımı, kategori başına maks. 3 açık bulmaca + Altın ile kilit açma, yüksek kontrastlı ipucu kartı + kesişen ipucu önizlemesi, 30 adımlık Geri Al, Türkçe Q/F klavye ve hazır `RewardAdService` arayüzü.
 
 ---
 
 ## 0. Tamamlanan Kilometre Taşları (`v1.0.0 – v1.0.2`)
 - [x] **Kareli Yeniden Markalaşma & Gazete Küpürü İkonu:** 4×4 `KARE / Lİ` uygulama ikonu, Adaptive Icon, Splash ve 1024×500 Play Store özellik grafiği.
-- [x] **5. Konsept Paketi (`Atasözleri & Deyimler`):** 20 yeni bölüm, %0 tekrar (toplam **137** bulmaca).
+- [ ] **5. Konsept Paketi (`Atasözleri & Deyimler`):** İpucu kalitesi yetersiz bulunduğu için kaldırıldı; yeniden yazılacak.
 - [x] **Firebase Auth + Firestore Bulut Yedekleme:** İsteğe bağlı Google ile Giriş, kayıpsız yerel–bulut birleştirme ve arka planda otomatik çevrimdışı senkronizasyon.
 - [x] **Çevrimiçi Günün Bulmacası, Günlük Arşiv & Seri Kalkanı:** Firestore tabanlı günlük takvim altyapısı ve seri koruyucu kalkan (`maks. 3`).
 - [x] **Gazete Küpürü Skor Paylaşımı:** Wordle tarzı spoilersız metin kartı + yerel Android paylaşım menüsü (`Intent.ACTION_SEND`).
@@ -19,7 +19,7 @@
 
 Türkiye Google Play'de **kare bulmaca ve kelime oyunları** en yüksek günlük geri dönüş (retention) oranına sahip kategorilerden biridir (25–65 yaş geniş kitle, otobüste/kahve molasında/akşam günlük alışkanlık). **Kareli**'yi klasik rakiplerden ayıran 3 güçlü koz:
 
-1. **Konsept Dünyaları (Yüksek Merak & İçerik Genişletilebilirliği):** *Yeşilçam*, *Türkiye & Mutfak*, *İngilizce A1–B1*, *Genel Kültür* ve *Atasözleri & Deyimler* gibi temalar hem organik aramalarda niş kelimeleri yakalar hem de her ay yeni paketlerle oyuncuyu geri getirir.
+1. **Konsept Dünyaları (Yüksek Merak & İçerik Genişletilebilirliği):** *Yeşilçam*, *Türkiye & Mutfak*, *İngilizce A1–B1* ve *Genel Kültür* gibi temalar hem organik aramalarda niş kelimeleri yakalar hem de her ay yeni paketlerle oyuncuyu geri getirir.
 2. **Eğlence + İngilizce Öğrenme Kesişimi:** İki sütunlu `İngilizce | Türkçe` Kelime Defteri, *"Anlamı Gizle"* ve Kart Tekrarı özelliği; oyunu sadece vakit geçirme değil, *"faydalı alışkanlık"* konumuna taşır. Bu kitlede **ödeme isteği ve reklam eCPM değeri** klasik oyunlardan daha yüksektir.
 3. **Altyapı Gelir Elde Etmeye Zaten Hazır:** Artan ipucu fiyatlandırması (`10 → 15 → 25 → 40`), Puan/Altın çift ekonomisi, 10 tema ve soyutlanmış `RewardAdService` kodu halihazırda projede mevcut.
 

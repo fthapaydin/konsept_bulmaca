@@ -259,7 +259,7 @@ class _CrosswordGridState extends State<CrosswordGrid> {
                       ),
                       _ZoomChipButton(
                         icon: Icons.my_location_rounded,
-                        tooltip: 'Aktif Kelimeye Odaklan',
+                        tooltip: 'Seçili Kelimeye Odaklan',
                         onTap: () => _focusCell(
                           widget.controller.selectedCell,
                           scale: 1.05,

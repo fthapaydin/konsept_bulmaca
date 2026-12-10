@@ -6,7 +6,7 @@ Kullanım:
     python tools/generate_firebase_dailies.py
     python tools/generate_firebase_dailies.py --start 2026-11-16 --days 60
 
-5 konsept havuzunun (Yeşilçam, Türkiye & Mutfak, Genel Kültür, Atasözleri & Deyimler)
+Türkçe konsept havuzlarının (Yeşilçam, Türkiye & Mutfak, Genel Kültür)
 tamamından karma, doğrulanmış 6x6 ve 7x7 günlük bulmacalar üretir ve
 tools/firebase_daily_puzzles.json dosyasına yazar.
 """
@@ -20,7 +20,6 @@ import random
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from atasozleri_word_bank import ATASOZLERI_WORDS
 from extra_word_banks import (
     EXTRA_GENEL_KULTUR,
     EXTRA_TURKIYE,
@@ -53,7 +52,6 @@ def build_dated_dailies(start_date: dt.date, days: int) -> Dict[str, dict]:
         ("Yeşilçam", YESILCAM_WORDS + EXTRA_YESILCAM),
         ("Türkiye", TURKIYE_WORDS + EXTRA_TURKIYE),
         ("Genel Kültür", GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR),
-        ("Atasözü", ATASOZLERI_WORDS),
     ]
 
     combined: List[Tuple[str, str]] = []

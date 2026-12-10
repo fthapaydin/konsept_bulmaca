@@ -70,7 +70,7 @@ class BackgroundCatalog {
   static const List<AppBackground> all = [
     AppBackground(
       id: 'concept_auto',
-      name: 'Konsept Atmosferi',
+      name: 'Paket Teması',
       subtitle: 'Oynadığın paketin renklerini alır',
       artwork: BackgroundArtworkType.conceptAuto,
       gradientColors: [Color(0xFFFDFBF7), Color(0xFFF3EFE6)],

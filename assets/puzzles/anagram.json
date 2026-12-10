@@ -1,0 +1,1659 @@
+{
+  "id": "anagram",
+  "name": "Anagram",
+  "description": "Karışık harfleri sıraya koyup sorudaki kelimeyi bul.",
+  "language": "tr",
+  "module": "anagram",
+  "levels": [
+    {
+      "id": "anagram_01",
+      "level": 1,
+      "difficulty": "Kolay",
+      "words": [
+        {
+          "answer": "BOĞAZ",
+          "letters": "ABOĞZ",
+          "clue": "İstanbul'u Avrupa ve Asya diye ikiye ayıran su yolu",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "EKRAN",
+          "letters": "AKNER",
+          "clue": "Telefon ve bilgisayarlarda görüntüyü sunan panel",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "PİLAV",
+          "letters": "PLAVİ",
+          "clue": "Kuru fasulyenin ayrılmaz pirinçli eşlikçisi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SINAV",
+          "letters": "VIASN",
+          "clue": "Lise temalı komedilerde öğrencilerin korkulu rüyası",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "SİYAH",
+          "letters": "YHSİA",
+          "clue": "Tüm ışık dalgalarını soğuran koyu ton",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "TAHİN",
+          "letters": "ANTHİ",
+          "clue": "Kavrulmuş susamın ezilmesiyle yapılan koyu ezme",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "YÜZÜK",
+          "letters": "ÜYKÜZ",
+          "clue": "Söz ve nişan sahnelerinin parlak simgesi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "İZNİK",
+          "letters": "NKİİZ",
+          "clue": "Gölü ve dünyaca ünlü çinileriyle tarihi Bursa ilçesi",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_02",
+      "level": 2,
+      "difficulty": "Kolay",
+      "words": [
+        {
+          "answer": "GRAM",
+          "letters": "MAGR",
+          "clue": "Kilogramın binde biri",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "TREN",
+          "letters": "ETNR",
+          "clue": "Gurbete gidenlerin bindiği raylı taşıt",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "CEVİZ",
+          "letters": "ZVECİ",
+          "clue": "Baklava ve güllaç içine konulan besleyici kuruyemiş",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "FOSİL",
+          "letters": "SLFOİ",
+          "clue": "Milyonlarca yıl öncesinden taşlaşarak kalan canlı izi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KAVGA",
+          "letters": "GAAKV",
+          "clue": "Kahramanlık filmlerinin yumruklu dövüş sahnesi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "LİMON",
+          "letters": "NLOİM",
+          "clue": "Mersin ve Adana bahçelerinin ekşi meyvesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SUARE",
+          "letters": "RESUA",
+          "clue": "Akşam saatlerinde düzenlenen sinema gösterim seansı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "İZMİR",
+          "letters": "RİZMİ",
+          "clue": "Saat Kulesi ve Kordon'uyla Ege'nin incisi",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_03",
+      "level": 3,
+      "difficulty": "Kolay",
+      "words": [
+        {
+          "answer": "KARE",
+          "letters": "AERK",
+          "clue": "Dört kenarı eşit ve açıları 90 derece olan şekil",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "UMUT",
+          "letters": "UTMU",
+          "clue": "Faytoncu Cabbar'ın hikayesini anlatan 1970 yapımı başyapıt",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "ATLAS",
+          "letters": "LSAAT",
+          "clue": "İstiklal Caddesi'nin tarihi pasajındaki ünlü sinema salonu",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "AYDIN",
+          "letters": "DNIYA",
+          "clue": "Didim ve Kuşadası'na ev sahipliği yapan Ege ili",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "FOKUS",
+          "letters": "UKSFO",
+          "clue": "Kamera merceğinde görüntünün netleştirilmesi ayarı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "SALEP",
+          "letters": "ELPAS",
+          "clue": "Tarçın serpilerek içilen sıcak kış içeceği",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SUCUK",
+          "letters": "KCSUU",
+          "clue": "Baharatlı, kahvaltıların gözdesi et ürünü",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "TEMPO",
+          "letters": "OEPMT",
+          "clue": "Bir müzik parçasının çalınma hızı",
+          "category": "Genel Kültür"
+        }
+      ]
+    },
+    {
+      "id": "anagram_04",
+      "level": 4,
+      "difficulty": "Kolay",
+      "words": [
+        {
+          "answer": "ARAS",
+          "letters": "RSAA",
+          "clue": "Doğu Anadolu'dan doğup Hazar'a yönelen nehir",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "CİVA",
+          "letters": "AVİC",
+          "clue": "Oda sıcaklığında sıvı halde bulunan tek metal",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "DATÇA",
+          "letters": "ÇAATD",
+          "clue": "Bademi, Knidos antik kenti ve berrak koylarıyla yarımada",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KEKİK",
+          "letters": "EKİKK",
+          "clue": "Ege dağlarından toplanan mis kokulu baharat",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KESİR",
+          "letters": "SERKİ",
+          "clue": "Bütünün eşit parçalarından alınan miktarı gösteren sayı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KUTUP",
+          "letters": "UTPUK",
+          "clue": "Dünya'nın en kuzey ve en güney buzlu uçları",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "SAHİL",
+          "letters": "SHLAİ",
+          "clue": "Aşıkların gün batımında yürüdüğü deniz kıyısı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "ŞARKI",
+          "letters": "RŞKAI",
+          "clue": "Müzikli filmlerde başrolün seslendirdiği ezgi",
+          "category": "Yeşilçam"
+        }
+      ]
+    },
+    {
+      "id": "anagram_05",
+      "level": 5,
+      "difficulty": "Kolay",
+      "words": [
+        {
+          "answer": "AYRAN",
+          "letters": "AAYNR",
+          "clue": "Yoğurt, su ve tuzla çırpılan ferahlatıcı içecek",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "BÖREK",
+          "letters": "EKÖBR",
+          "clue": "Yufka katmanlarıyla hazırlanan peynirli veya kıymalı lezzet",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "BİLET",
+          "letters": "İTLBE",
+          "clue": "Sinema gişesinden koltuk numarasıyla alınan giriş kağıdı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "HİCİV",
+          "letters": "İVCHİ",
+          "clue": "Toplumsal aksaklıkları iğneleyici dille eleştiren sanat",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KAYAK",
+          "letters": "YKAKA",
+          "clue": "Karlı yamaçlarda hızla kayılarak yapılan kış sporu",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KURGU",
+          "letters": "UKRUG",
+          "clue": "Çekilen görüntüleri sıraya koyup filme dönüştürme sanatı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "PARİS",
+          "letters": "SİRPA",
+          "clue": "Eyfel Kulesi ve Louvre Müzesi'nin bulunduğu başkent",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "ÇORBA",
+          "letters": "AÇORB",
+          "clue": "Mercimek ve ezogelinle sofranın sıcak başlangıcı",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_06",
+      "level": 6,
+      "difficulty": "Kolay",
+      "words": [
+        {
+          "answer": "KALE",
+          "letters": "AKEL",
+          "clue": "Tarihi macera filmlerinde fethedilen yüksek taş burç",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "PLAN",
+          "letters": "ANPL",
+          "clue": "Kameranın tek kesintisiz çekimde aldığı sahne bölümü",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "ADANA",
+          "letters": "AADAN",
+          "clue": "Taşköprü, şalgam ve acılı kebabın şehri",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "FİNAL",
+          "letters": "FLİNA",
+          "clue": "Bir turnuvada şampiyonu belirleyen son karşılaşma",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KANAL",
+          "letters": "KNALA",
+          "clue": "Süveyş ve Panama gibi insan yapımı su geçidi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KÖPRÜ",
+          "letters": "RKPÜÖ",
+          "clue": "İstanbul'un iki yakasını birleştiren yapı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "SUMAK",
+          "letters": "UAKMS",
+          "clue": "Soğan salatası ve lahmacuna ekşilik veren baharat",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SİNİR",
+          "letters": "NİSRİ",
+          "clue": "Beyinle vücut arasında elektrik sinyali taşıyan ağ",
+          "category": "Genel Kültür"
+        }
+      ]
+    },
+    {
+      "id": "anagram_07",
+      "level": 7,
+      "difficulty": "Orta",
+      "words": [
+        {
+          "answer": "BEYTİ",
+          "letters": "İBTEY",
+          "clue": "Lavaşa sarılıp yoğurt ve sosla sunulan kebap",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "BİLİM",
+          "letters": "MLBİİ",
+          "clue": "Deney ve gözleme dayalı sistemli bilgi bütünü",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "HELVA",
+          "letters": "AVLEH",
+          "clue": "İrmik veya unla kavrulan geleneksel tatlı",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KARNE",
+          "letters": "AENRK",
+          "clue": "Dönem sonunda öğrencilerin heyecanla eve götürdüğü belge",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "MÜZİK",
+          "letters": "İMKÜZ",
+          "clue": "Film sahnelerine eşlik eden besteler",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "PİKAP",
+          "letters": "AKPİP",
+          "clue": "Salonlarda 45'lik plak çalınan nostaljik müzik çalar",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "BERLİN",
+          "letters": "RNBLEİ",
+          "clue": "Brandenburg Kapısı ile ünlü Almanya başkenti",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "DİNAMO",
+          "letters": "İONADM",
+          "clue": "Mekanik hareketi elektrik enerjisine dönüştüren araç",
+          "category": "Genel Kültür"
+        }
+      ]
+    },
+    {
+      "id": "anagram_08",
+      "level": 8,
+      "difficulty": "Orta",
+      "words": [
+        {
+          "answer": "DÜNYA",
+          "letters": "YNDÜA",
+          "clue": "Yaşam barındırdığı bilinen mavi gezegen",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KİRAZ",
+          "letters": "ARZKİ",
+          "clue": "Afyon ve Kemalpaşa ile anılan kırmızı yaz meyvesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "METRE",
+          "letters": "TEEMR",
+          "clue": "Uluslararası temel uzunluk ölçüsü birimi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "SAHNE",
+          "letters": "ENAHS",
+          "clue": "Filmde tek bir mekan ve zamanda geçen bölüm",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "BASKET",
+          "letters": "SKTEBA",
+          "clue": "Potaya top atarak sayı kazanılan salon sporu",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MARDİN",
+          "letters": "DARNMİ",
+          "clue": "Taş evleri ve Mezopotamya manzarasıyla bilinen il",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "PATRON",
+          "letters": "NAORPT",
+          "clue": "Eski filmlerde fabrika sahibi zengin karakter",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "TARKAN",
+          "letters": "KRTANA",
+          "clue": "Sezgin Burak'ın çizgi romanından uyarlanan Hun savaşçısı",
+          "category": "Yeşilçam"
+        }
+      ]
+    },
+    {
+      "id": "anagram_09",
+      "level": 9,
+      "difficulty": "Orta",
+      "words": [
+        {
+          "answer": "AYDER",
+          "letters": "AERYD",
+          "clue": "Rize Çamlıhemşin'in sisli ve yeşil yaylası",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "DALGA",
+          "letters": "GDAAL",
+          "clue": "Deniz yüzeyinde kabarıp ilerleyen su",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "DÖNER",
+          "letters": "RNÖDE",
+          "clue": "Dikey şişte pişirilen et yemeği",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "EKMEK",
+          "letters": "MEKKE",
+          "clue": "Vakfıkebir'in ünlü taş fırın ürünü",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KILIÇ",
+          "letters": "IIÇKL",
+          "clue": "Akıncı ve kahramanlık filmlerinin keskin silahı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "ESKRİM",
+          "letters": "KERMSİ",
+          "clue": "Kılıç ve maskeyle yapılan dövüş sporu",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "RESSAM",
+          "letters": "SSMREA",
+          "clue": "Tuval üzerine renklerle eser üreten sanatçı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "YAĞMUR",
+          "letters": "YURĞMA",
+          "clue": "Ayrılık sahnelerinde camdan süzülen hava olayı",
+          "category": "Yeşilçam"
+        }
+      ]
+    },
+    {
+      "id": "anagram_10",
+      "level": 10,
+      "difficulty": "Orta",
+      "words": [
+        {
+          "answer": "ANTİK",
+          "letters": "TİKAN",
+          "clue": "İlk çağlardan kalma tarihi eser veya dönem",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MESİR",
+          "letters": "İREMS",
+          "clue": "Manisa'da her bahar saçılan 41 baharatlı şifa macunu",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "MODEM",
+          "letters": "MMEOD",
+          "clue": "Dijital veriyi hat sinyaline çevirip geri dönüştüren cihaz",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "BÜRYAN",
+          "letters": "YRÜNBA",
+          "clue": "Siirt ve Bitlis'in kuyuda pişen meşhur et yemeği",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "DUBLAJ",
+          "letters": "LDJABU",
+          "clue": "Eski filmlerde stüdyoda seslendirme sanatçılarıyla yapılan kayıt",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "GAZİNO",
+          "letters": "ZNOİAG",
+          "clue": "Müzikli eski İstanbul filmlerinin şatafatlı eğlence mekanı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "HEYKEL",
+          "letters": "LEKYHE",
+          "clue": "Taş, bronz veya kilden yapılan üç boyutlu eser",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "YALVAÇ",
+          "letters": "YLAVÇA",
+          "clue": "Isparta'nın Pisidia Antiokheia antik kentli ilçesi",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_11",
+      "level": 11,
+      "difficulty": "Orta",
+      "words": [
+        {
+          "answer": "BUHAR",
+          "letters": "ABRUH",
+          "clue": "Suyun kaynayarak gaz haline dönüşmüş biçimi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "DÜZCE",
+          "letters": "CEÜZD",
+          "clue": "Şelaleleri ve yaylalarıyla Batı Karadeniz ilimiz",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "GAZOZ",
+          "letters": "ZZAOG",
+          "clue": "Yazlık sinemalarda çekirdek yanında içilen serin içecek",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "NOBEL",
+          "letters": "OELBN",
+          "clue": "Alfred Nobel adına verilen uluslararası ödül",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "EŞKIYA",
+          "letters": "KŞAIEY",
+          "clue": "90'larda salonları yeniden dolduran Türk sineması başyapıtı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "FISTIK",
+          "letters": "FITIKS",
+          "clue": "Baklavanın vazgeçilmez yeşil malzemesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KARATE",
+          "letters": "AAEKTR",
+          "clue": "Boş el anlamına gelen Uzak Doğu dövüş sanatı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "PATARA",
+          "letters": "ARTPAA",
+          "clue": "Likya Birliği'nin meclis binasıyla ünlü antik kent",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_12",
+      "level": 12,
+      "difficulty": "Orta",
+      "words": [
+        {
+          "answer": "YÜZME",
+          "letters": "EYÜZM",
+          "clue": "Kulaç atarak suda hız yapılan olimpik spor",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "ÇAYCI",
+          "letters": "AICYÇ",
+          "clue": "Set aralarında ekibe ince belli bardak yetiştiren emektar",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "İNCİR",
+          "letters": "CRNİİ",
+          "clue": "Aydın ilimizin dünyaca meşhur meyvesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KEKOVA",
+          "letters": "AOKEKV",
+          "clue": "Tekne turuyla gezilen batık şehir koyu",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "MAKYAJ",
+          "letters": "YKAAMJ",
+          "clue": "Oyuncuyu yaşlandıran veya karaktere büründüren sanat",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "MAZLUM",
+          "letters": "MLMZUA",
+          "clue": "Haksızlığa uğramış, ezilmiş kimse",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "MİKROP",
+          "letters": "RİKOPM",
+          "clue": "Hastalık yapan mikroskobik canlı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "NEPTÜN",
+          "letters": "TNÜNEP",
+          "clue": "Güneş'e en uzak, fırtınalı mavi gezegen",
+          "category": "Genel Kültür"
+        }
+      ]
+    },
+    {
+      "id": "anagram_13",
+      "level": 13,
+      "difficulty": "Orta",
+      "words": [
+        {
+          "answer": "DİYET",
+          "letters": "İTEYD",
+          "clue": "Lütfi Akad'ın Gelin ve Düğün'den sonra gelen göç filmi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "FERİDE",
+          "letters": "RİFEDE",
+          "clue": "Reşat Nuri Güntekin uyarlaması Çalıkuşu'nun idealist öğretmeni",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "KARBON",
+          "letters": "NABROK",
+          "clue": "Organik yaşamın ve elmasın temel elementi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MEVSİM",
+          "letters": "VSEMMİ",
+          "clue": "Dünya'nın eksen eğikliğiyle oluşan dört dönem",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MUNZUR",
+          "letters": "ZMUNUR",
+          "clue": "Berrak akarsuyu ve milli parkıyla ünlü dağlar",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SÜMELA",
+          "letters": "SAÜMLE",
+          "clue": "Trabzon Maçka'da sarp kayalığa kurulu tarihi manastır",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SİNYAL",
+          "letters": "ASYLNİ",
+          "clue": "İletişim hatlarında bilgi taşıyan elektriksel dalga",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "ZEUGMA",
+          "letters": "AEZMGU",
+          "clue": "Çingene Kızı mozaiğiyle ünlü Gaziantep antik kenti",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_14",
+      "level": 14,
+      "difficulty": "Orta",
+      "words": [
+        {
+          "answer": "HAMSİ",
+          "letters": "HMSİA",
+          "clue": "Karadeniz'in buğulaması ve pilavı yapılan balığı",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KABLO",
+          "letters": "BOKLA",
+          "clue": "Elektrik veya veri taşıyan yalıtılmış iletken hat",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KEBAP",
+          "letters": "PAEBK",
+          "clue": "Adana ve Urfa usulüyle ünlü ızgara et yemeği",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "RADAR",
+          "letters": "DARRA",
+          "clue": "Radyo dalgalarıyla nesnelerin yerini tespit eden sistem",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "TAHTA",
+          "letters": "ATTHA",
+          "clue": "Sınıflarda soru çözülen yeşil veya siyah duvar panosu",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "KLAKET",
+          "letters": "KLEATK",
+          "clue": "Çekim başında sahne numarasıyla şaklatılan tahta levha",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "LONDRA",
+          "letters": "RLDNOA",
+          "clue": "Thames Nehri ve Big Ben ile ünlü başkent",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MÜCVER",
+          "letters": "ECVMRÜ",
+          "clue": "Kabak ve dereotuyla yapılan kızartma",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_15",
+      "level": 15,
+      "difficulty": "Orta",
+      "words": [
+        {
+          "answer": "GİTAR",
+          "letters": "TRAİG",
+          "clue": "Gençlik filmlerinde sahil ateşinde çalınan telli çalgı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "IĞDIR",
+          "letters": "RĞIDI",
+          "clue": "Ağrı Dağı eteklerinde kayısısı yetişen doğu ili",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "TÜRLÜ",
+          "letters": "ÜRÜTL",
+          "clue": "Yaz sebzelerinin bir arada piştiği ev yemeği",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "BERBER",
+          "letters": "EBERBR",
+          "clue": "Mahalle sohbetlerinin döndüğü nostaljik tıraş dükkanı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "DEPREM",
+          "letters": "PREEMD",
+          "clue": "Yer kabuğundaki fay kırılmasıyla oluşan sarsıntı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "DOKTOR",
+          "letters": "RKOTOD",
+          "clue": "Hastane sahnelerinde 'Ameliyat başarılı geçti' diyen hekim",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "PEKMEZ",
+          "letters": "ZPEMEK",
+          "clue": "Üzüm veya dut şırasının kaynatılmasıyla elde edilen koyu tatlı",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SPARTA",
+          "letters": "RATSAP",
+          "clue": "Disiplinli savaşçılarıyla tanınan antik Yunan kenti",
+          "category": "Genel Kültür"
+        }
+      ]
+    },
+    {
+      "id": "anagram_16",
+      "level": 16,
+      "difficulty": "Zor",
+      "words": [
+        {
+          "answer": "EPİLOG",
+          "letters": "İLPEOG",
+          "clue": "Bir roman veya oyunun sonundaki kapanış bölümü",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "FINDIK",
+          "letters": "DIKINF",
+          "clue": "Giresun ve Ordu'nun dünyaya ihraç ettiği kuruyemiş",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KOSTÜM",
+          "letters": "ÜOMSKT",
+          "clue": "Dönem filmlerinde oyuncuların giydiği tarihi kıyafet",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "MANTIK",
+          "letters": "MKINTA",
+          "clue": "Doğru akıl yürütmenin kurallarını inceleyen bilim",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "ALAÇATI",
+          "letters": "LÇIAAAT",
+          "clue": "Rüzgar sörfü ve taş değirmenleriyle ünlü Çeşme beldesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "EKVATOR",
+          "letters": "TAOEKVR",
+          "clue": "Dünya'yı kuzey ve güney yarım küreye bölen hayali çizgi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "EMİRGAN",
+          "letters": "GEİANMR",
+          "clue": "Çınaraltı çay bahçesiyle anılan Boğaz semti",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "SAKARYA",
+          "letters": "AAAYSKR",
+          "clue": "Adını büyük ırmaktan alan Marmara ilimiz",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_17",
+      "level": 17,
+      "difficulty": "Zor",
+      "words": [
+        {
+          "answer": "GÖZLÜK",
+          "letters": "ÜÖGLKZ",
+          "clue": "Sert ama babacan okul yöneticilerinin karakteristik aksesuarı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "KRİPTO",
+          "letters": "KPTOİR",
+          "clue": "Şifreleme bilimiyle güvence altına alınan veri veya varlık",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KÖRLÜK",
+          "letters": "RÖÜKLK",
+          "clue": "Duygusal filmlerde mucizevi ameliyatla iyileşen dram motifi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "PESTİL",
+          "letters": "ETLSPİ",
+          "clue": "Gümüşhane'nin dut şırasından yapılan ince kurutması",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "ARABESK",
+          "letters": "KRBESAA",
+          "clue": "Melodram klişeleriyle zekice dalga geçen 1988 müzikali",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "DİJİTAL",
+          "letters": "LDİATİJ",
+          "clue": "Veriyi sıfır ve birlerle işleyen sayısal sistem",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "EĞİRDİR",
+          "letters": "ĞRDERİİ",
+          "clue": "Yedi renkli sularıyla Isparta'nın büyük gölü",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "UZUNGÖL",
+          "letters": "ÖNZGULU",
+          "clue": "Trabzon Çaykara'da çam ormanlarıyla çevrili göl",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_18",
+      "level": 18,
+      "difficulty": "Zor",
+      "words": [
+        {
+          "answer": "KLASÖR",
+          "letters": "KRSÖAL",
+          "clue": "Dosyaları düzenli gruplamak için kullanılan dijital dizin",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MATİNE",
+          "letters": "ETMİNA",
+          "clue": "Gündüz saatlerinde yapılan sinema veya tiyatro seansı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "TAKSİM",
+          "letters": "MATSKİ",
+          "clue": "Beyoğlu sinemalarına açılan ünlü İstanbul meydanı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "YALOVA",
+          "letters": "OVAYAL",
+          "clue": "Termal kaplıcaları ve Marmara sahiliyle bilinen il",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "EVEREST",
+          "letters": "ERETVES",
+          "clue": "8848 metre ile dünyanın en yüksek dağı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "FRAGMAN",
+          "letters": "MAAGRNF",
+          "clue": "Vizyona girecek filmin kısa tanıtım gösterimi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "KOCAELİ",
+          "letters": "LOACKİE",
+          "clue": "İzmit pişmaniyesi ve sanayisiyle tanınan Marmara ili",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "MENEMEN",
+          "letters": "ENMEENM",
+          "clue": "Domates, biber ve yumurtayla tavada yapılan yemek",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_19",
+      "level": 19,
+      "difficulty": "Zor",
+      "words": [
+        {
+          "answer": "GALATA",
+          "letters": "LATGAA",
+          "clue": "İstanbul siluetindeki tarihi kule ve eski semt",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "MEMELİ",
+          "letters": "MEİLEM",
+          "clue": "Yavrularını sütle besleyen sıcakkanlı hayvan sınıfı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MERCEK",
+          "letters": "RKECME",
+          "clue": "Gözlük ve kameralarda ışığı kıran cam parça",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "ŞIRNAK",
+          "letters": "ANRKŞI",
+          "clue": "Cudi Dağı'nın eteklerindeki Güneydoğu ilimiz",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "AKDENİZ",
+          "letters": "KZDİAEN",
+          "clue": "Turkuaz koyları ve sıcak iklimiyle güney denizimiz",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "YAPIMCI",
+          "letters": "YIAMCPI",
+          "clue": "Filmin bütçesini ve üretim sürecini üstlenen kişi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "ÖMERCİK",
+          "letters": "CMKÖREİ",
+          "clue": "Ömer adının sevgiyle söylenen küçültme hali",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "ŞEHRİYE",
+          "letters": "EYREİHŞ",
+          "clue": "Pilav ve çorbaya katılan ince hamur tanesi",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_20",
+      "level": 20,
+      "difficulty": "Zor",
+      "words": [
+        {
+          "answer": "HARRAN",
+          "letters": "RHANRA",
+          "clue": "Konik kubbeli tarihi evleriyle Şanlıurfa ilçesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "HELYUM",
+          "letters": "MLHUEY",
+          "clue": "Uçan balonları dolduran hafif soygaz",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "PUSULA",
+          "letters": "PAUSLU",
+          "clue": "Manyetik iğnesiyle kuzeyi gösteren yön bulma aracı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "VECİHİ",
+          "letters": "İCİHEV",
+          "clue": "Gülen Gözler'de uçağıyla eve dalan çılgın aşık pilot",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "ÇEMBER",
+          "letters": "RÇEBME",
+          "clue": "Merkeze eşit uzaklıktaki noktaların oluşturduğu eğri",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KADAYIF",
+          "letters": "AKDIAFY",
+          "clue": "Tel veya burma çeşitleriyle sevilen çıtır tatlı",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "TARABYA",
+          "letters": "TRBAAAY",
+          "clue": "Otelleriyle ünlü Sarıyer'deki Boğaz koyu",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "ŞİRİNCE",
+          "letters": "ERİİŞCN",
+          "clue": "Tarihi Rum evleriyle ünlü İzmir köyü",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_21",
+      "level": 21,
+      "difficulty": "Zor",
+      "words": [
+        {
+          "answer": "ARTVİN",
+          "letters": "TARNVİ",
+          "clue": "Karagöl'ü ve yeşil vadileriyle bilinen il",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "AVUKAT",
+          "letters": "ATVKUA",
+          "clue": "Mahkeme sahnelerinde gerçeği savunan hukukçu karakter",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "MELODİ",
+          "letters": "LİEMDO",
+          "clue": "Bir şarkının akılda kalan ezgisi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MİDYAT",
+          "letters": "TDİYMA",
+          "clue": "Telkari gümüş işlemeciliğiyle ünlü Mardin ilçesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SALAKO",
+          "letters": "AKSOLA",
+          "clue": "Kemal Sunal'ın köyün saf delikanlısını oynadığı film",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "BEYOĞLU",
+          "letters": "LĞOBEYU",
+          "clue": "Türk sinemasının doğduğu tarihi İstanbul ilçesi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "HALFETİ",
+          "letters": "İFEATHL",
+          "clue": "Siyah gülü ve batık camisiyle Fırat kıyısındaki Urfa ilçesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "PENGUEN",
+          "letters": "EPNUGNE",
+          "clue": "Uçamayan, iyi yüzen güney yarımküre kuşu",
+          "category": "Genel Kültür"
+        }
+      ]
+    },
+    {
+      "id": "anagram_22",
+      "level": 22,
+      "difficulty": "Zor",
+      "words": [
+        {
+          "answer": "KERVAN",
+          "letters": "VRNKEA",
+          "clue": "İpek Yolu'nda hanlarda konaklayan tüccar kafilesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KÜBİZM",
+          "letters": "ZBİKMÜ",
+          "clue": "Picasso ile özdeşleşen geometrik resim akımı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MANTAR",
+          "letters": "NRAAMT",
+          "clue": "Ne bitki ne hayvan sayılan ayrı canlı alemi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "NEMRUT",
+          "letters": "TMNRUE",
+          "clue": "Adıyaman'da dev heykelleriyle gün doğumu izlenen dağ",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "REVANİ",
+          "letters": "EİRANV",
+          "clue": "İrmikle hazırlanan limon aromalı şerbetli tatlı",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "FABRİKA",
+          "letters": "BAİFAKR",
+          "clue": "Emek ve patron-işçi temalı filmlerin geçtiği üretim yeri",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "KUMKAPI",
+          "letters": "AUKKMIP",
+          "clue": "Fasıl ve meyhane sahneleriyle bilinen tarihi semt",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "TUTULMA",
+          "letters": "TMAUTUL",
+          "clue": "Güneş, Dünya ve Ay'ın aynı hizaya gelmesi olayı",
+          "category": "Genel Kültür"
+        }
+      ]
+    },
+    {
+      "id": "anagram_23",
+      "level": 23,
+      "difficulty": "Zor",
+      "words": [
+        {
+          "answer": "AMASRA",
+          "letters": "RASAAM",
+          "clue": "Fatih Sultan Mehmet'in 'Çeşm-i Cihan' dediği sahil beldesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KAMYON",
+          "letters": "NYMOKA",
+          "clue": "Al Yazmalım'da İlyas'ın kullandığı yük aracı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "SÖZLÜK",
+          "letters": "ZLÜSÖK",
+          "clue": "Kelimelerin anlamlarını alfabetik sunan başvuru kaynağı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "AĞIRLIK",
+          "letters": "IKLIARĞ",
+          "clue": "Yerçekiminin bir kütleye uyguladığı çekim kuvveti",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "DOMATES",
+          "letters": "SAEMODT",
+          "clue": "Menemenin olmazsa olmaz kırmızı sebzesi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "OLİMPİK",
+          "letters": "PLMKOİİ",
+          "clue": "Dört yılda bir düzenlenen dünya oyunlarıyla ilgili",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "SAPANCA",
+          "letters": "PSNCAAA",
+          "clue": "Sakarya'daki tatlı su gölü",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SEMAZEN",
+          "letters": "ASMNEZE",
+          "clue": "Mevlevi töreninde beyaz tennuresiyle dönen kişi",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_24",
+      "level": 24,
+      "difficulty": "Zor",
+      "words": [
+        {
+          "answer": "BALKON",
+          "letters": "LONBKA",
+          "clue": "Sinema salonunda perdeye yüksekten bakan üst kat",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "KARPUZ",
+          "letters": "PUKZAR",
+          "clue": "Diyarbakır'ın devasa boyutuyla ünlü yaz meyvesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "VİYANA",
+          "letters": "İANAVY",
+          "clue": "Klasik müziğin başkenti sayılan Avusturya şehri",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "GRAVİTE",
+          "letters": "İGETRVA",
+          "clue": "Kütlelerin birbirini çekme kuvveti, yerçekimi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "ISPARTA",
+          "letters": "APIRTAS",
+          "clue": "Gül bahçeleri ve lavanta tarlalarıyla ünlü il",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "KÜRESEL",
+          "letters": "ÜREELKS",
+          "clue": "Tüm dünyayı kapsayan, gezegen ölçeğindeki",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MUHLAMA",
+          "letters": "LAUAMMH",
+          "clue": "Mısır unu ve uzayan kolot peyniriyle yapılan Karadeniz kahvaltılığı",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "NAMUSLU",
+          "letters": "USMUANL",
+          "clue": "Dürüst bir veznedarın hiciv dolu hikayesini anlatan 1984 filmi",
+          "category": "Yeşilçam"
+        }
+      ]
+    },
+    {
+      "id": "anagram_25",
+      "level": 25,
+      "difficulty": "Usta",
+      "words": [
+        {
+          "answer": "ERCİYES",
+          "letters": "ERSCİYE",
+          "clue": "Kayseri'deki sönmüş yanardağ",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "MİNİBÜS",
+          "letters": "ÜBİİNMS",
+          "clue": "Çiçek Abbas'ta rekabetin yaşandığı ulaşım aracı",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "SİMETRİ",
+          "letters": "TİRSEİM",
+          "clue": "Bir eksene göre iki tarafın birebir ayna uyumu",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "ALİNAZİK",
+          "letters": "İLNAİAKZ",
+          "clue": "Gaziantep'in yoğurtlu patlıcanlı kebabı",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "ATMOSFER",
+          "letters": "OFRTEMAS",
+          "clue": "Dünya'yı saran koruyucu gaz tabakası",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "NEVŞEHİR",
+          "letters": "HERVİŞNE",
+          "clue": "Kapadokya'nın kalbi olan peri bacalı ilimiz",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "YOĞUNLUK",
+          "letters": "LKOUĞYNU",
+          "clue": "Birim hacimdeki madde kütlesi, özkütle",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "YUMURCAK",
+          "letters": "UKCMYRUA",
+          "clue": "İlker İnanoğlu'nun çocuk yaşta ünlendiği macera film serisi",
+          "category": "Yeşilçam"
+        }
+      ]
+    },
+    {
+      "id": "anagram_26",
+      "level": 26,
+      "difficulty": "Usta",
+      "words": [
+        {
+          "answer": "AKSARAY",
+          "letters": "AAKSRYA",
+          "clue": "Ihlara Vadisi ve Hasan Dağı'nın bulunduğu il",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "ERZURUM",
+          "letters": "RMUUZER",
+          "clue": "Cağ kebabı ve Palandöken'iyle ünlü Doğu şehri",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "JEOLOJİ",
+          "letters": "OEJİJLO",
+          "clue": "Yerkürenin katmanlarını ve kayaçlarını inceleyen bilim",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MAHALLE",
+          "letters": "AMEHLLA",
+          "clue": "Sıcak komşuluk ilişkilerinin yaşandığı eski semt dokusu",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "METAFOR",
+          "letters": "EARTMOF",
+          "clue": "Bir kavramı başka bir şeye benzeterek anlatma sanatı, eğretileme",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "TSUNAMİ",
+          "letters": "AMTNUİS",
+          "clue": "Deniz tabanı depremiyle oluşan dev okyanus dalgası",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "PATLICAN",
+          "letters": "NCATPLIA",
+          "clue": "Közlemesinden karnıyarığa mutfağımızın yıldız sebzesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "YÖNETMEN",
+          "letters": "MTNEYNÖE",
+          "clue": "Sette 'Motor!' ve 'Kestik!' komutlarını veren baş sorumlu",
+          "category": "Yeşilçam"
+        }
+      ]
+    },
+    {
+      "id": "anagram_27",
+      "level": 27,
+      "difficulty": "Usta",
+      "words": [
+        {
+          "answer": "FETHİYE",
+          "letters": "HEYETFİ",
+          "clue": "Ölüdeniz ve yamaç paraşütüyle ünlü Muğla ilçesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "FİRAVUN",
+          "letters": "FİAVUNR",
+          "clue": "Antik Mısır hükümdarlarına verilen unvan",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "KÖROĞLU",
+          "letters": "ÖROLĞKU",
+          "clue": "Bolu Beyi'ne başkaldıran halk kahramanının sinema uyarlaması",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "OKSİJEN",
+          "letters": "İNOJKSE",
+          "clue": "Solunum için vazgeçilmez, atmosferin %21'ini oluşturan gaz",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "PAPİRÜS",
+          "letters": "ASPPÜİR",
+          "clue": "Antik Mısır'da yazı yazmak için üretilen bitki kağıdı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "ASPENDOS",
+          "letters": "DPOANSES",
+          "clue": "Mükemmel akustiğiyle ünlü Antalya antik tiyatrosu",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "PERİBACA",
+          "letters": "ACAEBRPİ",
+          "clue": "Ürgüp ve Göreme'deki koni biçimli tüf kayası",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SENARİST",
+          "letters": "SEİRSTNA",
+          "clue": "Filmin hikayesini ve diyaloglarını kaleme alan yazar",
+          "category": "Yeşilçam"
+        }
+      ]
+    },
+    {
+      "id": "anagram_28",
+      "level": 28,
+      "difficulty": "Usta",
+      "words": [
+        {
+          "answer": "JENERİK",
+          "letters": "NEEİRKJ",
+          "clue": "Filmin başında veya sonunda akan ekip isimleri listesi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "KOMİSER",
+          "letters": "İMEROKS",
+          "clue": "Polisiye filmlerde gizemi çözen babacan emniyet görevlisi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "MİNERAL",
+          "letters": "EİRLAMN",
+          "clue": "Doğada oluşan ve metabolizma için gerekli inorganik madde",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "TOPKAPI",
+          "letters": "TOKIPAP",
+          "clue": "Osmanlı padişahlarına yüzyıllar boyu ev sahipliği yapan saray",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "TRAJEDİ",
+          "letters": "EİADTJR",
+          "clue": "Kader ve derin çatışma işleyen klasik tiyatro türü",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "AYASOFYA",
+          "letters": "FASOYYAA",
+          "clue": "İstanbul'daki Bizans döneminden kalma ünlü yapı",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SİLİNDİR",
+          "letters": "DİRİİLSN",
+          "clue": "İki dairesel tabanlı boru biçimli geometrik cisim",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "TEKİRDAĞ",
+          "letters": "RİDAĞETK",
+          "clue": "Köftesi ve kiraz festivaliyle meşhur Trakya ili",
+          "category": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "anagram_29",
+      "level": 29,
+      "difficulty": "Usta",
+      "words": [
+        {
+          "answer": "ANTALYA",
+          "letters": "TAAANYL",
+          "clue": "Düden Şelalesi ve antik kentleriyle turizm başkenti",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "AYŞECİK",
+          "letters": "ŞYCEAKİ",
+          "clue": "Zeynep Değirmencioğlu'nun çocukken oynadığı karakter",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "ENGİNAR",
+          "letters": "İNAERNG",
+          "clue": "Urla festivaliyle ünlü zeytinyağlı Ege sebzesi",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "FİGÜRAN",
+          "letters": "GNFİRÜA",
+          "clue": "Kalabalık sahnelerde arka planda yer alan yardımcı oyuncu",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "OKYANUS",
+          "letters": "KONSAUY",
+          "clue": "Kıtaları birbirinden ayıran büyük su kütlesi",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "TUZGÖLÜ",
+          "letters": "UTLÜZGÖ",
+          "clue": "İç Anadolu'nun flamingolara ev sahipliği yapan beyaz gölü",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "İŞLEMCİ",
+          "letters": "İŞEMİLC",
+          "clue": "Bilgisayarın merkezi işlem birimi, CPU",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MİTOLOJİ",
+          "letters": "İLJMTOİO",
+          "clue": "Antik toplumların tanrı ve kahraman efsaneleri bütünü",
+          "category": "Genel Kültür"
+        }
+      ]
+    },
+    {
+      "id": "anagram_30",
+      "level": 30,
+      "difficulty": "Usta",
+      "words": [
+        {
+          "answer": "BAYBURT",
+          "letters": "RUTBYBA",
+          "clue": "Çoruh Nehri ve Baksı Müzesi'yle bilinen il",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "ISPANAK",
+          "letters": "INSPKAA",
+          "clue": "Böreği ve yoğurtlu yemeği sevilen yeşil sebze",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "SATRANÇ",
+          "letters": "ÇASARTN",
+          "clue": "64 karede şah mat etmek için oynanan zeka oyunu",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "TEREYAĞ",
+          "letters": "ERTAYEĞ",
+          "clue": "Trabzon ve Kars yaylalarının mis kokulu yağı",
+          "category": "Türkiye"
+        },
+        {
+          "answer": "BİYOLOJİ",
+          "letters": "YBJLOİİO",
+          "clue": "Canlı yaşamını tüm boyutlarıyla inceleyen bilim dalı",
+          "category": "Genel Kültür"
+        },
+        {
+          "answer": "MELODRAM",
+          "letters": "RLMOMDEA",
+          "clue": "Yoğun duygusallık ve tesadüflerle örülü sinema türü",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "NOSTALJİ",
+          "letters": "TLİSJAON",
+          "clue": "Eski Türk filmlerini izlerken hissedilen tatlı geçmiş özlemi",
+          "category": "Yeşilçam"
+        },
+        {
+          "answer": "SELÇUKLU",
+          "letters": "ÇEKUSLUL",
+          "clue": "Anadolu'yu yurt yapan ve kervansaraylar kuran devlet",
+          "category": "Genel Kültür"
+        }
+      ]
+    }
+  ]
+}

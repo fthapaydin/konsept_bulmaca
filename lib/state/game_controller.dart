@@ -581,8 +581,8 @@ class GameController extends ChangeNotifier {
 
       if (lastFlash != null) {
         final label = _wordComboCount >= 2
-            ? '$_wordComboCount× kombo  +$totalCoins Altın'
-            : 'Doğru!  +$totalCoins Altın';
+            ? '$_wordComboCount× kombo · +$totalCoins altın'
+            : 'Doğru · +$totalCoins altın';
         _triggerWordSolvedFlash(lastFlash.id, banner: label);
       }
       if (_wordComboCount >= 2) {
@@ -594,7 +594,7 @@ class GameController extends ChangeNotifier {
       _triggerWordSolvedFlash(
         lastFlash.id,
         banner: _isReplay && _wordComboCount >= 2
-            ? '$_wordComboCount× kombo (tekrar oyunu)'
+            ? '$_wordComboCount× kombo (ödülsüz tekrar)'
             : 'Doğru!',
       );
       if (_isReplay && _wordComboCount >= 2) {
@@ -776,8 +776,8 @@ class GameController extends ChangeNotifier {
     final msg = charge.usedTicket
         ? 'Harf açıldı (1 hak kullanıldı).'
         : charge.usedScore
-            ? 'Harf açıldı (-${charge.amountPaid} puan). Sonraki: $nextPrice Altın'
-            : 'Harf açıldı (-${charge.amountPaid} altın). Sonraki: $nextPrice Altın';
+            ? 'Harf açıldı (-${charge.amountPaid} puan). Sonraki: $nextPrice altın'
+            : 'Harf açıldı (-${charge.amountPaid} altın). Sonraki: $nextPrice altın';
     return HintFeedback(HintStatus.ok, msg);
   }
 
@@ -854,8 +854,8 @@ class GameController extends ChangeNotifier {
     final msg = charge.usedTicket
         ? 'Kelime açıldı (1 hak kullanıldı).'
         : charge.usedScore
-            ? 'Kelime açıldı (-${charge.amountPaid} puan). Sonraki: $nextPrice Altın'
-            : 'Kelime açıldı (-${charge.amountPaid} altın). Sonraki: $nextPrice Altın';
+            ? 'Kelime açıldı (-${charge.amountPaid} puan). Sonraki: $nextPrice altın'
+            : 'Kelime açıldı (-${charge.amountPaid} altın). Sonraki: $nextPrice altın';
     return HintFeedback(HintStatus.ok, msg);
   }
 

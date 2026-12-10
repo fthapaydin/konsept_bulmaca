@@ -224,7 +224,7 @@ class _BackgroundCard extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: const Text(
-                                'Aktif',
+                                'Seçili',
                                 style: TextStyle(
                                   color: AppPalette.brassBright,
                                   fontSize: 10.5,

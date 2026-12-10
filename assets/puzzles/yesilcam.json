@@ -1,9 +1,10 @@
 {
   "id": "yesilcam",
   "name": "Yeşilçam Klasikleri",
-  "subtitle": "Efsane filmler, replikler ve yıldızlar",
+  "subtitle": "Eski filmler, replikler ve oyuncular",
   "description": "Hababam'dan Al Yazmalım'a, Tosun Paşa'dan Neşeli Günler'e eski Türk filmleri.",
   "language": "tr",
+  "module": "konsept",
   "icon": "movie",
   "primaryColor": "#B45309",
   "secondaryColor": "#7C2D12",
@@ -57,7 +58,7 @@
           "row": 0,
           "col": 2,
           "answer": "ÖZKUL",
-          "clue": "Bizim Aile'nin Yaşar Usta'sına hayat veren büyük aktör Münir ..."
+          "clue": "Hababam Sınıfı'nın Mahmut Hoca'sı Münir ..."
         },
         {
           "number": 3,
@@ -93,7 +94,7 @@
           "row": 0,
           "col": 1,
           "answer": "SAMİ",
-          "clue": "Komedi filmlerinin unutulmaz kısa boylu emektarı ... Hazinses"
+          "clue": "Komedi filmlerinin kısa boylu emektarı ... Hazinses"
         },
         {
           "number": 3,
@@ -153,7 +154,7 @@
           "row": 0,
           "col": 0,
           "answer": "AYŞEN",
-          "clue": "Domates Güzeli skeciyle efsaneleşen komedi ustası ... Gruda"
+          "clue": "Tiyatroda ve Yeşilçam komedilerinde parlayan ... Gruda"
         },
         {
           "number": 3,
@@ -161,7 +162,7 @@
           "row": 2,
           "col": 2,
           "answer": "NEY",
-          "clue": "Hüzünlü sahnelerde yüreğe dokunan üflemeli çalgı"
+          "clue": "Tasavvuf müziğinin üflemeli kamış çalgısı"
         },
         {
           "number": 5,
@@ -177,7 +178,7 @@
           "row": 0,
           "col": 0,
           "answer": "AYHAN",
-          "clue": "Taçsız Kral unvanıyla anılan efsane aktör ... Işık"
+          "clue": "'Taçsız Kral' diye anılan aktör ... Işık"
         },
         {
           "number": 2,
@@ -185,7 +186,7 @@
           "row": 0,
           "col": 2,
           "answer": "ŞENER",
-          "clue": "Eşkıya'dan Muhsin Bey'e Türk sinemasının dev aktörü ... Şen"
+          "clue": "Eşkıya'nın Baran'ı, Muhsin Bey'in kendisi ... Şen"
         },
         {
           "number": 4,
@@ -249,7 +250,7 @@
           "row": 0,
           "col": 4,
           "answer": "MÜREN",
-          "clue": "Beklenen Şarkı filminin unutulmaz Sanat Güneşi Zeki ..."
+          "clue": "'Sanat Güneşi' diye anılan Zeki ..."
         }
       ]
     },
@@ -277,7 +278,7 @@
           "row": 1,
           "col": 1,
           "answer": "ŞARKI",
-          "clue": "Filmlerin duygusal anlarında çalan unutulmaz melodili eser"
+          "clue": "Müzikli filmlerde başrolün seslendirdiği ezgi"
         },
         {
           "number": 5,
@@ -349,7 +350,7 @@
           "row": 1,
           "col": 0,
           "answer": "AŞK",
-          "clue": "Klasik Türk melodramlarının vazgeçilmez ana duygusu"
+          "clue": "Melodramların ana konusu olan sevgi"
         },
         {
           "number": 6,
@@ -389,7 +390,7 @@
           "row": 1,
           "col": 2,
           "answer": "KADİR",
-          "clue": "Tatar Ramazan ve Devlerin Aşkı'nın karizmatik jönü ... İnanır"
+          "clue": "Tatar Ramazan'ın ve Al Yazmalım'daki İlyas'ın oyuncusu ... İnanır"
         }
       ]
     },
@@ -413,7 +414,7 @@
           "row": 0,
           "col": 1,
           "answer": "FATMA",
-          "clue": "Yılanların Öcü ve Boş Beşik'in güçlü aktrisi ... Girik"
+          "clue": "Şişli belediye başkanlığı da yapan oyuncu ... Girik"
         },
         {
           "number": 3,
@@ -453,7 +454,7 @@
           "row": 2,
           "col": 5,
           "answer": "EMEL",
-          "clue": "Mavi Boncuk'un kadife sesli şarkıcı yıldızı ... Sayın"
+          "clue": "Mavi Boncuk'ta kaçırılan şarkıcıyı oynayan ... Sayın"
         }
       ]
     },
@@ -485,7 +486,7 @@
           "row": 3,
           "col": 0,
           "answer": "VAHİ",
-          "clue": "Horoz Nuri karakteriyle gönüllere kazınan komedyen ... Öz"
+          "clue": "Sayısız komedide oynayan emektar oyuncu ... Öz"
         },
         {
           "number": 6,
@@ -509,7 +510,7 @@
           "row": 0,
           "col": 3,
           "answer": "HAFİZE",
-          "clue": "Özel Çamlıca Lisesi'nin koridorda zil çalan şefkatli emekçisi"
+          "clue": "Hababam Sınıfı'nın şefkatli hademesi ... Ana"
         },
         {
           "number": 3,
@@ -549,7 +550,7 @@
           "row": 2,
           "col": 0,
           "answer": "SİNEMA",
-          "clue": "Yeşilçam sokağının kalbinin attığı yedinci sanat"
+          "clue": "Film izlemek için gidilen salon"
         },
         {
           "number": 5,
@@ -613,7 +614,7 @@
           "row": 2,
           "col": 0,
           "answer": "TARABYA",
-          "clue": "Eski İstanbul filmlerinin müzikli Boğaz koyu semti"
+          "clue": "Otelleriyle ünlü Sarıyer'deki Boğaz koyu"
         },
         {
           "number": 5,
@@ -629,7 +630,7 @@
           "row": 6,
           "col": 0,
           "answer": "ÇEHRE",
-          "clue": "Zorro ve dram filmlerinin klas oyuncusu Nebahat ..."
+          "clue": "1960'ta Türkiye güzeli seçilen oyuncu Nebahat ..."
         },
         {
           "number": 1,
@@ -661,7 +662,7 @@
           "row": 4,
           "col": 3,
           "answer": "GAR",
-          "clue": "Haydarpaşa'da kavuşma ve ayrılık sahnelerinin unutulmaz mekanı"
+          "clue": "Haydarpaşa'daki kavuşma ve ayrılık sahnelerinin mekanı"
         }
       ]
     },
@@ -693,7 +694,7 @@
           "row": 2,
           "col": 0,
           "answer": "DOMATES",
-          "clue": "Türk televizyon ve sinemasının unutulmaz skeci: ... Güzeli"
+          "clue": "Menemenin olmazsa olmaz kırmızı sebzesi"
         },
         {
           "number": 7,
@@ -725,7 +726,7 @@
           "row": 2,
           "col": 2,
           "answer": "MANÇO",
-          "clue": "Baba Bizi Eversene filminde başrol oynayan rock efsanesi Barış ..."
+          "clue": "Baba Bizi Eversene filminde de oynayan müzisyen Barış ..."
         },
         {
           "number": 6,
@@ -733,7 +734,7 @@
           "row": 2,
           "col": 4,
           "answer": "TORON",
-          "clue": "Kadir İnanır ve jönlerin karizmatik dublaj sesi ... Karacaoğlu"
+          "clue": "Yeşilçam'ın usta dublaj seslerinden ... Karacaoğlu"
         },
         {
           "number": 7,
@@ -765,7 +766,7 @@
           "row": 0,
           "col": 0,
           "answer": "HABABAM",
-          "clue": "Rıfat Ilgaz'ın romanından uyarlanan unutulmaz lise komedisi"
+          "clue": "Rıfat Ilgaz'ın romanından uyarlanan lise komedisi: ... Sınıfı"
         },
         {
           "number": 4,
@@ -773,7 +774,7 @@
           "row": 2,
           "col": 0,
           "answer": "RAMAZAN",
-          "clue": "Süt Kardeşler'de konağa gelen şaşkın bahriyeli asker"
+          "clue": "Kadir İnanır'ın canlandırdığı Tatar ..."
         },
         {
           "number": 6,
@@ -837,7 +838,7 @@
           "row": 0,
           "col": 4,
           "answer": "ÇAY",
-          "clue": "Kır kahvesi sahnelerinin vazgeçilmez sıcak içeceği"
+          "clue": "Kahvehanede ince belli bardakta içilen içecek"
         },
         {
           "number": 3,
@@ -845,7 +846,7 @@
           "row": 1,
           "col": 0,
           "answer": "KAVGA",
-          "clue": "Tarihi macera filmlerinin akrobatik aksiyon sahnesi"
+          "clue": "Kahramanlık filmlerinin yumruklu dövüş sahnesi"
         },
         {
           "number": 5,
@@ -869,7 +870,7 @@
           "row": 0,
           "col": 1,
           "answer": "SALAKO",
-          "clue": "Ağanın kızını kaçıran temiz kalpli kahramanın filmi"
+          "clue": "Kemal Sunal'ın köyün saf delikanlısını oynadığı film"
         },
         {
           "number": 2,
@@ -920,7 +921,7 @@
           "row": 4,
           "col": 0,
           "answer": "AKPINAR",
-          "clue": "Devekuşu Kabare ve komedi filmlerinin dev ismi Metin ..."
+          "clue": "Devekuşu Kabare'nin kurucularından Metin ..."
         },
         {
           "number": 6,
@@ -928,7 +929,7 @@
           "row": 6,
           "col": 0,
           "answer": "DİYET",
-          "clue": "Lütfi Akad'ın işçi dramı üçlemesinin üçüncü filmi"
+          "clue": "Lütfi Akad'ın Gelin ve Düğün'den sonra gelen göç filmi"
         },
         {
           "number": 2,
@@ -979,7 +980,7 @@
           "row": 2,
           "col": 2,
           "answer": "SÜRER",
-          "clue": "Uçurtmayı Vurmasınlar'ın usta oyuncusu Nur ..."
+          "clue": "Uçurtmayı Vurmasınlar'ın oyuncusu Nur ..."
         },
         {
           "number": 4,
@@ -1019,7 +1020,7 @@
           "row": 2,
           "col": 2,
           "answer": "SİMİT",
-          "clue": "Vapurda martılara atılan susamlı İstanbul lezzeti"
+          "clue": "Vapurda martılara atılan susamlı halka"
         }
       ]
     },
@@ -1054,7 +1055,7 @@
           "row": 5,
           "col": 0,
           "answer": "TREN",
-          "clue": "Anadolu'dan İstanbul'a umut taşıyan buharlı demiryolu aracı"
+          "clue": "Gurbete gidenlerin bindiği raylı taşıt"
         },
         {
           "number": 7,
@@ -1070,7 +1071,7 @@
           "row": 0,
           "col": 5,
           "answer": "REPLİK",
-          "clue": "Filmlerden günlük dile geçen unutulmaz söz"
+          "clue": "Filmlerden günlük dile geçen söz"
         },
         {
           "number": 2,
@@ -1113,7 +1114,7 @@
           "row": 0,
           "col": 0,
           "answer": "ÇEKİRDEK",
-          "clue": "Yazlık açık hava sinemalarının vazgeçilmez çıtır atıştırmalığı"
+          "clue": "Yazlık sinemada çitlenen ayçiçeği ya da kabak ..."
         },
         {
           "number": 3,
@@ -1129,7 +1130,7 @@
           "row": 5,
           "col": 0,
           "answer": "MAZLUM",
-          "clue": "Çiçek Abbas ve komedi kültürünün 'Bana ...'u getirin!' karakteri"
+          "clue": "Haksızlığa uğramış, ezilmiş kimse"
         },
         {
           "number": 8,
@@ -1137,7 +1138,7 @@
           "row": 7,
           "col": 0,
           "answer": "NECATİ",
-          "clue": "Arabesk ve Bıçkın'ın sempatik oyuncusu ... Bilgiç"
+          "clue": "70'ler ve 80'ler filmlerinin yan rol oyuncusu ... Bilgiç"
         },
         {
           "number": 2,
@@ -1153,7 +1154,7 @@
           "row": 2,
           "col": 3,
           "answer": "ATİLLA",
-          "clue": "Muhsin Bey ve Ağır Roman müziklerinin bestecisi ... Özdemiroğlu"
+          "clue": "Ağır Roman'ın müziklerini yapan ... Özdemiroğlu"
         },
         {
           "number": 5,
@@ -1196,7 +1197,7 @@
           "row": 2,
           "col": 0,
           "answer": "ORMAN",
-          "clue": "Piknik ve kaçış sahnelerinin yemyeşil doğal dekoru"
+          "clue": "Kaçış sahnelerinin geçtiği sık ağaçlık alan"
         },
         {
           "number": 5,
@@ -1212,7 +1213,7 @@
           "row": 7,
           "col": 2,
           "answer": "MUHSİN",
-          "clue": "Yavuz Turgul imzalı unutulmaz müzik yapımcısı filmi: ... Bey"
+          "clue": "Yavuz Turgul'un Şener Şen'li filmi: ... Bey"
         },
         {
           "number": 1,
@@ -1244,7 +1245,7 @@
           "row": 4,
           "col": 3,
           "answer": "ARZU",
-          "clue": "Sıcak aile komedileriyle özdeşleşen efsane yapım şirketi ... Film"
+          "clue": "Ertem Eğilmez'in aile komedileri çeken yapım şirketi ... Film"
         }
       ]
     },
@@ -1263,7 +1264,7 @@
           "row": 0,
           "col": 2,
           "answer": "YAĞMUR",
-          "clue": "Hüzünlü ayrılık sahnelerinin vazgeçilmez hava olayı"
+          "clue": "Ayrılık sahnelerinde camdan süzülen hava olayı"
         },
         {
           "number": 5,
@@ -1279,7 +1280,7 @@
           "row": 4,
           "col": 2,
           "answer": "HULUSİ",
-          "clue": "Babacan komiser ve fabrikatör rollerinin tonton ustası ... Kentmen"
+          "clue": "Babacan zengin rolleriyle bilinen oyuncu ... Kentmen"
         },
         {
           "number": 8,
@@ -1319,7 +1320,7 @@
           "row": 1,
           "col": 0,
           "answer": "BELKIS",
-          "clue": "Yüzlerce filmde şarkılara sesini veren gizli yıldız ... Özener"
+          "clue": "60'larda şarkıcılığı ve oyunculuğuyla tanınan ... Özener"
         },
         {
           "number": 6,
@@ -1327,7 +1328,7 @@
           "row": 3,
           "col": 7,
           "answer": "FİLİZ",
-          "clue": "Dört Yapraklı Yonca'nın zarif sarışın yıldızı ... Akın"
+          "clue": "Yeşilçam'ın 'dört büyükler'inden ... Akın"
         }
       ]
     },
@@ -1346,7 +1347,7 @@
           "row": 1,
           "col": 0,
           "answer": "NEBAHAT",
-          "clue": "Sezer Sezin'in unutulmaz taksici rolü: Şoför ..."
+          "clue": "Sezer Sezin'in taksici rolü: Şoför ..."
         },
         {
           "number": 4,
@@ -1402,7 +1403,7 @@
           "row": 3,
           "col": 7,
           "answer": "MEKİN",
-          "clue": "Al Yazmalım'da Cemşit rolünü unutulmaz kılan aktör Ahmet ..."
+          "clue": "Al Yazmalım'da Cemşit'i oynayan aktör Ahmet ..."
         }
       ]
     }

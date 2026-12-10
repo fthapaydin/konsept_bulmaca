@@ -4,6 +4,7 @@
   "subtitle": "Başlangıçtan orta seviyeye",
   "description": "Günlük hayattan A1–B1 seviyesinde İngilizce kelimeler.",
   "language": "en",
+  "module": "ingilizce",
   "icon": "translate",
   "primaryColor": "#1D4ED8",
   "secondaryColor": "#1E3A8A",
@@ -325,7 +326,7 @@
           "row": 2,
           "col": 0,
           "answer": "MILK",
-          "clue": "Süt (A1)"
+          "clue": "Süt; sağmak (A1)"
         }
       ]
     },
@@ -525,7 +526,7 @@
           "row": 0,
           "col": 5,
           "answer": "FRIEND",
-          "clue": "Arkadaş (A2)"
+          "clue": "Arkadaş (A1)"
         },
         {
           "number": 3,
@@ -717,7 +718,7 @@
           "row": 4,
           "col": 1,
           "answer": "SCHEME",
-          "clue": "Plan, şema (B1)"
+          "clue": "Plan, tasarı (B2)"
         },
         {
           "number": 7,
@@ -749,7 +750,7 @@
           "row": 0,
           "col": 6,
           "answer": "MOTHER",
-          "clue": "Anne (A2)"
+          "clue": "Anne (A1)"
         },
         {
           "number": 4,
@@ -829,7 +830,7 @@
           "row": 0,
           "col": 4,
           "answer": "PLEASE",
-          "clue": "Lütfen (A2)"
+          "clue": "Lütfen (A1)"
         },
         {
           "number": 3,
@@ -885,7 +886,7 @@
           "row": 4,
           "col": 0,
           "answer": "ISLAND",
-          "clue": "Ada (A2)"
+          "clue": "Etrafı suyla çevrili kara parçası (A2)"
         },
         {
           "number": 6,
@@ -960,7 +961,7 @@
           "row": 5,
           "col": 0,
           "answer": "EARTH",
-          "clue": "Dünya, toprak (A2)"
+          "clue": "Yerküre, toprak (A2)"
         },
         {
           "number": 6,
@@ -1007,7 +1008,7 @@
     {
       "id": "ingilizce_15",
       "level": 15,
-      "title": "Hayvanlar Alemi (A2-B1)",
+      "title": "Hayvanlar Âlemi (A2-B1)",
       "difficulty": "Zorlu",
       "rows": 7,
       "cols": 7,
@@ -1383,7 +1384,7 @@
           "row": 2,
           "col": 7,
           "answer": "COUPLE",
-          "clue": "Çift, birkaç (A2)"
+          "clue": "Çift, iki kişi (A2)"
         }
       ]
     },

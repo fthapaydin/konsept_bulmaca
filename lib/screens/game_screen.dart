@@ -607,10 +607,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       color: AppPalette.ink,
       child: Text(
         _controller.isReplay
-            ? '$combo× kombo (tekrar oyunu)'
+            ? '$combo× kombo (ödülsüz tekrar)'
             : combo >= 2
                 ? '$combo× kombo · sıradaki +${next.coins} Altın'
-                : 'Seri başladı · sıradaki +${next.coins} Altın',
+                : 'Kombo başladı · sıradaki +${next.coins} Altın',
         textAlign: TextAlign.center,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

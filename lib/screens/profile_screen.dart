@@ -68,10 +68,6 @@ class ProfileScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: appState,
       builder: (context, _) {
-        final rank = appState.currentRank;
-        final nextStars = rank.nextStars;
-        final rankProgress = rank.progressFor(appState.totalStars);
-
         return Scaffold(
           backgroundColor: AppPalette.paper,
           body: SafeArea(
@@ -91,10 +87,6 @@ class ProfileScreen extends StatelessWidget {
                         // 1. PROFİL ÜST KARTI (Deep Ink)
                         _ProfileHeroCard(
                           appState: appState,
-                          rankLevel: rank.level,
-                          rankTitle: rank.title,
-                          nextStars: nextStars,
-                          rankProgress: rankProgress,
                           onEditName: () => _editPlayerName(context),
                         ),
                         const SizedBox(height: 14),
@@ -253,7 +245,7 @@ class ProfileScreen extends StatelessWidget {
                                   ),
                                 ),
                                 subtitle: const Text(
-                                  'Tuş ve kutu seçiminde hafif titreşim',
+                                  'Tuşa basınca ve kare seçince hafif titreşim',
                                   style: TextStyle(color: AppPalette.inkMuted),
                                 ),
                               ),
@@ -390,18 +382,10 @@ class _SectionHeader extends StatelessWidget {
 class _ProfileHeroCard extends StatelessWidget {
   const _ProfileHeroCard({
     required this.appState,
-    required this.rankLevel,
-    required this.rankTitle,
-    required this.nextStars,
-    required this.rankProgress,
     required this.onEditName,
   });
 
   final AppState appState;
-  final int rankLevel;
-  final String rankTitle;
-  final int? nextStars;
-  final double rankProgress;
   final VoidCallback onEditName;
 
   @override
@@ -485,57 +469,10 @@ class _ProfileHeroCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 3),
-                    Text(
-                      rankTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white.withValues(alpha: 0.72),
-                      ),
-                    ),
                   ],
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Text(
-                nextStars == null
-                    ? 'En üst rütbe'
-                    : 'Sonraki rütbe: ${appState.totalStars}/$nextStars Yıldız',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white.withValues(alpha: 0.74),
-                ),
-              ),
-              const Spacer(),
-              Text(
-                '${(rankProgress * 100).round()}%',
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w900,
-                  color: AppPalette.brassBright,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: rankProgress,
-              minHeight: 5,
-              backgroundColor: Colors.white.withValues(alpha: 0.14),
-              valueColor: const AlwaysStoppedAnimation<Color>(
-                AppPalette.brassBright,
-              ),
-            ),
           ),
           const SizedBox(height: 14),
           Row(

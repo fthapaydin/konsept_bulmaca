@@ -12,47 +12,45 @@ Kareli: Günlük Kare Bulmaca
 
 ---
 
-## 2. Kısa Açıklama *(maks. 80 karakter — 79/80)*
+## 2. Kısa Açıklama *(maks. 80 karakter — 78/80)*
 ```text
-Yeşilçam, İngilizce ve Türkiye temalı çevrimdışı kare bulmaca ve 90sn hız modu!
+Yeşilçam, İngilizce, Türkiye ve genel kültür temalı kare bulmaca. İnternetsiz.
 ```
 
 ---
 
-## 3. Uzun Açıklama *(maks. 4000 karakter — ~1.980 karakter)*
+## 3. Uzun Açıklama *(maks. 4000 karakter — ~1463 karakter)*
 ```text
-Gazetelerin klasik pazar bulmaca keyfini modern, sade ve tematik bir deneyimle cebinize taşıyın!
+Gazetedeki kare bulmacayı telefonunuzda çözün. Kareli'de dört konulu paket, her gün yeni bir bulmaca ve kısa bir hız modu var.
 
-Kareli; Yeşilçam nostaljisinden günlük hayatta kullanılan A1–B1 İngilizce kelimelere, Türkiye'nin şehirleri ve mutfağından bilim, genel kültür ve atasözleri-deyimler dünyasına kadar özenle hazırlanmış 5 farklı konsept paketiyle oynanabilen Türkçe kare bulmaca oyunudur.
+PAKETLER
+Her pakette 5×5'ten 8×8'e doğru zorlaşan 20 bulmaca var. Bir paketin içinde aynı kelime iki kez çıkmaz.
+- Yeşilçam Klasikleri: Filmler, oyuncular ve replikler
+- İngilizce Kelime Avı: A1–B1 seviyesinde günlük İngilizce kelimeler
+- Türkiye & Mutfak: Şehirler, yöresel yemekler, tarih ve coğrafya
+- Genel Kültür & Bilim: Uzay, sanat, spor ve teknoloji
 
-ÖNE ÇIKAN ÖZELLİKLER
+GÜNÜN BULMACASI
+Her gün yeni bir bulmaca gelir. Kaçırdığınız günleri arşivden çözebilirsiniz. Bir gün ara verirseniz Seri Kalkanı serinizi korur.
 
-• 5 Konsept Dünyası & 0 Kelime Tekrarı (100 Özgün Bölüm)
-  - Yeşilçam Klasikleri: Unutulmaz filmler, karakterler ve replikler
-  - İngilizce Kelime Avı: Türkiye'de herkesin keyifle çözebileceği A1, A2 ve temel B1 kelimeler
-  - Türkiye & Mutfak: Şehirler, yöresel lezzetler, tarih ve coğrafya
-  - Genel Kültür & Bilim: Uzay, sanat, spor, teknoloji ve tarih
-  - Atasözleri & Deyimler: Türkçenin kadim halk bilgeliği ve deyimleri
-  Her pakette 5×5 kolay tahtalardan 8×8 usta bulmacalarına doğru kademeli zorluk ve paket içi %0 kelime tekrarı!
+MİNİ SPRINT
+90 saniyede art arda 5×5 bulmacalar çözün. Her doğru kelime 5 saniye, biten her bulmaca 15 saniye ekler.
 
-• 90 Saniye Mini Sprint (Hız Modu)
-  Zamana karşı ardışık 5×5 mini bulmacalar çözün! Her doğru kelimede +5 saniye, bitirdiğiniz her tahtada +15 saniye kazanın ve yüksek kombo rekorunuzu kırın.
+KELİME DEFTERİ
+İngilizce bulmacalarda çözdüğünüz kelimeler Türkçe anlamları ve seviyeleriyle deftere eklenir. Anlamları gizleyip kartlarla tekrar edebilirsiniz.
 
-• İki Sütunlu İngilizce – Türkçe Kelime Defterim
-  İngilizce bulmacalarda çözdüğünüz her kelime, Türkçe karşılığı ve A1/A2/B1 seviyesiyle otomatik olarak kişisel sözlüğünüze kaydedilir. A–Z sıralama, "Anlamı Gizle" çalışma modu ve Kart Tekrarı ile hem eğlenin hem kelime hazinenizi geliştirin.
+DEV BULMACALAR
+12×12 ile 20×20 arası büyük bulmacalar siz ilerledikçe açılır. Tahtayı yakınlaştırıp kaydırabilirsiniz.
 
-• 12×12'den 20×20'ye Dev Bulmacalar
-  İlerledikçe açılan büyük kare bulmacalarda yakınlaştırma, kaydırma ve aktif kelimeye otomatik odaklanma ile gerçek gazete bulmacası deneyimini yaşayın.
+DİĞER
+- Harf veya kelime açma, yanlış harfleri gösteren Kontrol
+- İpucu almadan art arda bildiğiniz kelimelerde kombo ödülü
+- 10 arka plan teması
+- Çözümü ele vermeden sonucunuzu paylaşma
+- Türkçe Q / F klavye, kapatılabilen anında hata uyarısı ve kronometre
+- İnternetsiz ve hesap açmadan oynanır. İsterseniz ilerlemenizi Google hesabınızla yedekleyebilirsiniz.
 
-• Akıllı Kontrol, Kombo & Özelleştirme
-  - Yanlış doldurulan kelimelerde anında kırmızı uyarı ve tek dokunuşla hatalı harfleri işaretleyen Kontrol özelliği
-  - İpucusuz ardışık doğru kelimelerde 2×, 3×, 4× katlanarak artan altın ve puan ödülleri
-  - Çevrimiçi Günün Bulmacası, geçmiş günler Günlük Arşiv, Seri Kalkanı ve 10 sanatsal arka plan teması (gece modu dahil)
-  - Gazete küpürü spoilersız skor paylaşımı, ipucu çubuğu kaydırma (swipe) ve hamle Geri Al (Undo)
-  - 29 harfli Türkçe Q / F ve İngilizce QWERTY özel oyun klavyesi, Klasik Gazete Modu ve gizlenebilir kronometre
-  - Tamamen internetsiz (çevrimdışı) ve misafir olarak oynanır; dilerseniz isteğe bağlı Google ile bulut yedekleme yapabilirsiniz.
-
-Soru, öneri ve destek için: fatalsoft.inc@gmail.com
+Soru ve önerileriniz için: fatalsoft.inc@gmail.com
 FatalSoft Inc.
 ```
 

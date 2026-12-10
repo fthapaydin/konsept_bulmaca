@@ -214,6 +214,7 @@ class ConceptPack {
     required this.subtitle,
     required this.description,
     required this.language,
+    this.moduleId = 'konsept',
     required this.iconKey,
     required this.primaryColor,
     required this.secondaryColor,
@@ -226,6 +227,10 @@ class ConceptPack {
   final String subtitle;
   final String description;
   final String language;
+
+  /// Paketin ana sayfada hangi modülün altında listeleneceği
+  /// (bkz. [GameModule]).
+  final String moduleId;
   final String iconKey;
   final Color primaryColor;
   final Color secondaryColor;
@@ -241,6 +246,8 @@ class ConceptPack {
       subtitle: json['subtitle'] as String,
       description: json['description'] as String,
       language: json['language'] as String,
+      moduleId: json['module'] as String? ??
+          ((json['language'] as String) == 'en' ? 'ingilizce' : 'konsept'),
       iconKey: json['icon'] as String,
       primaryColor: TurkishText.colorFromHex(json['primaryColor'] as String),
       secondaryColor: TurkishText.colorFromHex(json['secondaryColor'] as String),

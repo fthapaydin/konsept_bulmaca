@@ -74,7 +74,7 @@ class ShopCatalog {
     ShopBundle(
       id: 'letter_pack_3',
       title: '3 Harf İpucu',
-      subtitle: 'İstediğin 3 kutuyu ücretsiz aç',
+      subtitle: 'İstediğin 3 kareyi ücretsiz aç',
       type: ShopBundleType.letterPack,
       quantity: 3,
       coinCost: 35,
@@ -140,94 +140,6 @@ class ShopCatalog {
   ];
 }
 
-class PlayerRank {
-  const PlayerRank({
-    required this.level,
-    required this.title,
-    required this.minStars,
-    required this.nextStars,
-    required this.icon,
-    required this.color,
-  });
-
-  final int level;
-  final String title;
-  final int minStars;
-  final int? nextStars;
-  final IconData icon;
-  final Color color;
-
-  double progressFor(int stars) {
-    if (nextStars == null) return 1.0;
-    final span = nextStars! - minStars;
-    if (span <= 0) return 1.0;
-    return ((stars - minStars) / span).clamp(0.0, 1.0);
-  }
-}
-
-class RankCatalog {
-  static const List<PlayerRank> tiers = [
-    PlayerRank(
-      level: 1,
-      title: 'Meraklı Çaylak',
-      minStars: 0,
-      nextStars: 9,
-      icon: Icons.eco_rounded,
-      color: AppPalette.inkSoft,
-    ),
-    PlayerRank(
-      level: 2,
-      title: 'Kelime Kaşifi',
-      minStars: 9,
-      nextStars: 24,
-      icon: Icons.explore_rounded,
-      color: AppPalette.ink,
-    ),
-    PlayerRank(
-      level: 3,
-      title: 'Kare Avcısı',
-      minStars: 24,
-      nextStars: 48,
-      icon: Icons.grid_on_rounded,
-      color: AppPalette.brass,
-    ),
-    PlayerRank(
-      level: 4,
-      title: 'Bulmaca Ustası',
-      minStars: 48,
-      nextStars: 90,
-      icon: Icons.workspace_premium_rounded,
-      color: AppPalette.brass,
-    ),
-    PlayerRank(
-      level: 5,
-      title: 'Kelime Bilgesi',
-      minStars: 90,
-      nextStars: 150,
-      icon: Icons.auto_awesome_rounded,
-      color: AppPalette.ink,
-    ),
-    PlayerRank(
-      level: 6,
-      title: 'Büyük Efsane',
-      minStars: 150,
-      nextStars: null,
-      icon: Icons.emoji_events_rounded,
-      color: AppPalette.brass,
-    ),
-  ];
-
-  static PlayerRank forStars(int stars) {
-    PlayerRank current = tiers.first;
-    for (final tier in tiers) {
-      if (stars >= tier.minStars) {
-        current = tier;
-      }
-    }
-    return current;
-  }
-}
-
 enum MissionMetric {
   solvedPuzzles,
   totalStars,
@@ -291,7 +203,7 @@ class MissionCatalog {
     MissionItem(
       id: 'perfect_star',
       title: 'Kusursuz Çözüm',
-      description: 'Bir bölümü ipucusuz 3 yıldızla bitir',
+      description: 'Bir bulmacayı ipucu almadan 3 yıldızla bitir',
       metric: MissionMetric.perfectThreeStars,
       target: 1,
       rewardCoins: 40,

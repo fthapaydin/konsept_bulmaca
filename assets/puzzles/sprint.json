@@ -39,7 +39,7 @@
             "row": 2,
             "col": 0,
             "answer": "ROBOT",
-            "clue": "[Genel Kültür] Programlanabilen otonom mekanik yardımcı"
+            "clue": "[Genel Kültür] Programla çalışan, insan işini yapan makine"
           },
           {
             "number": 4,
@@ -113,7 +113,7 @@
             "row": 0,
             "col": 0,
             "answer": "ABBAS",
-            "clue": "[Yeşilçam] Minibüs direksiyonunda atışan efsane karakter Çiçek ..."
+            "clue": "[Yeşilçam] Kemal Sunal'ın minibüs şoförü karakteri Çiçek ..."
           },
           {
             "number": 2,
@@ -163,7 +163,7 @@
             "row": 0,
             "col": 0,
             "answer": "DUVAR",
-            "clue": "[Yeşilçam] Cezaevindeki çocukların hikayesini işleyen dram filmi"
+            "clue": "[Yeşilçam] Yılmaz Güney'in cezaevindeki çocukları anlatan filmi"
           },
           {
             "number": 3,
@@ -179,7 +179,7 @@
             "row": 4,
             "col": 0,
             "answer": "RESİF",
-            "clue": "[Genel Kültür] Deniz tabanında mercanların oluşturduğu zengin ekosistem"
+            "clue": "[Genel Kültür] Deniz yüzeyine yakın kayalık veya mercan sırtı"
           },
           {
             "number": 1,
@@ -361,7 +361,7 @@
             "row": 0,
             "col": 0,
             "answer": "ZUHAL",
-            "clue": "[Yeşilçam] Amansız Yol ve Gizli Yüz'ün ödüllü oyuncusu ... Olcay"
+            "clue": "[Yeşilçam] Gizli Yüz'ün oyuncusu, aynı zamanda şarkıcı ... Olcay"
           },
           {
             "number": 3,
@@ -393,7 +393,7 @@
             "row": 0,
             "col": 3,
             "answer": "AŞURE",
-            "clue": "[Türkiye] Muharrem ayında bolluk ve bereketle pişen tatlı"
+            "clue": "[Türkiye] Muharrem ayında pişirilip komşulara dağıtılan tatlı"
           }
         ]
       }
@@ -435,7 +435,7 @@
             "row": 4,
             "col": 0,
             "answer": "MEKİN",
-            "clue": "[Yeşilçam] Al Yazmalım'da Cemşit rolünü unutulmaz kılan aktör Ahmet ..."
+            "clue": "[Yeşilçam] Al Yazmalım'da Cemşit'i oynayan aktör Ahmet ..."
           },
           {
             "number": 1,
@@ -443,7 +443,7 @@
             "row": 0,
             "col": 0,
             "answer": "SUSAM",
-            "clue": "[Türkiye] Simit ve tahinin ana maddesi küçük tohum"
+            "clue": "[Türkiye] Simit ve tahinin ana maddesi olan küçük tohum"
           },
           {
             "number": 2,
@@ -699,7 +699,7 @@
             "row": 4,
             "col": 0,
             "answer": "PEKİN",
-            "clue": "[Genel Kültür] Yasak Şehir'e ev sahipliği yapan Çin başkenti"
+            "clue": "[Genel Kültür] Yasak Şehir'in bulunduğu Çin başkenti"
           },
           {
             "number": 1,
@@ -707,7 +707,7 @@
             "row": 0,
             "col": 2,
             "answer": "HALUK",
-            "clue": "[Yeşilçam] Masumiyet ve uluslararası yapımların dev aktörü ... Bilginer"
+            "clue": "[Yeşilçam] Masumiyet ve Kış Uykusu'nun oyuncusu ... Bilginer"
           },
           {
             "number": 2,
@@ -823,7 +823,7 @@
             "row": 0,
             "col": 0,
             "answer": "KADİR",
-            "clue": "[Yeşilçam] Tatar Ramazan ve Devlerin Aşkı'nın karizmatik jönü ... İnanır"
+            "clue": "[Yeşilçam] Tatar Ramazan'ın ve Al Yazmalım'daki İlyas'ın oyuncusu ... İnanır"
           },
           {
             "number": 4,
@@ -847,7 +847,7 @@
             "row": 0,
             "col": 2,
             "answer": "DEMİR",
-            "clue": "[Genel Kültür] Kandaki hemoglobinde de bulunan güçlü metal"
+            "clue": "[Genel Kültür] Simgesi Fe olan, hemoglobinde bulunan metal"
           },
           {
             "number": 3,
@@ -889,7 +889,7 @@
             "row": 0,
             "col": 0,
             "answer": "EKMEK",
-            "clue": "[Türkiye] Trabzon vakfıkebir ve taş fırın klasiği"
+            "clue": "[Türkiye] Vakfıkebir'in ünlü taş fırın ürünü"
           },
           {
             "number": 3,
@@ -971,7 +971,7 @@
             "row": 0,
             "col": 0,
             "answer": "SEUL",
-            "clue": "[Genel Kültür] Güney Kore'nin modern ve dinamik başkenti"
+            "clue": "[Genel Kültür] Güney Kore'nin başkenti"
           },
           {
             "number": 2,

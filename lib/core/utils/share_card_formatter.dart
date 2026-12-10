@@ -60,14 +60,14 @@ class ShareCardFormatter {
     final buf = StringBuffer();
     buf.writeln(
       isNewRecord
-          ? 'Kareli • 90sn Mini Sprint (Yeni Rekor!)'
-          : 'Kareli • 90sn Mini Sprint',
+          ? 'Kareli • 90 sn Mini Sprint (yeni rekor)'
+          : 'Kareli • 90 sn Mini Sprint',
     );
     final boxes = '🟩' * puzzlesSolved.clamp(1, 8);
     buf.writeln(boxes);
     final parts = <String>[
       '$score Puan',
-      '$puzzlesSolved Tahta',
+      '$puzzlesSolved Bulmaca',
       '$wordsSolved Kelime',
       if (maxCombo >= 2) '$maxCombo× Kombo',
     ];

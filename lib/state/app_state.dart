@@ -631,6 +631,9 @@ class AppState extends ChangeNotifier {
   int completedCountForPack(ConceptPack pack) =>
       pack.levels.where(isLevelCompleted).length;
 
+  List<ConceptPack> packsForModule(String moduleId) =>
+      _packs.where((p) => p.moduleId == moduleId).toList();
+
   int starsForPack(ConceptPack pack) {
     var total = 0;
     for (final lvl in pack.levels) {
@@ -940,7 +943,6 @@ class AppState extends ChangeNotifier {
   AppBackground get selectedBackground =>
       BackgroundCatalog.byId(_profile.selectedBackgroundId);
 
-  PlayerRank get currentRank => RankCatalog.forStars(totalStars);
 
   bool get canClaimDailyGift => _profile.lastDailyGiftDate != todayDateKey;
 

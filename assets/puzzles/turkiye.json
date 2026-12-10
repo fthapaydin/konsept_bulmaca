@@ -1,9 +1,10 @@
 {
   "id": "turkiye",
   "name": "Türkiye & Mutfak",
-  "subtitle": "İller, yöresel lezzetler ve miras",
+  "subtitle": "İller, yöresel yemekler ve tarih",
   "description": "Ege'den Karadeniz'e şehirler, yemekler ve tarihi yerler.",
   "language": "tr",
+  "module": "konsept",
   "icon": "explore",
   "primaryColor": "#0F766E",
   "secondaryColor": "#115E59",
@@ -101,7 +102,7 @@
           "row": 2,
           "col": 0,
           "answer": "SİMİT",
-          "clue": "Susamlı, çıtır sabah kahvaltısı klasiği"
+          "clue": "Susamlı, halka biçimli hamur işi"
         },
         {
           "number": 5,
@@ -153,7 +154,7 @@
           "row": 0,
           "col": 0,
           "answer": "DİCLE",
-          "clue": "Diyarbakır surlarının yanından akan kadim ırmak"
+          "clue": "Diyarbakır surlarının yanından akan nehir"
         },
         {
           "number": 4,
@@ -177,7 +178,7 @@
           "row": 0,
           "col": 0,
           "answer": "DÖNER",
-          "clue": "Dikey şişte ağır ağır pişen dünyaca ünlü lezzet"
+          "clue": "Dikey şişte pişirilen et yemeği"
         },
         {
           "number": 2,
@@ -389,7 +390,7 @@
           "row": 2,
           "col": 0,
           "answer": "BAL",
-          "clue": "Anzer ve çiçek çeşitleriyle ünlü şifa kaynağı"
+          "clue": "Anzer ve çiçek çeşitleri olan arı ürünü"
         },
         {
           "number": 5,
@@ -397,7 +398,7 @@
           "row": 2,
           "col": 2,
           "answer": "RİZE",
-          "clue": "Ayder Yaylası ve çay bahçelerinin başkenti"
+          "clue": "Ayder Yaylası ve çay bahçeleriyle ünlü il"
         }
       ]
     },
@@ -421,7 +422,7 @@
           "row": 0,
           "col": 0,
           "answer": "YAĞ",
-          "clue": "Ayvalık ve Edremit'in altın sıvısı zeytin..."
+          "clue": "Ayvalık ve Edremit'in ünlü ürünü: zeytin..."
         },
         {
           "number": 3,
@@ -493,7 +494,7 @@
           "row": 0,
           "col": 0,
           "answer": "AMASYA",
-          "clue": "Yeşilırmak kıyısındaki yalı boyu evleri ve elmasıyla ünlü il"
+          "clue": "Yeşilırmak kıyısındaki Yalıboyu evleri ve elmasıyla ünlü il"
         },
         {
           "number": 4,
@@ -509,7 +510,7 @@
           "row": 5,
           "col": 0,
           "answer": "ARMUT",
-          "clue": "Ankara ve Bursa bahçelerinin sulu meyvesi"
+          "clue": "Ankara ve Deveci çeşitleriyle bilinen sulu meyve"
         },
         {
           "number": 1,
@@ -525,7 +526,7 @@
           "row": 0,
           "col": 2,
           "answer": "AĞRI",
-          "clue": "Türkiye'nin en yüksek dağına adını veren il"
+          "clue": "Türkiye'nin en yüksek dağıyla aynı adı taşıyan il"
         },
         {
           "number": 3,
@@ -533,7 +534,7 @@
           "row": 0,
           "col": 4,
           "answer": "YOZGAT",
-          "clue": "Çamlık Milli Parkı ve testi kebabıyla bilinen il"
+          "clue": "Çamlık Milli Parkı ve Sorgun kaplıcalarıyla bilinen il"
         }
       ]
     },
@@ -557,7 +558,7 @@
           "row": 1,
           "col": 2,
           "answer": "EFES",
-          "clue": "İzmir Selçuk'taki görkemli antik kent"
+          "clue": "İzmir Selçuk'taki antik kent"
         },
         {
           "number": 5,
@@ -581,7 +582,7 @@
           "row": 5,
           "col": 0,
           "answer": "GALATA",
-          "clue": "İstanbul'un siluetini süsleyen tarihi Ceneviz kulesi"
+          "clue": "Beyoğlu'ndaki tarihi Ceneviz kulesi"
         },
         {
           "number": 1,
@@ -669,7 +670,7 @@
           "row": 0,
           "col": 4,
           "answer": "ÇAY",
-          "clue": "Rize yamaçlarının vazgeçilmez sıcak içeceği"
+          "clue": "Rize yamaçlarında yetişen sıcak içecek"
         },
         {
           "number": 4,
@@ -709,7 +710,7 @@
           "row": 2,
           "col": 0,
           "answer": "BAKLAVA",
-          "clue": "İncecik kırk kat yufkadan yapılan şerbetli şölen tatlısı"
+          "clue": "İnce yufka katları arasına fıstık konan şerbetli tatlı"
         },
         {
           "number": 6,
@@ -773,7 +774,7 @@
           "row": 0,
           "col": 2,
           "answer": "BADEM",
-          "clue": "Datça yarımadasıyla özdeşleşen lezzetli kuruyemiş"
+          "clue": "Datça yarımadasıyla özdeşleşen kuruyemiş"
         },
         {
           "number": 4,
@@ -781,7 +782,7 @@
           "row": 2,
           "col": 0,
           "answer": "KEMENÇE",
-          "clue": "Karadeniz türkülerinin ruhunu veren yaylı çalgı"
+          "clue": "Karadeniz türkülerine eşlik eden yaylı çalgı"
         },
         {
           "number": 5,
@@ -828,7 +829,7 @@
     {
       "id": "turkiye_13",
       "level": 13,
-      "title": "Doğu'nun İncileri",
+      "title": "Doğu Anadolu",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -893,7 +894,7 @@
           "row": 2,
           "col": 0,
           "answer": "CACIK",
-          "clue": "Yoğurt, salatalık ve naneyle yapılan serin lezzet"
+          "clue": "Yoğurt, salatalık ve naneyle yapılan soğuk yemek"
         }
       ]
     },
@@ -912,7 +913,7 @@
           "row": 0,
           "col": 3,
           "answer": "MEZE",
-          "clue": "Sofraların başlangıcında sunulan soğuk lezzetler"
+          "clue": "Rakı sofrasında yemekten önce gelen küçük tabaklar"
         },
         {
           "number": 6,
@@ -920,7 +921,7 @@
           "row": 3,
           "col": 0,
           "answer": "TANTUNİ",
-          "clue": "Mersin'in ince doğranmış etle yapılan dürüm lezzeti"
+          "clue": "Mersin'in ince doğranmış etle yapılan dürümü"
         },
         {
           "number": 7,
@@ -944,7 +945,7 @@
           "row": 0,
           "col": 6,
           "answer": "ERCİYES",
-          "clue": "Kayseri'de yükselen görkemli sönmüş yanardağ"
+          "clue": "Kayseri'deki sönmüş yanardağ"
         },
         {
           "number": 4,
@@ -987,7 +988,7 @@
           "row": 2,
           "col": 3,
           "answer": "SİDE",
-          "clue": "Apollon Tapınağı ile gün batımının izlendiği antik kent"
+          "clue": "Apollon Tapınağı'yla ünlü Antalya antik kenti"
         },
         {
           "number": 6,
@@ -1003,7 +1004,7 @@
           "row": 6,
           "col": 0,
           "answer": "RUMELİ",
-          "clue": "İstanbul Boğazı'nın Avrupa yakasındaki görkemli Osmanlı hisarı"
+          "clue": "İstanbul Boğazı'nın Avrupa yakasındaki Osmanlı hisarı"
         },
         {
           "number": 1,
@@ -1019,7 +1020,7 @@
           "row": 0,
           "col": 3,
           "answer": "KESTANE",
-          "clue": "Bursa'da şekerlemesi, sokaklarda közlemesi yapılan lezzet"
+          "clue": "Bursa'da şekerlemesi yapılan, kışın közlenen meyve"
         },
         {
           "number": 3,
@@ -1054,7 +1055,7 @@
           "row": 1,
           "col": 0,
           "answer": "AYASOFYA",
-          "clue": "İstanbul'un bin beş yüz yıllık mimari başyapıtı"
+          "clue": "İstanbul'daki Bizans döneminden kalma ünlü yapı"
         },
         {
           "number": 5,
@@ -1078,7 +1079,7 @@
           "row": 6,
           "col": 0,
           "answer": "ABANT",
-          "clue": "Bolu'nun nilüferli ve çam kokulu krater gölü"
+          "clue": "Bolu'da çam ormanlarıyla çevrili ünlü göl"
         },
         {
           "number": 1,
@@ -1110,14 +1111,14 @@
           "row": 3,
           "col": 4,
           "answer": "TESTİ",
-          "clue": "Yozgat ve Kapadokya'da kırılarak servis edilen kebap"
+          "clue": "Kapadokya'da çömleği kırılarak servis edilen kebap"
         }
       ]
     },
     {
       "id": "turkiye_17",
       "level": 17,
-      "title": "Gastronomi Şöleni",
+      "title": "Sofra Kültürü",
       "difficulty": "Zorlu",
       "rows": 8,
       "cols": 8,
@@ -1145,7 +1146,7 @@
           "row": 5,
           "col": 0,
           "answer": "İSKENDER",
-          "clue": "Tereyağı ve yoğurtla taçlanan Bursa döner klasiği"
+          "clue": "Tereyağı ve yoğurtla sunulan Bursa döneri"
         },
         {
           "number": 8,
@@ -1153,7 +1154,7 @@
           "row": 7,
           "col": 3,
           "answer": "TAHİN",
-          "clue": "Kavrulmuş susamın ezilmesiyle yapılan yoğun lezzet"
+          "clue": "Kavrulmuş susamın ezilmesiyle yapılan koyu ezme"
         },
         {
           "number": 1,
@@ -1192,7 +1193,7 @@
     {
       "id": "turkiye_18",
       "level": 18,
-      "title": "Kadim Miras",
+      "title": "Tarihi Eserler",
       "difficulty": "Usta",
       "rows": 8,
       "cols": 8,
@@ -1228,7 +1229,7 @@
           "row": 5,
           "col": 2,
           "answer": "BOYOZ",
-          "clue": "İzmir sabahlarının haşlanmış yumurtayla yenen hamuru"
+          "clue": "İzmir'de haşlanmış yumurtayla yenen hamur işi"
         },
         {
           "number": 9,
@@ -1252,7 +1253,7 @@
           "row": 0,
           "col": 2,
           "answer": "İSTANBUL",
-          "clue": "İki kıtayı birleştiren yedi tepeli eşsiz metropol"
+          "clue": "İki kıtayı birleştiren yedi tepeli şehir"
         },
         {
           "number": 3,
@@ -1260,7 +1261,7 @@
           "row": 0,
           "col": 6,
           "answer": "ALİNAZİK",
-          "clue": "Gaziantep'in yoğurtlu patlıcanlı nefis kebabı"
+          "clue": "Gaziantep'in yoğurtlu patlıcanlı kebabı"
         },
         {
           "number": 6,
@@ -1287,7 +1288,7 @@
           "row": 0,
           "col": 0,
           "answer": "HAMSİ",
-          "clue": "Karadeniz'in buğulamasından pilavına her hali yapılan balığı"
+          "clue": "Karadeniz'in buğulaması ve pilavı yapılan balığı"
         },
         {
           "number": 5,
@@ -1295,7 +1296,7 @@
           "row": 2,
           "col": 0,
           "answer": "PERİBACA",
-          "clue": "Ürgüp ve Göreme'deki doğa harikası tüf oluşumu"
+          "clue": "Ürgüp ve Göreme'deki koni biçimli tüf kayası"
         },
         {
           "number": 6,
@@ -1343,7 +1344,7 @@
           "row": 2,
           "col": 0,
           "answer": "PEKMEZ",
-          "clue": "Üzüm veya dut şırasının kaynatılmasıyla elde edilen şifa"
+          "clue": "Üzüm veya dut şırasının kaynatılmasıyla elde edilen koyu tatlı"
         }
       ]
     },
@@ -1386,7 +1387,7 @@
           "row": 7,
           "col": 1,
           "answer": "FASULYE",
-          "clue": "İspir ve Çayeli çeşitleriyle pilavın kadim dostu"
+          "clue": "İspir çeşidiyle ünlü, pilavla yenen bakliyat"
         },
         {
           "number": 1,
@@ -1394,7 +1395,7 @@
           "row": 0,
           "col": 0,
           "answer": "KOKOREÇ",
-          "clue": "Baharatlı, közde pişen meşhur sokak lezzeti"
+          "clue": "Kuzu bağırsağından yapılan baharatlı sokak yemeği"
         },
         {
           "number": 2,
@@ -1402,7 +1403,7 @@
           "row": 0,
           "col": 2,
           "answer": "PASTIRMA",
-          "clue": "Çemenle kaplanarak kurutulan Kayseri lezzeti"
+          "clue": "Çemenle kaplanarak kurutulan Kayseri eti"
         },
         {
           "number": 3,
@@ -1418,7 +1419,7 @@
           "row": 1,
           "col": 7,
           "answer": "FETHİYE",
-          "clue": "Ölüdeniz ve yamaç paraşütüyle ünlü tatil cenneti"
+          "clue": "Ölüdeniz ve yamaç paraşütüyle ünlü Muğla ilçesi"
         }
       ]
     }

@@ -4,6 +4,7 @@
   "subtitle": "Uzay, teknoloji, sanat ve spor",
   "description": "Gezegenlerden teknolojiye, edebiyattan spora karışık sorular.",
   "language": "tr",
+  "module": "konsept",
   "icon": "psychology",
   "primaryColor": "#6D28D9",
   "secondaryColor": "#4C1D95",
@@ -57,7 +58,7 @@
           "row": 0,
           "col": 2,
           "answer": "ORMAN",
-          "clue": "Yeryüzünün akciğeri sayılan yoğun ağaçlık alan"
+          "clue": "Ağaçlarla kaplı geniş alan"
         },
         {
           "number": 4,
@@ -177,7 +178,7 @@
           "row": 0,
           "col": 0,
           "answer": "ELMAS",
-          "clue": "Doğada bilinen en sert karbon minerali"
+          "clue": "Doğadaki en sert mineral, saf karbon"
         },
         {
           "number": 2,
@@ -249,7 +250,7 @@
           "row": 0,
           "col": 2,
           "answer": "KİTAP",
-          "clue": "Bilgi ve hikayeleri çağlar ötesine taşıyan basılı eser"
+          "clue": "Sayfaları ciltlenmiş basılı eser"
         },
         {
           "number": 3,
@@ -285,7 +286,7 @@
           "row": 0,
           "col": 0,
           "answer": "DALGA",
-          "clue": "Enerjinin denizde veya havada salınım hareketi"
+          "clue": "Deniz yüzeyinde kabarıp ilerleyen su"
         },
         {
           "number": 3,
@@ -293,7 +294,7 @@
           "row": 2,
           "col": 2,
           "answer": "KITA",
-          "clue": "Okyanuslarla çevrili dev kara parçası"
+          "clue": "Asya ve Afrika gibi büyük kara parçası"
         },
         {
           "number": 4,
@@ -309,7 +310,7 @@
           "row": 0,
           "col": 0,
           "answer": "DEMİR",
-          "clue": "Kandaki hemoglobinde de bulunan güçlü metal"
+          "clue": "Simgesi Fe olan, hemoglobinde bulunan metal"
         },
         {
           "number": 2,
@@ -397,7 +398,7 @@
           "row": 3,
           "col": 5,
           "answer": "AÇI",
-          "clue": "İki ışının kesişmesiyle oluşan geometrik açıklık"
+          "clue": "Başlangıç noktaları ortak iki ışının oluşturduğu şekil"
         }
       ]
     },
@@ -437,7 +438,7 @@
           "row": 5,
           "col": 0,
           "answer": "UZAY",
-          "clue": "Gök cisimlerini barındıran sonsuz evren boşluğu"
+          "clue": "Atmosferin ötesindeki boşluk"
         },
         {
           "number": 1,
@@ -445,7 +446,7 @@
           "row": 0,
           "col": 0,
           "answer": "ÇAP",
-          "clue": "Çemberin merkezinden geçip iki ucu birleştiren doğru"
+          "clue": "Merkezden geçip çemberin iki noktasını birleştiren doğru parçası"
         },
         {
           "number": 2,
@@ -493,7 +494,7 @@
           "row": 1,
           "col": 0,
           "answer": "MİKROP",
-          "clue": "Gözle görülemeyen tek hücreli canlıların genel adı"
+          "clue": "Hastalık yapan mikroskobik canlı"
         },
         {
           "number": 4,
@@ -597,7 +598,7 @@
           "row": 2,
           "col": 0,
           "answer": "ASAL",
-          "clue": "Sadece bire ve kendisine bölünebilen sayı türü"
+          "clue": "1'den büyük, yalnız 1'e ve kendine bölünen sayı"
         }
       ]
     },
@@ -661,7 +662,7 @@
           "row": 1,
           "col": 1,
           "answer": "MERKÜR",
-          "clue": "Güneş'e en yakın ve en hızlı dönen gezegen"
+          "clue": "Güneş'e en yakın gezegen"
         },
         {
           "number": 3,
@@ -733,7 +734,7 @@
           "row": 0,
           "col": 2,
           "answer": "OKYANUS",
-          "clue": "Kıtaları birbirinden ayıran devasa tuzlu su kütlesi"
+          "clue": "Kıtaları birbirinden ayıran büyük su kütlesi"
         },
         {
           "number": 3,
@@ -781,7 +782,7 @@
           "row": 4,
           "col": 0,
           "answer": "İŞLEMCİ",
-          "clue": "Bilgisayarın tüm hesaplamalarını yapan merkezi beyin"
+          "clue": "Bilgisayarın merkezi işlem birimi, CPU"
         },
         {
           "number": 7,
@@ -920,7 +921,7 @@
           "row": 0,
           "col": 3,
           "answer": "FLÜT",
-          "clue": "Üfleyerek çalınan zarif müzik aleti"
+          "clue": "Yan tutularak üflenen nefesli çalgı"
         },
         {
           "number": 4,
@@ -944,7 +945,7 @@
           "row": 6,
           "col": 0,
           "answer": "GAZETE",
-          "clue": "Günlük haberleri ve kare bulmacaları sunan yayın"
+          "clue": "Günlük haber veren süreli yayın"
         },
         {
           "number": 1,
@@ -952,7 +953,7 @@
           "row": 0,
           "col": 1,
           "answer": "OPERA",
-          "clue": "Müzik ve dramayı birleştiren görkemli sahne sanatı"
+          "clue": "Şarkılarla sahnelenen müzikli tiyatro eseri"
         },
         {
           "number": 2,
@@ -995,7 +996,7 @@
           "row": 0,
           "col": 2,
           "answer": "SAYI",
-          "clue": "Matematiğin temel sayma ve ölçme birimi"
+          "clue": "Çokluğu belirten, rakamla yazılan kavram"
         },
         {
           "number": 5,
@@ -1125,7 +1126,7 @@
     {
       "id": "genel_kultur_17",
       "level": 17,
-      "title": "Teknoloji Üssü",
+      "title": "Teknoloji",
       "difficulty": "Zorlu",
       "rows": 8,
       "cols": 8,
@@ -1153,7 +1154,7 @@
           "row": 3,
           "col": 0,
           "answer": "KÜREK",
-          "clue": "Suda senkronize çekişle yapılan dayanıklılık sporu"
+          "clue": "Teknenin çekilerek ilerletildiği su sporu"
         },
         {
           "number": 7,
@@ -1185,7 +1186,7 @@
           "row": 0,
           "col": 2,
           "answer": "HİDROJEN",
-          "clue": "Evrende en bol bulunan, 1 numaralı hafif element"
+          "clue": "Evrende en bol bulunan, atom numarası 1 olan element"
         },
         {
           "number": 3,
@@ -1252,7 +1253,7 @@
           "row": 7,
           "col": 2,
           "answer": "NİL",
-          "clue": "Afrika boyunca kuzeye akan tarihin en uzun nehirlerinden biri"
+          "clue": "Kuzeye akan, Afrika'nın en uzun nehri"
         },
         {
           "number": 1,
@@ -1291,7 +1292,7 @@
     {
       "id": "genel_kultur_19",
       "level": 19,
-      "title": "Derin Evren",
+      "title": "Galaksiler",
       "difficulty": "Usta",
       "rows": 8,
       "cols": 8,
@@ -1303,7 +1304,7 @@
           "row": 0,
           "col": 2,
           "answer": "ODAK",
-          "clue": "Işınların bir mercekte toplandığı merkez nokta"
+          "clue": "Mercekten geçen ışınların toplandığı nokta"
         },
         {
           "number": 5,
@@ -1426,7 +1427,7 @@
           "row": 1,
           "col": 0,
           "answer": "YAZILIM",
-          "clue": "Bilgisayar donanımına hayat veren programların bütünü"
+          "clue": "Bilgisayarda çalışan programların bütünü"
         },
         {
           "number": 4,

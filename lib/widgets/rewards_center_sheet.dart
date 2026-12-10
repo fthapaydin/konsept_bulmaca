@@ -90,7 +90,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                     children: [
                       const Expanded(
                         child: Text(
-                          'Ödüller ve Mağaza',
+                          'Görevler ve Mağaza',
                           style: TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w900,
@@ -178,7 +178,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                 onTap: () async {
                   final earned = await appState.claimDailyGift();
                   if (earned > 0) {
-                    _toast('+$earned Altın aldın.');
+                    _toast('+$earned altın aldın.');
                   }
                 },
               ),
@@ -201,7 +201,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                 onTap: () async {
                   final earned = await appState.watchRewardedAdForCoins();
                   if (earned > 0) {
-                    _toast('+$earned altın kazandın!');
+                    _toast('+$earned altın aldın.');
                   }
                 },
               ),
@@ -316,7 +316,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                     onPressed: () async {
                       final earned = await appState.claimMission(mission);
                       if (earned > 0) {
-                        _toast('${mission.title} ödülü: +$earned altın!');
+                        _toast('${mission.title} ödülü: +$earned altın');
                       }
                     },
                     style: FilledButton.styleFrom(

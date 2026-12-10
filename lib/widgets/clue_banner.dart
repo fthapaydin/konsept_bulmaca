@@ -74,7 +74,7 @@ class ClueBanner extends StatelessWidget {
                     color: AppPalette.brassBright,
                     size: 26,
                   ),
-                  tooltip: 'Önceki İpucu',
+                  tooltip: 'Önceki Soru',
                   visualDensity: VisualDensity.compact,
                 ),
                 Expanded(
@@ -88,7 +88,7 @@ class ClueBanner extends StatelessWidget {
                       ),
                       child: current == null
                           ? const Text(
-                              'Bir kare seçin',
+                              'Bir kare seç',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white70,
@@ -163,7 +163,7 @@ class ClueBanner extends StatelessWidget {
                     color: AppPalette.brassBright,
                     size: 26,
                   ),
-                  tooltip: 'Sonraki İpucu',
+                  tooltip: 'Sonraki Soru',
                   visualDensity: VisualDensity.compact,
                 ),
               ],
@@ -520,7 +520,7 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                 children: [
                   const Flexible(
                     child: Text(
-                      'Tüm İpuçları',
+                      'Tüm Sorular',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

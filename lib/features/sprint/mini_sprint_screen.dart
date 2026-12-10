@@ -206,7 +206,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
           _deckIndex++;
           _transitioning = true;
         });
-        _showBonusFlash('Tahta bitti! +$_boardBonusSeconds sn, +100 puan');
+        _showBonusFlash('Bulmaca bitti! +$_boardBonusSeconds sn, +100 puan');
         Future<void>.delayed(const Duration(milliseconds: 350), () {
           if (!mounted || _isFinished) return;
           setState(() {
@@ -642,7 +642,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                                     ),
                                   ),
                                   child: const Text(
-                                    'Pas (-5s)',
+                                    'Pas (-5 sn)',
                                     style: TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w800,
