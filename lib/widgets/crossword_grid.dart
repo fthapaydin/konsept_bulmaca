@@ -254,7 +254,7 @@ class _CrosswordGridState extends State<CrosswordGrid> {
                       ),
                       _ZoomChipButton(
                         icon: Icons.fit_screen_rounded,
-                        tooltip: 'Tüm Tahtayı Gör',
+                        tooltip: 'Bulmacanın Tamamını Gör',
                         onTap: _fitWholeBoard,
                       ),
                       _ZoomChipButton(

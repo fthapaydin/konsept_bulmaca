@@ -63,4 +63,15 @@ FatalSoft Inc.
 - **Gizlilik Politikası URL:** `https://fthapaydin.github.io/konsept_bulmaca/privacy-policy.html`
 - **Fiyat:** Ücretsiz
 - **İçerik Derecelendirmesi:** Herkes (3+)
-- **Veri Güvenliği (Data Safety):** Veri toplamıyor / paylaşmıyor (`Hayır`)
+- **Veri Güvenliği (Data Safety):** Misafir modunda veri toplanmaz, ama Google ile
+  bağlanma seçeneği olduğu için formda **"Veri topluyor: Evet"** işaretlenmeli.
+  Gizlilik politikasıyla aynı bilgiler:
+  - **Kişisel bilgiler:** Ad, e-posta adresi, kullanıcı kimliği (UID). Amaç:
+    *Uygulama işlevselliği* ve *Hesap yönetimi*. **İsteğe bağlı** (yalnızca Google ile bağlanınca).
+  - **Uygulama etkinliği → Diğer işlemler:** Oyun ilerlemesi yedeği (bulmaca durumları,
+    altın, yıldızlar). Amaç: *Uygulama işlevselliği*. **İsteğe bağlı.**
+  - **Üçüncü taraflarla paylaşım:** Hayır (Firebase, Google'ın hizmet sağlayıcısı olarak işler).
+  - **Aktarımda şifreleme:** Evet (Firebase bağlantıları HTTPS).
+  - **Veri silme talebi:** Evet. Uygulamada *Profil ve Ayarlar → Hesabı ve Bulut Verilerini Sil*,
+    web'de `https://fthapaydin.github.io/konsept_bulmaca/delete-account.html`.
+  - Reklam (AdMob) eklendiğinde bu bölüm ve gizlilik politikası yeniden güncellenmeli.

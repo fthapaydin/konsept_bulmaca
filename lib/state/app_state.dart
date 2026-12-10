@@ -350,8 +350,11 @@ class AppState extends ChangeNotifier {
       if (_auth.isCloudAvailable && !offlineOnlyMode) {
         unawaited(_refreshConnectivityAndInitialSync());
       }
-    } catch (e) {
-      _error = 'Bulmacalar yüklenirken bir sorun oluştu: $e';
+    } catch (e, st) {
+      // Teknik ayrıntı yalnızca geliştirici günlüğüne; oyuncu sade mesaj görür.
+      debugPrint('AppState.initialize hata: $e\n$st');
+      _error = 'Bulmacalar açılamadı. Uygulamayı yeniden denemek için '
+          'aşağıdaki butona dokun.';
     } finally {
       _loading = false;
       notifyListeners();

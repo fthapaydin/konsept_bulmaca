@@ -96,7 +96,7 @@ class ShopCatalog {
     ShopBundle(
       id: 'check_pack_5',
       title: '5 Hata Kontrolü',
-      subtitle: 'Tahtayı 5 kez ücretsiz kontrol et',
+      subtitle: 'Bulmacayı 5 kez ücretsiz kontrol et',
       type: ShopBundleType.checkPack,
       quantity: 5,
       coinCost: 35,

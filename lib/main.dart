@@ -194,7 +194,11 @@ class _ErrorRetryView extends StatelessWidget {
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Color(0xFF44403C)),
+                style: const TextStyle(
+                  color: Color(0xFF44403C),
+                  fontSize: 15,
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 16),
               FilledButton(
