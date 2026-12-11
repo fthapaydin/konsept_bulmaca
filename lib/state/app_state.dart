@@ -4,6 +4,7 @@ import '../core/economy/hint_pricing.dart';
 import '../core/models/notebook_models.dart';
 import '../core/models/profile_merger.dart';
 import '../core/models/sync_basket.dart';
+import '../core/theme/app_theme.dart';
 import '../models/background_models.dart';
 import '../models/puzzle_models.dart';
 import '../models/retention_models.dart';
@@ -12,6 +13,7 @@ import '../services/cloud_sync_service.dart';
 import '../services/connectivity_service.dart';
 import '../services/feedback_service.dart';
 import '../services/puzzle_repository.dart';
+import '../services/reminder_service.dart';
 import '../services/reward_ad_service.dart';
 import '../services/storage_service.dart';
 import '../utils/turkish_text.dart';
@@ -72,6 +74,7 @@ class AppState extends ChangeNotifier {
     AuthService? authService,
     CloudSyncService? cloudSyncService,
     ConnectivityService? connectivityService,
+    ReminderService? reminderService,
     this.cloudPushDebounce = const Duration(seconds: 3),
   })  : _repository = repository ?? PuzzleRepository(),
         _storage = storage ?? StorageService(),
@@ -79,7 +82,8 @@ class AppState extends ChangeNotifier {
         rewardAdService = rewardAdService ?? const PlaceholderRewardAdService(),
         _auth = authService ?? FirebaseGoogleAuthService(),
         _cloudSync = cloudSyncService ?? FirestoreCloudSyncService(),
-        _connectivity = connectivityService ?? DnsConnectivityService();
+        _connectivity = connectivityService ?? DnsConnectivityService(),
+        _reminders = reminderService ?? LocalReminderService();
 
   static const int letterHintCost = 10;
   static const int wordHintCost = 25;
@@ -94,6 +98,7 @@ class AppState extends ChangeNotifier {
   final AuthService _auth;
   final CloudSyncService _cloudSync;
   final ConnectivityService _connectivity;
+  final ReminderService _reminders;
   final Duration cloudPushDebounce;
 
   bool _loading = true;
@@ -232,6 +237,117 @@ class AppState extends ChangeNotifier {
   int get streakFreezeCount => _profile.streakFreezeCount;
   String? get lastStreakFreezeNotice => _lastStreakFreezeNotice;
   bool get soundEnabled => _profile.soundEnabled;
+  bool get keySoundsEnabled => _profile.keySoundsEnabled;
+
+  // ── Günlük Hatırlatma ─────────────────────────────────────────────────
+  bool get reminderEnabled => _profile.reminderEnabled;
+  int get reminderHour => _profile.reminderHour;
+  int get reminderMinute => _profile.reminderMinute;
+
+  String get reminderTimeLabel =>
+      '${reminderHour.toString().padLeft(2, '0')}:${reminderMinute.toString().padLeft(2, '0')}';
+
+  Future<void> _rescheduleReminders() async {
+    if (_disposed) return;
+    await _reminders.reschedule(
+      enabled: _profile.reminderEnabled,
+      hour: _profile.reminderHour,
+      minute: _profile.reminderMinute,
+      todayDailyDone: isTodayDailyCompleted,
+    );
+  }
+
+  /// Hatırlatmayı açar/kapatır. Açarken bildirim izni istenir; izin
+  /// verilmezse ayar kapalı kalır ve false döner.
+  Future<bool> setReminderEnabled(bool enabled) async {
+    if (enabled && !await _reminders.requestPermission()) {
+      return false;
+    }
+    _profile = _profile.copyWith(reminderEnabled: enabled);
+    _notifySafe();
+    await _rescheduleReminders();
+    await _persistProfile(
+      dedupeKey: 'prefs_reminder',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: enabled ? 'Günlük hatırlatma açık' : 'Günlük hatırlatma kapalı',
+    );
+    return true;
+  }
+
+  Future<void> setReminderTime(int hour, int minute) async {
+    _profile = _profile.copyWith(
+      reminderHour: hour.clamp(0, 23),
+      reminderMinute: minute.clamp(0, 59),
+    );
+    _notifySafe();
+    await _rescheduleReminders();
+    await _persistProfile(
+      dedupeKey: 'prefs_reminder',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: 'Hatırlatma saati $reminderTimeLabel',
+    );
+  }
+
+  // ── Görünüm: Tema & Yazı Boyutu ──────────────────────────────────────────
+  static const themeModes = ['light', 'dark', 'system'];
+  static const textSizes = ['normal', 'large', 'xlarge'];
+
+  Brightness _platformBrightness =
+      PlatformDispatcher.instance.platformBrightness;
+
+  String get themeModeSetting => _profile.themeMode;
+
+  /// Ayara ve (Sistem seçiliyse) telefonun temasına göre koyu tema etkin mi?
+  bool get isDarkTheme => switch (_profile.themeMode) {
+        'dark' => true,
+        'system' => _platformBrightness == Brightness.dark,
+        _ => false,
+      };
+
+  String get textSizeSetting => _profile.textSize;
+
+  /// Uygulama genelindeki yazı büyütme çarpanı (bulmaca ızgarası ve klavye hariç).
+  double get textScaleFactor => switch (_profile.textSize) {
+        'large' => 1.15,
+        'xlarge' => 1.3,
+        _ => 1.0,
+      };
+
+  void _applyTheme() {
+    AppPalette.isDarkMode = isDarkTheme;
+  }
+
+  /// Telefonun açık/koyu teması değişince çağrılır (Sistem modunda etkili).
+  void updatePlatformBrightness(Brightness brightness) {
+    if (_platformBrightness == brightness) return;
+    _platformBrightness = brightness;
+    _applyTheme();
+    _notifySafe();
+  }
+
+  Future<void> setThemeMode(String mode) async {
+    if (!themeModes.contains(mode) || mode == _profile.themeMode) return;
+    _profile = _profile.copyWith(themeMode: mode);
+    _applyTheme();
+    _notifySafe();
+    await _persistProfile(
+      dedupeKey: 'prefs_appearance',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: 'Görünüm ayarı',
+    );
+  }
+
+  Future<void> setTextSize(String size) async {
+    if (!textSizes.contains(size) || size == _profile.textSize) return;
+    _profile = _profile.copyWith(textSize: size);
+    _notifySafe();
+    await _persistProfile(
+      dedupeKey: 'prefs_appearance',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: 'Görünüm ayarı',
+    );
+  }
+  double get soundVolume => _profile.soundVolume;
   bool get hapticsEnabled => _profile.hapticsEnabled;
   bool get instantWrongAlertEnabled => _profile.instantWrongAlertEnabled;
   bool get showTimerEnabled => _profile.showTimerEnabled;
@@ -350,6 +466,7 @@ class AppState extends ChangeNotifier {
       if (_auth.isCloudAvailable && !offlineOnlyMode) {
         unawaited(_refreshConnectivityAndInitialSync());
       }
+      unawaited(_rescheduleReminders());
     } catch (e, st) {
       // Teknik ayrıntı yalnızca geliştirici günlüğüne; oyuncu sade mesaj görür.
       debugPrint('AppState.initialize hata: $e\n$st');
@@ -475,6 +592,7 @@ class AppState extends ChangeNotifier {
   /// Uygulama arka plandan tekrar açıldığında bağlantıyı kontrol eder ve
   /// çevrimdışı biriken Senkronizasyon Sepeti varsa buluta aktarır.
   Future<void> handleAppResumed() async {
+    unawaited(_rescheduleReminders());
     if (_disposed || !_auth.isCloudAvailable || offlineOnlyMode) return;
     final online = await _connectivity.checkOnline();
     if (_disposed) return;
@@ -498,6 +616,9 @@ class AppState extends ChangeNotifier {
 
   void _syncFeedbackPrefs() {
     feedback.soundEnabled = _profile.soundEnabled;
+    feedback.keySoundsEnabled = _profile.keySoundsEnabled;
+    feedback.volume = _profile.soundVolume;
+    _applyTheme();
     feedback.hapticsEnabled = _profile.hapticsEnabled;
   }
 
@@ -800,7 +921,7 @@ class AppState extends ChangeNotifier {
       await _persistProfile(
         dedupeKey: 'hint_${type.name}',
         kind: SyncActionKind.hintUsed,
-        summaryTr: 'İpucu kullanıldı (-$coinCost Altın)',
+        summaryTr: 'İpucu kullanıldı (-$coinCost altın)',
         coinDelta: -coinCost,
       );
       return HintChargeResult(
@@ -818,7 +939,7 @@ class AppState extends ChangeNotifier {
       await _persistProfile(
         dedupeKey: 'hint_${type.name}',
         kind: SyncActionKind.hintUsed,
-        summaryTr: 'İpucu kullanıldı (-$scoreCost Puan)',
+        summaryTr: 'İpucu kullanıldı (-$scoreCost puan)',
         scoreDelta: -scoreCost,
       );
       return HintChargeResult(
@@ -943,8 +1064,19 @@ class AppState extends ChangeNotifier {
     );
   }
 
-  AppBackground get selectedBackground =>
+  /// Oyuncunun seçtiği arka plan (koyu tema bunu geçersiz kılmaz).
+  AppBackground get chosenBackground =>
       BackgroundCatalog.byId(_profile.selectedBackgroundId);
+
+  /// Ekranda kullanılan arka plan: koyu temada açık renkli bir arka plan
+  /// seçiliyse göz yormaması için "Gece Yarısı" kullanılır.
+  AppBackground get selectedBackground {
+    final chosen = chosenBackground;
+    if (isDarkTheme && !chosen.isDark) {
+      return BackgroundCatalog.byId(BackgroundCatalog.darkFallbackId);
+    }
+    return chosen;
+  }
 
 
   bool get canClaimDailyGift => _profile.lastDailyGiftDate != todayDateKey;
@@ -1004,7 +1136,7 @@ class AppState extends ChangeNotifier {
     await _persistProfile(
       dedupeKey: 'daily_gift:$todayDateKey',
       kind: SyncActionKind.dailyGift,
-      summaryTr: 'Günlük hediye (+$reward Altın)',
+      summaryTr: 'Günlük hediye (+$reward altın)',
       coinDelta: reward,
     );
     return reward;
@@ -1023,7 +1155,7 @@ class AppState extends ChangeNotifier {
     await _persistProfile(
       dedupeKey: 'mission:${mission.id}',
       kind: SyncActionKind.missionClaimed,
-      summaryTr: '${mission.title} ödülü (+${mission.rewardCoins} Altın)',
+      summaryTr: '${mission.title} ödülü (+${mission.rewardCoins} altın)',
       coinDelta: mission.rewardCoins,
     );
     return mission.rewardCoins;
@@ -1040,7 +1172,7 @@ class AppState extends ChangeNotifier {
     await _persistProfile(
       dedupeKey: 'rewarded_ad',
       kind: SyncActionKind.dailyGift,
-      summaryTr: 'Ödüllü video (+$bonus Altın)',
+      summaryTr: 'Ödüllü video (+$bonus altın)',
       coinDelta: bonus,
     );
     return bonus;
@@ -1368,6 +1500,7 @@ class AppState extends ChangeNotifier {
           }
           newLastDaily = today;
           streakAwarded = newStreak;
+          unawaited(Future<void>(() => _rescheduleReminders()));
         }
       }
     }
@@ -1435,6 +1568,30 @@ class AppState extends ChangeNotifier {
     _profile = _profile.copyWith(soundEnabled: enabled);
     _syncFeedbackPrefs();
     notifyListeners();
+    await _persistProfile(
+      dedupeKey: 'prefs_feedback',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: 'Ses / titreşim ayarı',
+    );
+  }
+
+  Future<void> toggleKeySounds(bool enabled) async {
+    _profile = _profile.copyWith(keySoundsEnabled: enabled);
+    _syncFeedbackPrefs();
+    notifyListeners();
+    await _persistProfile(
+      dedupeKey: 'prefs_feedback',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: 'Ses / titreşim ayarı',
+    );
+  }
+
+  /// Kaydırıcı sürüklenirken anlık uygular; kaydı [persist] true iken yapar.
+  Future<void> setSoundVolume(double volume, {bool persist = true}) async {
+    _profile = _profile.copyWith(soundVolume: volume.clamp(0.0, 1.0));
+    _syncFeedbackPrefs();
+    notifyListeners();
+    if (!persist) return;
     await _persistProfile(
       dedupeKey: 'prefs_feedback',
       kind: SyncActionKind.settingsChanged,
@@ -1585,6 +1742,8 @@ class AppState extends ChangeNotifier {
     _profile = PlayerProfile(
       displayName: _profile.displayName,
       soundEnabled: _profile.soundEnabled,
+      keySoundsEnabled: _profile.keySoundsEnabled,
+      soundVolume: _profile.soundVolume,
       hapticsEnabled: _profile.hapticsEnabled,
       instantWrongAlertEnabled: _profile.instantWrongAlertEnabled,
       showTimerEnabled: _profile.showTimerEnabled,
@@ -1592,6 +1751,11 @@ class AppState extends ChangeNotifier {
       offlineOnlyMode: _profile.offlineOnlyMode,
       autoCloudSyncEnabled: _profile.autoCloudSyncEnabled,
       liveDailyEnabled: _profile.liveDailyEnabled,
+      themeMode: _profile.themeMode,
+      textSize: _profile.textSize,
+      reminderEnabled: _profile.reminderEnabled,
+      reminderHour: _profile.reminderHour,
+      reminderMinute: _profile.reminderMinute,
     );
     notifyListeners();
     await _persistProfile(
@@ -1952,7 +2116,11 @@ class AppState extends ChangeNotifier {
       _lastSyncFailed = false;
       _syncBasket = const SyncBasket();
       _profile = PlayerProfile(
+        themeMode: _profile.themeMode,
+        textSize: _profile.textSize,
         soundEnabled: _profile.soundEnabled,
+        keySoundsEnabled: _profile.keySoundsEnabled,
+        soundVolume: _profile.soundVolume,
         hapticsEnabled: _profile.hapticsEnabled,
       );
       await _storage.clearAll();

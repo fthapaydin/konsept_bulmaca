@@ -59,6 +59,13 @@ class GameKeyboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Kareler ve tuşlar sabit boyutlu: yazı büyütme ayarı bunları taşırmasın.
+    return MediaQuery.withNoTextScaling(
+      child: Builder(builder: _buildScaled),
+    );
+  }
+
+  Widget _buildScaled(BuildContext context) {
     final isEn = language == 'en';
     final row1 = isEn ? _enRow1 : (useTurkishF ? _trFRow1 : _trRow1);
     final row2 = isEn ? _enRow2 : (useTurkishF ? _trFRow2 : _trRow2);

@@ -70,7 +70,8 @@ class ShopBundle {
 }
 
 class ShopCatalog {
-  static const List<ShopBundle> all = [
+  // Getter: renkler temaya göre okunur, ilk erişimde sabitlenmez.
+  static List<ShopBundle> get all => [
     ShopBundle(
       id: 'letter_pack_3',
       title: '3 Harf İpucu',
@@ -179,7 +180,8 @@ class MissionCatalog {
   static const int dailyGiftCoins = 40;
   static const int rewardedAdCoins = 30;
 
-  static const List<MissionItem> all = [
+  // Getter: renkler temaya göre okunur, ilk erişimde sabitlenmez.
+  static List<MissionItem> get all => [
     MissionItem(
       id: 'first_win',
       title: 'İlk Adım',
@@ -203,7 +205,7 @@ class MissionCatalog {
     MissionItem(
       id: 'perfect_star',
       title: 'Kusursuz Çözüm',
-      description: 'Bir bulmacayı ipucu almadan 3 yıldızla bitir',
+      description: 'Bir bulmacayı 3 yıldızla bitir (ipucusuz, en fazla 1 hata)',
       metric: MissionMetric.perfectThreeStars,
       target: 1,
       rewardCoins: 40,
@@ -273,7 +275,7 @@ class MissionCatalog {
     MissionItem(
       id: 'sprint_200',
       title: 'Hız Tutkunu',
-      description: 'Mini Sprint’te 200 puanı geç',
+      description: "Mini Sprint'te 200 puanı geç",
       metric: MissionMetric.sprintScore,
       target: 200,
       rewardCoins: 60,
@@ -282,7 +284,7 @@ class MissionCatalog {
     ),
     MissionItem(
       id: 'english_notebook_10',
-      title: 'Kelime Koleksiyoneri',
+      title: 'Kelime Koleksiyoncusu',
       description: 'Defterinde 10 İngilizce kelime biriktir',
       metric: MissionMetric.englishLearned,
       target: 10,

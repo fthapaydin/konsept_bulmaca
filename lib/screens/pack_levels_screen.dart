@@ -52,8 +52,8 @@ class PackLevelsScreen extends StatelessWidget {
                 SliverAppBar(
                   expandedHeight: 150,
                   pinned: true,
-                  backgroundColor: AppPalette.ink,
-                  foregroundColor: AppPalette.card,
+                  backgroundColor: AppPalette.inkFill,
+                  foregroundColor: AppPalette.onInk,
                   title: Text(
                     pack.name,
                     style: const TextStyle(
@@ -98,7 +98,7 @@ class PackLevelsScreen extends StatelessWidget {
                   ],
                   flexibleSpace: FlexibleSpaceBar(
                     background: Container(
-                      color: AppPalette.ink,
+                      color: AppPalette.inkFill,
                       child: SafeArea(
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(20, 54, 20, 16),
@@ -140,7 +140,7 @@ class PackLevelsScreen extends StatelessWidget {
                       child: FilledButton(
                         onPressed: () => _openLevel(context, nextPlayableIdx!),
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppPalette.ink,
+                          backgroundColor: AppPalette.inkFill,
                           foregroundColor: AppPalette.brassBright,
                           padding: const EdgeInsets.symmetric(
                             vertical: 14,
@@ -185,7 +185,7 @@ class PackLevelsScreen extends StatelessWidget {
                         ),
                         child: Text(
                           'Aynı anda en fazla ${AppState.maxOpenLevelsPerPack} açık bulmacan olabilir. Yenisini açmak için birini bitir.',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
                             color: AppPalette.brass,
@@ -255,12 +255,12 @@ class PackLevelsScreen extends StatelessWidget {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
               'Aynı anda en fazla ${AppState.maxOpenLevelsPerPack} açık bulmacan olabilir. Yenisini açmak için birini bitir.',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
-            backgroundColor: AppPalette.ink,
+            backgroundColor: AppPalette.inkFill,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -276,7 +276,7 @@ class PackLevelsScreen extends StatelessWidget {
         backgroundColor: AppPalette.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppPalette.hairline),
+          side: BorderSide(color: AppPalette.hairline),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
@@ -286,7 +286,7 @@ class PackLevelsScreen extends StatelessWidget {
             children: [
               Text(
                 'Seviye ${puzzle.level} · ${puzzle.difficulty}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: AppPalette.brass,
@@ -295,7 +295,7 @@ class PackLevelsScreen extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 puzzle.title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.w900,
                   color: AppPalette.ink,
@@ -304,7 +304,7 @@ class PackLevelsScreen extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 '${puzzle.gridSizeLabel}, ${puzzle.entries.length} kelime',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
                   color: AppPalette.inkSoft,
@@ -314,7 +314,7 @@ class PackLevelsScreen extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 'Bakiyen: ${appState.coins} Altın, ${appState.score} Puan',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: AppPalette.inkMuted,
@@ -326,7 +326,7 @@ class PackLevelsScreen extends StatelessWidget {
                 child: FilledButton(
                   onPressed: () => Navigator.of(dCtx).pop('coins'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppPalette.ink,
+                    backgroundColor: AppPalette.inkFill,
                     foregroundColor: AppPalette.brassBright,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(
@@ -349,7 +349,7 @@ class PackLevelsScreen extends StatelessWidget {
                   onPressed: () => Navigator.of(dCtx).pop('score'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppPalette.ink,
-                    side: const BorderSide(color: AppPalette.hairlineStrong),
+                    side: BorderSide(color: AppPalette.hairlineStrong),
                     padding: const EdgeInsets.symmetric(vertical: 11),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -369,7 +369,7 @@ class PackLevelsScreen extends StatelessWidget {
                 width: double.infinity,
                 child: TextButton(
                   onPressed: () => Navigator.of(dCtx).pop(),
-                  child: const Text(
+                  child: Text(
                     'Vazgeç',
                     style: TextStyle(
                       color: AppPalette.inkMuted,
@@ -399,7 +399,7 @@ class PackLevelsScreen extends StatelessWidget {
             res.message,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-          backgroundColor: res.success ? AppPalette.ink : AppPalette.error,
+          backgroundColor: res.success ? AppPalette.inkFill : AppPalette.error,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -494,7 +494,7 @@ class _LevelTile extends StatelessWidget {
                     ),
                     alignment: Alignment.center,
                     child: !unlocked
-                        ? const Icon(
+                        ? Icon(
                             Icons.lock_outline_rounded,
                             size: 16,
                             color: AppPalette.inkSoft,
@@ -531,7 +531,7 @@ class _LevelTile extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 '${puzzle.gridSizeLabel} · ${puzzle.difficulty}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: AppPalette.inkMuted,
@@ -560,7 +560,7 @@ class _LevelTile extends StatelessWidget {
                           TurkishText.formatDuration(saved!.bestTimeSeconds!),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             color: AppPalette.inkSoft,
@@ -570,7 +570,7 @@ class _LevelTile extends StatelessWidget {
                   ],
                 )
               else if (inProgress)
-                const Text(
+                Text(
                   'Devam Et',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -582,7 +582,7 @@ class _LevelTile extends StatelessWidget {
                 )
               else if (unlocked)
                 isHighlighted
-                    ? const Text(
+                    ? Text(
                         'Sıradaki',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -608,7 +608,7 @@ class _LevelTile extends StatelessWidget {
                     '$coinCost Altın ile Aç',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
                       color: AppPalette.brass,
@@ -616,7 +616,7 @@ class _LevelTile extends StatelessWidget {
                   ),
                 )
               else
-                const Text(
+                Text(
                   'Maks. ${AppState.maxOpenLevelsPerPack} açık',
                   style: TextStyle(
                     fontSize: 11,

@@ -54,7 +54,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
       ..showSnackBar(
         SnackBar(
           content: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
-          backgroundColor: isError ? AppPalette.error : AppPalette.ink,
+          backgroundColor: isError ? AppPalette.error : AppPalette.inkFill,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -88,7 +88,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                   padding: const EdgeInsets.fromLTRB(18, 12, 16, 10),
                   child: Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Text(
                           'Görevler ve Mağaza',
                           style: TextStyle(
@@ -101,7 +101,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                       ),
                       Text(
                         '${appState.score} Puan · ${appState.coins} Altın',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w800,
                           color: AppPalette.brass,
@@ -210,7 +210,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
           ],
         ),
         const SizedBox(height: 16),
-        const Text(
+        Text(
           'Görevler',
           style: TextStyle(
             fontSize: 15,
@@ -244,7 +244,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                     children: [
                       Text(
                         mission.title,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w800,
                           color: AppPalette.ink,
@@ -253,7 +253,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                       const SizedBox(height: 1),
                       Text(
                         mission.description,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
                           color: AppPalette.inkMuted,
                           fontWeight: FontWeight.w500,
@@ -280,7 +280,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                           const SizedBox(width: 8),
                           Text(
                             '${current.clamp(0, mission.target)}/${mission.target}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                               color: AppPalette.inkSoft,
@@ -302,7 +302,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                       color: AppPalette.correctSoft,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Alındı',
                       style: TextStyle(
                         fontSize: 11,
@@ -320,7 +320,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                       }
                     },
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppPalette.ink,
+                      backgroundColor: AppPalette.inkFill,
                       foregroundColor: AppPalette.brassBright,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 11,
@@ -349,7 +349,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                     ),
                     child: Text(
                       '+${mission.rewardCoins}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w900,
                         color: AppPalette.brass,
@@ -388,7 +388,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Hakların',
                 style: TextStyle(
                   fontSize: 13,
@@ -433,7 +433,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
         ),
         const SizedBox(height: 14),
         ],
-        const Text(
+        Text(
           'İpucu Paketleri',
           style: TextStyle(
             fontSize: 15,
@@ -460,7 +460,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
               children: [
                 Text(
                   bundle.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w900,
                     color: AppPalette.ink,
@@ -469,7 +469,7 @@ class _RewardsAndShopSheetState extends State<_RewardsAndShopSheet> {
                 const SizedBox(height: 2),
                 Text(
                   bundle.subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
                     color: AppPalette.inkMuted,
                     fontWeight: FontWeight.w500,
@@ -573,7 +573,7 @@ class _TabPill extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? AppPalette.ink : Colors.transparent,
+          color: selected ? AppPalette.inkFill : Colors.transparent,
           borderRadius: BorderRadius.circular(9),
         ),
         child: Text(
@@ -613,7 +613,7 @@ class _TicketPill extends StatelessWidget {
         children: [
           Text(
             '$count',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w900,
               color: AppPalette.brass,
@@ -622,7 +622,7 @@ class _TicketPill extends StatelessWidget {
           const SizedBox(height: 1),
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w700,
               color: AppPalette.inkSoft,
@@ -667,7 +667,7 @@ class _QuickCoinCard extends StatelessWidget {
             title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w900,
               color: AppPalette.ink,
@@ -678,7 +678,7 @@ class _QuickCoinCard extends StatelessWidget {
             subtitle,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: AppPalette.inkMuted,
@@ -690,7 +690,7 @@ class _QuickCoinCard extends StatelessWidget {
             child: FilledButton(
               onPressed: enabled ? onTap : null,
               style: FilledButton.styleFrom(
-                backgroundColor: AppPalette.ink,
+                backgroundColor: AppPalette.inkFill,
                 foregroundColor: AppPalette.brassBright,
                 disabledBackgroundColor: AppPalette.cardMuted,
                 disabledForegroundColor: AppPalette.inkMuted,

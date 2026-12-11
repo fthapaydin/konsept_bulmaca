@@ -35,7 +35,7 @@ class _DailyArchiveScreenState extends State<DailyArchiveScreen> {
             res.message,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-          backgroundColor: res.success ? AppPalette.ink : AppPalette.error,
+          backgroundColor: res.success ? AppPalette.inkFill : AppPalette.error,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -75,7 +75,7 @@ class _DailyArchiveScreenState extends State<DailyArchiveScreen> {
                     if (online)
                       Text(
                         '$solvedCount/${entries.length} çözüldü',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: AppPalette.brass,
@@ -179,13 +179,13 @@ class _OfflineLockedBody extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.lock_outline_rounded,
                 size: 32,
                 color: AppPalette.brass,
               ),
               const SizedBox(height: 12),
-              const Text(
+              Text(
                 'İnternet bağlantısı yok',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -195,7 +195,7 @@ class _OfflineLockedBody extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 6),
-              const Text(
+              Text(
                 'Günlük bulmacalar internetten gelir. Paketleri internetsiz oynayabilirsin.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -209,7 +209,7 @@ class _OfflineLockedBody extends StatelessWidget {
               FilledButton(
                 onPressed: checking ? null : onRetry,
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppPalette.ink,
+                  backgroundColor: AppPalette.inkFill,
                   foregroundColor: AppPalette.brassBright,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 22,
@@ -257,7 +257,7 @@ class _ArchiveSummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: AppPalette.ink,
+        color: AppPalette.inkFill,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -368,7 +368,7 @@ class _ArchiveDayTile extends StatelessWidget {
                     children: [
                       Text(
                         dateLabel,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w900,
                           color: AppPalette.ink,
@@ -377,7 +377,7 @@ class _ArchiveDayTile extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         '${entry.puzzle.gridSizeLabel} · ${entry.puzzle.difficulty}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w600,
                           color: AppPalette.inkMuted,
@@ -401,7 +401,7 @@ class _ArchiveDayTile extends StatelessWidget {
                       bestSec != null
                           ? '${'★' * stars.clamp(1, 3)} • ${TurkishText.formatDuration(bestSec)}'
                           : 'Çözüldü',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800,
                         color: AppPalette.correct,
@@ -415,7 +415,7 @@ class _ArchiveDayTile extends StatelessWidget {
                       vertical: 7,
                     ),
                     decoration: BoxDecoration(
-                      color: isToday ? AppPalette.ink : AppPalette.brassSoft,
+                      color: isToday ? AppPalette.inkFill : AppPalette.brassSoft,
                       borderRadius: BorderRadius.circular(10),
                       border: isToday
                           ? null

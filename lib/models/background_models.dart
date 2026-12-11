@@ -67,6 +67,9 @@ class AppBackground {
 class BackgroundCatalog {
   static const String defaultId = 'concept_auto';
 
+  /// Koyu temada açık renkli arka planların yerine kullanılır.
+  static const String darkFallbackId = 'gece_yarisi';
+
   static const List<AppBackground> all = [
     AppBackground(
       id: 'concept_auto',

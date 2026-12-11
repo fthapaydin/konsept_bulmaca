@@ -25,6 +25,7 @@ import 'package:konsept_bulmaca/services/puzzle_repository.dart';
 import 'package:konsept_bulmaca/services/storage_service.dart';
 import 'package:konsept_bulmaca/state/app_state.dart';
 import 'package:konsept_bulmaca/state/game_controller.dart';
+import 'package:konsept_bulmaca/services/reminder_service.dart';
 import 'package:konsept_bulmaca/utils/turkish_text.dart';
 import 'package:konsept_bulmaca/widgets/clue_banner.dart';
 import 'package:konsept_bulmaca/widgets/game_keyboard.dart';
@@ -40,6 +41,7 @@ AppState _createSilentAppState({
       cloudSyncService: cloudSyncService ?? const NoOpCloudSyncService(),
       connectivityService:
           connectivityService ?? StaticConnectivityService(initialOnline: true),
+      reminderService: const NoOpReminderService(),
       cloudPushDebounce: const Duration(milliseconds: 20),
     );
 

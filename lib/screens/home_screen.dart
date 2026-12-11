@@ -394,7 +394,7 @@ class _DailyChallengeCard extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.fromLTRB(18, 15, 16, 15),
           decoration: BoxDecoration(
-            color: AppPalette.ink,
+            color: AppPalette.inkFill,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: AppPalette.brassBright.withValues(alpha: 0.25),
@@ -608,7 +608,7 @@ class _RewardsStrip extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: pending > 0
-                      ? AppPalette.ink
+                      ? AppPalette.inkFill
                       : (isDark
                           ? Colors.white.withValues(alpha: 0.14)
                           : AppPalette.cardMuted),
@@ -855,7 +855,7 @@ class _ModuleCard extends StatelessWidget {
                       minHeight: 4.5,
                       backgroundColor:
                           isDark ? Colors.white12 : AppPalette.cardMuted,
-                      valueColor: const AlwaysStoppedAnimation<Color>(
+                      valueColor: AlwaysStoppedAnimation<Color>(
                         AppPalette.brass,
                       ),
                     ),
@@ -910,7 +910,7 @@ class _GentleBackupStrip extends StatelessWidget {
             onPressed: onConnect,
             style: TextButton.styleFrom(
               foregroundColor: AppPalette.brassBright,
-              backgroundColor: AppPalette.ink,
+              backgroundColor: AppPalette.inkFill,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               minimumSize: Size.zero,
               shape: RoundedRectangleBorder(
@@ -960,7 +960,7 @@ class _MegaArenaBanner extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.fromLTRB(16, 15, 14, 15),
           decoration: BoxDecoration(
-            color: AppPalette.ink,
+            color: AppPalette.inkFill,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: AppPalette.brassBright.withValues(alpha: 0.24),

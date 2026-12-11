@@ -40,7 +40,7 @@ class CompletionDialog extends StatelessWidget {
       backgroundColor: AppPalette.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: AppPalette.hairline),
+        side: BorderSide(color: AppPalette.hairline),
       ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
@@ -56,7 +56,7 @@ class CompletionDialog extends StatelessWidget {
               ),
               child: Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppPalette.brass,
                   fontWeight: FontWeight.w800,
                   fontSize: 12,
@@ -66,7 +66,7 @@ class CompletionDialog extends StatelessWidget {
             const SizedBox(height: 11),
             Text(
               headline,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
                 color: AppPalette.ink,
@@ -137,10 +137,10 @@ class CompletionDialog extends StatelessWidget {
                 ),
                 child: Text(
                   reward.maxCombo >= 2
-                      ? '+${reward.scoreEarned} puan · ${reward.maxCombo}× kombo (+${reward.comboCoinsEarned} Altın)'
-                      : '+${reward.scoreEarned} Puan',
+                      ? '+${reward.scoreEarned} puan · ${reward.maxCombo}× kombo (+${reward.comboCoinsEarned} altın)'
+                      : '+${reward.scoreEarned} puan',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 12.5,
                     color: AppPalette.ink,
@@ -161,7 +161,7 @@ class CompletionDialog extends StatelessWidget {
                 child: Text(
                   '${reward.newDailyStreak} gün seri',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w900,
                     fontSize: 12.5,
                     color: AppPalette.brass,
@@ -190,7 +190,7 @@ class CompletionDialog extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
+                            Text(
                               'Yeni arka plan açıldı',
                               style: TextStyle(
                                 fontSize: 11,
@@ -200,7 +200,7 @@ class CompletionDialog extends StatelessWidget {
                             ),
                             Text(
                               bg.name,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w900,
                                 color: AppPalette.ink,
@@ -213,7 +213,7 @@ class CompletionDialog extends StatelessWidget {
                         TextButton(
                           onPressed: () => onApplyBackground!(bg),
                           style: TextButton.styleFrom(
-                            backgroundColor: AppPalette.ink,
+                            backgroundColor: AppPalette.inkFill,
                             foregroundColor: AppPalette.brassBright,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 11,
@@ -245,7 +245,7 @@ class CompletionDialog extends StatelessWidget {
                 child: FilledButton(
                   onPressed: onNextLevel,
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppPalette.ink,
+                    backgroundColor: AppPalette.inkFill,
                     foregroundColor: AppPalette.brassBright,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
@@ -268,7 +268,7 @@ class CompletionDialog extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppPalette.brass,
                     backgroundColor: AppPalette.brassSoft,
-                    side: const BorderSide(color: AppPalette.brassBorder),
+                    side: BorderSide(color: AppPalette.brassBorder),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -288,7 +288,7 @@ class CompletionDialog extends StatelessWidget {
                 onPressed: onBackToMap,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppPalette.inkSoft,
-                  side: const BorderSide(color: AppPalette.hairlineStrong),
+                  side: BorderSide(color: AppPalette.hairlineStrong),
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -342,7 +342,7 @@ class _StatPill extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               color: AppPalette.inkMuted,
               fontWeight: FontWeight.w600,

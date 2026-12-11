@@ -182,6 +182,13 @@ class _CrosswordGridState extends State<CrosswordGrid> {
 
   @override
   Widget build(BuildContext context) {
+    // Kareler ve tuşlar sabit boyutlu: yazı büyütme ayarı bunları taşırmasın.
+    return MediaQuery.withNoTextScaling(
+      child: Builder(builder: _buildScaled),
+    );
+  }
+
+  Widget _buildScaled(BuildContext context) {
     final puzzle = widget.controller.puzzle;
 
     return LayoutBuilder(

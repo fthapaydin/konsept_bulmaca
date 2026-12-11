@@ -21,6 +21,7 @@ import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
 import 'package:konsept_bulmaca/services/feedback_service.dart';
+import 'package:konsept_bulmaca/services/reminder_service.dart';
 import 'package:konsept_bulmaca/state/app_state.dart';
 import 'package:konsept_bulmaca/widgets/completion_dialog.dart';
 import 'package:konsept_bulmaca/widgets/confetti_overlay.dart';
@@ -73,6 +74,7 @@ void main() {
       authService: const OfflineAuthService(),
       cloudSyncService: const NoOpCloudSyncService(),
       connectivityService: StaticConnectivityService(initialOnline: true),
+      reminderService: const NoOpReminderService(),
     );
     await tester.runAsync(() => appState.initialize());
 

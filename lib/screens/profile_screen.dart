@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+
 import '../core/brand/brand_config.dart';
 import '../core/models/sync_basket.dart';
 import '../core/theme/app_theme.dart';
@@ -20,8 +21,11 @@ class ProfileScreen extends StatelessWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
-          backgroundColor: isError ? AppPalette.error : AppPalette.ink,
+          content: Text(
+            msg,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          backgroundColor: isError ? AppPalette.error : AppPalette.inkFill,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -42,7 +46,8 @@ class ProfileScreen extends StatelessWidget {
           textCapitalization: TextCapitalization.words,
           decoration: const InputDecoration(
             hintText: 'Ör. Fatih',
-            helperText: 'Boş bırakırsan hesap adın veya Misafir Oyuncu görünür.',
+            helperText:
+                'Boş bırakırsan hesap adın veya Misafir Oyuncu görünür.',
           ),
         ),
         actions: [
@@ -137,7 +142,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
 
-                        // 5. OYUN TERCİHLERİ (Klavye, Klasik Gazete Modu, Kronometre, Titreşim, Ses)
+                        // 5. OYUN TERCİHLERİ (Klavye, Klasik Gazete Modu, Kronometre)
                         const _SectionHeader(title: 'Oyun Tercihleri'),
                         const SizedBox(height: 8),
                         Material(
@@ -145,15 +150,20 @@ class ProfileScreen extends StatelessWidget {
                           clipBehavior: Clip.antiAlias,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
-                            side: const BorderSide(color: AppPalette.hairline),
+                            side: BorderSide(color: AppPalette.hairline),
                           ),
                           child: Column(
                             children: [
                               Padding(
-                                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                                padding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  12,
+                                  16,
+                                  12,
+                                ),
                                 child: Row(
                                   children: [
-                                    const Expanded(
+                                    Expanded(
                                       child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
@@ -186,7 +196,7 @@ class ProfileScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              const Divider(
+                              Divider(
                                 height: 1,
                                 color: AppPalette.hairline,
                               ),
@@ -195,19 +205,19 @@ class ProfileScreen extends StatelessWidget {
                                 activeThumbColor: AppPalette.brass,
                                 value: appState.instantWrongAlertEnabled,
                                 onChanged: appState.toggleInstantWrongAlert,
-                                title: const Text(
+                                title: Text(
                                   'Anında Hata Uyarısı',
                                   style: TextStyle(
                                     fontWeight: FontWeight.w800,
                                     color: AppPalette.ink,
                                   ),
                                 ),
-                                subtitle: const Text(
+                                subtitle: Text(
                                   'Kapalıysa hatalar yalnızca Kontrol ile gösterilir',
                                   style: TextStyle(color: AppPalette.inkMuted),
                                 ),
                               ),
-                              const Divider(
+                              Divider(
                                 height: 1,
                                 color: AppPalette.hairline,
                               ),
@@ -216,57 +226,15 @@ class ProfileScreen extends StatelessWidget {
                                 activeThumbColor: AppPalette.brass,
                                 value: appState.showTimerEnabled,
                                 onChanged: appState.toggleShowTimer,
-                                title: const Text(
+                                title: Text(
                                   'Kronometreyi Göster',
                                   style: TextStyle(
                                     fontWeight: FontWeight.w800,
                                     color: AppPalette.ink,
                                   ),
                                 ),
-                                subtitle: const Text(
+                                subtitle: Text(
                                   'Oynarken süreyi göster',
-                                  style: TextStyle(color: AppPalette.inkMuted),
-                                ),
-                              ),
-                              const Divider(
-                                height: 1,
-                                color: AppPalette.hairline,
-                              ),
-                              SwitchListTile(
-                                dense: true,
-                                activeThumbColor: AppPalette.brass,
-                                value: appState.hapticsEnabled,
-                                onChanged: appState.toggleHaptics,
-                                title: const Text(
-                                  'Titreşim',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w800,
-                                    color: AppPalette.ink,
-                                  ),
-                                ),
-                                subtitle: const Text(
-                                  'Tuşa basınca ve kare seçince hafif titreşim',
-                                  style: TextStyle(color: AppPalette.inkMuted),
-                                ),
-                              ),
-                              const Divider(
-                                height: 1,
-                                color: AppPalette.hairline,
-                              ),
-                              SwitchListTile(
-                                dense: true,
-                                activeThumbColor: AppPalette.brass,
-                                value: appState.soundEnabled,
-                                onChanged: appState.toggleSound,
-                                title: const Text(
-                                  'Ses Efektleri',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w800,
-                                    color: AppPalette.ink,
-                                  ),
-                                ),
-                                subtitle: const Text(
-                                  'Tuş, kombo, ipucu ve kutlama sesleri',
                                   style: TextStyle(color: AppPalette.inkMuted),
                                 ),
                               ),
@@ -275,12 +243,22 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
 
-                        // 6. HAKKINDA, GİZLİLİK & İLETİŞİM 
+                        // 6. GÖRÜNÜM (Tema & Yazı Boyutu)
+                        const _SectionHeader(title: 'Görünüm'),
+                        const SizedBox(height: 8),
+                        _AppearanceCard(appState: appState),
+                        const SizedBox(height: 16),
+
+                        // 6. SES VE TİTREŞİM
+                        const _SectionHeader(title: 'Ses ve Titreşim'),
+                        const SizedBox(height: 8),
+                        _SoundSettingsCard(appState: appState),
+                        const SizedBox(height: 16),
+
+                        // 7. HAKKINDA, GİZLİLİK & İLETİŞİM
                         const _SectionHeader(title: 'Uygulama Hakkında'),
                         const SizedBox(height: 8),
-                        _AboutCard(
-                          onToast: (msg) => _showToast(context, msg),
-                        ),
+                        _AboutCard(onToast: (msg) => _showToast(context, msg)),
                         const SizedBox(height: 12),
 
                         // 8. YEREL İLERLEMEYİ SIFIRLA
@@ -315,10 +293,7 @@ class ProfileScreen extends StatelessWidget {
                               if (confirmed == true) {
                                 await appState.resetAllProgress();
                                 if (context.mounted) {
-                                  _showToast(
-                                    context,
-                                    'İlerleme sıfırlandı.',
-                                  );
+                                  _showToast(context, 'İlerleme sıfırlandı.');
                                 }
                               }
                             },
@@ -357,7 +332,7 @@ class _SectionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w900,
               color: AppPalette.ink,
@@ -368,7 +343,7 @@ class _SectionHeader extends StatelessWidget {
         if (trailing != null)
           Text(
             trailing!,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: AppPalette.inkMuted,
@@ -380,10 +355,7 @@ class _SectionHeader extends StatelessWidget {
 }
 
 class _ProfileHeroCard extends StatelessWidget {
-  const _ProfileHeroCard({
-    required this.appState,
-    required this.onEditName,
-  });
+  const _ProfileHeroCard({required this.appState, required this.onEditName});
 
   final AppState appState;
   final VoidCallback onEditName;
@@ -393,7 +365,7 @@ class _ProfileHeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppPalette.ink,
+        color: AppPalette.inkFill,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: AppPalette.brassBright.withValues(alpha: 0.25),
@@ -478,10 +450,7 @@ class _ProfileHeroCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _HeroStat(
-                  value: '${appState.coins}',
-                  label: 'Altın',
-                ),
+                child: _HeroStat(value: '${appState.coins}', label: 'Altın'),
               ),
               Container(
                 width: 1,
@@ -489,10 +458,7 @@ class _ProfileHeroCard extends StatelessWidget {
                 color: Colors.white.withValues(alpha: 0.14),
               ),
               Expanded(
-                child: _HeroStat(
-                  value: '${appState.score}',
-                  label: 'Puan',
-                ),
+                child: _HeroStat(value: '${appState.score}', label: 'Puan'),
               ),
               Container(
                 width: 1,
@@ -545,10 +511,7 @@ class _HeroStat extends StatelessWidget {
 }
 
 class _AccountCloudCard extends StatelessWidget {
-  const _AccountCloudCard({
-    required this.appState,
-    required this.onToast,
-  });
+  const _AccountCloudCard({required this.appState, required this.onToast});
 
   final AppState appState;
   final void Function(String msg, {bool isError}) onToast;
@@ -563,8 +526,7 @@ class _AccountCloudCard extends StatelessWidget {
       SyncStatus.synced => AppPalette.correct,
       SyncStatus.offlinePending ||
       SyncStatus.pendingOnline ||
-      SyncStatus.syncing =>
-        AppPalette.brass,
+      SyncStatus.syncing => AppPalette.brass,
       _ => AppPalette.inkMuted,
     };
 
@@ -581,7 +543,7 @@ class _AccountCloudCard extends StatelessWidget {
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Misafir Modu',
                   style: TextStyle(
                     fontSize: 14.5,
@@ -607,12 +569,12 @@ class _AccountCloudCard extends StatelessWidget {
                     onPressed: busy
                         ? null
                         : () async {
-                            final res =
-                                await appState.signInWithGoogleAndSync();
+                            final res = await appState
+                                .signInWithGoogleAndSync();
                             onToast(res.message, isError: !res.success);
                           },
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppPalette.ink,
+                      backgroundColor: AppPalette.inkFill,
                       foregroundColor: AppPalette.brassBright,
                       padding: const EdgeInsets.symmetric(vertical: 11),
                       shape: RoundedRectangleBorder(
@@ -648,7 +610,7 @@ class _AccountCloudCard extends StatelessWidget {
                       width: 38,
                       height: 38,
                       decoration: BoxDecoration(
-                        color: AppPalette.ink,
+                        color: AppPalette.inkFill,
                         borderRadius: BorderRadius.circular(11),
                       ),
                       alignment: Alignment.center,
@@ -673,7 +635,7 @@ class _AccountCloudCard extends StatelessWidget {
                                   user.label,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14.5,
                                     fontWeight: FontWeight.w900,
                                     color: AppPalette.ink,
@@ -690,7 +652,7 @@ class _AccountCloudCard extends StatelessWidget {
                                   color: AppPalette.cardMuted,
                                   borderRadius: BorderRadius.circular(5),
                                 ),
-                                child: const Text(
+                                child: Text(
                                   'Google',
                                   style: TextStyle(
                                     fontSize: 9.5,
@@ -728,7 +690,7 @@ class _AccountCloudCard extends StatelessWidget {
                           },
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppPalette.ink,
-                      side: const BorderSide(color: AppPalette.hairlineStrong),
+                      side: BorderSide(color: AppPalette.hairlineStrong),
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -775,8 +737,8 @@ class _AccountCloudCard extends StatelessWidget {
                               ),
                             );
                             if (ok == true) {
-                              final res =
-                                  await appState.deleteAccountAndCloudData();
+                              final res = await appState
+                                  .deleteAccountAndCloudData();
                               onToast(res.message, isError: !res.success);
                             }
                           },
@@ -800,10 +762,7 @@ class _AccountCloudCard extends StatelessWidget {
 }
 
 class _KeyboardLayoutToggle extends StatelessWidget {
-  const _KeyboardLayoutToggle({
-    required this.useF,
-    required this.onChanged,
-  });
+  const _KeyboardLayoutToggle({required this.useF, required this.onChanged});
 
   final bool useF;
   final ValueChanged<bool> onChanged;
@@ -855,7 +814,7 @@ class _LayoutOption extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: selected ? AppPalette.ink : Colors.transparent,
+          color: selected ? AppPalette.inkFill : Colors.transparent,
           borderRadius: BorderRadius.circular(7),
         ),
         child: Text(
@@ -895,7 +854,7 @@ class _AboutCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             '${BrandConfig.appName} ${BrandConfig.versionLabel}',
             style: TextStyle(
               fontSize: 14.5,
@@ -903,7 +862,7 @@ class _AboutCard extends StatelessWidget {
               color: AppPalette.ink,
             ),
           ),
-          const Text(
+          Text(
             'Geliştirici: ${BrandConfig.developerName}',
             style: TextStyle(
               fontSize: 12,
@@ -911,10 +870,10 @@ class _AboutCard extends StatelessWidget {
               color: AppPalette.inkMuted,
             ),
           ),
-          const Divider(height: 18, color: AppPalette.hairline),
+          Divider(height: 18, color: AppPalette.hairline),
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -957,20 +916,17 @@ class _AboutCard extends StatelessWidget {
                   minimumSize: Size.zero,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
-                    side: const BorderSide(color: AppPalette.brassBorder),
+                    side: BorderSide(color: AppPalette.brassBorder),
                   ),
                 ),
                 child: const Text(
                   'Kopyala',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                 ),
               ),
             ],
           ),
-          const Divider(height: 18, color: AppPalette.hairline),
+          Divider(height: 18, color: AppPalette.hairline),
           Row(
             children: [
               Expanded(
@@ -981,7 +937,7 @@ class _AboutCard extends StatelessWidget {
                   ),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppPalette.ink,
-                    side: const BorderSide(color: AppPalette.hairlineStrong),
+                    side: BorderSide(color: AppPalette.hairlineStrong),
                     padding: const EdgeInsets.symmetric(vertical: 9),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -989,10 +945,7 @@ class _AboutCard extends StatelessWidget {
                   ),
                   child: const Text(
                     'Gizlilik Politikası',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                   ),
                 ),
               ),
@@ -1005,7 +958,7 @@ class _AboutCard extends StatelessWidget {
                   ),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppPalette.inkSoft,
-                    side: const BorderSide(color: AppPalette.hairline),
+                    side: BorderSide(color: AppPalette.hairline),
                     padding: const EdgeInsets.symmetric(vertical: 9),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -1013,10 +966,7 @@ class _AboutCard extends StatelessWidget {
                   ),
                   child: const Text(
                     'Hesap ve Veri Silme',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                   ),
                 ),
               ),
@@ -1029,10 +979,7 @@ class _AboutCard extends StatelessWidget {
 }
 
 class _MetricTile extends StatelessWidget {
-  const _MetricTile({
-    required this.label,
-    required this.value,
-  });
+  const _MetricTile({required this.label, required this.value});
 
   final String label;
   final String value;
@@ -1044,9 +991,7 @@ class _MetricTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppPalette.card,
         borderRadius: BorderRadius.circular(13),
-        border: Border.all(
-          color: AppPalette.hairline,
-        ),
+        border: Border.all(color: AppPalette.hairline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1056,7 +1001,7 @@ class _MetricTile extends StatelessWidget {
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w900,
               color: AppPalette.ink,
@@ -1068,12 +1013,272 @@ class _MetricTile extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: AppPalette.inkMuted,
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Ana ses, tuş sesleri, ses seviyesi ve titreşim ayarları.
+class _SoundSettingsCard extends StatelessWidget {
+  const _SoundSettingsCard({required this.appState});
+
+  final AppState appState;
+
+  static TextStyle get _titleStyle => TextStyle(
+    fontWeight: FontWeight.w800,
+    color: AppPalette.ink,
+  );
+  static TextStyle get _subtitleStyle =>
+      TextStyle(color: AppPalette.inkMuted);
+
+  @override
+  Widget build(BuildContext context) {
+    final soundOn = appState.soundEnabled;
+    final volume = appState.soundVolume;
+    return Material(
+      color: AppPalette.card,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: AppPalette.hairline),
+      ),
+      child: Column(
+        children: [
+          SwitchListTile(
+            dense: true,
+            activeThumbColor: AppPalette.brass,
+            value: soundOn,
+            onChanged: appState.toggleSound,
+            secondary: Icon(
+              soundOn ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+              color: soundOn ? AppPalette.brass : AppPalette.inkMuted,
+            ),
+            title: Text('Sesler', style: _titleStyle),
+            subtitle: Text(
+              'Tüm oyun seslerini aç veya kapat',
+              style: _subtitleStyle,
+            ),
+          ),
+          Divider(height: 1, color: AppPalette.hairline),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 8, 4),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.volume_down_rounded,
+                  size: 20,
+                  color: soundOn ? AppPalette.inkSoft : AppPalette.inkMuted,
+                ),
+                Expanded(
+                  child: Slider(
+                    value: volume,
+                    divisions: 10,
+                    label: '%${(volume * 100).round()}',
+                    activeColor: AppPalette.brass,
+                    onChanged: soundOn
+                        ? (v) => appState.setSoundVolume(v, persist: false)
+                        : null,
+                    onChangeEnd: soundOn
+                        ? (v) {
+                            appState.setSoundVolume(v);
+                            appState.feedback.previewSound();
+                          }
+                        : null,
+                  ),
+                ),
+                SizedBox(
+                  width: 44,
+                  child: Text(
+                    '%${(volume * 100).round()}',
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w800,
+                      color: soundOn ? AppPalette.ink : AppPalette.inkMuted,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Ses seviyesi',
+                style: TextStyle(fontSize: 12, color: AppPalette.inkMuted),
+              ),
+            ),
+          ),
+          Divider(height: 1, color: AppPalette.hairline),
+          SwitchListTile(
+            dense: true,
+            activeThumbColor: AppPalette.brass,
+            value: soundOn && appState.keySoundsEnabled,
+            onChanged: soundOn ? appState.toggleKeySounds : null,
+            title: Text('Tuş Sesleri', style: _titleStyle),
+            subtitle: Text(
+              'Harf yazarken ve silerken çıkan tık sesi',
+              style: _subtitleStyle,
+            ),
+          ),
+          Divider(height: 1, color: AppPalette.hairline),
+          SwitchListTile(
+            dense: true,
+            activeThumbColor: AppPalette.brass,
+            value: appState.hapticsEnabled,
+            onChanged: appState.toggleHaptics,
+            title: Text('Titreşim', style: _titleStyle),
+            subtitle: Text(
+              'Tuşa basınca, kelime bulunca ve hata yapınca titreşim',
+              style: _subtitleStyle,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// Tema (Açık / Koyu / Sistem) ve yazı boyutu seçimi.
+class _AppearanceCard extends StatelessWidget {
+  const _AppearanceCard({required this.appState});
+
+  final AppState appState;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+      decoration: BoxDecoration(
+        color: AppPalette.card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppPalette.hairline),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _settingTitle('Tema', 'Koyu tema akşam oynarken gözü yormaz'),
+          const SizedBox(height: 8),
+          _SegmentToggle(
+            options: const {
+              'light': 'Açık',
+              'dark': 'Koyu',
+              'system': 'Telefona Göre',
+            },
+            value: appState.themeModeSetting,
+            onChanged: appState.setThemeMode,
+          ),
+          const SizedBox(height: 14),
+          Divider(height: 1, color: AppPalette.hairline),
+          const SizedBox(height: 12),
+          _settingTitle(
+            'Yazı Boyutu',
+            'Sorular, menüler ve butonlar büyür; bulmaca kareleri aynı kalır',
+          ),
+          const SizedBox(height: 8),
+          _SegmentToggle(
+            options: const {
+              'normal': 'Normal',
+              'large': 'Büyük',
+              'xlarge': 'Çok Büyük',
+            },
+            value: appState.textSizeSetting,
+            onChanged: appState.setTextSize,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _settingTitle(String title, String subtitle) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w800,
+            color: AppPalette.ink,
+          ),
+        ),
+        const SizedBox(height: 1),
+        Text(
+          subtitle,
+          style: TextStyle(fontSize: 12, color: AppPalette.inkMuted),
+        ),
+      ],
+    );
+  }
+}
+
+/// Eşit genişlikte seçeneklerden oluşan basit segment seçici.
+class _SegmentToggle extends StatelessWidget {
+  const _SegmentToggle({
+    required this.options,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final Map<String, String> options;
+  final String value;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: AppPalette.cardMuted,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppPalette.hairline),
+      ),
+      child: Row(
+        children: [
+          for (final entry in options.entries)
+            Expanded(
+              child: Semantics(
+                button: true,
+                selected: entry.key == value,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => onChanged(entry.key),
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    decoration: BoxDecoration(
+                      color: entry.key == value
+                          ? AppPalette.inkFill
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                    child: Text(
+                      entry.value,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        color: entry.key == value
+                            ? AppPalette.brassBright
+                            : AppPalette.inkSoft,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

@@ -20,7 +20,7 @@ class _ConfettiOverlayState extends State<ConfettiOverlay>
   late final AnimationController _controller;
   late final List<_ConfettiPiece> _pieces;
 
-  static const _palette = [
+  static List<Color> get _palette => [
     AppPalette.brassBright,
     AppPalette.brass,
     Color(0xFFF3E2BA),

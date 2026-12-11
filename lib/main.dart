@@ -43,6 +43,33 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
     if (_appState.isLoading) {
       _appState.initialize();
     }
+    _lastDark = _appState.isDarkTheme;
+    _appState.addListener(_onAppStateChanged);
+  }
+
+  bool _lastDark = false;
+
+  /// Renkler AppPalette'ten doğrudan okunduğu için tema değişince bütün
+  /// ağacı yeniden çizdiririz (sabit `const` alt ağaçlar dahil).
+  void _onAppStateChanged() {
+    final dark = _appState.isDarkTheme;
+    if (dark == _lastDark) return;
+    _lastDark = dark;
+    if (!mounted) return;
+    setState(() {});
+    void markAll(Element element) {
+      element.markNeedsBuild();
+      element.visitChildren(markAll);
+    }
+
+    (context as Element).visitChildren(markAll);
+  }
+
+  @override
+  void didChangePlatformBrightness() {
+    _appState.updatePlatformBrightness(
+      WidgetsBinding.instance.platformDispatcher.platformBrightness,
+    );
   }
 
   @override
@@ -55,6 +82,7 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _appState.removeListener(_onAppStateChanged);
     if (_ownsAppState) {
       _appState.dispose();
     }
@@ -67,6 +95,24 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
       title: BrandConfig.appName,
       debugShowCheckedModeBanner: false,
       theme: AppPalette.buildTheme(),
+      builder: (context, child) => ListenableBuilder(
+        listenable: _appState,
+        builder: (context, _) {
+          final mq = MediaQuery.of(context);
+          final factor = _appState.textScaleFactor;
+          if (factor == 1.0) return child!;
+          // Sistem yazı boyutunun üstüne oyuncunun seçtiği büyütme uygulanır.
+          final systemScale = mq.textScaler.scale(14) / 14;
+          return MediaQuery(
+            data: mq.copyWith(
+              textScaler: TextScaler.linear(
+                (systemScale * factor).clamp(1.0, 1.6),
+              ),
+            ),
+            child: child!,
+          );
+        },
+      ),
       home: ListenableBuilder(
         listenable: _appState,
         builder: (context, _) {
@@ -138,7 +184,7 @@ class KareliSplashView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 28),
-                const SizedBox(
+                SizedBox(
                   width: 136,
                   child: ClipRRect(
                     borderRadius: BorderRadius.all(Radius.circular(6)),
@@ -152,7 +198,7 @@ class KareliSplashView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'Bulmacalar hazırlanıyor...',
                   style: TextStyle(
                     fontSize: 12,

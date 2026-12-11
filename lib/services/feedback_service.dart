@@ -9,6 +9,8 @@ class FeedbackService {
 
   final bool enableAudioEngine;
   bool soundEnabled = true;
+  bool keySoundsEnabled = true;
+  double volume = 0.8;
   bool hapticsEnabled = true;
 
   AudioPlayer? _sfxPlayer;
@@ -25,13 +27,14 @@ class FeedbackService {
   }
 
   void _playAsset(String fileName, {bool accent = false}) {
-    if (!soundEnabled || !enableAudioEngine) return;
+    if (!soundEnabled || !enableAudioEngine || volume <= 0) return;
     unawaited(() async {
       try {
         final player = accent ? _ensureAccent() : _ensureSfx();
         await player.stop();
         await player.play(
           AssetSource('sounds/$fileName'),
+          volume: volume.clamp(0.0, 1.0),
           mode: PlayerMode.lowLatency,
         );
       } catch (_) {
@@ -44,14 +47,14 @@ class FeedbackService {
     if (hapticsEnabled) {
       HapticFeedback.selectionClick();
     }
-    _playAsset('tap.wav');
+    if (keySoundsEnabled) _playAsset('tap.wav');
   }
 
   void backspaceTap() {
     if (hapticsEnabled) {
       HapticFeedback.selectionClick();
     }
-    _playAsset('backspace.wav');
+    if (keySoundsEnabled) _playAsset('backspace.wav');
   }
 
   void cellSelect() {
@@ -93,6 +96,11 @@ class FeedbackService {
       HapticFeedback.vibrate();
     }
     _playAsset('error.wav', accent: true);
+  }
+
+  /// Ayarlar ekranında ses seviyesini denemek için kısa örnek.
+  void previewSound() {
+    _playAsset('word_ok.wav', accent: true);
   }
 
   void sprintTick() {

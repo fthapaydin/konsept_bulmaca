@@ -192,7 +192,9 @@ class _MegaPuzzleCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
                 decoration: BoxDecoration(
-                  color: unlocked ? AppPalette.ink : AppPalette.inkSoft,
+                  color: unlocked
+                      ? AppPalette.inkFill
+                      : AppPalette.inkFill.withValues(alpha: 0.6),
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(15),
                   ),
@@ -262,14 +264,14 @@ class _MegaPuzzleCard extends StatelessWidget {
                                 TurkishText.formatDuration(
                                   saved!.bestTimeSeconds!,
                                 ),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.w800,
                                   color: AppPalette.inkSoft,
                                   fontSize: 12,
                                 ),
                               ),
                           ] else if (inProgress)
-                            const Text(
+                            Text(
                               'Devam ediyor',
                               style: TextStyle(
                                 fontSize: 12,
@@ -280,7 +282,7 @@ class _MegaPuzzleCard extends StatelessWidget {
                           const Spacer(),
                           Text(
                             completed ? 'Tekrar' : 'Oyna',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w900,
                               color: AppPalette.brass,
@@ -296,7 +298,7 @@ class _MegaPuzzleCard extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   '${totalSolved.clamp(0, item.requiredSolved)}/${item.requiredSolved} bulmaca çöz',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w700,
                                     color: AppPalette.inkSoft,
@@ -305,7 +307,7 @@ class _MegaPuzzleCard extends StatelessWidget {
                               ),
                               Text(
                                 'veya ${item.earlyUnlockCoins} Altın',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w800,
                                   color: AppPalette.brass,
@@ -320,7 +322,7 @@ class _MegaPuzzleCard extends StatelessWidget {
                               value: progress,
                               minHeight: 5,
                               backgroundColor: AppPalette.cardMuted,
-                              valueColor: const AlwaysStoppedAnimation<Color>(
+                              valueColor: AlwaysStoppedAnimation<Color>(
                                 AppPalette.brass,
                               ),
                             ),

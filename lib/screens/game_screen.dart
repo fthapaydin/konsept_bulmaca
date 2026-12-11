@@ -169,12 +169,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
                 ..showSnackBar(
-                  const SnackBar(
+                  SnackBar(
                     content: Text(
                       'Sonuç panoya kopyalandı.',
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
-                    backgroundColor: AppPalette.ink,
+                    backgroundColor: AppPalette.inkFill,
                     behavior: SnackBarBehavior.floating,
                   ),
                 );
@@ -383,8 +383,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                                       const EdgeInsets.fromLTRB(12, 10, 12, 8),
                                   child: CrosswordGrid(
                                     controller: _controller,
-                                    primaryColor: AppPalette.brass,
-                                    secondaryColor: AppPalette.ink,
+                                    primaryColor: AppPalette.gridAccent,
+                                    secondaryColor: AppPalette.gridInk,
                                   ),
                                 ),
                                 Positioned(
@@ -467,7 +467,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     return Container(
       padding: const EdgeInsets.fromLTRB(4, 6, 6, 6),
       color: isDark
-          ? AppPalette.ink.withValues(alpha: 0.90)
+          ? AppPalette.inkFill.withValues(alpha: 0.90)
           : AppPalette.card.withValues(alpha: 0.96),
       child: Row(
         children: [
@@ -531,6 +531,22 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             ),
             const SizedBox(width: 5),
           ],
+          ListenableBuilder(
+            listenable: widget.appState,
+            builder: (context, _) {
+              final soundOn = widget.appState.soundEnabled;
+              return IconButton(
+                onPressed: () => widget.appState.toggleSound(!soundOn),
+                icon: Icon(
+                  soundOn ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+                  size: 19,
+                ),
+                color: isDark ? Colors.white70 : AppPalette.inkSoft,
+                tooltip: soundOn ? 'Sesi Kapat' : 'Sesi Aç',
+                visualDensity: VisualDensity.compact,
+              );
+            },
+          ),
           IconButton(
             onPressed: _controller.canUndo ? _controller.undo : null,
             icon: const Icon(Icons.undo_rounded, size: 19),
@@ -552,7 +568,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             color: AppPalette.card,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: AppPalette.hairline),
+              side: BorderSide(color: AppPalette.hairline),
             ),
             onSelected: (action) {
               switch (action) {
@@ -604,13 +620,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-      color: AppPalette.ink,
+      color: AppPalette.inkFill,
       child: Text(
         _controller.isReplay
             ? '$combo× kombo (ödülsüz tekrar)'
             : combo >= 2
-                ? '$combo× kombo · sıradaki +${next.coins} Altın'
-                : 'Kombo başladı · sıradaki +${next.coins} Altın',
+                ? '$combo× kombo · sıradaki +${next.coins} altın'
+                : 'Kombo başladı · sıradaki +${next.coins} altın',
         textAlign: TextAlign.center,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -738,19 +754,19 @@ class _JokerButton extends StatelessWidget {
               width: highlightBorder ? 1.4 : 1.0,
             ),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          // Büyük yazı ayarında etiket kesilmek yerine sığacak kadar küçülür.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    color: color,
-                  ),
+              Text(
+                label,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w800,
+                  color: color,
                 ),
               ),
               if (cost != null) ...[
@@ -783,6 +799,7 @@ class _JokerButton extends StatelessWidget {
                 ),
               ],
             ],
+          ),
           ),
         ),
       ),

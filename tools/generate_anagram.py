@@ -47,6 +47,18 @@ LEVEL_PLAN = [
     (range(25, 31), (7, 9), "Usta"),
 ]
 
+# Yeşilçam bankasında yer alıp filmle ilgisi olmayan kelimeler oyuncuya
+# doğru kategoriyle gösterilsin.
+CATEGORY_OVERRIDES = {
+    "BOĞAZ": "Türkiye",
+    "KÖPRÜ": "Türkiye",
+    "DOMATES": "Türkiye",
+    "EMİRGAN": "Türkiye",
+    "TARABYA": "Türkiye",
+    "GALATA": "Türkiye",
+    "ÖMERCİK": "Genel Kültür",
+}
+
 SOURCES = [
     ("Yeşilçam", YESILCAM_WORDS + EXTRA_YESILCAM),
     ("Türkiye", TURKIYE_WORDS + EXTRA_TURKIYE),
@@ -67,7 +79,7 @@ def build_pool() -> List[Tuple[str, str, str]]:
             if len(word) < 4 or len(set(word)) < 3:
                 continue
             seen.add(word)
-            pool.append((word, clue, category))
+            pool.append((word, clue, CATEGORY_OVERRIDES.get(word, category)))
     return pool
 
 

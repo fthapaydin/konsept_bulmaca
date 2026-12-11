@@ -28,7 +28,7 @@ class ScreenHeader extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(6, 8, 14, 8),
       decoration: showDivider
-          ? const BoxDecoration(
+          ? BoxDecoration(
               color: AppPalette.paper,
               border: Border(bottom: BorderSide(color: AppPalette.hairline)),
             )

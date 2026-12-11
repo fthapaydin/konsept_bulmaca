@@ -47,7 +47,7 @@ class ClueBanner extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          color: AppPalette.ink,
+          color: AppPalette.inkFill,
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
             color: AppPalette.brassBright.withValues(alpha: 0.36),
@@ -113,7 +113,7 @@ class ClueBanner extends StatelessWidget {
                                       ),
                                       child: Text(
                                         '${current.number} ${current.direction.labelTr}',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: AppPalette.ink,
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.w900,
@@ -383,7 +383,7 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                                     vertical: 1.5,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppPalette.ink,
+                                    color: AppPalette.inkFill,
                                     borderRadius: BorderRadius.circular(5),
                                   ),
                                   child: Text(
@@ -401,7 +401,7 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                                     _progressPreview(entry),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w800,
                                       color: AppPalette.brass,
@@ -431,7 +431,7 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                               _progressPreview(entry),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
                                 color: AppPalette.brass,
@@ -448,7 +448,7 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                     children: [
                       Text(
                         '(${entry.length})',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: AppPalette.inkMuted,
@@ -459,7 +459,7 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
                           padding: const EdgeInsets.only(top: 2),
                           child: Text(
                             '$filledCount/${entry.length}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                               color: AppPalette.brass,
@@ -518,7 +518,7 @@ class _AllCluesSheetState extends State<_AllCluesSheet> {
               padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
               child: Row(
                 children: [
-                  const Flexible(
+                  Flexible(
                     child: Text(
                       'Tüm Sorular',
                       maxLines: 1,
@@ -664,7 +664,7 @@ class _TabChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Material(
-        color: selected ? AppPalette.ink : AppPalette.card,
+        color: selected ? AppPalette.inkFill : AppPalette.card,
         borderRadius: BorderRadius.circular(10),
         child: InkWell(
           onTap: onTap,

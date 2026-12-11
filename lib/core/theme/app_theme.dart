@@ -5,33 +5,51 @@ import 'package:material_ui/material_ui.dart';
 class AppPalette {
   const AppPalette._();
 
-  // Zemin & Kâğıt Yüzeyleri
-  static const Color paper = Color(0xFFF6F2EA);
-  static const Color card = Color(0xFFFFFDF9);
-  static const Color cardMuted = Color(0xFFEFE9DC);
-  static const Color hairline = Color(0xFFE2D9C8);
-  static const Color hairlineStrong = Color(0xFFD0C4AE);
+  /// Karanlık tema açık mı? [AppState] tema ayarı değişince günceller.
+  /// Renkler bu bayrağa göre okunduğu için `const` bağlamda kullanılamaz.
+  static bool isDarkMode = false;
 
-  // Mürekkep (Tipografi & Koyu Vurgu Kartları)
-  static const Color ink = Color(0xFF1D1916);
-  static const Color inkSurface = Color(0xFF26211D);
-  static const Color inkSoft = Color(0xFF5C5349);
-  static const Color inkMuted = Color(0xFF8C8174);
+  static Color _pick(int light, int dark) => Color(isDarkMode ? dark : light);
+
+  // Zemin & Kâğıt Yüzeyleri
+  static Color get paper => _pick(0xFFF6F2EA, 0xFF14110E);
+  static Color get card => _pick(0xFFFFFDF9, 0xFF201C18);
+  static Color get cardMuted => _pick(0xFFEFE9DC, 0xFF2A2520);
+  static Color get hairline => _pick(0xFFE2D9C8, 0xFF3A332C);
+  static Color get hairlineStrong => _pick(0xFFD0C4AE, 0xFF4E453B);
+
+  // Mürekkep (Tipografi)
+  static Color get ink => _pick(0xFF1D1916, 0xFFF2EBDF);
+  static Color get inkSurface => _pick(0xFF26211D, 0xFF2E2823);
+  static Color get inkSoft => _pick(0xFF5C5349, 0xFFC9BFB1);
+  static Color get inkMuted => _pick(0xFF8C8174, 0xFF978C7F);
+
+  /// Koyu vurgu kartı / buton zemini (üzerinde pirinç veya açık yazı durur).
+  /// Açık temada mürekkep, koyu temada kartlardan bir ton açık koyu yüzey.
+  static Color get inkFill => _pick(0xFF1D1916, 0xFF3A3029);
+
+  /// [inkFill] üzerindeki açık yazı rengi.
+  static Color get onInk => _pick(0xFFFFFDF9, 0xFFF6EFE3);
+
+  /// Bulmaca ızgarası her temada beyaz kâğıt kareler kullanır; bu yüzden
+  /// ızgara vurgu ve yazı renkleri temadan bağımsız sabittir.
+  static const Color gridAccent = Color(0xFFA85513);
+  static const Color gridInk = Color(0xFF1D1916);
 
   // Tek İmza Marka Vurgusu: Antik Pirinç
-  static const Color brass = Color(0xFFA85513);
+  static Color get brass => _pick(0xFFA85513, 0xFFE0A04A);
   static const Color brassBright = Color(0xFFE5A93B);
-  static const Color brassSoft = Color(0xFFFBF2E2);
-  static const Color brassBorder = Color(0xFFE6CCA0);
+  static Color get brassSoft => _pick(0xFFFBF2E2, 0xFF33281A);
+  static Color get brassBorder => _pick(0xFFE6CCA0, 0xFF6B5129);
 
   // Yalnızca İşlevsel Anlamsal Durum Renkleri (Doğru / Hatalı)
-  static const Color correct = Color(0xFF166534);
+  static Color get correct => _pick(0xFF166534, 0xFF4ADE80);
   static const Color correctBorder = Color(0xFF22C55E);
-  static const Color correctSoft = Color(0xFFECFDF5);
+  static Color get correctSoft => _pick(0xFFECFDF5, 0xFF10291A);
 
-  static const Color error = Color(0xFFB91C1C);
+  static Color get error => _pick(0xFFB91C1C, 0xFFF87171);
   static const Color errorBorder = Color(0xFFDC2626);
-  static const Color errorSoft = Color(0xFFFEF2F2);
+  static Color get errorSoft => _pick(0xFFFEF2F2, 0xFF2D1515);
 
   /// Tüm paketlerde tek ve sakin marka vurgusunu korur (gökkuşağı renk kaymasını önler).
   static Color editorialAccentForPack(String packId) => brass;
@@ -39,8 +57,11 @@ class AppPalette {
   static ThemeData buildTheme() {
     final scheme = ColorScheme.fromSeed(
       seedColor: brass,
+      brightness: isDarkMode ? Brightness.dark : Brightness.light,
       surface: paper,
+      onSurface: ink,
       primary: ink,
+      onPrimary: paper,
       secondary: brass,
       error: error,
     );
@@ -54,15 +75,15 @@ class AppPalette {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: hairline),
+          side: BorderSide(color: hairline),
         ),
-        titleTextStyle: const TextStyle(
+        titleTextStyle: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w900,
           color: ink,
           letterSpacing: -0.3,
         ),
-        contentTextStyle: const TextStyle(
+        contentTextStyle: TextStyle(
           fontSize: 13.5,
           height: 1.45,
           fontWeight: FontWeight.w500,
@@ -70,9 +91,9 @@ class AppPalette {
         ),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: ink,
-        contentTextStyle: const TextStyle(
-          color: card,
+        backgroundColor: inkFill,
+        contentTextStyle: TextStyle(
+          color: onInk,
           fontWeight: FontWeight.w700,
           fontSize: 13,
         ),
@@ -83,7 +104,7 @@ class AppPalette {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: ink,
+          backgroundColor: inkFill,
           foregroundColor: brassBright,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -93,7 +114,7 @@ class AppPalette {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: ink,
-          side: const BorderSide(color: hairlineStrong),
+          side: BorderSide(color: hairlineStrong),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
@@ -102,6 +123,19 @@ class AppPalette {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(foregroundColor: inkSoft),
       ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: card,
+        surfaceTintColor: Colors.transparent,
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: card,
+        textStyle: TextStyle(color: ink),
+      ),
+      switchTheme: SwitchThemeData(
+        trackOutlineColor: WidgetStatePropertyAll(hairlineStrong),
+      ),
+      dividerColor: hairline,
+      iconTheme: IconThemeData(color: inkSoft),
     );
   }
 }

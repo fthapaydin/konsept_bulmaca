@@ -528,6 +528,8 @@ class PlayerProfile {
     this.lastDailyGiftDate,
     this.completedDailyDates = const {},
     this.soundEnabled = true,
+    this.keySoundsEnabled = true,
+    this.soundVolume = 0.8,
     this.hapticsEnabled = true,
     this.instantWrongAlertEnabled = true,
     this.showTimerEnabled = true,
@@ -535,6 +537,12 @@ class PlayerProfile {
     this.offlineOnlyMode = false,
     this.autoCloudSyncEnabled = true,
     this.liveDailyEnabled = true,
+    this.themeMode = 'light',
+    this.textSize = 'normal',
+    this.reminderEnabled = false,
+    this.reminderHour = 20,
+    this.reminderMinute = 0,
+    this.leaderboardOptIn = false,
     this.selectedBackgroundId = 'concept_auto',
     this.unlockedBackgroundIds = const {},
     this.unlockedMegaIds = const {},
@@ -560,6 +568,12 @@ class PlayerProfile {
   final String? lastDailyGiftDate;
   final Set<String> completedDailyDates;
   final bool soundEnabled;
+
+  /// Klavye tuş / silme sesleri (ana ses açıkken ayrıca kapatılabilir).
+  final bool keySoundsEnabled;
+
+  /// Efekt ses seviyesi (0.0 – 1.0).
+  final double soundVolume;
   final bool hapticsEnabled;
   final bool instantWrongAlertEnabled;
   final bool showTimerEnabled;
@@ -567,6 +581,24 @@ class PlayerProfile {
   final bool offlineOnlyMode;
   final bool autoCloudSyncEnabled;
   final bool liveDailyEnabled;
+
+  /// Tema: light / dark / system.
+  final String themeMode;
+
+  /// Yazı boyutu: normal / large / xlarge.
+  final String textSize;
+
+  /// Günlük hatırlatma bildirimi açık mı?
+  final bool reminderEnabled;
+
+  /// Hatırlatma saati (0-23).
+  final int reminderHour;
+
+  /// Hatırlatma dakikası.
+  final int reminderMinute;
+
+  /// Oyuncu günlük sıralamaya katılmayı seçti mi?
+  final bool leaderboardOptIn;
   final String selectedBackgroundId;
   final Set<String> unlockedBackgroundIds;
   final Set<String> unlockedMegaIds;
@@ -593,6 +625,8 @@ class PlayerProfile {
     String? lastDailyGiftDate,
     Set<String>? completedDailyDates,
     bool? soundEnabled,
+    bool? keySoundsEnabled,
+    double? soundVolume,
     bool? hapticsEnabled,
     bool? instantWrongAlertEnabled,
     bool? showTimerEnabled,
@@ -600,6 +634,12 @@ class PlayerProfile {
     bool? offlineOnlyMode,
     bool? autoCloudSyncEnabled,
     bool? liveDailyEnabled,
+    String? themeMode,
+    String? textSize,
+    bool? reminderEnabled,
+    int? reminderHour,
+    int? reminderMinute,
+    bool? leaderboardOptIn,
     String? selectedBackgroundId,
     Set<String>? unlockedBackgroundIds,
     Set<String>? unlockedMegaIds,
@@ -625,6 +665,8 @@ class PlayerProfile {
       lastDailyGiftDate: lastDailyGiftDate ?? this.lastDailyGiftDate,
       completedDailyDates: completedDailyDates ?? this.completedDailyDates,
       soundEnabled: soundEnabled ?? this.soundEnabled,
+      keySoundsEnabled: keySoundsEnabled ?? this.keySoundsEnabled,
+      soundVolume: soundVolume ?? this.soundVolume,
       hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
       instantWrongAlertEnabled:
           instantWrongAlertEnabled ?? this.instantWrongAlertEnabled,
@@ -633,6 +675,12 @@ class PlayerProfile {
       offlineOnlyMode: offlineOnlyMode ?? this.offlineOnlyMode,
       autoCloudSyncEnabled: autoCloudSyncEnabled ?? this.autoCloudSyncEnabled,
       liveDailyEnabled: liveDailyEnabled ?? this.liveDailyEnabled,
+      themeMode: themeMode ?? this.themeMode,
+      textSize: textSize ?? this.textSize,
+      reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+      reminderHour: reminderHour ?? this.reminderHour,
+      reminderMinute: reminderMinute ?? this.reminderMinute,
+      leaderboardOptIn: leaderboardOptIn ?? this.leaderboardOptIn,
       selectedBackgroundId: selectedBackgroundId ?? this.selectedBackgroundId,
       unlockedBackgroundIds:
           unlockedBackgroundIds ?? this.unlockedBackgroundIds,
@@ -661,6 +709,8 @@ class PlayerProfile {
         'lastDailyGiftDate': lastDailyGiftDate,
         'completedDailyDates': completedDailyDates.toList(),
         'soundEnabled': soundEnabled,
+        'keySoundsEnabled': keySoundsEnabled,
+        'soundVolume': soundVolume,
         'hapticsEnabled': hapticsEnabled,
         'instantWrongAlertEnabled': instantWrongAlertEnabled,
         'showTimerEnabled': showTimerEnabled,
@@ -668,6 +718,12 @@ class PlayerProfile {
         'offlineOnlyMode': offlineOnlyMode,
         'autoCloudSyncEnabled': autoCloudSyncEnabled,
         'liveDailyEnabled': liveDailyEnabled,
+        'themeMode': themeMode,
+        'textSize': textSize,
+        'reminderEnabled': reminderEnabled,
+        'reminderHour': reminderHour,
+        'reminderMinute': reminderMinute,
+        'leaderboardOptIn': leaderboardOptIn,
         'selectedBackgroundId': selectedBackgroundId,
         'unlockedBackgroundIds': unlockedBackgroundIds.toList(),
         'unlockedMegaIds': unlockedMegaIds.toList(),
@@ -704,6 +760,9 @@ class PlayerProfile {
       lastDailyGiftDate: json['lastDailyGiftDate'] as String?,
       completedDailyDates: dailyRaw.map((e) => e as String).toSet(),
       soundEnabled: json['soundEnabled'] as bool? ?? true,
+      keySoundsEnabled: json['keySoundsEnabled'] as bool? ?? true,
+      soundVolume:
+          ((json['soundVolume'] as num?)?.toDouble() ?? 0.8).clamp(0.0, 1.0),
       hapticsEnabled: json['hapticsEnabled'] as bool? ?? true,
       instantWrongAlertEnabled:
           json['instantWrongAlertEnabled'] as bool? ?? true,
@@ -712,6 +771,12 @@ class PlayerProfile {
       offlineOnlyMode: json['offlineOnlyMode'] as bool? ?? false,
       autoCloudSyncEnabled: json['autoCloudSyncEnabled'] as bool? ?? true,
       liveDailyEnabled: json['liveDailyEnabled'] as bool? ?? true,
+      themeMode: json['themeMode'] as String? ?? 'light',
+      textSize: json['textSize'] as String? ?? 'normal',
+      reminderEnabled: json['reminderEnabled'] as bool? ?? false,
+      reminderHour: json['reminderHour'] as int? ?? 20,
+      reminderMinute: json['reminderMinute'] as int? ?? 0,
+      leaderboardOptIn: json['leaderboardOptIn'] as bool? ?? false,
       selectedBackgroundId:
           json['selectedBackgroundId'] as String? ?? 'concept_auto',
       unlockedBackgroundIds: bgRaw.map((e) => e as String).toSet(),

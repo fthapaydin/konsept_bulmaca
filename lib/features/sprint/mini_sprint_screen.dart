@@ -107,7 +107,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
             child: const Text('Devam Et'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: AppPalette.ink),
+            style: FilledButton.styleFrom(backgroundColor: AppPalette.inkFill),
             onPressed: () => Navigator.of(ctx).pop(true),
             child: const Text('Çık'),
           ),
@@ -260,7 +260,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
         backgroundColor: AppPalette.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppPalette.hairline),
+          side: BorderSide(color: AppPalette.hairline),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
@@ -278,7 +278,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                   isNewRecord && _sprintScore > 0
                       ? 'Yeni rekor'
                       : 'Süre doldu',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppPalette.brass,
                     fontWeight: FontWeight.w900,
                     fontSize: 12,
@@ -288,7 +288,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
               const SizedBox(height: 12),
               Text(
                 '$_sprintScore Puan',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w900,
                   color: AppPalette.ink,
@@ -324,7 +324,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
               const SizedBox(height: 12),
               Text(
                 '$_wordsSolved kelime · rekorun ${widget.appState.bestSprintScore} puan',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: AppPalette.inkMuted,
@@ -339,7 +339,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                     setState(_startNewRun);
                   },
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppPalette.ink,
+                    backgroundColor: AppPalette.inkFill,
                     foregroundColor: AppPalette.brassBright,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
@@ -372,12 +372,12 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                       ScaffoldMessenger.of(context)
                         ..hideCurrentSnackBar()
                         ..showSnackBar(
-                          const SnackBar(
+                          SnackBar(
                             content: Text(
                               'Sonuç panoya kopyalandı.',
                               style: TextStyle(fontWeight: FontWeight.w700),
                             ),
-                            backgroundColor: AppPalette.ink,
+                            backgroundColor: AppPalette.inkFill,
                             behavior: SnackBarBehavior.floating,
                           ),
                         );
@@ -386,7 +386,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppPalette.brass,
                     backgroundColor: AppPalette.brassSoft,
-                    side: const BorderSide(color: AppPalette.brassBorder),
+                    side: BorderSide(color: AppPalette.brassBorder),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -493,8 +493,17 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
   Widget build(BuildContext context) {
     final ctrl = _boardController;
     if (ctrl == null || _deck.isEmpty) {
-      return const Scaffold(
-        body: Center(child: Text('Mini Sprint için önce paketlerden birkaç 5×5 bulmaca çöz.')),
+      return Scaffold(
+        appBar: AppBar(title: const Text('Mini Sprint')),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'Mini Sprint için önce paketlerden birkaç 5×5 bulmaca çöz.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
       );
     }
 
@@ -534,7 +543,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                           Container(
                             padding: const EdgeInsets.fromLTRB(4, 6, 10, 6),
                             color: isDark
-                                ? AppPalette.ink.withValues(alpha: 0.90)
+                                ? AppPalette.inkFill.withValues(alpha: 0.90)
                                 : AppPalette.card.withValues(alpha: 0.96),
                             child: Row(
                               children: [
@@ -557,7 +566,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                                   decoration: BoxDecoration(
                                     color: lowTime
                                         ? AppPalette.error
-                                        : AppPalette.ink,
+                                        : AppPalette.inkFill,
                                     borderRadius: BorderRadius.circular(11),
                                   ),
                                   child: Text(
@@ -578,7 +587,10 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(
-                                  child: Row(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Row(
+                                    mainAxisSize: MainAxisSize.min,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
@@ -622,6 +634,34 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                                       ),
                                     ],
                                   ),
+                                  ),
+                                ),
+                                ListenableBuilder(
+                                  listenable: widget.appState,
+                                  builder: (context, _) {
+                                    final soundOn =
+                                        widget.appState.soundEnabled;
+                                    return IconButton(
+                                      onPressed: () => widget.appState
+                                          .toggleSound(!soundOn),
+                                      icon: Icon(
+                                        soundOn
+                                            ? Icons.volume_up_rounded
+                                            : Icons.volume_off_rounded,
+                                        size: 18,
+                                      ),
+                                      color: isDark
+                                          ? Colors.white70
+                                          : AppPalette.inkSoft,
+                                      tooltip:
+                                          soundOn ? 'Sesi Kapat' : 'Sesi Aç',
+                                      padding: EdgeInsets.zero,
+                                      constraints: const BoxConstraints(
+                                        minWidth: 30,
+                                        minHeight: 30,
+                                      ),
+                                    );
+                                  },
                                 ),
                                 TextButton(
                                   onPressed: _skipCurrentBoard,
@@ -642,7 +682,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                                     ),
                                   ),
                                   child: const Text(
-                                    'Pas (-5 sn)',
+                                    'Pas (-$_skipPenaltySeconds sn)',
                                     style: TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w800,
@@ -672,8 +712,8 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                                       const EdgeInsets.fromLTRB(12, 10, 12, 8),
                                   child: CrosswordGrid(
                                     controller: ctrl,
-                                    primaryColor: AppPalette.brass,
-                                    secondaryColor: AppPalette.ink,
+                                    primaryColor: AppPalette.gridAccent,
+                                    secondaryColor: AppPalette.gridInk,
                                   ),
                                 ),
                                 if (_bonusFlashText != null)
@@ -796,7 +836,7 @@ class _SprintStat extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w600,
               color: AppPalette.inkMuted,

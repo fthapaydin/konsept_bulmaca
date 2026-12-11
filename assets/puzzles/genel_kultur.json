@@ -66,14 +66,14 @@
           "row": 2,
           "col": 4,
           "answer": "KAS",
-          "clue": "İskeleti hareket ettiren kasılabilir doku"
+          "clue": "İskeleti hareket ettiren, uzayıp kısalabilen doku"
         }
       ]
     },
     {
       "id": "genel_kultur_02",
       "level": 2,
-      "title": "Yıldızlara Bakış",
+      "title": "Isınma Turu",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -133,7 +133,7 @@
     {
       "id": "genel_kultur_03",
       "level": 3,
-      "title": "Sanat Atölyesi",
+      "title": "Merak Durağı",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -201,7 +201,7 @@
     {
       "id": "genel_kultur_04",
       "level": 4,
-      "title": "Spor Sahası",
+      "title": "Bilgi Yarışı",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -265,7 +265,7 @@
     {
       "id": "genel_kultur_05",
       "level": 5,
-      "title": "Doğanın Gücü",
+      "title": "Karışık Sepet",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -333,7 +333,7 @@
     {
       "id": "genel_kultur_06",
       "level": 6,
-      "title": "Müzik ve Ritim",
+      "title": "Hızlı Sorular",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -358,7 +358,7 @@
           "row": 3,
           "col": 0,
           "answer": "KALE",
-          "clue": "Futbolda kalecinin koruduğu ağlı çerçeve"
+          "clue": "Futbolda iki direk ve üst direkle çevrili ağlı çerçeve"
         },
         {
           "number": 5,
@@ -405,7 +405,7 @@
     {
       "id": "genel_kultur_07",
       "level": 7,
-      "title": "Dijital Çağ",
+      "title": "Bilgi Avı",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -477,7 +477,7 @@
     {
       "id": "genel_kultur_08",
       "level": 8,
-      "title": "İnsan ve Sağlık",
+      "title": "Meraklı Zihin",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -494,7 +494,7 @@
           "row": 1,
           "col": 0,
           "answer": "MİKROP",
-          "clue": "Hastalık yapan mikroskobik canlı"
+          "clue": "Hastalık yapan, çıplak gözle görülmeyen canlı"
         },
         {
           "number": 4,
@@ -541,7 +541,7 @@
     {
       "id": "genel_kultur_09",
       "level": 9,
-      "title": "Bilim Laboratuvarı",
+      "title": "Bilgi Hazinesi",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -605,7 +605,7 @@
     {
       "id": "genel_kultur_10",
       "level": 10,
-      "title": "Dünya Coğrafyası",
+      "title": "Ufuk Açıcı",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -677,7 +677,7 @@
     {
       "id": "genel_kultur_11",
       "level": 11,
-      "title": "Tarih Sahnesi",
+      "title": "Geniş Kültür",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -757,7 +757,7 @@
     {
       "id": "genel_kultur_12",
       "level": 12,
-      "title": "Gezegenler",
+      "title": "Zorlu Sorular",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -782,7 +782,7 @@
           "row": 4,
           "col": 0,
           "answer": "İŞLEMCİ",
-          "clue": "Bilgisayarın merkezi işlem birimi, CPU"
+          "clue": "Bilgisayarın beyni sayılan çip, CPU"
         },
         {
           "number": 7,
@@ -829,7 +829,7 @@
     {
       "id": "genel_kultur_13",
       "level": 13,
-      "title": "Edebiyat Dünyası",
+      "title": "Bilgi Labirenti",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -909,7 +909,7 @@
     {
       "id": "genel_kultur_14",
       "level": 14,
-      "title": "Oyun ve Strateji",
+      "title": "Sanat ve Bilim",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -984,7 +984,7 @@
     {
       "id": "genel_kultur_15",
       "level": 15,
-      "title": "Keşifler Çağı",
+      "title": "Keşif Yolu",
       "difficulty": "Zorlu",
       "rows": 7,
       "cols": 7,
@@ -1051,7 +1051,7 @@
     {
       "id": "genel_kultur_16",
       "level": 16,
-      "title": "Akıl ve Mantık",
+      "title": "Akıl Oyunu",
       "difficulty": "Zorlu",
       "rows": 8,
       "cols": 8,
@@ -1126,7 +1126,7 @@
     {
       "id": "genel_kultur_17",
       "level": 17,
-      "title": "Teknoloji",
+      "title": "Bilim Köşesi",
       "difficulty": "Zorlu",
       "rows": 8,
       "cols": 8,
@@ -1154,7 +1154,7 @@
           "row": 3,
           "col": 0,
           "answer": "KÜREK",
-          "clue": "Teknenin çekilerek ilerletildiği su sporu"
+          "clue": "Sandalı palalarla çekerek ilerletmeye dayanan olimpik su sporu"
         },
         {
           "number": 7,
@@ -1209,7 +1209,7 @@
     {
       "id": "genel_kultur_18",
       "level": 18,
-      "title": "Klasik Sanatlar",
+      "title": "Atomdan Okyanusa",
       "difficulty": "Usta",
       "rows": 8,
       "cols": 8,
@@ -1292,7 +1292,7 @@
     {
       "id": "genel_kultur_19",
       "level": 19,
-      "title": "Galaksiler",
+      "title": "Uzman Turu",
       "difficulty": "Usta",
       "rows": 8,
       "cols": 8,

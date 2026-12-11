@@ -13,7 +13,7 @@
     {
       "id": "turkiye_01",
       "level": 1,
-      "title": "Sabah Sofrası",
+      "title": "İlk Durak",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -73,7 +73,7 @@
     {
       "id": "turkiye_02",
       "level": 2,
-      "title": "Ege Rüzgarı",
+      "title": "Lezzet Yolu",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -133,7 +133,7 @@
     {
       "id": "turkiye_03",
       "level": 3,
-      "title": "Karadeniz Çayı",
+      "title": "Nehirden Sofraya",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -258,14 +258,14 @@
           "row": 0,
           "col": 4,
           "answer": "SARMA",
-          "clue": "Asma yaprağına incecik sarılan zeytinyağlı yemek"
+          "clue": "Asma yaprağına pirinçli iç konarak yapılan zeytinyağlı yemek"
         }
       ]
     },
     {
       "id": "turkiye_05",
       "level": 5,
-      "title": "Dört Deniz",
+      "title": "Göller ve Sofralar",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -333,7 +333,7 @@
     {
       "id": "turkiye_06",
       "level": 6,
-      "title": "Kahve Molası",
+      "title": "Baharat ve Bal",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -374,7 +374,7 @@
           "row": 0,
           "col": 1,
           "answer": "ADA",
-          "clue": "Gökçeada ve Bozcaada gibi sularla çevrili kara"
+          "clue": "Dört yanı denizle çevrili kara; Gökçe ve Bozca bunun örneği"
         },
         {
           "number": 3,
@@ -422,7 +422,7 @@
           "row": 0,
           "col": 0,
           "answer": "YAĞ",
-          "clue": "Ayvalık ve Edremit'in ünlü ürünü: zeytin..."
+          "clue": "Ayvalık ve Edremit'te zeytinden sıkılan ünlü ürün"
         },
         {
           "number": 3,
@@ -613,7 +613,7 @@
     {
       "id": "turkiye_10",
       "level": 10,
-      "title": "Zanaat ve Kültür",
+      "title": "Tatlı Şehirler",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -685,7 +685,7 @@
     {
       "id": "turkiye_11",
       "level": 11,
-      "title": "Akdeniz Güneşi",
+      "title": "Tatlılar ve İller",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -734,7 +734,7 @@
           "row": 0,
           "col": 1,
           "answer": "OVA",
-          "clue": "Çukurova ve Konya gibi verimli geniş düzlük"
+          "clue": "Konya ve Bafra'daki gibi verimli, geniş düzlük"
         },
         {
           "number": 3,
@@ -757,7 +757,7 @@
     {
       "id": "turkiye_12",
       "level": 12,
-      "title": "İç Anadolu",
+      "title": "Karadeniz'den Ege'ye",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -829,7 +829,7 @@
     {
       "id": "turkiye_13",
       "level": 13,
-      "title": "Doğu Anadolu",
+      "title": "Saraydan Sofraya",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -901,7 +901,7 @@
     {
       "id": "turkiye_14",
       "level": 14,
-      "title": "Zirveler ve Nehirler",
+      "title": "Zirveler ve Lezzetler",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -968,7 +968,7 @@
     {
       "id": "turkiye_15",
       "level": 15,
-      "title": "Ege Koyları",
+      "title": "Kıyıdan Kıyıya",
       "difficulty": "Zorlu",
       "rows": 7,
       "cols": 7,
@@ -1004,7 +1004,7 @@
           "row": 6,
           "col": 0,
           "answer": "RUMELİ",
-          "clue": "İstanbul Boğazı'nın Avrupa yakasındaki Osmanlı hisarı"
+          "clue": "Boğaz'ın Avrupa yakasındaki Osmanlı hisarı: ... Hisarı"
         },
         {
           "number": 1,
@@ -1043,7 +1043,7 @@
     {
       "id": "turkiye_16",
       "level": 16,
-      "title": "Antik Kentler",
+      "title": "Yurt Mozaiği",
       "difficulty": "Zorlu",
       "rows": 8,
       "cols": 8,
@@ -1071,7 +1071,7 @@
           "row": 5,
           "col": 4,
           "answer": "SÜT",
-          "clue": "Sütlaç, kazandibi ve yoğurdun ana maddesi"
+          "clue": "Kazandibi, muhallebi ve yoğurdun ana maddesi"
         },
         {
           "number": 8,
@@ -1111,14 +1111,14 @@
           "row": 3,
           "col": 4,
           "answer": "TESTİ",
-          "clue": "Kapadokya'da çömleği kırılarak servis edilen kebap"
+          "clue": "Kapadokya'da çömleği kırılarak sunulan ... kebabı"
         }
       ]
     },
     {
       "id": "turkiye_17",
       "level": 17,
-      "title": "Sofra Kültürü",
+      "title": "Meyve ve Memleket",
       "difficulty": "Zorlu",
       "rows": 8,
       "cols": 8,
@@ -1276,7 +1276,7 @@
     {
       "id": "turkiye_19",
       "level": 19,
-      "title": "Kervan Yolları",
+      "title": "Denizler ve Şehirler",
       "difficulty": "Usta",
       "rows": 8,
       "cols": 8,

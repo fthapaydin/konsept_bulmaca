@@ -34,6 +34,18 @@ class BackgroundGalleryScreen extends StatelessWidget {
                       CoinBalanceChip(coins: appState.coins, isDark: isDark),
                     ],
                   ),
+                  if (appState.isDarkTheme && !appState.chosenBackground.isDark)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                      child: Text(
+                        'Koyu tema açıkken açık renkli arka planların yerine '
+                        'Gece Yarısı gösterilir.',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: isDark ? Colors.white70 : AppPalette.inkMuted,
+                        ),
+                      ),
+                    ),
                   Expanded(
                     child: GridView.builder(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 26),
@@ -49,7 +61,8 @@ class BackgroundGalleryScreen extends StatelessWidget {
                       itemBuilder: (context, index) {
                         final bg = BackgroundCatalog.all[index];
                         final unlocked = appState.isBackgroundUnlocked(bg);
-                        final selected = activeBg.id == bg.id;
+                        final selected =
+                            appState.chosenBackground.id == bg.id;
                         final currentMetric =
                             appState.backgroundMetricValue(bg.unlockMetric);
 
@@ -220,7 +233,7 @@ class _BackgroundCard extends StatelessWidget {
                                 vertical: 3,
                               ),
                               decoration: BoxDecoration(
-                                color: AppPalette.ink,
+                                color: AppPalette.inkFill,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: const Text(
@@ -240,7 +253,7 @@ class _BackgroundCard extends StatelessWidget {
                             child: Container(
                               padding: const EdgeInsets.all(5),
                               decoration: BoxDecoration(
-                                color: AppPalette.ink.withValues(alpha: 0.62),
+                                color: AppPalette.inkFill.withValues(alpha: 0.62),
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(
@@ -266,7 +279,7 @@ class _BackgroundCard extends StatelessWidget {
                         background.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w900,
                           color: AppPalette.ink,
@@ -277,7 +290,7 @@ class _BackgroundCard extends StatelessWidget {
                         background.subtitle,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10.6,
                           height: 1.2,
                           color: AppPalette.inkMuted,
@@ -303,7 +316,7 @@ class _BackgroundCard extends StatelessWidget {
                           '${background.unlockRequirementLabel} (${currentMetric.clamp(0, target)}/$target)',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                             color: AppPalette.inkSoft,
@@ -316,7 +329,7 @@ class _BackgroundCard extends StatelessWidget {
                             value: progress,
                             minHeight: 4.5,
                             backgroundColor: AppPalette.cardMuted,
-                            valueColor: const AlwaysStoppedAnimation<Color>(
+                            valueColor: AlwaysStoppedAnimation<Color>(
                               AppPalette.brass,
                             ),
                           ),
@@ -433,7 +446,7 @@ class _MiniGridPreview extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: AppPalette.ink.withValues(alpha: 0.88),
+          color: AppPalette.inkFill.withValues(alpha: 0.88),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Column(

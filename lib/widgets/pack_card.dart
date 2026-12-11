@@ -98,7 +98,7 @@ class PackCard extends StatelessWidget {
                   minHeight: 4.5,
                   backgroundColor:
                       isDark ? Colors.white12 : AppPalette.cardMuted,
-                  valueColor: const AlwaysStoppedAnimation<Color>(
+                  valueColor: AlwaysStoppedAnimation<Color>(
                     AppPalette.brass,
                   ),
                 ),

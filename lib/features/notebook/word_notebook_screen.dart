@@ -90,7 +90,7 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
                             filtered.isNotEmpty ? filtered : allWords,
                           ),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppPalette.ink,
+                            backgroundColor: AppPalette.inkFill,
                             foregroundColor: AppPalette.brassBright,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 13,
@@ -115,18 +115,18 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                       child: TextField(
                         onChanged: (v) => setState(() => _query = v.trim()),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w600,
                           color: AppPalette.ink,
                         ),
                         decoration: InputDecoration(
                           hintText: 'İngilizce veya Türkçe kelime ara...',
-                          hintStyle: const TextStyle(
+                          hintStyle: TextStyle(
                             color: AppPalette.inkMuted,
                             fontSize: 13,
                           ),
-                          prefixIcon: const Icon(
+                          prefixIcon: Icon(
                             Icons.search_rounded,
                             size: 19,
                             color: AppPalette.inkMuted,
@@ -140,19 +140,19 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
                           ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(
+                            borderSide: BorderSide(
                               color: AppPalette.hairline,
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(
+                            borderSide: BorderSide(
                               color: AppPalette.hairline,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(
+                            borderSide: BorderSide(
                               color: AppPalette.brass,
                               width: 1.4,
                             ),
@@ -270,7 +270,7 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
                                       children: [
                                         // Sabit Karşılıklı Sözlük Sütun Başlığı
                                         Container(
-                                          color: AppPalette.ink,
+                                          color: AppPalette.inkFill,
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 14,
                                             vertical: 9,
@@ -330,7 +330,7 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
                                                   ),
                                                   child: Text(
                                                     item.letterHeader!,
-                                                    style: const TextStyle(
+                                                    style: TextStyle(
                                                       fontSize: 11.5,
                                                       fontWeight:
                                                           FontWeight.w900,
@@ -395,7 +395,7 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: AppPalette.hairline),
           ),
-          child: const Column(
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
@@ -463,7 +463,7 @@ class _DictionaryTableRow extends StatelessWidget {
     return InkWell(
       onTap: onRevealToggle,
       child: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(color: AppPalette.hairline, width: 0.8),
           ),
@@ -484,7 +484,7 @@ class _DictionaryTableRow extends StatelessWidget {
                       word.word,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w900,
                         color: AppPalette.ink,
@@ -519,7 +519,7 @@ class _DictionaryTableRow extends StatelessWidget {
                         const SizedBox(width: 5),
                         Text(
                           '${word.timesSolved}×',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                             color: AppPalette.inkMuted,
@@ -553,7 +553,7 @@ class _DictionaryTableRow extends StatelessWidget {
                                 color: AppPalette.cardMuted,
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: const Text(
+                              child: Text(
                                 'Görmek için dokun',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -567,7 +567,7 @@ class _DictionaryTableRow extends StatelessWidget {
                             )
                           : Text(
                               word.meaning,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppPalette.inkSoft,
@@ -621,7 +621,7 @@ class _FilterChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: selected ? AppPalette.ink : AppPalette.card,
+          color: selected ? AppPalette.inkFill : AppPalette.card,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selected ? AppPalette.ink : AppPalette.hairline,
@@ -698,7 +698,7 @@ class _FlashcardDialogState extends State<_FlashcardDialog> {
       backgroundColor: AppPalette.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
-        side: const BorderSide(color: AppPalette.hairline),
+        side: BorderSide(color: AppPalette.hairline),
       ),
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -712,7 +712,7 @@ class _FlashcardDialogState extends State<_FlashcardDialog> {
                     'Tekrar (${_index + 1}/${widget.words.length})',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w900,
                       fontSize: 14,
                       color: AppPalette.ink,
@@ -738,7 +738,7 @@ class _FlashcardDialogState extends State<_FlashcardDialog> {
                   horizontal: 18,
                 ),
                 decoration: BoxDecoration(
-                  color: _revealed ? AppPalette.brassSoft : AppPalette.ink,
+                  color: _revealed ? AppPalette.brassSoft : AppPalette.inkFill,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: _revealed
@@ -795,7 +795,7 @@ class _FlashcardDialogState extends State<_FlashcardDialog> {
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppPalette.ink,
-                      side: const BorderSide(color: AppPalette.hairlineStrong),
+                      side: BorderSide(color: AppPalette.hairlineStrong),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
                         vertical: 10,
@@ -817,7 +817,7 @@ class _FlashcardDialogState extends State<_FlashcardDialog> {
                 Expanded(
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppPalette.ink,
+                      backgroundColor: AppPalette.inkFill,
                       foregroundColor: AppPalette.brassBright,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,

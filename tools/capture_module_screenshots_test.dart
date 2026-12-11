@@ -14,6 +14,7 @@ import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
 import 'package:konsept_bulmaca/services/feedback_service.dart';
+import 'package:konsept_bulmaca/services/reminder_service.dart';
 import 'package:konsept_bulmaca/state/app_state.dart';
 
 const String _fontDir = r'C:\src\flutter\bin\cache\artifacts\material_fonts';
@@ -61,6 +62,7 @@ void main() {
       authService: const OfflineAuthService(),
       cloudSyncService: const NoOpCloudSyncService(),
       connectivityService: StaticConnectivityService(initialOnline: true),
+      reminderService: const NoOpReminderService(),
     );
     await tester.runAsync(() => appState.initialize());
 

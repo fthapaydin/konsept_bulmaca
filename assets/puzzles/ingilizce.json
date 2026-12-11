@@ -13,7 +13,7 @@
     {
       "id": "ingilizce_01",
       "level": 1,
-      "title": "İlk Kelimeler (A1)",
+      "title": "İlk Adımlar (A1)",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -73,7 +73,7 @@
     {
       "id": "ingilizce_02",
       "level": 2,
-      "title": "Günlük Hayat (A1)",
+      "title": "Temel Kelimeler (A1)",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -133,7 +133,7 @@
     {
       "id": "ingilizce_03",
       "level": 3,
-      "title": "Renkler ve Doğa (A1)",
+      "title": "Kolay Karışım (A1)",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -201,7 +201,7 @@
     {
       "id": "ingilizce_04",
       "level": 4,
-      "title": "Ev ve Eşyalar (A1)",
+      "title": "Isınma Turu (A1)",
       "difficulty": "Başlangıç",
       "rows": 5,
       "cols": 5,
@@ -265,7 +265,7 @@
     {
       "id": "ingilizce_05",
       "level": 5,
-      "title": "Yemek ve Kafe (A1-A2)",
+      "title": "Kelime Sepeti (A1-A2)",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -333,7 +333,7 @@
     {
       "id": "ingilizce_06",
       "level": 6,
-      "title": "Aile ve Dostluk (A2)",
+      "title": "Günlük Kelimeler (A2)",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -405,7 +405,7 @@
     {
       "id": "ingilizce_07",
       "level": 7,
-      "title": "Okul ve Dersler (A2)",
+      "title": "Renkli Karışım (A2)",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -477,7 +477,7 @@
     {
       "id": "ingilizce_08",
       "level": 8,
-      "title": "Mevsimler ve Hava (A2)",
+      "title": "Karma Kelimeler (A2)",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -541,7 +541,7 @@
     {
       "id": "ingilizce_09",
       "level": 9,
-      "title": "Şehirde Bir Gün (A2)",
+      "title": "Kelime Yolculuğu (A2)",
       "difficulty": "Kolay",
       "rows": 6,
       "cols": 6,
@@ -605,7 +605,7 @@
     {
       "id": "ingilizce_10",
       "level": 10,
-      "title": "Yolculuk Zamanı (A2)",
+      "title": "Geniş Sepet (A2)",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -654,7 +654,7 @@
           "row": 0,
           "col": 6,
           "answer": "MARKET",
-          "clue": "Pazar, market (A2)"
+          "clue": "Pazar, çarşı (A2)"
         },
         {
           "number": 3,
@@ -670,7 +670,7 @@
           "row": 2,
           "col": 4,
           "answer": "PLAN",
-          "clue": "Plan (A1)"
+          "clue": "Tasarı, niyet; planlamak (A1)"
         },
         {
           "number": 6,
@@ -685,7 +685,7 @@
     {
       "id": "ingilizce_11",
       "level": 11,
-      "title": "Müzik ve Sinema (A2)",
+      "title": "Orta Isınma (A2)",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -718,7 +718,7 @@
           "row": 4,
           "col": 1,
           "answer": "SCHEME",
-          "clue": "Plan, tasarı (B2)"
+          "clue": "Plan, düzen, tasarı (B1)"
         },
         {
           "number": 7,
@@ -765,7 +765,7 @@
     {
       "id": "ingilizce_12",
       "level": 12,
-      "title": "Spor ve Oyun (A2)",
+      "title": "Hız Kazan (A2)",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -790,7 +790,7 @@
           "row": 1,
           "col": 0,
           "answer": "METAL",
-          "clue": "Metal (A2)"
+          "clue": "Demir, bakır gibi madde (A2)"
         },
         {
           "number": 4,
@@ -853,7 +853,7 @@
     {
       "id": "ingilizce_13",
       "level": 13,
-      "title": "Mutfak ve Lezzet (A2)",
+      "title": "Kelime Harmanı (A2)",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -933,7 +933,7 @@
     {
       "id": "ingilizce_14",
       "level": 14,
-      "title": "Dijital Dünya (A2-B1)",
+      "title": "Yükselen Seviye (A2-B1)",
       "difficulty": "Orta",
       "rows": 7,
       "cols": 7,
@@ -1008,7 +1008,7 @@
     {
       "id": "ingilizce_15",
       "level": 15,
-      "title": "Hayvanlar Âlemi (A2-B1)",
+      "title": "Kelime Karması (A2-B1)",
       "difficulty": "Zorlu",
       "rows": 7,
       "cols": 7,
@@ -1052,7 +1052,7 @@
           "row": 0,
           "col": 6,
           "answer": "PILOT",
-          "clue": "Pilot (A2)"
+          "clue": "Uçağı kullanan kişi (A2)"
         },
         {
           "number": 3,
@@ -1075,7 +1075,7 @@
     {
       "id": "ingilizce_16",
       "level": 16,
-      "title": "İş ve Ofis (B1)",
+      "title": "Orta Seviye (B1)",
       "difficulty": "Zorlu",
       "rows": 8,
       "cols": 8,
@@ -1150,7 +1150,7 @@
     {
       "id": "ingilizce_17",
       "level": 17,
-      "title": "Duygular ve Hayaller (B1)",
+      "title": "Kelime Hazinesi (B1)",
       "difficulty": "Zorlu",
       "rows": 8,
       "cols": 8,
@@ -1225,7 +1225,7 @@
     {
       "id": "ingilizce_18",
       "level": 18,
-      "title": "Kültür ve Sanat (B1)",
+      "title": "Zengin Kelimeler (B1)",
       "difficulty": "Usta",
       "rows": 8,
       "cols": 8,
@@ -1308,7 +1308,7 @@
     {
       "id": "ingilizce_19",
       "level": 19,
-      "title": "Bilim ve Gelecek (B1)",
+      "title": "Uzmanlığa Doğru (B1)",
       "difficulty": "Usta",
       "rows": 8,
       "cols": 8,
