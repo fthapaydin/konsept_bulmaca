@@ -7,7 +7,7 @@ class BrandConfig {
 
   static const String appName = 'Kareli';
   static const String shortName = 'Kareli';
-  static const String versionLabel = 'v1.0.2';
+  static const String versionLabel = 'v1.0.3';
   static const String developerName = 'FatalSoft Inc.';
   static const String contactEmail = 'fatalsoft.inc@gmail.com';
   static const String androidPackageId = 'fatalsoft.kbulmaca';

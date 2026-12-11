@@ -1,17 +1,17 @@
 # Kareli (`fatalsoft.kbulmaca`) — Ürün, Gelir Modeli ve Büyüme Yol Haritası
 
 **Geliştirici:** FatalSoft Inc. (`fatalsoft.inc@gmail.com`)  
-**Mevcut Durum:** `v1.0.2+3` imzalı `.aab` ve `.apk` hazır (`Kareli`, Firebase `ekare-kbulmaca` + Google ile Giriş aktif), **117 doğrulanmış bulmaca** (4 tematik paket, paket içi %0 tekrar), 90sn Mini Sprint, İki Sütunlu EN–TR Kelime Defteri, 12×12–20×20 Dev Bulmacalar, Çevrimiçi Günün Bulmacası & Günlük Arşiv, Seri Kalkanı, Gazete Küpürü skor paylaşımı, kategori başına maks. 3 açık bulmaca + Altın ile kilit açma, yüksek kontrastlı ipucu kartı + kesişen ipucu önizlemesi, 30 adımlık Geri Al, Türkçe Q/F klavye ve hazır `RewardAdService` arayüzü.
+**Mevcut Durum:** `v1.0.3+4` imzalı `.aab` ve `.apk` hazır (`Kareli`, Firebase `ekare-kbulmaca` + Google ile Giriş aktif), **117 doğrulanmış bulmaca** (4 tematik paket, paket içi %0 tekrar), modüler ana ekran (*Konsept*, *İngilizce*, *Anagram — Yakında* içerik bankası hazır), Karanlık Tema (`Açık / Koyu / Sistem`), erişilebilir yazı boyutu ölçeklemesi, yerel akıllı günlük hatırlatma bildirimi, 90sn Mini Sprint, İki Sütunlu EN–TR Kelime Defteri, 12×12–20×20 Dev Bulmacalar, Çevrimiçi Günün Bulmacası & Günlük Arşiv, Seri Kalkanı, Gazete Küpürü skor paylaşımı, kategori başına maks. 3 açık bulmaca + Altın ile kilit açma, yüksek kontrastlı ipucu kartı + kesişen ipucu önizlemesi, 30 adımlık Geri Al, Türkçe Q/F klavye ve hazır `RewardAdService` arayüzü.
 
 ---
 
-## 0. Tamamlanan Kilometre Taşları (`v1.0.0 – v1.0.2`)
+## 0. Tamamlanan Kilometre Taşları (`v1.0.0 – v1.0.3`)
 - [x] **Kareli Yeniden Markalaşma & Gazete Küpürü İkonu:** 4×4 `KARE / Lİ` uygulama ikonu, Adaptive Icon, Splash ve 1024×500 Play Store özellik grafiği.
 - [ ] **5. Konsept Paketi (`Atasözleri & Deyimler`):** İpucu kalitesi yetersiz bulunduğu için kaldırıldı; yeniden yazılacak.
 - [x] **Firebase Auth + Firestore Bulut Yedekleme:** İsteğe bağlı Google ile Giriş, kayıpsız yerel–bulut birleştirme ve arka planda otomatik çevrimdışı senkronizasyon.
 - [x] **Çevrimiçi Günün Bulmacası, Günlük Arşiv & Seri Kalkanı:** Firestore tabanlı günlük takvim altyapısı ve seri koruyucu kalkan (`maks. 3`).
 - [x] **Gazete Küpürü Skor Paylaşımı:** Wordle tarzı spoilersız metin kartı + yerel Android paylaşım menüsü (`Intent.ACTION_SEND`).
-- [x] **Oynanış İyileştirmeleri:** Kategori başına en fazla 3 açık bulmaca + Altın/Puan ile erken açma, yüksek kontrastlı ipucu kartı, tek dokunuş kesişen ipucu önizlemesi, ipucu kaydırma (swipe), 30 adımlık Geri Al, Türkçe Q/F klavye ve Klasik Gazete Modu.
+- [x] **Oynanış, Modüller & Erişilebilirlik (`v1.0.2 – v1.0.3`):** Modüler ana ekran + 30×8 Anagram içerik bankası, Karanlık Tema (`Açık / Koyu / Sistem`), yazı boyutu büyütme, akıllı yerel günlük hatırlatma bildirimi, büyük tahta genişliğe sığdırma, kategori başına maks. 3 açık bulmaca + Altın/Puan ile açma, yüksek kontrastlı ipucu kartı + kesişen ipucu önizlemesi, 30 adımlık Geri Al, Türkçe Q/F klavye, Klasik Gazete Modu, Mini Sprint ve ekonomi düzeltmeleri.
 
 ---
 
@@ -72,16 +72,16 @@ Ortalama varsayımlar (hibrit TR + %20 Avrupa trafiği, oyuncu başı günde ~2 
 
 ### Faz 1 (Hemen — Canlıya Hazırlık & Oynanış Konforu — `v1.0.x → v1.1`)
 - [ ] **Canlı Günlük Bulmaca Yüklemesi (Firestore Seed):** Hazır 45 günlük paketin (`tools/firebase_daily_puzzles.json`) `tools/seed_daily_puzzles.mjs` ile Firestore `daily_puzzles` koleksiyonuna aktarılması.
-- [ ] **Gece Gazetesi (Karanlık Tema):** Akşam bulmaca çözenler için göz yormayan kömür/mürekkep karanlık modu (`Açık / Koyu / Sistem`).
+- [x] **Gece Gazetesi (Karanlık Tema):** Akşam bulmaca çözenler için göz yormayan kömür/mürekkep karanlık modu (`Açık / Koyu / Sistem`) tamamlandı (`v1.0.3`).
 - [ ] **Kurşun Kalem (Taslak) Modu:** Gerçek gazete bulmacası gibi emin olunmayan harfleri *soluk/eğik* yazıp sonra kesinleştirme (klavye üstüne tek dokunuşluk geçiş).
-- [ ] **Yazı & Kare Boyutu (Erişilebilirlik) + Mega Yakınlaştırma:** Büyük tahtalar ve rahat okuma için `Normal / Büyük` yazı-ipucu ayarı + 9×9 / 15×15 / 20×20 tahtalarda akıcı yakınlaştırma (pinch-to-zoom).
+- [x] **Yazı & Kare Boyutu (Erişilebilirlik) + Mega Yakınlaştırma:** `textScaleFactor` yazı büyütme ayarı ve büyük tahtalarda ekrana sığdırma + zoom koruması tamamlandı (`v1.0.3`).
 - [ ] **İlk Açılış Mini Turu:** Yeni oyuncuya ilk oyunda 3 kısa ipucu balonuyla (yön değiştirme, kesişen ipucu, Geri Al) mekanikleri 10 saniyede tanıtan tek seferlik rehber.
 - [ ] **Google Play Yayın & Ölçüm:** Kapalı test → Üretim geçişi (Avrupa/ABD diasporası ülkeleri dahil), **Firebase Analytics + Crashlytics** takibi.
 - [ ] **Akıllı Mağaza Puanlama İsteği (`in_app_review`):** Oyuncu 3. bulmacasını 3 yıldızla bitirdiği mutlu anda (asla hata yaptıktan sonra değil!) tek seferlik yerel Play Store yıldızlama penceresi.
 
 ### Faz 2 (Gün 15–45 — Geri Dönüş, Rekabet & Gelir Motoru — `v1.2`)
 - [ ] **Günlük & Haftalık Liderlik Tablosu (Firestore):** `ekare-kbulmaca` üzerinde *"Günün Bulmacasında En Hızlılar"* ve *"Haftalık Puan Sıralaması"* (Google bağlı oyuncular takma adıyla sıralamaya girer, misafirler salt okunur görür).
-- [ ] **Akıllı Günlük Hatırlatma (`flutter_local_notifications`):** Kullanıcının seçtiği saatte (örn. `20:00`, isteğe bağlı açık/kapalı) sadece günün bulmacasını çözmediyse tek nazik yerel bildirim (*"Günün Bulmacası hazır — serini koru!"*). Sunucu maliyeti sıfırdır; D7 geri dönüşü %30–50 artırır.
+- [x] **Akıllı Günlük Hatırlatma (`flutter_local_notifications`):** Seçilen saatte sadece o günkü bulmaca çözülmediyse bildirim gönderen 7 günlük yerel hatırlatma planlayıcı tamamlandı (`v1.0.3`).
 - [ ] **Pazar Eki (Hafta Sonu Özel Bulmaca):** Her Pazar açılan, `2×` Altın ödüllü özel gazete eki bulmacası.
 - [ ] **Google AdMob Ödüllü Video Entegrasyonu (`google_mobile_ads`):** Mevcut `PlaceholderRewardAdService` yerine gerçek `AdMobRewardAdService` bağlanır — zorunlu reklam koymadan sadece oyuncu isterse *"Kısa video izle → +25 Altın / +1 İpucu"*, Mini Sprint `+20sn Ek Süre` ve bölüm sonu `2× Altın`.
 - [ ] **`docs/app-ads.txt` & Gizlilik/Veri Güvenliği Güncellemesi:** AdMob açıldığında `docs/app-ads.txt`, `docs/privacy-policy.html` ve Play Console Data Safety formu güncellenir.

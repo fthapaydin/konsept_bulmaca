@@ -47,7 +47,7 @@ DİĞER
 - İpucu almadan art arda bildiğiniz kelimelerde kombo ödülü
 - 10 arka plan teması
 - Çözümü ele vermeden sonucunuzu paylaşma
-- Türkçe Q / F klavye, kapatılabilen anında hata uyarısı ve kronometre
+- Türkçe Q / F klavye, karanlık tema, yazı boyutu ayarı, isteğe bağlı günlük hatırlatma, kapatılabilen anında hata uyarısı ve kronometre
 - İnternetsiz ve hesap açmadan oynanır. İsterseniz ilerlemenizi Google hesabınızla yedekleyebilirsiniz.
 
 Soru ve önerileriniz için: fatalsoft.inc@gmail.com
@@ -75,3 +75,28 @@ FatalSoft Inc.
   - **Veri silme talebi:** Evet. Uygulamada *Profil ve Ayarlar → Hesabı ve Bulut Verilerini Sil*,
     web'de `https://fthapaydin.github.io/konsept_bulmaca/delete-account.html`.
   - Reklam (AdMob) eklendiğinde bu bölüm ve gizlilik politikası yeniden güncellenmeli.
+
+---
+
+## 5. Sürüm Notları — `v1.0.3` (`versionCode: 4`, maks. 500 karakter)
+
+### Türkçe (`tr-TR` — 419/500 karakter)
+```text
+Kareli 1.0.3 yenilikleri:
+
+• Karanlık Tema: Açık, Koyu ve Sistem görünüm seçeneği eklendi.
+• Yazı Boyutu Ayarı: Daha rahat okuma için yazı büyütme seçeneği geldi.
+• Günlük Hatırlatma: Seçtiğin saatte Günün Bulmacası bildirimi (çözdüysen gelmez).
+• Yeni Ana Ekran Düzeni: Konsept Bulmaca, İngilizce Bulmaca ve yakında Anagram.
+• Büyük bulmacalarda tahta sığdırma, daha sade ekranlar, Mini Sprint ve ekonomi düzeltmeleri.
+```
+
+### İngilizce (`en-US` — 354/500 karakter)
+```text
+What's new in Kareli 1.0.3:
+
+• Dark Mode: Switch between Light, Dark, and System themes.
+• Text Size Scaling: Larger text option for comfortable reading.
+• Smart Daily Reminder: Optional notification at your chosen time (skipped if solved).
+• Cleaner modular home layout, better large-board fit, Mini Sprint & economy fixes.
+```
