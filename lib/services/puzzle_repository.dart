@@ -10,12 +10,16 @@ class LoadedPuzzleContent {
     required this.dailyBank,
     required this.megaBank,
     required this.sprintBank,
+    this.sundayBank,
   });
 
   final List<ConceptPack> packs;
   final DailyBank dailyBank;
   final MegaBank megaBank;
   final SprintBank sprintBank;
+
+  /// Pazar Eki havuzu (eski manifestlerde olmayabilir).
+  final DailyBank? sundayBank;
 }
 
 class PuzzleRepository {
@@ -51,11 +55,20 @@ class PuzzleRepository {
     final sprintBank =
         SprintBank.fromJson(jsonDecode(sprintRaw) as Map<String, dynamic>);
 
+    final sundayPath = manifest['sunday'] as String?;
+    DailyBank? sundayBank;
+    if (sundayPath != null) {
+      final sundayRaw = await _loader(sundayPath);
+      sundayBank =
+          DailyBank.fromJson(jsonDecode(sundayRaw) as Map<String, dynamic>);
+    }
+
     return LoadedPuzzleContent(
       packs: packs,
       dailyBank: dailyBank,
       megaBank: megaBank,
       sprintBank: sprintBank,
+      sundayBank: sundayBank,
     );
   }
 }

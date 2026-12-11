@@ -32,6 +32,7 @@ class GameScreen extends StatefulWidget {
     required this.appState,
     this.dailyDateKey,
     this.rewardMultiplier = 1,
+    this.isSunday = false,
     this.pack,
     this.levelIndex,
   });
@@ -46,6 +47,9 @@ class GameScreen extends StatefulWidget {
   final bool isDaily;
   final String? dailyDateKey;
   final int rewardMultiplier;
+
+  /// Pazar Eki: tarihli özel bulmaca (seviye numarası gösterilmez).
+  final bool isSunday;
   final AppState appState;
   final ConceptPack? pack;
   final int? levelIndex;
@@ -114,7 +118,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         builder: (dCtx) => CompletionDialog(
           title: widget.isDaily
               ? 'Günün Bulmacası'
-              : '${widget.packTitle} · Seviye ${widget.puzzle.level}',
+              : widget.isSunday
+                  ? 'Pazar Eki'
+                  : '${widget.packTitle} · Seviye ${widget.puzzle.level}',
           wordCount: widget.puzzle.entries.length,
           reward: reward,
           primaryColor: widget.primaryColor,
@@ -146,10 +152,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             Navigator.of(context).pop();
           },
           onShare: () async {
-            final header = widget.isDaily
+            final datedTitle = widget.isSunday ? 'Pazar Eki' : 'Günün Bulmacası';
+            final header = widget.isDaily || widget.isSunday
                 ? (widget.dailyDateKey != null
-                    ? 'Günün Bulmacası (${widget.dailyDateKey})'
-                    : 'Günün Bulmacası')
+                    ? '$datedTitle (${widget.dailyDateKey})'
+                    : datedTitle)
                 : '${widget.packTitle} • Sv. ${widget.puzzle.level}';
             final shareText = ShareCardFormatter.formatPuzzleResult(
               headerLabel: header,
@@ -460,7 +467,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   }
 
   Widget _buildTopBar({required bool isDark}) {
-    final subtitle = widget.isDaily
+    final subtitle = widget.isDaily || widget.isSunday
         ? widget.puzzle.gridSizeLabel
         : 'Seviye ${widget.puzzle.level} · ${widget.puzzle.title}';
 

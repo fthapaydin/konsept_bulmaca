@@ -7,5 +7,6 @@
   ],
   "daily": "assets/puzzles/daily.json",
   "mega": "assets/puzzles/mega.json",
-  "sprint": "assets/puzzles/sprint.json"
+  "sprint": "assets/puzzles/sprint.json",
+  "sunday": "assets/puzzles/sunday.json"
 }

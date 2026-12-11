@@ -30,6 +30,7 @@ class HomeScreen extends StatelessWidget {
       builder: (context, _) {
         final dailyPuzzle = appState.todayDailyPuzzle;
         final dailyDone = appState.isTodayDailyCompleted;
+        final sundayPuzzle = appState.todaySundayPuzzle;
         final activeBg = appState.selectedBackground;
         final isDark = activeBg.isDark;
         final headingColor = isDark ? Colors.white : AppPalette.ink;
@@ -122,6 +123,39 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (sundayPuzzle != null)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+                          child: _SundayEditionCard(
+                            puzzle: sundayPuzzle,
+                            completed: appState.isTodaySundayCompleted,
+                            onPlay: () {
+                              final todayPuzzle = appState.todaySundayPuzzle;
+                              if (todayPuzzle == null) return;
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => GameScreen(
+                                    puzzle: todayPuzzle,
+                                    storageKey: appState.todaySundayStorageKey,
+                                    language: 'tr',
+                                    packTitle: 'Pazar Eki',
+                                    primaryColor: AppPalette.brass,
+                                    secondaryColor: AppPalette.ink,
+                                    surfaceColor: AppPalette.paper,
+                                    isDaily: false,
+                                    isSunday: true,
+                                    dailyDateKey: appState.todayDateKey,
+                                    rewardMultiplier:
+                                        AppState.sundayRewardMultiplier,
+                                    appState: appState,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
@@ -527,6 +561,114 @@ class _DailyChallengeCard extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Yalnızca pazar günleri görünen, günlükten büyük haftalık bulmaca.
+class _SundayEditionCard extends StatelessWidget {
+  const _SundayEditionCard({
+    required this.puzzle,
+    required this.completed,
+    required this.onPlay,
+  });
+
+  final CrosswordPuzzle puzzle;
+  final bool completed;
+  final VoidCallback onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onPlay,
+        borderRadius: BorderRadius.circular(18),
+        child: Ink(
+          padding: const EdgeInsets.fromLTRB(16, 13, 14, 13),
+          decoration: BoxDecoration(
+            color: AppPalette.card,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppPalette.brass, width: 1.4),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppPalette.brass.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.auto_stories_rounded,
+                  color: AppPalette.brass,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'PAZAR EKİ',
+                      style: TextStyle(
+                        color: AppPalette.brass,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.1,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Haftanın büyük bulmacası',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppPalette.ink,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.2,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${puzzle.gridSizeLabel}, ${puzzle.entries.length} kelime · 2 kat altın',
+                      maxLines: 2,
+                      style: TextStyle(
+                        color: AppPalette.inkMuted,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 9,
+                ),
+                decoration: BoxDecoration(
+                  color: completed ? AppPalette.correctSoft : AppPalette.inkFill,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Text(
+                  completed ? 'Çözüldü' : 'Başla',
+                  style: TextStyle(
+                    color: completed ? AppPalette.correct : AppPalette.onInk,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 13.5,
+                  ),
+                ),
               ),
             ],
           ),

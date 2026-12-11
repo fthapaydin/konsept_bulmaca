@@ -1,0 +1,1471 @@
+{
+  "id": "sunday",
+  "name": "Pazar Eki",
+  "language": "tr",
+  "puzzles": [
+    {
+      "id": "sunday_01",
+      "level": 1,
+      "title": "Pazar Eki #1",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          6,
+          2
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "entries": [
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 1,
+          "col": 1,
+          "answer": "MADALYA",
+          "clue": "[Genel Kültür] Olimpiyatlarda ilk üçe giren sporculara takılan ödül"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "OVA",
+          "clue": "[Türkiye] Konya ve Bafra'daki gibi verimli, geniş düzlük"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 4,
+          "answer": "KLAVYE",
+          "clue": "[Genel Kültür] Bilgisayara harf ve komut girmeye yarayan donanım"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 2,
+          "answer": "MERİDYEN",
+          "clue": "[Genel Kültür] Kutupları birleştiren hayali boylam yayı"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "EGE",
+          "clue": "[Türkiye] Zeytin ağaçları ve koylarıyla ünlü bölgemiz"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 9,
+          "col": 3,
+          "answer": "DÜĞÜN",
+          "clue": "[Yeşilçam] Çoğu klasik komedinin halaylı mutlu final sahnesi"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "HABABAM",
+          "clue": "[Yeşilçam] Rıfat Ilgaz'ın romanından uyarlanan lise komedisi: ... Sınıfı"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "TAŞKÖPRÜ",
+          "clue": "[Türkiye] Adana'da Seyhan Nehri üzerindeki tarihi Roma köprüsü"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "AYDAN",
+          "clue": "[Yeşilçam] Çalıkuşu uyarlamasıyla hafızalara kazınan oyuncu ... Şener"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 9,
+          "answer": "RÖNESANS",
+          "clue": "[Genel Kültür] Avrupa'da sanat ve bilimin yeniden doğuş çağı"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 0,
+          "answer": "OKSİJEN",
+          "clue": "[Genel Kültür] Solunum için vazgeçilmez, atmosferin %21'ini oluşturan gaz"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "AYHAN",
+          "clue": "[Yeşilçam] 'Taçsız Kral' diye anılan aktör ... Işık"
+        }
+      ]
+    },
+    {
+      "id": "sunday_02",
+      "level": 2,
+      "title": "Pazar Eki #2",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          8,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 1,
+          "answer": "ŞIRNAK",
+          "clue": "[Türkiye] Cudi Dağı'nın eteklerindeki Güneydoğu ilimiz"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 1,
+          "answer": "MERKÜR",
+          "clue": "[Genel Kültür] Güneş'e en yakın gezegen"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "KADAYIF",
+          "clue": "[Türkiye] Tel veya burma çeşitleriyle sevilen çıtır tatlı"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
+          "answer": "SALAKO",
+          "clue": "[Yeşilçam] Kemal Sunal'ın köyün saf delikanlısını oynadığı film"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 8,
+          "col": 2,
+          "answer": "ISI",
+          "clue": "[Genel Kültür] Sıcaklık farkından doğan aktarılan enerji"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 9,
+          "col": 5,
+          "answer": "HÜLYA",
+          "clue": "[Yeşilçam] Susuz Yaz ve Gelin filmlerinin ödüllü yıldızı ... Koçyiğit"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "KLOROFİL",
+          "clue": "[Genel Kültür] Bitkilere yeşil rengi veren fotosentez pigmenti"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 8,
+          "answer": "ÖMERCİK",
+          "clue": "[Yeşilçam] İkinci halifenin adına -cik eki eklenerek yapılan sevimli hitap"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 2,
+          "answer": "PERDE",
+          "clue": "[Yeşilçam] Sinema salonunda görüntünün yansıtıldığı büyük beyaz yüzey"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 4,
+          "answer": "KAYISI",
+          "clue": "[Türkiye] Malatya ilimizin güneşte kurutulan altın meyvesi"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 5,
+          "col": 0,
+          "answer": "KONYA",
+          "clue": "[Türkiye] Mevlana Müzesi ve etli ekmeğiyle ünlü şehir"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 7,
+          "col": 9,
+          "answer": "OVA",
+          "clue": "[Türkiye] Konya ve Bafra'daki gibi verimli, geniş düzlük"
+        }
+      ]
+    },
+    {
+      "id": "sunday_03",
+      "level": 3,
+      "title": "Pazar Eki #3",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 1,
+          "answer": "SENARYO",
+          "clue": "[Yeşilçam] Filmin sahne ve diyaloglarını içeren yazılı taslak"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 7,
+          "answer": "AÇI",
+          "clue": "[Genel Kültür] Başlangıç noktaları ortak iki ışının oluşturduğu şekil"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 1,
+          "answer": "KAHRAMAN",
+          "clue": "[Türkiye] İstiklal madalyalı ...maraş şehrimizin unvanı"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 7,
+          "col": 2,
+          "answer": "ARZU",
+          "clue": "[Yeşilçam] Ertem Eğilmez'in aile komedileri çeken yapım şirketi ... Film"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 8,
+          "col": 5,
+          "answer": "STAR",
+          "clue": "[Yeşilçam] Dönemin gişe rekorları kıran parlak sinema yıldızı"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 9,
+          "col": 0,
+          "answer": "ATIF",
+          "clue": "[Yeşilçam] Al Yazmalım ve Aaahh Belinda'nın usta yönetmeni ... Yılmaz"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "SİDE",
+          "clue": "[Türkiye] Apollon Tapınağı'yla ünlü Antalya antik kenti"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "NEVŞEHİR",
+          "clue": "[Türkiye] Kapadokya'nın kalbi olan peri bacalı ilimiz"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 9,
+          "answer": "ISI",
+          "clue": "[Genel Kültür] Sıcaklık farkından doğan aktarılan enerji"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 5,
+          "answer": "OKYANUS",
+          "clue": "[Genel Kültür] Kıtaları birbirinden ayıran büyük su kütlesi"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 8,
+          "answer": "ÇANKIRI",
+          "clue": "[Türkiye] Dev tuz mağarasıyla tanınan İç Anadolu ili"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 6,
+          "col": 0,
+          "answer": "ROTA",
+          "clue": "[Genel Kültür] Navigasyonun başlangıçtan hedefe çizdiği yol"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 7,
+          "col": 2,
+          "answer": "AŞI",
+          "clue": "[Genel Kültür] Bağışıklık sistemini hastalıklara karşı eğiten biyolojik ürün"
+        }
+      ]
+    },
+    {
+      "id": "sunday_04",
+      "level": 4,
+      "title": "Pazar Eki #4",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          7,
+          9
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "PLAN",
+          "clue": "[Yeşilçam] Kameranın tek kesintisiz çekimde aldığı sahne bölümü"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 0,
+          "col": 6,
+          "answer": "NANE",
+          "clue": "[Türkiye] Cacık ve yayla çorbasına ferahlık katan ot"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 2,
+          "col": 1,
+          "answer": "HAKKARİ",
+          "clue": "[Türkiye] Cilo Buzulları ve ters laleleriyle ünlü il"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 4,
+          "col": 1,
+          "answer": "PORTAKAL",
+          "clue": "[Yeşilçam] Antalya'nın köklü sinema festivalinin simgesi: Altın ..."
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 7,
+          "answer": "KAS",
+          "clue": "[Genel Kültür] İskeleti hareket ettiren, uzayıp kısalabilen doku"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 8,
+          "col": 1,
+          "answer": "MANTI",
+          "clue": "[Türkiye] Kayseri ile özdeşleşen yoğurtlu hamur yemeği"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 6,
+          "answer": "İŞÇİ",
+          "clue": "[Yeşilçam] Toplumcu gerçekçi filmlerin fabrikada çalışan kahramanı"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "ADA",
+          "clue": "[Türkiye] Dört yanı denizle çevrili kara; Gökçe ve Bozca bunun örneği"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "ALİNAZİK",
+          "clue": "[Türkiye] Gaziantep'in yoğurtlu patlıcanlı kebabı"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 0,
+          "col": 9,
+          "answer": "EROL",
+          "clue": "[Yeşilçam] Sert bakışlı kötü adam rollerinin unutulmaz ustası ... Taş"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 1,
+          "col": 5,
+          "answer": "TARAYICI",
+          "clue": "[Genel Kültür] Web sayfalarını açıp görüntülemeye yarayan uygulama"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 2,
+          "col": 3,
+          "answer": "KARAMAN",
+          "clue": "[Türkiye] Türkçenin resmi dil ilan edildiği İç Anadolu ili"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 9,
+          "answer": "TESTİ",
+          "clue": "[Türkiye] Kapadokya'da çömleği kırılarak sunulan ... kebabı"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 6,
+          "col": 1,
+          "answer": "İVME",
+          "clue": "[Genel Kültür] Hızın birim zamandaki değişim oranı"
+        }
+      ]
+    },
+    {
+      "id": "sunday_05",
+      "level": 5,
+      "title": "Pazar Eki #5",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "CEZERYE",
+          "clue": "[Türkiye] Mersin'in havuç ve cevizle yapılan tatlısı"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "FETHİYE",
+          "clue": "[Türkiye] Ölüdeniz ve yamaç paraşütüyle ünlü Muğla ilçesi"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 6,
+          "answer": "KARS",
+          "clue": "[Türkiye] Kaşarı, kazı ve Ani Harabeleri ile bilinen şehir"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "ŞİİR",
+          "clue": "[Genel Kültür] Duyguları dizeler ve imgelerle anlatan edebiyat türü"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 7,
+          "col": 2,
+          "answer": "BALİNA",
+          "clue": "[Genel Kültür] Yeryüzünde yaşamış en büyük memeli deniz canlısı"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 8,
+          "col": 7,
+          "answer": "DNA",
+          "clue": "[Genel Kültür] Canlıların genetik şifresini taşıyan çift sarmallı molekül"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 9,
+          "col": 1,
+          "answer": "BAĞLAMA",
+          "clue": "[Türkiye] Aşık Veysel ve Neşet Ertaş'ın elinde dillenen telli çalgı"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "EGE",
+          "clue": "[Türkiye] Zeytin ağaçları ve koylarıyla ünlü bölgemiz"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "ELEKTRON",
+          "clue": "[Genel Kültür] Atom çekirdeği etrafında dönen eksi yüklü parçacık"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 8,
+          "answer": "FAHRİYE",
+          "clue": "[Yeşilçam] Ahmet Muhip Dıranas şiirinden uyarlanan '... Abla' filmi"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 0,
+          "answer": "FREKANS",
+          "clue": "[Genel Kültür] Bir dalganın saniyedeki titreşim sayısı"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "İSTİKLAL",
+          "clue": "[Yeşilçam] Tarihi pasajları ve sinemalarıyla ünlü Beyoğlu caddesi"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 7,
+          "col": 7,
+          "answer": "ADA",
+          "clue": "[Türkiye] Dört yanı denizle çevrili kara; Gökçe ve Bozca bunun örneği"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 7,
+          "col": 9,
+          "answer": "VAN",
+          "clue": "[Türkiye] Kedisi ve büyük gölüyle ünlü doğu ilimiz"
+        }
+      ]
+    },
+    {
+      "id": "sunday_06",
+      "level": 6,
+      "title": "Pazar Eki #6",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          7,
+          6
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 1,
+          "col": 1,
+          "answer": "DONANIM",
+          "clue": "[Genel Kültür] Bilgisayarın elle tutulabilir fiziksel bileşenleri"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 6,
+          "answer": "GAR",
+          "clue": "[Yeşilçam] Haydarpaşa'daki kavuşma ve ayrılık sahnelerinin mekanı"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "LAGÜN",
+          "clue": "[Genel Kültür] Denizden kum setiyle ayrılan sığ kıyı gölü"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 4,
+          "answer": "ÇOLPAN",
+          "clue": "[Yeşilçam] Sadri Alışık'ın eşi olan oyuncu ... İlhan"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
+          "answer": "DATÇA",
+          "clue": "[Türkiye] Bademi, Knidos antik kenti ve berrak koylarıyla yarımada"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "HELVA",
+          "clue": "[Türkiye] İrmik veya unla kavrulan geleneksel tatlı"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "ADANA",
+          "clue": "[Türkiye] Taşköprü, şalgam ve acılı kebabın şehri"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "BASINÇ",
+          "clue": "[Genel Kültür] Birim yüzeye dik etki eden kuvvet"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 8,
+          "answer": "ARDAHAN",
+          "clue": "[Türkiye] Çıldır Gölü'nde kızak kayılan serhat şehrimiz"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 6,
+          "answer": "GALATA",
+          "clue": "[Yeşilçam] İstanbul siluetindeki tarihi kule ve eski semt"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 6,
+          "col": 2,
+          "answer": "SOLO",
+          "clue": "[Genel Kültür] Tek bir sanatçı tarafından icra edilen bölüm"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 7,
+          "col": 4,
+          "answer": "DAL",
+          "clue": "[Genel Kültür] Ağacın gövdesinden uzanan kolları"
+        }
+      ]
+    },
+    {
+      "id": "sunday_07",
+      "level": 7,
+      "title": "Pazar Eki #7",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 6,
+          "answer": "GİŞE",
+          "clue": "[Yeşilçam] Sinema girişinde bilet satılan küçük camlı pencere"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "TARABYA",
+          "clue": "[Yeşilçam] Otelleriyle ünlü Sarıyer'deki Boğaz koyu"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 2,
+          "answer": "KAYMAK",
+          "clue": "[Türkiye] Afyon'un ekmek kadayıfına eşlik eden süt ürünü"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 3,
+          "answer": "KOMEDİ",
+          "clue": "[Yeşilçam] Seyirciyi kahkahaya boğan neşeli sinema türü"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 8,
+          "col": 2,
+          "answer": "AFİŞ",
+          "clue": "[Yeşilçam] Sinema cephelerini süsleyen elle boyanmış film posteri"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 8,
+          "col": 7,
+          "answer": "MAÇ",
+          "clue": "[Genel Kültür] İki takım veya sporcu arasındaki resmi karşılaşma"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 9,
+          "col": 0,
+          "answer": "KÖY",
+          "clue": "[Türkiye] Kentten küçük kırsal yerleşim yeri"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "GAZANFER",
+          "clue": "[Yeşilçam] Kuruntu Ailesi ve tiyatro sahnelerinin ustası ... Özcan"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 9,
+          "answer": "ERTEM",
+          "clue": "[Yeşilçam] Arzu Film ekolünün efsane yönetmeni ... Eğilmez"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "TUZGÖLÜ",
+          "clue": "[Türkiye] İç Anadolu'nun flamingolara ev sahipliği yapan beyaz gölü"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 2,
+          "answer": "ROKET",
+          "clue": "[Genel Kültür] Uzaya araç taşımak için itki üreten fırlatma sistemi"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 1,
+          "col": 4,
+          "answer": "BİYOLOJİ",
+          "clue": "[Genel Kültür] Canlı yaşamını tüm boyutlarıyla inceleyen bilim dalı"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "PİYAZ",
+          "clue": "[Türkiye] Antalya usulünde tahinle tatlandırılan fasulye salatası"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 7,
+          "col": 2,
+          "answer": "ÇAY",
+          "clue": "[Yeşilçam] Kahvehanede ince belli bardakta içilen içecek"
+        }
+      ]
+    },
+    {
+      "id": "sunday_08",
+      "level": 8,
+      "title": "Pazar Eki #8",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "SELİMİYE",
+          "clue": "[Türkiye] Mimar Sinan'ın Edirne'deki ustalık eseri cami"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "DRAM",
+          "clue": "[Yeşilçam] Gözyaşlarıyla izlenen duygusal sinema türü"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 6,
+          "answer": "KALE",
+          "clue": "[Yeşilçam] Tarihi macera filmlerinde fethedilen yüksek taş burç"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 3,
+          "answer": "FAHRİYE",
+          "clue": "[Yeşilçam] Ahmet Muhip Dıranas şiirinden uyarlanan '... Abla' filmi"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 2,
+          "answer": "FUAYE",
+          "clue": "[Yeşilçam] Film arası çay içilip sohbet edilen sinema giriş holü"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "LİG",
+          "clue": "[Genel Kültür] Takımların sezon boyu puan topladığı yarışma düzeni"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 9,
+          "col": 3,
+          "answer": "FABRİKA",
+          "clue": "[Yeşilçam] Emek ve patron-işçi temalı filmlerin geçtiği üretim yeri"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "SAAT",
+          "clue": "[Yeşilçam] Buluşma sahnelerinde heyecanla bakılan zaman ölçer"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 8,
+          "answer": "YOL",
+          "clue": "[Yeşilçam] Cannes'da Altın Palmiye kazanan Türk sineması başyapıtı"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 2,
+          "col": 0,
+          "answer": "DİJİTAL",
+          "clue": "[Genel Kültür] Veriyi sıfır ve birlerle işleyen sayısal sistem"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 6,
+          "answer": "KIRŞEHİR",
+          "clue": "[Türkiye] Neşet Ertaş ve Ahi Evran'ın memleketi"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 4,
+          "answer": "SAPANCA",
+          "clue": "[Türkiye] Sakarya'daki tatlı su gölü"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 9,
+          "answer": "EŞKIYA",
+          "clue": "[Yeşilçam] 90'larda salonları yeniden dolduran Türk sineması başyapıtı"
+        }
+      ]
+    },
+    {
+      "id": "sunday_09",
+      "level": 9,
+      "title": "Pazar Eki #9",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          0,
+          7
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "MARMARİS",
+          "clue": "[Türkiye] Çam ormanlarıyla çevrili Muğla tatil beldesi"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "ISPANAK",
+          "clue": "[Türkiye] Böreği ve yoğurtlu yemeği sevilen yeşil sebze"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 6,
+          "answer": "NEON",
+          "clue": "[Genel Kültür] Işıklı tabelalarda parlak ışık veren soygaz"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "ÇELİK",
+          "clue": "[Genel Kültür] Demir ve karbondan üretilen çok sağlam alaşım"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 5,
+          "answer": "ELMA",
+          "clue": "[Türkiye] Amasya ve Isparta bahçelerinin meşhur meyvesi"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 9,
+          "col": 3,
+          "answer": "RAMAZAN",
+          "clue": "[Yeşilçam] Kadir İnanır'ın canlandırdığı Tatar ..."
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "ATLANTİK",
+          "clue": "[Genel Kültür] Avrupa ile Amerika kıtalarını ayıran okyanus"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "MASAL",
+          "clue": "[Genel Kültür] Olağanüstü olaylarla dolu, 'Bir varmış bir yokmuş' anlatısı"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "ROL",
+          "clue": "[Yeşilçam] Oyuncunun kamera karşısında büründüğü karakter"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 0,
+          "col": 9,
+          "answer": "SAFRAN",
+          "clue": "[Türkiye] Karabük'ün tarihi konaklı ilçesine adını veren değerli bitki"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 0,
+          "answer": "KILIÇ",
+          "clue": "[Yeşilçam] Akıncı ve kahramanlık filmlerinin keskin silahı"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 7,
+          "answer": "PEKMEZ",
+          "clue": "[Türkiye] Üzüm veya dut şırasının kaynatılmasıyla elde edilen koyu tatlı"
+        }
+      ]
+    },
+    {
+      "id": "sunday_10",
+      "level": 10,
+      "title": "Pazar Eki #10",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "MELODRAM",
+          "clue": "[Yeşilçam] Yoğun duygusallık ve tesadüflerle örülü sinema türü"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 4,
+          "answer": "ALPLER",
+          "clue": "[Genel Kültür] Avrupa'nın karlı zirveleriyle ünlü yüksek sıradağları"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 1,
+          "answer": "ŞİİR",
+          "clue": "[Genel Kültür] Duyguları dizeler ve imgelerle anlatan edebiyat türü"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 4,
+          "answer": "ESKRİM",
+          "clue": "[Genel Kültür] Kılıç ve maskeyle yapılan dövüş sporu"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "EGE",
+          "clue": "[Türkiye] Zeytin ağaçları ve koylarıyla ünlü bölgemiz"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
+          "answer": "GÖREME",
+          "clue": "[Türkiye] Kapadokya'nın açık hava müzesiyle ünlü beldesi"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 9,
+          "col": 1,
+          "answer": "PARŞÖMEN",
+          "clue": "[Genel Kültür] Bergama'da geliştirilen dayanıklı yazı derisi"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "MERCİMEK",
+          "clue": "[Türkiye] Kırmızı çorbası ve köftesiyle sofraların klasiği"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 8,
+          "answer": "ATLETİZM",
+          "clue": "[Genel Kültür] Koşu, atlama ve atma branşlarını kapsayan temel spor"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "FARE",
+          "clue": "[Genel Kültür] Ekrandaki imleci yönlendiren giriş aygıtı"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 6,
+          "answer": "SPEKTRUM",
+          "clue": "[Genel Kültür] Işığın dalga boylarına göre ayrılmış renk tayfı"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 5,
+          "col": 0,
+          "answer": "RENK",
+          "clue": "[Genel Kültür] Işığın dalga boyuna göre gözde uyandırdığı algı"
+        }
+      ]
+    },
+    {
+      "id": "sunday_11",
+      "level": 11,
+      "title": "Pazar Eki #11",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          7,
+          9
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 4,
+          "answer": "ŞAİR",
+          "clue": "[Genel Kültür] Duyguları dizelere döken edebiyatçı"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "SAHNE",
+          "clue": "[Yeşilçam] Filmde tek bir mekan ve zamanda geçen bölüm"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "LÜLETAŞI",
+          "clue": "[Türkiye] Eskişehir'de çıkarılan beyaz ve hafif işlemelik taş"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 2,
+          "answer": "TELESKOP",
+          "clue": "[Genel Kültür] Uzak yıldız ve galaksileri gözlemleyen optik alet"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 7,
+          "col": 5,
+          "answer": "DEMİR",
+          "clue": "[Genel Kültür] Simgesi Fe olan, hemoglobinde bulunan metal"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "HORMON",
+          "clue": "[Genel Kültür] Vücut dengesini düzenleyen kimyasal haberci"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "ŞEFTALİ",
+          "clue": "[Türkiye] Bursa ovalarında yetişen tüylü yaz meyvesi"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "SELDA",
+          "clue": "[Yeşilçam] Yeşilçam'ın sarışın yıldızlarından ... Alkor"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 2,
+          "answer": "HALİT",
+          "clue": "[Yeşilçam] Güdük Necmi rolüyle sevilen sıcakkanlı oyuncu ... Akçatepe"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 9,
+          "answer": "PAPİRÜS",
+          "clue": "[Genel Kültür] Antik Mısır'da yazı yazmak için üretilen bitki kağıdı"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "KUMRU",
+          "clue": "[Türkiye] Çeşme ve İzmir'in susamlı sıcak sandviçi"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 6,
+          "col": 1,
+          "answer": "NEON",
+          "clue": "[Genel Kültür] Işıklı tabelalarda parlak ışık veren soygaz"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 7,
+          "col": 5,
+          "answer": "DNA",
+          "clue": "[Genel Kültür] Canlıların genetik şifresini taşıyan çift sarmallı molekül"
+        }
+      ]
+    },
+    {
+      "id": "sunday_12",
+      "level": 12,
+      "title": "Pazar Eki #12",
+      "difficulty": "Pazar Eki",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "YÜZÜK",
+          "clue": "[Yeşilçam] Söz ve nişan sahnelerinin parlak simgesi"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 1,
+          "col": 6,
+          "answer": "ERİK",
+          "clue": "[Türkiye] Baharın müjdecisi kütür kütür yeşil meyve"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 5,
+          "answer": "SÜRAT",
+          "clue": "[Genel Kültür] Birim zamanda alınan yol miktarı"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "TEREYAĞ",
+          "clue": "[Türkiye] Trabzon ve Kars yaylalarının mis kokulu yağı"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 7,
+          "col": 2,
+          "answer": "PERİBACA",
+          "clue": "[Türkiye] Ürgüp ve Göreme'deki koni biçimli tüf kayası"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 9,
+          "col": 1,
+          "answer": "KORNER",
+          "clue": "[Genel Kültür] Futbolda köşe bayrağından kullanılan duran top"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "SÜRÜ",
+          "clue": "[Yeşilçam] Zeki Ökten'in yönettiği ödüllü Anadolu draması"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "YÖNETMEN",
+          "clue": "[Yeşilçam] Sette 'Motor!' ve 'Kestik!' komutlarını veren baş sorumlu"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 9,
+          "answer": "KÜTAHYA",
+          "clue": "[Türkiye] Çinisi, porseleni ve Aizanoi antik kentiyle ünlü il"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 5,
+          "answer": "OSMANİYE",
+          "clue": "[Türkiye] Yer fıstığıyla ünlü Çukurova ilimiz"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 2,
+          "answer": "KRİPTO",
+          "clue": "[Genel Kültür] Şifreleme bilimiyle güvence altına alınan veri veya varlık"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 7,
+          "col": 8,
+          "answer": "CAĞ",
+          "clue": "[Türkiye] Erzurum'un yatay şişte pişen meşhur kebabı"
+        }
+      ]
+    }
+  ]
+}

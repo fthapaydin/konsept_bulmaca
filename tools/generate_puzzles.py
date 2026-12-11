@@ -1715,6 +1715,66 @@ def generate_daily_bank(
     }
 
 
+def generate_sunday_bank(
+    tr_pools: List[Tuple[str, List[Tuple[str, str, int]]]],
+    seed: int = 202707,
+    count: int = 12,
+) -> dict:
+    """
+    Pazar Eki: yalnızca pazar günleri açılan, günlükten büyük (10x10)
+    bulmacalar. Pazarlar 7 gün arayla geldiği için adet 7'nin katı olmamalı
+    (12 -> 12 haftalık döngü, her pazar farklı bulmaca).
+    """
+    rng = random.Random(seed)
+    combined: List[Tuple[str, str]] = []
+    seen: Set[str] = set()
+    for tag, raw in tr_pools:
+        for w, c, _ in dedupe_pool(raw, "tr"):
+            if w not in seen:
+                seen.add(w)
+                combined.append((w, f"[{tag}] {c}"))
+
+    used: Set[str] = set()
+    puzzles = []
+    for i in range(1, count + 1):
+        primary = [(w, c) for (w, c) in combined if w not in used]
+        if len(primary) < 80:
+            used.clear()
+            primary = list(combined)
+        _, placements = build_single_puzzle(
+            rows=10,
+            cols=10,
+            min_words=10,
+            max_words=18,
+            primary_pool=primary,
+            fallback_pool=combined,
+            rng=rng,
+            trials=120,
+        )
+        for w, _, _, _, _ in placements:
+            used.add(w)
+        puzzle = assign_numbers_and_format(
+            puzzle_id=f"sunday_{i:02d}",
+            level=i,
+            title=f"Pazar Eki #{i}",
+            difficulty="Pazar Eki",
+            rows=10,
+            cols=10,
+            placements=placements,
+            initial_reveals=2,
+            rng=rng,
+        )
+        puzzles.append(puzzle)
+        print(f"[OK] sunday_{i:02d}     -> 10x10 | {len(puzzle['entries'])} kelime")
+
+    return {
+        "id": "sunday",
+        "name": "Pazar Eki",
+        "language": "tr",
+        "puzzles": puzzles,
+    }
+
+
 def generate_mega_bank(seed: int = 202699) -> dict:
     """
     İlerledikçe açılan 12x12, 15x15 ve 20x20 Dev Kare Bulmacaları üretir
@@ -1828,6 +1888,7 @@ def generate_mega_bank(seed: int = 202699) -> dict:
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     mega_only = "--mega-only" in sys.argv
+    sunday_only = "--sunday-only" in sys.argv
     pack_only = None
     if "--pack-only" in sys.argv:
         idx = sys.argv.index("--pack-only")
@@ -1838,6 +1899,18 @@ def main() -> None:
     ingilizce_all = INGILIZCE_WORDS + EXTRA_INGILIZCE
     turkiye_all = TURKIYE_WORDS + EXTRA_TURKIYE
     gk_all = GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR
+
+    if sunday_only or not (mega_only or pack_only):
+        sunday = generate_sunday_bank([
+            ("Yeşilçam", yesilcam_all),
+            ("Türkiye", turkiye_all),
+            ("Genel Kültür", gk_all),
+        ])
+        sunday_path = OUT_DIR / "sunday.json"
+        sunday_path.write_text(json.dumps(sunday, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[OK] {'sunday':14s} -> {len(sunday['puzzles'])} Pazar Eki bulmacası üretildi ve doğrulandı!")
+        if sunday_only:
+            return
 
     packs_spec = [
         (
@@ -1979,6 +2052,7 @@ def main() -> None:
                 "daily": "assets/puzzles/daily.json",
                 "mega": "assets/puzzles/mega.json",
                 "sprint": "assets/puzzles/sprint.json",
+                "sunday": "assets/puzzles/sunday.json",
             },
             ensure_ascii=False,
             indent=2,

@@ -75,8 +75,10 @@ class AppState extends ChangeNotifier {
     CloudSyncService? cloudSyncService,
     ConnectivityService? connectivityService,
     ReminderService? reminderService,
+    DateTime Function()? clock,
     this.cloudPushDebounce = const Duration(seconds: 3),
-  })  : _repository = repository ?? PuzzleRepository(),
+  })  : _clock = clock ?? DateTime.now,
+        _repository = repository ?? PuzzleRepository(),
         _storage = storage ?? StorageService(),
         feedback = feedback ?? FeedbackService(),
         rewardAdService = rewardAdService ?? const PlaceholderRewardAdService(),
@@ -99,12 +101,14 @@ class AppState extends ChangeNotifier {
   final CloudSyncService _cloudSync;
   final ConnectivityService _connectivity;
   final ReminderService _reminders;
+  final DateTime Function() _clock;
   final Duration cloudPushDebounce;
 
   bool _loading = true;
   String? _error;
   List<ConceptPack> _packs = const [];
   DailyBank? _dailyBank;
+  DailyBank? _sundayBank;
   MegaBank? _megaBank;
   SprintBank? _sprintBank;
   CrosswordPuzzle? _liveDailyPuzzle;
@@ -361,7 +365,7 @@ class AppState extends ChangeNotifier {
 
   int get learnedEnglishCount => _profile.learnedEnglishWords.length;
 
-  String get todayDateKey => TurkishText.dateKey(DateTime.now());
+  String get todayDateKey => TurkishText.dateKey(_clock());
   String get todayDailyStorageKey => 'daily_$todayDateKey';
   String dailyStorageKeyFor(String dateKey) => 'daily_$dateKey';
   bool isDailyDateCompleted(String dateKey) =>
@@ -429,6 +433,24 @@ class AppState extends ChangeNotifier {
   bool get isTodayDailyCompleted =>
       _profile.completedDailyDates.contains(todayDateKey);
 
+  // ── Pazar Eki ────────────────────────────────────────────────────────────
+  /// Pazar Eki, Günün Bulmacası'nın iki katı altın verir (günlük zaten 2×).
+  static const int sundayRewardMultiplier = 4;
+
+  bool get isSundayToday => _clock().weekday == DateTime.sunday;
+  String get todaySundayStorageKey => 'sunday_$todayDateKey';
+
+  /// Yalnızca pazar günü ve (Günün Bulmacası gibi) çevrimiçiyken açılır.
+  CrosswordPuzzle? get todaySundayPuzzle {
+    if (!isSundayToday || !canAccessDailyOnline) return null;
+    final bank = _sundayBank;
+    if (bank == null || bank.puzzles.isEmpty) return null;
+    return bank.puzzleForDate(_clock());
+  }
+
+  bool get isTodaySundayCompleted =>
+      _profile.puzzleStates[todaySundayStorageKey]?.completed ?? false;
+
   Future<void> initialize() async {
     _loading = true;
     _error = null;
@@ -447,6 +469,7 @@ class AppState extends ChangeNotifier {
 
       _packs = content.packs;
       _dailyBank = content.dailyBank;
+      _sundayBank = content.sundayBank;
       _megaBank = content.megaBank;
       _sprintBank = content.sprintBank;
       _profile = loadedProfile;

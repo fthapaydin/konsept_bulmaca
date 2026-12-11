@@ -34,6 +34,7 @@ AppState _createSilentAppState({
   AuthService? authService,
   CloudSyncService? cloudSyncService,
   ConnectivityService? connectivityService,
+  DateTime Function()? clock,
 }) =>
     AppState(
       feedback: FeedbackService(enableAudioEngine: false),
@@ -42,6 +43,7 @@ AppState _createSilentAppState({
       connectivityService:
           connectivityService ?? StaticConnectivityService(initialOnline: true),
       reminderService: const NoOpReminderService(),
+      clock: clock,
       cloudPushDebounce: const Duration(milliseconds: 20),
     );
 
@@ -378,6 +380,54 @@ void main() {
       expect(appState.coins - coinsAfterFirst, lessThanOrEqualTo(10));
 
       replay.dispose();
+      appState.dispose();
+    });
+
+    test('Pazar Eki opens only on Sunday, rotates weekly and pays 2x daily',
+        () async {
+      final monday = _createSilentAppState(
+        clock: () => DateTime(2026, 12, 14, 10),
+      );
+      await monday.initialize();
+      expect(monday.isSundayToday, isFalse);
+      expect(monday.todaySundayPuzzle, isNull);
+      monday.dispose();
+
+      var now = DateTime(2026, 12, 13, 10); // pazar
+      final appState = _createSilentAppState(clock: () => now);
+      await appState.initialize();
+      expect(appState.isSundayToday, isTrue);
+      final puzzle = appState.todaySundayPuzzle;
+      expect(puzzle, isNotNull);
+      expect(puzzle!.rows, 10);
+      expect(puzzle.entries.length, greaterThan(10));
+      expect(appState.isTodaySundayCompleted, isFalse);
+
+      final coinsBefore = appState.coins;
+      final reward = await appState.completePuzzle(
+        storageKey: appState.todaySundayStorageKey,
+        finalState: PuzzleSaveState(
+          puzzleId: puzzle.id,
+          elapsedSeconds: 300,
+          completed: true,
+        ),
+        isDaily: false,
+        rewardMultiplier: AppState.sundayRewardMultiplier,
+      );
+      expect(reward.stars, 3);
+      expect(reward.coinsEarned, (3 * 10 + 10) * 4);
+      expect(appState.coins - coinsBefore, 160);
+      expect(appState.isTodaySundayCompleted, isTrue);
+      // Pazar Eki günlük seriyi etkilemez.
+      expect(appState.isTodayDailyCompleted, isFalse);
+
+      // 12 ardışık pazar, 12 farklı bulmaca.
+      final ids = <String>{};
+      for (var w = 0; w < 12; w++) {
+        now = DateTime(2026, 12, 13 + 7 * w, 10);
+        ids.add(appState.todaySundayPuzzle!.id);
+      }
+      expect(ids.length, 12);
       appState.dispose();
     });
 
