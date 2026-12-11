@@ -255,6 +255,16 @@ class ProfileScreen extends StatelessWidget {
                         _SoundSettingsCard(appState: appState),
                         const SizedBox(height: 16),
 
+                        // 6b. BİLDİRİMLER
+                        const _SectionHeader(title: 'Bildirimler'),
+                        const SizedBox(height: 8),
+                        _ReminderCard(
+                          appState: appState,
+                          onToast: (msg) =>
+                              _showToast(context, msg, isError: true),
+                        ),
+                        const SizedBox(height: 16),
+
                         // 7. HAKKINDA, GİZLİLİK & İLETİŞİM
                         const _SectionHeader(title: 'Uygulama Hakkında'),
                         const SizedBox(height: 8),
@@ -1149,6 +1159,116 @@ class _SoundSettingsCard extends StatelessWidget {
   }
 }
 
+
+/// Günlük hatırlatma bildirimi: aç/kapat ve saat seçimi.
+class _ReminderCard extends StatelessWidget {
+  const _ReminderCard({required this.appState, required this.onToast});
+
+  final AppState appState;
+  final ValueChanged<String> onToast;
+
+  Future<void> _toggle(bool value) async {
+    final ok = await appState.setReminderEnabled(value);
+    if (!ok) {
+      onToast(
+        'Bildirim izni verilmedi. Telefon ayarlarından Kareli için '
+        'bildirimlere izin verebilirsin.',
+      );
+    }
+  }
+
+  Future<void> _pickTime(BuildContext context) async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(
+        hour: appState.reminderHour,
+        minute: appState.reminderMinute,
+      ),
+      helpText: 'Hatırlatma saati',
+      cancelText: 'Vazgeç',
+      confirmText: 'Kaydet',
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+        child: child!,
+      ),
+    );
+    if (picked != null) {
+      await appState.setReminderTime(picked.hour, picked.minute);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = appState.reminderEnabled;
+    final titleStyle = TextStyle(
+      fontWeight: FontWeight.w800,
+      color: AppPalette.ink,
+    );
+    final subtitleStyle = TextStyle(color: AppPalette.inkMuted);
+    return Material(
+      color: AppPalette.card,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: AppPalette.hairline),
+      ),
+      child: Column(
+        children: [
+          SwitchListTile(
+            dense: true,
+            activeThumbColor: AppPalette.brass,
+            value: enabled,
+            onChanged: _toggle,
+            secondary: Icon(
+              enabled
+                  ? Icons.notifications_active_rounded
+                  : Icons.notifications_off_rounded,
+              color: enabled ? AppPalette.brass : AppPalette.inkMuted,
+            ),
+            title: Text('Günlük Hatırlatma', style: titleStyle),
+            subtitle: Text(
+              'Günün Bulmacası\'nı çözmediysen seçtiğin saatte haber verir',
+              style: subtitleStyle,
+            ),
+          ),
+          Divider(height: 1, color: AppPalette.hairline),
+          ListTile(
+            dense: true,
+            enabled: enabled,
+            onTap: enabled ? () => _pickTime(context) : null,
+            leading: Icon(
+              Icons.schedule_rounded,
+              color: enabled ? AppPalette.inkSoft : AppPalette.inkMuted,
+            ),
+            title: Text(
+              'Hatırlatma Saati',
+              style: titleStyle.copyWith(
+                color: enabled ? AppPalette.ink : AppPalette.inkMuted,
+              ),
+            ),
+            trailing: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: enabled ? AppPalette.cardMuted : Colors.transparent,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppPalette.hairline),
+              ),
+              child: Text(
+                appState.reminderTimeLabel,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w900,
+                  color: enabled ? AppPalette.ink : AppPalette.inkMuted,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// Tema (Açık / Koyu / Sistem) ve yazı boyutu seçimi.
 class _AppearanceCard extends StatelessWidget {
