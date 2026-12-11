@@ -70,6 +70,10 @@ FatalSoft Inc.
     *Uygulama işlevselliği* ve *Hesap yönetimi*. **İsteğe bağlı** (yalnızca Google ile bağlanınca).
   - **Uygulama etkinliği → Diğer işlemler:** Oyun ilerlemesi yedeği (bulmaca durumları,
     altın, yıldızlar). Amaç: *Uygulama işlevselliği*. **İsteğe bağlı.**
+  - **Uygulama etkinliği → Diğer kullanıcı tarafından oluşturulan içerik / Oyun içi:** Liderlik
+    tablosu kaydı (oyuncu adı/takma ad, çözüm süresi, yıldız, UID). Amaç: *Uygulama işlevselliği*.
+    **İsteğe bağlı** (varsayılan kapalı, *Sıralamaya Katıl* açılınca). Diğer oyunculara görünür;
+    kullanıcının kendi açtığı bu görünürlük Play tanımında "paylaşım" sayılmaz.
   - **Üçüncü taraflarla paylaşım:** Hayır (Firebase, Google'ın hizmet sağlayıcısı olarak işler).
   - **Aktarımda şifreleme:** Evet (Firebase bağlantıları HTTPS).
   - **Veri silme talebi:** Evet. Uygulamada *Profil ve Ayarlar → Hesabı ve Bulut Verilerini Sil*,

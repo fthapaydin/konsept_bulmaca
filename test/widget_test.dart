@@ -21,6 +21,7 @@ import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
 import 'package:konsept_bulmaca/services/feedback_service.dart';
+import 'package:konsept_bulmaca/services/leaderboard_service.dart';
 import 'package:konsept_bulmaca/services/puzzle_repository.dart';
 import 'package:konsept_bulmaca/services/storage_service.dart';
 import 'package:konsept_bulmaca/state/app_state.dart';
@@ -35,6 +36,7 @@ AppState _createSilentAppState({
   CloudSyncService? cloudSyncService,
   ConnectivityService? connectivityService,
   DateTime Function()? clock,
+  LeaderboardService? leaderboardService,
 }) =>
     AppState(
       feedback: FeedbackService(enableAudioEngine: false),
@@ -44,6 +46,8 @@ AppState _createSilentAppState({
           connectivityService ?? StaticConnectivityService(initialOnline: true),
       reminderService: const NoOpReminderService(),
       clock: clock,
+      leaderboardService:
+          leaderboardService ?? const NoOpLeaderboardService(),
       cloudPushDebounce: const Duration(milliseconds: 20),
     );
 
@@ -95,6 +99,41 @@ class _FakeAuthService implements AuthService {
       success: true,
       message: 'Hesap silindi.',
     );
+  }
+}
+
+class _FakeLeaderboardService implements LeaderboardService {
+  final Map<String, Map<String, LeaderboardEntry>> boards = {};
+  final List<String> deletedFor = [];
+
+  @override
+  Future<bool> submit({
+    required String boardId,
+    required String uid,
+    required String name,
+    required int seconds,
+    required int stars,
+  }) async {
+    final board = boards.putIfAbsent(boardId, () => {});
+    if (board.containsKey(uid)) return false; // kurallar: güncelleme yok
+    board[uid] =
+        LeaderboardEntry(uid: uid, name: name, seconds: seconds, stars: stars);
+    return true;
+  }
+
+  @override
+  Future<List<LeaderboardEntry>?> fetchTop(String boardId, {int limit = 50}) async {
+    final list = (boards[boardId]?.values.toList() ?? <LeaderboardEntry>[])
+      ..sort((a, b) => a.seconds.compareTo(b.seconds));
+    return list.take(limit).toList();
+  }
+
+  @override
+  Future<void> deleteAllFor(String uid) async {
+    deletedFor.add(uid);
+    for (final b in boards.values) {
+      b.remove(uid);
+    }
   }
 }
 
@@ -429,6 +468,108 @@ void main() {
       }
       expect(ids.length, 12);
       appState.dispose();
+    });
+
+    test('leaderboard is opt-in, hides real name, skips hinted solves',
+        () async {
+      final board = _FakeLeaderboardService();
+      final appState = _createSilentAppState(
+        authService: _FakeAuthService(),
+        cloudSyncService: _FakeCloudSyncService(),
+        leaderboardService: board,
+      );
+      await appState.initialize();
+
+      // Girişsiz katılım yok; varsayılan kapalı.
+      expect(appState.leaderboardOptIn, isFalse);
+      expect(await appState.setLeaderboardOptIn(true), isFalse);
+
+      await appState.signInWithGoogleAndSync();
+      expect(appState.canUseLeaderboard, isTrue);
+      // Google adı ("Fatih Test") sıralamada kullanılmaz.
+      expect(appState.leaderboardName, 'Oyuncu UID_');
+
+      // Katılım kapalıyken çözülen günlük gönderilmez.
+      final daily = appState.todayDailyPuzzle!;
+      await appState.completePuzzle(
+        storageKey: appState.todayDailyStorageKey,
+        finalState: PuzzleSaveState(
+          puzzleId: daily.id,
+          elapsedSeconds: 95,
+          completed: true,
+        ),
+        isDaily: true,
+        dailyDateKey: appState.todayDateKey,
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect((await appState.fetchTodayLeaderboard())!, isEmpty);
+
+      expect(await appState.setLeaderboardOptIn(true), isTrue);
+      await appState.updateDisplayName('Bulmacacı');
+      expect(appState.leaderboardName, 'Bulmacacı');
+      appState.dispose();
+
+      // Yeni gün / yeni oyuncu: ipucusuz çözüm gönderilir, ipuçlu gönderilmez.
+      Future<AppState> signedIn({required bool optIn}) async {
+        // Her oyuncu kendi temiz cihazında.
+        SharedPreferences.setMockInitialValues({});
+        final s = _createSilentAppState(
+          authService: _FakeAuthService(),
+          cloudSyncService: _FakeCloudSyncService(),
+          leaderboardService: board,
+        );
+        await s.initialize();
+        await s.signInWithGoogleAndSync();
+        if (optIn) await s.setLeaderboardOptIn(true);
+        return s;
+      }
+
+      final hinted = await signedIn(optIn: true);
+      await hinted.completePuzzle(
+        storageKey: hinted.todayDailyStorageKey,
+        finalState: PuzzleSaveState(
+          puzzleId: daily.id,
+          elapsedSeconds: 40,
+          hintsUsed: 2,
+          completed: true,
+        ),
+        isDaily: true,
+        dailyDateKey: hinted.todayDateKey,
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(hinted.todayDailyUsedHints, isTrue);
+      expect((await hinted.fetchTodayLeaderboard())!, isEmpty);
+      hinted.dispose();
+
+      final clean = await signedIn(optIn: true);
+      await clean.completePuzzle(
+        storageKey: clean.todayDailyStorageKey,
+        finalState: PuzzleSaveState(
+          puzzleId: daily.id,
+          elapsedSeconds: 88,
+          completed: true,
+        ),
+        isDaily: true,
+        dailyDateKey: clean.todayDateKey,
+      );
+      await Future<void>.delayed(Duration.zero);
+      final top = (await clean.fetchTodayLeaderboard())!;
+      expect(top, hasLength(1));
+      expect(top.single.seconds, 88);
+      expect(top.single.name, 'Oyuncu UID_');
+      expect(top.single.uid, clean.myLeaderboardUid);
+
+      // Katılımı kapatınca kayıtlar silinir.
+      await clean.setLeaderboardOptIn(false);
+      await Future<void>.delayed(Duration.zero);
+      expect(board.deletedFor, contains('uid_test_1'));
+      expect((await clean.fetchTodayLeaderboard())!, isEmpty);
+
+      // Hesap silme de sıralama kayıtlarını temizler.
+      board.deletedFor.clear();
+      await clean.deleteAccountAndCloudData();
+      expect(board.deletedFor, contains('uid_test_1'));
+      clean.dispose();
     });
 
     test('paid hint price does not reset when leaving and re-entering',

@@ -265,6 +265,14 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
 
+                        // 6c. LİDERLİK TABLOSU
+                        if (appState.isCloudAvailable) ...[
+                          const _SectionHeader(title: 'Liderlik Tablosu'),
+                          const SizedBox(height: 8),
+                          _LeaderboardCard(appState: appState),
+                          const SizedBox(height: 16),
+                        ],
+
                         // 7. HAKKINDA, GİZLİLİK & İLETİŞİM
                         const _SectionHeader(title: 'Uygulama Hakkında'),
                         const SizedBox(height: 8),
@@ -1159,6 +1167,69 @@ class _SoundSettingsCard extends StatelessWidget {
   }
 }
 
+
+/// Günün Bulmacası sıralamasına katılım (varsayılan kapalı).
+class _LeaderboardCard extends StatelessWidget {
+  const _LeaderboardCard({required this.appState});
+
+  final AppState appState;
+
+  @override
+  Widget build(BuildContext context) {
+    final canUse = appState.canUseLeaderboard;
+    final optIn = appState.leaderboardOptIn && canUse;
+    final subtitle = !appState.isSignedIn
+        ? 'Katılmak için Google ile giriş yapman gerekir'
+        : !canUse
+            ? 'Çevrimdışı modda sıralamaya katılamazsın'
+            : optIn
+                ? 'Görünen adın: ${appState.leaderboardName}. Kapatırsan tüm kayıtların silinir.'
+                : 'İpucusuz çözdüğün günlük bulmacaların süresi, "${appState.leaderboardName}" adıyla listelenir';
+    return Material(
+      color: AppPalette.card,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: AppPalette.hairline),
+      ),
+      child: Column(
+        children: [
+          SwitchListTile(
+            dense: true,
+            activeThumbColor: AppPalette.brass,
+            value: optIn,
+            onChanged: canUse ? appState.setLeaderboardOptIn : null,
+            secondary: Icon(
+              Icons.emoji_events_rounded,
+              color: optIn ? AppPalette.brass : AppPalette.inkMuted,
+            ),
+            title: Text(
+              'Sıralamaya Katıl',
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: canUse ? AppPalette.ink : AppPalette.inkMuted,
+              ),
+            ),
+            subtitle: Text(
+              subtitle,
+              style: TextStyle(color: AppPalette.inkMuted),
+            ),
+          ),
+          if (optIn && appState.profile.displayName == null) ...[
+            Divider(height: 1, color: AppPalette.hairline),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+              child: Text(
+                'İpucu: Yukarıdan bir oyuncu adı belirlersen sıralamada o görünür.',
+                style: TextStyle(fontSize: 12, color: AppPalette.inkMuted),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
 
 /// Günlük hatırlatma bildirimi: aç/kapat ve saat seçimi.
 class _ReminderCard extends StatelessWidget {

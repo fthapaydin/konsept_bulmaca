@@ -14,6 +14,7 @@ import '../widgets/stats_settings_sheet.dart';
 import 'background_gallery_screen.dart';
 import 'daily_archive_screen.dart';
 import 'game_screen.dart';
+import 'leaderboard_screen.dart';
 import 'mega_puzzles_screen.dart';
 import 'module_screen.dart';
 import '../widgets/screen_header.dart';
@@ -98,6 +99,17 @@ class HomeScreen extends StatelessWidget {
                               ),
                             );
                           },
+                          onOpenLeaderboard: appState.isCloudAvailable
+                              ? () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => LeaderboardScreen(
+                                        appState: appState,
+                                      ),
+                                    ),
+                                  );
+                                }
+                              : null,
                           onRetryOnline: () async {
                             final res =
                                 await appState.refreshConnectivityAndDaily();
@@ -402,6 +414,7 @@ class _DailyChallengeCard extends StatelessWidget {
     required this.onPlay,
     required this.onOpenArchive,
     required this.onRetryOnline,
+    this.onOpenLeaderboard,
   });
 
   final CrosswordPuzzle? puzzle;
@@ -414,6 +427,27 @@ class _DailyChallengeCard extends StatelessWidget {
   final VoidCallback? onPlay;
   final VoidCallback onOpenArchive;
   final VoidCallback onRetryOnline;
+  final VoidCallback? onOpenLeaderboard;
+
+  Widget _headerLink(String label, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+        child: Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            decoration: TextDecoration.underline,
+            decorationColor: Colors.white54,
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -466,26 +500,9 @@ class _DailyChallengeCard extends StatelessWidget {
                   ],
                   if (isOnline) ...[
                     const SizedBox(width: 6),
-                    InkWell(
-                      onTap: onOpenArchive,
-                      borderRadius: BorderRadius.circular(10),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 3,
-                        ),
-                        child: Text(
-                          'Arşiv',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            decoration: TextDecoration.underline,
-                            decorationColor: Colors.white54,
-                          ),
-                        ),
-                      ),
-                    ),
+                    if (onOpenLeaderboard != null)
+                      _headerLink('Sıralama', onOpenLeaderboard!),
+                    _headerLink('Arşiv', onOpenArchive),
                   ],
                 ],
               ),

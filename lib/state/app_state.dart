@@ -13,6 +13,7 @@ import '../services/cloud_sync_service.dart';
 import '../services/connectivity_service.dart';
 import '../services/feedback_service.dart';
 import '../services/puzzle_repository.dart';
+import '../services/leaderboard_service.dart';
 import '../services/reminder_service.dart';
 import '../services/reward_ad_service.dart';
 import '../services/storage_service.dart';
@@ -75,6 +76,7 @@ class AppState extends ChangeNotifier {
     CloudSyncService? cloudSyncService,
     ConnectivityService? connectivityService,
     ReminderService? reminderService,
+    LeaderboardService? leaderboardService,
     DateTime Function()? clock,
     this.cloudPushDebounce = const Duration(seconds: 3),
   })  : _clock = clock ?? DateTime.now,
@@ -85,7 +87,9 @@ class AppState extends ChangeNotifier {
         _auth = authService ?? FirebaseGoogleAuthService(),
         _cloudSync = cloudSyncService ?? FirestoreCloudSyncService(),
         _connectivity = connectivityService ?? DnsConnectivityService(),
-        _reminders = reminderService ?? LocalReminderService();
+        _reminders = reminderService ?? LocalReminderService(),
+        _leaderboard =
+            leaderboardService ?? const FirestoreLeaderboardService();
 
   static const int letterHintCost = 10;
   static const int wordHintCost = 25;
@@ -101,6 +105,7 @@ class AppState extends ChangeNotifier {
   final CloudSyncService _cloudSync;
   final ConnectivityService _connectivity;
   final ReminderService _reminders;
+  final LeaderboardService _leaderboard;
   final DateTime Function() _clock;
   final Duration cloudPushDebounce;
 
@@ -432,6 +437,79 @@ class AppState extends ChangeNotifier {
 
   bool get isTodayDailyCompleted =>
       _profile.completedDailyDates.contains(todayDateKey);
+
+  // ── Liderlik Tablosu ─────────────────────────────────────────────────────
+  bool get leaderboardOptIn => _profile.leaderboardOptIn;
+
+  /// Sıralamaya katılmak için Google hesabı ve bulut gerekir.
+  bool get canUseLeaderboard =>
+      _signedInUser != null && _auth.isCloudAvailable && !offlineOnlyMode;
+
+  /// Sıralamada görünen ad. Gerçek ad sızmasın diye Google adı kullanılmaz:
+  /// oyuncu adı belirlenmemişse "Oyuncu XXXX" gösterilir.
+  String get leaderboardName {
+    final custom = _profile.displayName?.trim();
+    if (custom != null && custom.isNotEmpty) {
+      return custom.length > 24 ? custom.substring(0, 24) : custom;
+    }
+    final uid = _signedInUser?.uid ?? '';
+    final tag = uid.length >= 4 ? uid.substring(0, 4).toUpperCase() : 'MİSA';
+    return 'Oyuncu $tag';
+  }
+
+  String? get _todayBoardId {
+    final puzzle = todayDailyPuzzle;
+    if (puzzle == null) return null;
+    return LeaderboardService.boardIdFor(todayDateKey, puzzle.id);
+  }
+
+  String? get myLeaderboardUid => _signedInUser?.uid;
+
+  /// Bugünkü çözüm ipucu kullanıldığı için sıralamaya girmediyse true.
+  bool get todayDailyUsedHints =>
+      (_profile.puzzleStates[todayDailyStorageKey]?.hintsUsed ?? 0) > 0;
+
+  Future<List<LeaderboardEntry>?> fetchTodayLeaderboard() async {
+    final boardId = _todayBoardId;
+    if (boardId == null || !_auth.isCloudAvailable || offlineOnlyMode) {
+      return null;
+    }
+    return _leaderboard.fetchTop(boardId);
+  }
+
+  /// Katılımı açar/kapatır. Kapatınca oyuncunun tüm kayıtları silinir.
+  Future<bool> setLeaderboardOptIn(bool enabled) async {
+    if (enabled && !canUseLeaderboard) return false;
+    _profile = _profile.copyWith(leaderboardOptIn: enabled);
+    _notifySafe();
+    final uid = _signedInUser?.uid;
+    if (!enabled && uid != null && _auth.isCloudAvailable) {
+      unawaited(_leaderboard.deleteAllFor(uid));
+    }
+    await _persistProfile(
+      dedupeKey: 'prefs_leaderboard',
+      kind: SyncActionKind.settingsChanged,
+      summaryTr: enabled ? 'Liderlik tablosuna katılım açık' : 'Liderlik tablosuna katılım kapalı',
+    );
+    return true;
+  }
+
+  void _maybeSubmitDailyScore({
+    required String dateKey,
+    required PuzzleSaveState state,
+    required int stars,
+  }) {
+    final uid = _signedInUser?.uid;
+    if (!leaderboardOptIn || !canUseLeaderboard || uid == null) return;
+    if (dateKey != todayDateKey || state.hintsUsed > 0) return;
+    unawaited(_leaderboard.submit(
+      boardId: LeaderboardService.boardIdFor(dateKey, state.puzzleId),
+      uid: uid,
+      name: leaderboardName,
+      seconds: state.elapsedSeconds,
+      stars: stars,
+    ));
+  }
 
   // ── Pazar Eki ────────────────────────────────────────────────────────────
   /// Pazar Eki, Günün Bulmacası'nın iki katı altın verir (günlük zaten 2×).
@@ -1524,6 +1602,11 @@ class AppState extends ChangeNotifier {
           newLastDaily = today;
           streakAwarded = newStreak;
           unawaited(Future<void>(() => _rescheduleReminders()));
+          _maybeSubmitDailyScore(
+            dateKey: targetDate,
+            state: finalState,
+            stars: stars,
+          );
         }
       }
     }
@@ -2090,6 +2173,11 @@ class AppState extends ChangeNotifier {
     _signedInUser = null;
     _lastCloudSync = null;
     _lastSyncFailed = false;
+    if (_profile.leaderboardOptIn) {
+      // Aynı cihazda başka hesap açılırsa otomatik sıralamaya girmesin.
+      _profile = _profile.copyWith(leaderboardOptIn: false);
+      await _storage.saveProfile(_profile);
+    }
     notifyListeners();
     return const ActionOutcome(
       success: true,
@@ -2124,6 +2212,7 @@ class AppState extends ChangeNotifier {
       _connectivity.stopReconnectWatch();
       final uid = _signedInUser?.uid;
       if (uid != null) {
+        await _leaderboard.deleteAllFor(uid);
         await _cloudSync.deleteCloudProfile(uid);
       }
       final res = await _auth.deleteCurrentUser();
