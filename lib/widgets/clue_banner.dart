@@ -33,6 +33,13 @@ class ClueBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final current = entry;
     final crossing = crossingEntry;
+    final textScaler = MediaQuery.textScalerOf(context);
+    // Soru kartı yüksekliği tüm kareler, soru uzunlukları ve kesişim durumları
+    // boyunca sabit kalır; böylece her harf girişinde bulmaca tahtası büyümez
+    // veya küçülmez.
+    final headerHeight = (textScaler.scale(11.5) * 1.35 + 6).ceilToDouble();
+    final clueAreaHeight = (textScaler.scale(15.0) * 1.3 * 3).ceilToDouble();
+    final crossingLineHeight = (textScaler.scale(11.5) * 1.35).ceilToDouble();
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -83,72 +90,87 @@ class ClueBanner extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                        vertical: 10,
+                        vertical: 8,
                         horizontal: 2,
                       ),
                       child: current == null
-                          ? const Text(
-                              'Bir kare seç',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white70,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
+                          ? SizedBox(
+                              height: headerHeight + 5 + clueAreaHeight,
+                              child: const Center(
+                                child: Text(
+                                  'Bir kare seç',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
                               ),
                             )
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 7,
-                                        vertical: 2.5,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: AppPalette.brassBright,
-                                        borderRadius: BorderRadius.circular(6),
-                                      ),
-                                      child: Text(
-                                        '${current.number} ${current.direction.labelTr}',
-                                        style: TextStyle(
-                                          color: AppPalette.ink,
-                                          fontSize: 10.5,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: 0.4,
+                                SizedBox(
+                                  height: headerHeight,
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 7,
+                                          vertical: 2.5,
                                         ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 7),
-                                    Expanded(
-                                      // Harf deseni ızgarada zaten görünüyor;
-                                      // burada yalnızca uzunluk yeterli.
-                                      child: Text(
-                                        '${current.length} harf',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w800,
+                                        decoration: BoxDecoration(
                                           color: AppPalette.brassBright,
-                                          letterSpacing: 0.4,
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                        ),
+                                        child: Text(
+                                          '${current.number} ${current.direction.labelTr}',
+                                          style: TextStyle(
+                                            color: AppPalette.ink,
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w900,
+                                            letterSpacing: 0.4,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  ],
+                                      const SizedBox(width: 7),
+                                      Expanded(
+                                        // Harf deseni ızgarada zaten görünüyor;
+                                        // burada yalnızca uzunluk yeterli.
+                                        child: Text(
+                                          '${current.length} harf',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            fontSize: 11.5,
+                                            fontWeight: FontWeight.w800,
+                                            color: AppPalette.brassBright,
+                                            letterSpacing: 0.4,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  current.clue,
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 15.0,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white,
-                                    height: 1.3,
+                                const SizedBox(height: 5),
+                                SizedBox(
+                                  height: clueAreaHeight,
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      current.clue,
+                                      maxLines: 3,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 15.0,
+                                        fontWeight: FontWeight.w700,
+                                        color: Colors.white,
+                                        height: 1.3,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -168,52 +190,68 @@ class ClueBanner extends StatelessWidget {
                 ),
               ],
             ),
-            if (crossing != null)
-              InkWell(
-                onTap: onSelectCrossing,
-                borderRadius: const BorderRadius.vertical(
-                  bottom: Radius.circular(14),
-                ),
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.fromLTRB(14, 6, 14, 7),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.06),
-                    border: Border(
-                      top: BorderSide(
-                        color: Colors.white.withValues(alpha: 0.12),
-                      ),
-                    ),
-                    borderRadius: const BorderRadius.vertical(
-                      bottom: Radius.circular(14),
+            InkWell(
+              onTap: crossing != null ? onSelectCrossing : onOpenAllClues,
+              borderRadius: const BorderRadius.vertical(
+                bottom: Radius.circular(14),
+              ),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(14, 6, 14, 7),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.06),
+                  border: Border(
+                    top: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.12),
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      Text(
-                        '${crossing.number} ${crossing.direction.labelTr}: ',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w900,
-                          color: AppPalette.brassBright,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          crossing.clue,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white.withValues(alpha: 0.78),
+                  borderRadius: const BorderRadius.vertical(
+                    bottom: Radius.circular(14),
+                  ),
+                ),
+                child: SizedBox(
+                  height: crossingLineHeight,
+                  child: crossing != null
+                      ? Row(
+                          children: [
+                            Text(
+                              '${crossing.number} ${crossing.direction.labelTr}: ',
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w900,
+                                color: AppPalette.brassBright,
+                              ),
+                            ),
+                            Expanded(
+                              child: Text(
+                                crossing.clue,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white.withValues(alpha: 0.78),
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                      : Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            'Kesişen soru yok · Tüm sorular için dokun',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.white.withValues(alpha: 0.42),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
                 ),
               ),
+            ),
           ],
         ),
       ),

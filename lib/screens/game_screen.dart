@@ -380,14 +380,14 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                               isDark ? AppPalette.brassBright : AppPalette.brass,
                             ),
                           ),
-                          if (_controller.wordComboCount >= 1)
-                            _buildComboStrip(isDark: isDark),
                           Expanded(
                             child: Stack(
                               children: [
                                 Padding(
+                                  // Üstte kombo şeridi için sabit boşluk bırakılır;
+                                  // kombo açılıp kapandığında tahta yüksekliği değişmez.
                                   padding:
-                                      const EdgeInsets.fromLTRB(12, 10, 12, 8),
+                                      const EdgeInsets.fromLTRB(12, 28, 12, 8),
                                   child: CrosswordGrid(
                                     controller: _controller,
                                     primaryColor: AppPalette.gridAccent,
@@ -395,7 +395,23 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                                   ),
                                 ),
                                 Positioned(
-                                  top: 8,
+                                  top: 0,
+                                  left: 0,
+                                  right: 0,
+                                  child: IgnorePointer(
+                                    child: AnimatedSwitcher(
+                                      duration:
+                                          const Duration(milliseconds: 180),
+                                      child: _controller.wordComboCount >= 1
+                                          ? _buildComboStrip(isDark: isDark)
+                                          : const SizedBox.shrink(),
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: _controller.wordComboCount >= 1
+                                      ? 30
+                                      : 6,
                                   left: 0,
                                   right: 0,
                                   child: IgnorePointer(
@@ -625,6 +641,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final next = _controller.nextComboReward;
 
     return Container(
+      key: const ValueKey('combo_strip'),
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       color: AppPalette.inkFill,
@@ -751,14 +768,16 @@ class _JokerButton extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(10),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 5),
+          height: 36,
+          padding: const EdgeInsets.symmetric(horizontal: 5),
+          alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: highlightBorder
                   ? AppPalette.errorBorder
                   : AppPalette.hairline,
-              width: highlightBorder ? 1.4 : 1.0,
+              width: 1.2,
             ),
           ),
           // Büyük yazı ayarında etiket kesilmek yerine sığacak kadar küçülür.

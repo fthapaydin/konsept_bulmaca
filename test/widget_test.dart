@@ -16,6 +16,7 @@ import 'package:konsept_bulmaca/models/puzzle_models.dart';
 import 'package:konsept_bulmaca/models/retention_models.dart';
 import 'package:konsept_bulmaca/screens/module_screen.dart';
 import 'package:konsept_bulmaca/screens/daily_archive_screen.dart';
+import 'package:konsept_bulmaca/screens/game_screen.dart';
 import 'package:konsept_bulmaca/screens/pack_levels_screen.dart';
 import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
@@ -29,6 +30,7 @@ import 'package:konsept_bulmaca/state/game_controller.dart';
 import 'package:konsept_bulmaca/services/reminder_service.dart';
 import 'package:konsept_bulmaca/utils/turkish_text.dart';
 import 'package:konsept_bulmaca/widgets/clue_banner.dart';
+import 'package:konsept_bulmaca/widgets/crossword_grid.dart';
 import 'package:konsept_bulmaca/widgets/game_keyboard.dart';
 
 AppState _createSilentAppState({
@@ -2097,5 +2099,118 @@ void main() {
       await tester.pump();
       appState.dispose();
     });
+
+    testWidgets(
+      'CrosswordGrid and ClueBanner keep constant height across every keypress, crossing toggle, combo, and XL text scale',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 720);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        SharedPreferences.setMockInitialValues({});
+        final appState = _createSilentAppState();
+        await tester.runAsync(() => appState.initialize());
+
+        final yesilcam = appState.packs.firstWhere((p) => p.id == 'yesilcam');
+        // 8x8 bulmaca: kısa ekranda dikey yükseklik kare boyutunu doğrudan sınırlar.
+        final puzzle = yesilcam.levels.last;
+        expect(puzzle.rows, greaterThanOrEqualTo(7));
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: GameScreen(
+              puzzle: puzzle,
+              storageKey: puzzle.id,
+              packTitle: yesilcam.name,
+              language: yesilcam.language,
+              primaryColor: yesilcam.primaryColor,
+              secondaryColor: yesilcam.secondaryColor,
+              surfaceColor: yesilcam.surfaceColor,
+              isDaily: false,
+              appState: appState,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final initialGridRect = tester.getRect(find.byType(CrosswordGrid));
+        final initialClueSize = tester.getSize(find.byType(ClueBanner));
+        expect(initialGridRect.height, greaterThan(120));
+
+        // Aktif kelimenin tüm harflerini sırayla yaz: kesişen / kesişmeyen
+        // kareler arasında geçer, kelimeyi bitirir ve kombo şeridini açar.
+        final firstEntry = puzzle.acrossEntries.first;
+        for (final rune in firstEntry.answer.runes) {
+          final ch = String.fromCharCode(rune);
+          final keyFinder = find.descendant(
+            of: find.byType(GameKeyboard),
+            matching: find.text(ch),
+          );
+          await tester.tap(keyFinder.first);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 220));
+          expect(
+            tester.getRect(find.byType(CrosswordGrid)),
+            initialGridRect,
+            reason: 'Harf "$ch" sonrası bulmaca tahtası boyut değiştirmemeli',
+          );
+          expect(
+            tester.getSize(find.byType(ClueBanner)),
+            initialClueSize,
+            reason: 'Harf "$ch" sonrası soru kartı yüksekliği değişmemeli',
+          );
+        }
+
+        // Sonraki / önceki sorularda da (1–3 satırlık farklı sorular) sabit kalmalı
+        for (var i = 0; i < 4; i++) {
+          await tester.tap(find.byTooltip('Sonraki Soru'));
+          await tester.pump(const Duration(milliseconds: 220));
+          expect(tester.getRect(find.byType(CrosswordGrid)), initialGridRect);
+          expect(tester.getSize(find.byType(ClueBanner)), initialClueSize);
+        }
+
+        // Büyük yazı (1.3x) ayarında kesişen/kesişmeyen/boş durumlarda sabit yükseklik
+        final across = puzzle.acrossEntries.first;
+        final down = puzzle.downEntries.first;
+        Future<Size> measureBanner(PuzzleEntry? e, PuzzleEntry? c) async {
+          await tester.pumpWidget(
+            MediaQuery(
+              data: const MediaQueryData(
+                size: Size(390, 720),
+                textScaler: TextScaler.linear(1.3),
+              ),
+              child: MaterialApp(
+                home: Scaffold(
+                  body: ClueBanner(
+                    entry: e,
+                    crossingEntry: c,
+                    primaryColor: const Color(0xFFA85513),
+                    onPrevious: () {},
+                    onNext: () {},
+                    onOpenAllClues: () {},
+                    onSelectCrossing: () {},
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.pump();
+          return tester.getSize(find.byType(ClueBanner));
+        }
+
+        final withCrossing = await measureBanner(across, down);
+        final withoutCrossing = await measureBanner(across, null);
+        final emptySelection = await measureBanner(null, null);
+        expect(withoutCrossing.height, withCrossing.height);
+        expect(emptySelection.height, withCrossing.height);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+        appState.dispose();
+      },
+    );
   });
 }
