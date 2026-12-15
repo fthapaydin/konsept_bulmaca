@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 /// Giriş yapmış kullanıcının sade profil özeti.
@@ -96,8 +97,9 @@ class FirebaseGoogleAuthService implements AuthService {
         await Firebase.initializeApp();
       }
       _cloudAvailable = true;
-    } catch (_) {
+    } catch (e, st) {
       // google-services.json eklenmediyse veya test ortamındaysa güvenle misafir moduna düş
+      debugPrint('Firebase.initializeApp atlandı: $e\n$st');
       _cloudAvailable = false;
     }
   }
@@ -108,13 +110,53 @@ class FirebaseGoogleAuthService implements AuthService {
     _googleInitialized = true;
   }
 
+  String _googleSignInErrorMessage(GoogleSignInException e) {
+    final desc = (e.description ?? '').toLowerCase();
+    switch (e.code) {
+      case GoogleSignInExceptionCode.canceled:
+        return 'Google girişi iptal edildi.';
+      case GoogleSignInExceptionCode.interrupted:
+        return 'Google girişi yarıda kesildi. Tekrar dene.';
+      case GoogleSignInExceptionCode.uiUnavailable:
+        return 'Google giriş penceresi açılamadı. Tekrar dene.';
+      case GoogleSignInExceptionCode.clientConfigurationError:
+        return 'Google girişi yapılandırma hatası. Güncel sürümü kontrol et.';
+      case GoogleSignInExceptionCode.providerConfigurationError:
+        return 'Google Play Hizmetleri güncel değil veya cihazda kullanılamıyor.';
+      case GoogleSignInExceptionCode.unknownError:
+        if (desc.contains('no credential')) {
+          return 'Cihazda kullanılabilir Google hesabı bulunamadı veya uygulama imzası doğrulanamadı.';
+        }
+        return 'Google girişi tamamlanamadı. İnternetini ve Google hesabını kontrol edip tekrar dene.';
+      default:
+        return 'Google girişi başarısız oldu (${e.code.name}).';
+    }
+  }
+
+  String _firebaseAuthErrorMessage(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'network-request-failed':
+        return 'İnternet bağlantısı kurulamadı. Bağlantını kontrol edip tekrar dene.';
+      case 'operation-not-allowed':
+        return 'Google ile giriş sunucu ayarlarında etkin değil.';
+      case 'user-disabled':
+        return 'Bu hesap devre dışı bırakılmış.';
+      case 'invalid-credential':
+      case 'invalid-verification-code':
+        return 'Google kimlik doğrulaması geçersiz. Tekrar dene.';
+      case 'account-exists-with-different-credential':
+        return 'Bu e-posta başka bir giriş yöntemiyle kayıtlı.';
+      default:
+        return 'Hesap bağlanamadı (${e.code}). Tekrar dene.';
+    }
+  }
+
   @override
   Future<AuthResult> signInWithGoogle() async {
     if (!_cloudAvailable) {
       return const AuthResult(
         success: false,
-        message:
-            'Google ile giriş şu an kullanılamıyor.',
+        message: 'Google ile giriş şu an kullanılamıyor.',
       );
     }
 
@@ -130,9 +172,10 @@ class FirebaseGoogleAuthService implements AuthService {
       final account = await GoogleSignIn.instance.authenticate();
       final idToken = account.authentication.idToken;
       if (idToken == null || idToken.isEmpty) {
+        debugPrint('GoogleSignIn: idToken boş döndü.');
         return const AuthResult(
           success: false,
-          message: 'Google girişi tamamlanamadı. Tekrar dene.',
+          message: 'Google kimlik doğrulaması alınamadı. Tekrar dene.',
         );
       }
 
@@ -158,6 +201,10 @@ class FirebaseGoogleAuthService implements AuthService {
         ),
       );
     } on GoogleSignInException catch (e) {
+      debugPrint(
+        'GoogleSignInException: code=${e.code.name}, '
+        'desc=${e.description}, details=${e.details}',
+      );
       if (e.code == GoogleSignInExceptionCode.canceled) {
         return const AuthResult(
           success: false,
@@ -167,14 +214,18 @@ class FirebaseGoogleAuthService implements AuthService {
       }
       return AuthResult(
         success: false,
-        message: 'Google girişi başarısız oldu (${e.code.name}).',
+        message: _googleSignInErrorMessage(e),
       );
     } on FirebaseAuthException catch (e) {
+      debugPrint(
+        'FirebaseAuthException: code=${e.code}, message=${e.message}',
+      );
       return AuthResult(
         success: false,
-        message: 'Hesap bağlanamadı (${e.code}). İnternet bağlantını kontrol et.',
+        message: _firebaseAuthErrorMessage(e),
       );
-    } catch (_) {
+    } catch (e, st) {
+      debugPrint('Google girişi beklenmeyen hata: $e\n$st');
       return const AuthResult(
         success: false,
         message: 'Giriş yapılamadı. Tekrar dene.',
@@ -187,12 +238,16 @@ class FirebaseGoogleAuthService implements AuthService {
     if (!_cloudAvailable) return;
     try {
       await FirebaseAuth.instance.signOut();
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('FirebaseAuth.signOut hata: $e');
+    }
     try {
-      if (_googleInitialized) {
-        await GoogleSignIn.instance.signOut();
-      }
-    } catch (_) {}
+      // Uygulama yeniden açıldıktan sonra da Credential Manager önbelleğini temizle.
+      await _ensureGoogleSignInInitialized();
+      await GoogleSignIn.instance.signOut();
+    } catch (e) {
+      debugPrint('GoogleSignIn.signOut hata: $e');
+    }
   }
 
   @override
@@ -236,16 +291,21 @@ class FirebaseGoogleAuthService implements AuthService {
       }
 
       try {
-        if (_googleInitialized) {
-          await GoogleSignIn.instance.disconnect();
-        }
-      } catch (_) {}
+        await _ensureGoogleSignInInitialized();
+        await GoogleSignIn.instance.disconnect();
+      } catch (e) {
+        debugPrint('GoogleSignIn.disconnect hata: $e');
+      }
 
       return const AuthResult(
         success: true,
         message: 'Hesabın ve bulut verilerin kalıcı olarak silindi.',
       );
     } on GoogleSignInException catch (e) {
+      debugPrint(
+        'Delete account GoogleSignInException: code=${e.code.name}, '
+        'desc=${e.description}',
+      );
       if (e.code == GoogleSignInExceptionCode.canceled) {
         return const AuthResult(
           success: false,
@@ -253,11 +313,12 @@ class FirebaseGoogleAuthService implements AuthService {
           message: 'Hesap silme doğrulaması iptal edildi.',
         );
       }
-      return const AuthResult(
+      return AuthResult(
         success: false,
-        message: 'Doğrulama yapılamadığı için hesap silinemedi.',
+        message: _googleSignInErrorMessage(e),
       );
-    } catch (_) {
+    } catch (e, st) {
+      debugPrint('Hesap silme beklenmeyen hata: $e\n$st');
       return const AuthResult(
         success: false,
         message: 'Hesap silinemedi. İnternet bağlantını kontrol edip tekrar dene.',

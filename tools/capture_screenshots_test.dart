@@ -155,7 +155,8 @@ void main() {
         splashCtx,
       ),
     );
-    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pump(const Duration(milliseconds: 2800));
+    await tester.pump(const Duration(milliseconds: 400));
     await expectLater(
       find.byKey(boundaryKey),
       matchesGoldenFile('screenshots/screen_00_splash.png'),

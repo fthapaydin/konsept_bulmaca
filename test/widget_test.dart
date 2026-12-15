@@ -2212,5 +2212,58 @@ void main() {
         appState.dispose();
       },
     );
+
+    testWidgets(
+      'Kareli landing splash holds for 7.5s with rotating highlights then transitions to Home',
+      (tester) async {
+        expect(
+          KonseptBulmacaApp.defaultSplashDuration,
+          const Duration(milliseconds: 7500),
+        );
+
+        tester.view.physicalSize = const Size(360, 640);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        SharedPreferences.setMockInitialValues({});
+        final appState = _createSilentAppState();
+        await tester.runAsync(() => appState.initialize());
+
+        await tester.pumpWidget(
+          KonseptBulmacaApp(
+            appState: appState,
+            minimumSplashDuration: KonseptBulmacaApp.defaultSplashDuration,
+          ),
+        );
+        await tester.pump();
+
+        // Başlangıçta landing ekranı ve ilk kart görünür
+        expect(find.byType(KareliSplashView), findsOneWidget);
+        expect(find.text('4 Tematik Paket · 117 Bulmaca'), findsOneWidget);
+
+        // 3.5 sn: hâlâ landing ekranında, ikinci kart aktif
+        await tester.pump(const Duration(milliseconds: 3500));
+        expect(find.byType(KareliSplashView), findsOneWidget);
+        expect(find.text('Günün Bulmacası & Pazar Eki'), findsOneWidget);
+
+        // 7.0 sn: hâlâ landing ekranında, üçüncü kart aktif
+        await tester.pump(const Duration(milliseconds: 3500));
+        expect(find.byType(KareliSplashView), findsOneWidget);
+        expect(find.text('Kombo Altınları & Kelime Defteri'), findsOneWidget);
+
+        // 7.5 sn sonrası yumuşak geçişle ana ekrana geçer
+        await tester.pump(const Duration(milliseconds: 600));
+        await tester.pumpAndSettle();
+        expect(find.byType(KareliSplashView), findsNothing);
+        expect(find.text('Konsept Bulmaca'), findsOneWidget);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+        appState.dispose();
+      },
+    );
   });
 }
