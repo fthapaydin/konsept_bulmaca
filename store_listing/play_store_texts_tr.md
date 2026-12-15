@@ -82,7 +82,32 @@ FatalSoft Inc.
 
 ---
 
-## 5. Sürüm Notları — `v1.0.3` (`versionCode: 4`, maks. 500 karakter)
+## 5. Sürüm Notları — `v1.0.4` (`versionCode: 5`, maks. 500 karakter)
+
+### Türkçe (`tr-TR` — 420/500 karakter)
+```text
+Kareli 1.0.4 yenilikleri:
+
+• Pazar Eki: Her Pazar açılan 10×10 büyük bulmaca ve 2 kat günlük ödül eklendi.
+• Günün Sıralaması: İsteğe bağlı günlük liderlik tablosu ve profil ayarı geldi.
+• Profilde Günlük Hatırlatma saati seçimi ve bildirim ayarları eklendi.
+• Her harf basışında bulmaca tahtasının büyüyüp küçülmesi sorunu giderildi.
+• Yeni gazete konseptli açılış ekranı ve Google ile giriş kararlılık iyileştirmeleri.
+```
+
+### İngilizce (`en-US` — 345/500 karakter)
+```text
+What's new in Kareli 1.0.4:
+
+• Sunday Edition: A bigger 10×10 weekly puzzle every Sunday with double daily rewards.
+• Daily Leaderboard: Opt-in daily rankings & Profile toggle.
+• Daily Reminder time picker in Profile settings.
+• Fixed crossword board resizing on keypress, refreshed editorial splash, and improved Google Sign-In reliability.
+```
+
+---
+
+## 6. Önceki Sürüm Notları — `v1.0.3` (`versionCode: 4`)
 
 ### Türkçe (`tr-TR` — 419/500 karakter)
 ```text

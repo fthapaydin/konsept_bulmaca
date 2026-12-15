@@ -1,11 +1,11 @@
 # Kareli (`fatalsoft.kbulmaca`) — Ürün, Gelir Modeli ve Büyüme Yol Haritası
 
 **Geliştirici:** FatalSoft Inc. (`fatalsoft.inc@gmail.com`)  
-**Mevcut Durum:** `v1.0.3+4` imzalı `.aab` ve `.apk` hazır (`Kareli`, Firebase `ekare-kbulmaca` + Google ile Giriş aktif), **117 doğrulanmış bulmaca** (4 tematik paket, paket içi %0 tekrar), modüler ana ekran (*Konsept*, *İngilizce*, *Anagram — Yakında* içerik bankası hazır), Karanlık Tema (`Açık / Koyu / Sistem`), erişilebilir yazı boyutu ölçeklemesi, yerel akıllı günlük hatırlatma bildirimi, 90sn Mini Sprint, İki Sütunlu EN–TR Kelime Defteri, 12×12–20×20 Dev Bulmacalar, Çevrimiçi Günün Bulmacası & Günlük Arşiv, Seri Kalkanı, Gazete Küpürü skor paylaşımı, kategori başına maks. 3 açık bulmaca + Altın ile kilit açma, yüksek kontrastlı ipucu kartı + kesişen ipucu önizlemesi, 30 adımlık Geri Al, Türkçe Q/F klavye ve hazır `RewardAdService` arayüzü.
+**Mevcut Durum:** `v1.0.4+5` imzalı `.aab` ve `.apk` hazır (`Kareli`, Firebase `ekare-kbulmaca` + Google ile Giriş aktif), **117 doğrulanmış bulmaca** + **12 adet 10×10 Pazar Eki** (4 tematik paket, paket içi %0 tekrar), isteğe bağlı **Günün Sıralaması** (günlük liderlik tablosu), modüler ana ekran (*Konsept*, *İngilizce*, *Anagram — Yakında* içerik bankası hazır), 7,5 sn gazete açılış ekranı, Karanlık Tema (`Açık / Koyu / Sistem`), erişilebilir yazı boyutu ölçeklemesi, profilde saat seçicili yerel akıllı günlük hatırlatma bildirimi, sabit yükseklikli ipucu kartı, 90sn Mini Sprint, İki Sütunlu EN–TR Kelime Defteri, 12×12–20×20 Dev Bulmacalar, Çevrimiçi Günün Bulmacası & Günlük Arşiv, Seri Kalkanı, Gazete Küpürü skor paylaşımı, kategori başına maks. 3 açık bulmaca + Altın ile kilit açma, 30 adımlık Geri Al, Türkçe Q/F klavye ve hazır `RewardAdService` arayüzü.
 
 ---
 
-## 0. Tamamlanan Kilometre Taşları (`v1.0.0 – v1.0.3`)
+## 0. Tamamlanan Kilometre Taşları (`v1.0.0 – v1.0.4`)
 - [x] **Kareli Yeniden Markalaşma & Gazete Küpürü İkonu:** 4×4 `KARE / Lİ` uygulama ikonu, Adaptive Icon, Splash ve 1024×500 Play Store özellik grafiği.
 - [ ] **5. Konsept Paketi (`Atasözleri & Deyimler`):** İpucu kalitesi yetersiz bulunduğu için kaldırıldı; yeniden yazılacak.
 - [x] **Firebase Auth + Firestore Bulut Yedekleme:** İsteğe bağlı Google ile Giriş, kayıpsız yerel–bulut birleştirme ve arka planda otomatik çevrimdışı senkronizasyon.
@@ -80,9 +80,9 @@ Ortalama varsayımlar (hibrit TR + %20 Avrupa trafiği, oyuncu başı günde ~2 
 - [ ] **Akıllı Mağaza Puanlama İsteği (`in_app_review`):** Oyuncu 3. bulmacasını 3 yıldızla bitirdiği mutlu anda (asla hata yaptıktan sonra değil!) tek seferlik yerel Play Store yıldızlama penceresi.
 
 ### Faz 2 (Gün 15–45 — Geri Dönüş, Rekabet & Gelir Motoru — `v1.2`)
-- [ ] **Günlük & Haftalık Liderlik Tablosu (Firestore):** `ekare-kbulmaca` üzerinde *"Günün Bulmacasında En Hızlılar"* ve *"Haftalık Puan Sıralaması"* (Google bağlı oyuncular takma adıyla sıralamaya girer, misafirler salt okunur görür).
-- [x] **Akıllı Günlük Hatırlatma (`flutter_local_notifications`):** Seçilen saatte sadece o günkü bulmaca çözülmediyse bildirim gönderen 7 günlük yerel hatırlatma planlayıcı tamamlandı (`v1.0.3`).
-- [ ] **Pazar Eki (Hafta Sonu Özel Bulmaca):** Her Pazar açılan, `2×` Altın ödüllü özel gazete eki bulmacası.
+- [x] **Günlük Liderlik Tablosu (`Günün Sıralaması`, Firestore):** İsteğe bağlı katılım, takma ad koruması, ipucusuz çözüm kuralı ve otomatik silme ile tamamlandı (`v1.0.4`; kurallar/indeksler deploy edilecek).
+- [x] **Akıllı Günlük Hatırlatma (`flutter_local_notifications`):** Seçilen saatte sadece o günkü bulmaca çözülmediyse bildirim gönderen 7 günlük yerel hatırlatma planlayıcı ve Profil saat seçicisi tamamlandı (`v1.0.3 – v1.0.4`).
+- [x] **Pazar Eki (Hafta Sonu Özel Bulmaca):** Her Pazar açılan 12 adet `10×10` bulmaca ve `2×` günlük (`4×` toplam) Altın ödülü tamamlandı (`v1.0.4`).
 - [ ] **Google AdMob Ödüllü Video Entegrasyonu (`google_mobile_ads`):** Mevcut `PlaceholderRewardAdService` yerine gerçek `AdMobRewardAdService` bağlanır — zorunlu reklam koymadan sadece oyuncu isterse *"Kısa video izle → +25 Altın / +1 İpucu"*, Mini Sprint `+20sn Ek Süre` ve bölüm sonu `2× Altın`.
 - [ ] **`docs/app-ads.txt` & Gizlilik/Veri Güvenliği Güncellemesi:** AdMob açıldığında `docs/app-ads.txt`, `docs/privacy-policy.html` ve Play Console Data Safety formu güncellenir.
 - [ ] **Google Play Billing (`in_app_purchase`):** *"Reklamsız Oyna + 300 Altın"* ve altın/ipucu paketleri Puan Mağazası'na eklenir.
