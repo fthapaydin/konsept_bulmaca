@@ -50,7 +50,7 @@ class PackLevelsScreen extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               slivers: [
                 SliverAppBar(
-                  expandedHeight: 150,
+                  expandedHeight: 136,
                   pinned: true,
                   backgroundColor: AppPalette.inkFill,
                   foregroundColor: AppPalette.onInk,
@@ -196,15 +196,17 @@ class PackLevelsScreen extends StatelessWidget {
                     ),
                   ),
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
                   sliver: SliverGrid.builder(
                     itemCount: pack.levels.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
-                      mainAxisSpacing: 11,
-                      crossAxisSpacing: 11,
-                      childAspectRatio: 1.05,
+                      mainAxisSpacing: 9,
+                      crossAxisSpacing: 9,
+                      mainAxisExtent: (88 *
+                              (MediaQuery.textScalerOf(context).scale(14) / 14)
+                                  .clamp(1.0, 1.45))
+                          .ceilToDouble(),
                     ),
                     itemBuilder: (context, index) {
                       final puzzle = pack.levels[index];
@@ -457,46 +459,47 @@ class _LevelTile extends StatelessWidget {
 
     return Material(
       color: unlocked ? AppPalette.card : AppPalette.cardMuted,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(13),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(13),
         child: Container(
-          padding: const EdgeInsets.all(13),
+          padding: const EdgeInsets.fromLTRB(11, 9, 11, 9),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(13),
             border: Border.all(
               color: isHighlighted
                   ? AppPalette.brass
                   : completed
-                      ? AppPalette.correct.withValues(alpha: 0.45)
+                      ? AppPalette.correct.withValues(alpha: 0.42)
                       : AppPalette.hairline,
-              width: isHighlighted ? 1.8 : 1.0,
+              width: isHighlighted ? 1.6 : 1.0,
             ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
                   Container(
-                    width: 32,
-                    height: 32,
+                    width: 26,
+                    height: 26,
                     decoration: BoxDecoration(
                       color: !unlocked
                           ? AppPalette.hairlineStrong
                           : completed
                               ? AppPalette.correct
                               : isHighlighted
-                                  ? AppPalette.ink
+                                  ? AppPalette.inkFill
                                   : AppPalette.cardMuted,
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: BorderRadius.circular(7),
                     ),
                     alignment: Alignment.center,
                     child: !unlocked
                         ? Icon(
                             Icons.lock_outline_rounded,
-                            size: 16,
+                            size: 14,
                             color: AppPalette.inkSoft,
                           )
                         : Text(
@@ -508,125 +511,144 @@ class _LevelTile extends StatelessWidget {
                                       ? AppPalette.brassBright
                                       : AppPalette.ink,
                               fontWeight: FontWeight.w900,
-                              fontSize: 13.5,
+                              fontSize: 12,
                               fontFeatures: const [
                                 FontFeature.tabularFigures(),
                               ],
                             ),
                           ),
                   ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Text(
-                puzzle.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w800,
-                  color: unlocked ? AppPalette.ink : AppPalette.inkMuted,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                '${puzzle.gridSizeLabel} · ${puzzle.difficulty}',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: AppPalette.inkMuted,
-                ),
-              ),
-              const Spacer(),
-              if (completed)
-                Row(
-                  children: [
-                    ...List.generate(
-                      3,
-                      (i) => Icon(
-                        i < stars
-                            ? Icons.star_rounded
-                            : Icons.star_outline_rounded,
-                        size: 16,
-                        color: i < stars
-                            ? AppPalette.brassBright
-                            : AppPalette.hairlineStrong,
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: _buildStatusTrailing(
+                        completed: completed,
+                        inProgress: inProgress,
+                        stars: stars,
                       ),
                     ),
-                    const Spacer(),
-                    if (saved?.bestTimeSeconds != null)
-                      Flexible(
-                        child: Text(
-                          TurkishText.formatDuration(saved!.bestTimeSeconds!),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: AppPalette.inkSoft,
-                          ),
-                        ),
-                      ),
-                  ],
-                )
-              else if (inProgress)
-                Text(
-                  'Devam Et',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: AppPalette.brass,
                   ),
-                )
-              else if (unlocked)
-                isHighlighted
-                    ? Text(
-                        'Sıradaki',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: AppPalette.brass,
-                        ),
-                      )
-                    : const SizedBox.shrink()
-              else if (canUnlockMore)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppPalette.brassSoft,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AppPalette.brassBorder),
-                  ),
-                  child: Text(
-                    '$coinCost Altın ile Aç',
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    puzzle.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 13.5,
                       fontWeight: FontWeight.w800,
-                      color: AppPalette.brass,
+                      color: unlocked ? AppPalette.ink : AppPalette.inkMuted,
                     ),
                   ),
-                )
-              else
-                Text(
-                  'Maks. ${AppState.maxOpenLevelsPerPack} açık',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: AppPalette.inkMuted,
+                  const SizedBox(height: 1),
+                  Text(
+                    '${puzzle.gridSizeLabel} · ${puzzle.difficulty}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppPalette.inkMuted,
+                    ),
                   ),
-                ),
+                ],
+              ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildStatusTrailing({
+    required bool completed,
+    required bool inProgress,
+    required int stars,
+  }) {
+    if (completed) {
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ...List.generate(
+              3,
+              (i) => Icon(
+                i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
+                size: 13.5,
+                color: i < stars
+                    ? AppPalette.brassBright
+                    : AppPalette.hairlineStrong,
+              ),
+            ),
+            if (saved?.bestTimeSeconds != null) ...[
+              const SizedBox(width: 5),
+              Text(
+                TurkishText.formatDuration(saved!.bestTimeSeconds!),
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppPalette.inkSoft,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+    if (inProgress) {
+      return Text(
+        'Devam Et',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+          color: AppPalette.brass,
+        ),
+      );
+    }
+    if (unlocked) {
+      if (!isHighlighted) return const SizedBox.shrink();
+      return Text(
+        'Sıradaki',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+          color: AppPalette.brass,
+        ),
+      );
+    }
+    if (canUnlockMore) {
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          '$coinCost Altın ile Aç',
+          maxLines: 1,
+          style: TextStyle(
+            fontSize: 10.5,
+            fontWeight: FontWeight.w800,
+            color: AppPalette.brass,
+          ),
+        ),
+      );
+    }
+    return Text(
+      'Maks. ${AppState.maxOpenLevelsPerPack} açık',
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: 10,
+        fontWeight: FontWeight.w700,
+        color: AppPalette.inkMuted,
       ),
     );
   }
