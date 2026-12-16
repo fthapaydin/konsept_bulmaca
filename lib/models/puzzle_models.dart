@@ -513,7 +513,7 @@ class PuzzleSaveState {
 class PlayerProfile {
   const PlayerProfile({
     this.displayName,
-    this.coins = 150,
+    this.coins = 80,
     this.score = 0,
     this.bestCombo = 0,
     this.bestSprintScore = 0,

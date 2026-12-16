@@ -226,18 +226,20 @@ void main() {
       expect(TurkishText.normalizeLetter('ş', language: 'en'), '');
     });
 
-    test('combo rewards escalate exponentially at 2x, 3x, 4x+', () {
+    test('combo rewards escalate smoothly at 2x, 3x, 4x+ with balanced cap', () {
       final c1 = ComboEconomy.rewardFor(1);
       final c2 = ComboEconomy.rewardFor(2);
       final c3 = ComboEconomy.rewardFor(3);
       final c4 = ComboEconomy.rewardFor(4);
       final c5 = ComboEconomy.rewardFor(5);
+      final c10 = ComboEconomy.rewardFor(10);
 
-      expect(c1.coins, 5);
-      expect(c2.coins, 10);
-      expect(c3.coins, 20);
-      expect(c4.coins, 40);
-      expect(c5.coins, greaterThan(c4.coins));
+      expect(c1.coins, 2);
+      expect(c2.coins, 4);
+      expect(c3.coins, 7);
+      expect(c4.coins, 10);
+      expect(c5.coins, 12);
+      expect(c10.coins, 15);
       expect(c4.score, greaterThan(c3.score));
       expect(c3.score, greaterThan(c2.score));
     });
@@ -458,8 +460,8 @@ void main() {
         rewardMultiplier: AppState.sundayRewardMultiplier,
       );
       expect(reward.stars, 3);
-      expect(reward.coinsEarned, (3 * 10 + 10) * 4);
-      expect(appState.coins - coinsBefore, 160);
+      expect(reward.coinsEarned, (3 * 5 + 10) * 4);
+      expect(appState.coins - coinsBefore, 100);
       expect(appState.isTodaySundayCompleted, isTrue);
       // Pazar Eki günlük seriyi etkilemez.
       expect(appState.isTodayDailyCompleted, isFalse);
@@ -1017,7 +1019,7 @@ void main() {
       expect(appState.isTodayDailyCompleted, isTrue);
       expect(appState.dailyStreak, 1);
       expect(reward!.stars, 3);
-      expect(reward!.coinsEarned, 80);
+      expect(reward!.coinsEarned, 50);
       expect(reward!.newDailyStreak, 1);
 
       controller.dispose();
@@ -1503,7 +1505,7 @@ void main() {
           completed: true,
         ),
         isDaily: false,
-      ); // +40 coins, +120 score
+      ); // +25 coins, +120 score
       final yesilcamBg = BackgroundCatalog.byId('yesilcam_sinema');
       final buyBg = await appState.unlockBackgroundWithCoins(yesilcamBg); // -100 coins
       expect(buyBg.success, isTrue);
@@ -1515,7 +1517,7 @@ void main() {
       }
       expect(appState.hasPendingSync, isTrue);
       expect(appState.pendingSyncCount, greaterThanOrEqualTo(2));
-      expect(appState.syncBasket.coinDelta, -60); // +40 - 100
+      expect(appState.syncBasket.coinDelta, -75); // +25 - 100
       expect(appState.syncBasket.scoreDelta, 120);
       expect(appState.syncStatus, SyncStatus.offlinePending);
       expect(connectivity.isWatching, isTrue);
@@ -1552,13 +1554,13 @@ void main() {
       expect(appState.syncStatus, SyncStatus.synced);
       expect(connectivity.isWatching, isFalse);
       // Both devices' earnings AND offline purchase reconciled:
-      // coins: 460 (cloud) + (-60 offline net) = 400
+      // coins: 460 (cloud) + (-75 offline net) = 385
       // score: 600 (cloud) + (+120 offline net) = 720
-      expect(appState.coins, 400);
+      expect(appState.coins, 385);
       expect(appState.score, 720);
       expect(appState.isBackgroundUnlocked(yesilcamBg), isTrue);
       expect(appState.totalSolvedPuzzles, 3); // yesilcam_01, lvl2, yesilcam_05
-      expect(fakeCloud.store['uid_test_1']!.coins, 400);
+      expect(fakeCloud.store['uid_test_1']!.coins, 385);
       expect(fakeCloud.store['uid_test_1']!.score, 720);
       expect(fakeCloud.store['uid_test_1']!.puzzleStates.length, 3);
 
@@ -2012,7 +2014,7 @@ void main() {
 
       final appState = _createSilentAppState();
       await tester.runAsync(() => appState.initialize());
-      final yesilcam = appState.packs.first; // 150 starting coins
+      final yesilcam = appState.packs.first; // 80 starting coins
 
       // Initially only Level 1 is open (1/3)
       expect(appState.openUnsolvedCountForPack(yesilcam), 1);
@@ -2024,7 +2026,7 @@ void main() {
       );
       expect(u1?.success, isTrue);
       expect(appState.openUnsolvedCountForPack(yesilcam), 2);
-      expect(appState.coins, 125);
+      expect(appState.coins, 55);
 
       // Buy Level 5 (Kolay = 35 Altın) -> 3/3 open (MAX reached!)
       final u2 = await tester.runAsync(
@@ -2033,7 +2035,7 @@ void main() {
       expect(u2?.success, isTrue);
       expect(appState.openUnsolvedCountForPack(yesilcam), 3);
       expect(appState.canUnlockMoreLevelsInPack(yesilcam), isFalse);
-      expect(appState.coins, 90);
+      expect(appState.coins, 20);
 
       // Buying a 4th open level is strictly blocked!
       final blocked = await tester.runAsync(

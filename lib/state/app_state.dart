@@ -1552,7 +1552,7 @@ class AppState extends ChangeNotifier {
     );
 
     final mult = isDaily ? 2 : rewardMultiplier;
-    final baseReward = (stars * 10 + 10) * mult;
+    final baseReward = (stars * 5 + 10) * mult;
     var coinsEarned = 0;
     if (!wasCompleted) {
       coinsEarned = baseReward;

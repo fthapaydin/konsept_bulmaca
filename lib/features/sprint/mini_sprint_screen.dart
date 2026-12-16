@@ -170,6 +170,9 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
     if (_deck.isNotEmpty) _startCountdown();
   }
 
+  static const int _maxCoinsPerRun = 75;
+  static const int _boardCompletionCoins = 10;
+
   void _loadCurrentBoard() {
     _boardController?.dispose();
     if (_deck.isEmpty) return;
@@ -190,7 +193,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
           _currentCombo = newCombo;
           if (newCombo > _maxCombo) _maxCombo = newCombo;
           _sprintScore += score;
-          _sprintCoins += coins;
+          _sprintCoins = math.min(_maxCoinsPerRun, _sprintCoins + coins);
           _remainingSeconds = (_remainingSeconds + _wordBonusSeconds).clamp(0, 180);
         });
         _showBonusFlash('+$_wordBonusSeconds sn · $newCombo× kombo · +$score puan');
@@ -200,7 +203,8 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
         setState(() {
           _puzzlesSolved++;
           _sprintScore += 100;
-          _sprintCoins += 20;
+          _sprintCoins =
+              math.min(_maxCoinsPerRun, _sprintCoins + _boardCompletionCoins);
           _remainingSeconds =
               (_remainingSeconds + _boardBonusSeconds).clamp(0, 180);
           _deckIndex++;
