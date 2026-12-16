@@ -37,342 +37,346 @@ class CompletionDialog extends StatelessWidget {
             ? 'Güzel çözüm'
             : 'Tamamlandı';
 
+    final secondaryMeta = <String>[
+      if (reward.newDailyStreak != null) '${reward.newDailyStreak} gün seri',
+      if (reward.maxCombo >= 2) '${reward.maxCombo}× kombo',
+      if (reward.scoreEarned > 0) '$wordCount kelime',
+    ];
+    final unlockedBg = reward.newlyUnlockedBackgrounds.isNotEmpty
+        ? reward.newlyUnlockedBackgrounds.first
+        : null;
+
     return Dialog(
       backgroundColor: AppPalette.card,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         side: BorderSide(color: AppPalette.hairline),
       ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppPalette.brassSoft,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppPalette.brassBorder),
-              ),
-              child: Text(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Sade üst etiket (kutu yok)
+              Text(
                 title,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: AppPalette.brass,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12,
+                  color: AppPalette.inkMuted,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12.5,
+                  letterSpacing: 0.1,
                 ),
               ),
-            ),
-            const SizedBox(height: 11),
-            Text(
-              headline,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w900,
-                color: AppPalette.ink,
-                letterSpacing: -0.4,
+              const SizedBox(height: 4),
+              Text(
+                headline,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w900,
+                  color: AppPalette.ink,
+                  letterSpacing: -0.6,
+                  height: 1.1,
+                ),
               ),
-            ),
-            const SizedBox(height: 14),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(3, (i) {
-                final earned = i < reward.stars;
-                return TweenAnimationBuilder<double>(
-                  tween: Tween<double>(begin: 0.25, end: 1.0),
-                  duration: Duration(milliseconds: 420 + i * 180),
-                  curve: Curves.elasticOut,
-                  builder: (_, scale, child) => Transform.scale(
-                    scale: earned ? scale : 1.0,
-                    child: child,
-                  ),
+              const SizedBox(height: 14),
+
+              // Yıldızlar
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(3, (i) {
+                  final earned = i < reward.stars;
+                  return TweenAnimationBuilder<double>(
+                    tween: Tween<double>(begin: 0.25, end: 1.0),
+                    duration: Duration(milliseconds: 420 + i * 160),
+                    curve: Curves.elasticOut,
+                    builder: (_, scale, child) => Transform.scale(
+                      scale: earned ? scale : 1.0,
+                      child: child,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      child: Icon(
+                        earned ? Icons.star_rounded : Icons.star_outline_rounded,
+                        size: i == 1 ? 46 : 36,
+                        color: earned
+                            ? AppPalette.brassBright
+                            : AppPalette.hairlineStrong,
+                      ),
+                    ),
+                  );
+                }),
+              ),
+
+              if (reward.stars < 3) ...[
+                const SizedBox(height: 6),
+                InkWell(
+                  onTap: () => showGameRulesSheet(context),
+                  borderRadius: BorderRadius.circular(8),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    child: Icon(
-                      earned ? Icons.star_rounded : Icons.star_outline_rounded,
-                      size: i == 1 ? 48 : 38,
-                      color: earned
-                          ? AppPalette.brassBright
-                          : AppPalette.hairlineStrong,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
                     ),
-                  ),
-                );
-              }),
-            ),
-            if (reward.stars < 3) ...[
-              const SizedBox(height: 8),
-              InkWell(
-                onTap: () => showGameRulesSheet(context),
-                borderRadius: BorderRadius.circular(8),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  child: Text(
-                    '0 ipucu → 3★ · 1–2 ipucu → 2★ (Kelime ipucu 2 sayılır)',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
-                      color: AppPalette.inkMuted,
+                    child: Text(
+                      '0 ipucu → 3★ · 1–2 ipucu → 2★',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppPalette.inkMuted,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: _StatPill(
-                    label: 'Süre',
-                    value: TurkishText.formatDuration(reward.elapsedSeconds),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _StatPill(
-                    label: 'Kelime',
-                    value: '$wordCount',
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _StatPill(
-                    label: 'Altın',
-                    value: '+${reward.totalCoinsWon}',
-                    highlight: true,
+              ] else if (secondaryMeta.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  secondaryMeta.join(' · '),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: reward.newDailyStreak != null
+                        ? AppPalette.brass
+                        : AppPalette.inkMuted,
                   ),
                 ),
               ],
-            ),
-            if (reward.scoreEarned > 0 || reward.maxCombo >= 2) ...[
-              const SizedBox(height: 10),
+
+              const SizedBox(height: 18),
+
+              // Tek birleşik gazete skor şeridi (3 ayrı kutu yerine ince çizgiler)
               Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 12),
+                padding: const EdgeInsets.symmetric(vertical: 12),
                 decoration: BoxDecoration(
-                  color: AppPalette.paper,
-                  borderRadius: BorderRadius.circular(11),
-                  border: Border.all(color: AppPalette.hairline),
-                ),
-                child: Text(
-                  reward.maxCombo >= 2
-                      ? '+${reward.scoreEarned} puan · ${reward.maxCombo}× kombo (+${reward.comboCoinsEarned} altın)'
-                      : '+${reward.scoreEarned} puan',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12.5,
-                    color: AppPalette.ink,
+                  border: Border.symmetric(
+                    horizontal: BorderSide(color: AppPalette.hairline),
                   ),
                 ),
-              ),
-            ],
-            if (reward.newDailyStreak != null) ...[
-              const SizedBox(height: 10),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                decoration: BoxDecoration(
-                  color: AppPalette.brassSoft,
-                  borderRadius: BorderRadius.circular(11),
-                  border: Border.all(color: AppPalette.brassBorder),
-                ),
-                child: Text(
-                  '${reward.newDailyStreak} gün seri',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 12.5,
-                    color: AppPalette.brass,
-                  ),
-                ),
-              ),
-            ],
-            if (reward.newlyUnlockedBackgrounds.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              ...reward.newlyUnlockedBackgrounds.map((bg) {
-                return Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.only(bottom: 6),
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 9,
-                    horizontal: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppPalette.paper,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppPalette.brassBorder),
-                  ),
+                child: IntrinsicHeight(
                   child: Row(
                     children: [
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Yeni arka plan açıldı',
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: AppPalette.brass,
-                              ),
-                            ),
-                            Text(
-                              bg.name,
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w900,
-                                color: AppPalette.ink,
-                              ),
-                            ),
-                          ],
+                        child: _EditorialStat(
+                          value: TurkishText.formatDuration(
+                            reward.elapsedSeconds,
+                          ),
+                          label: 'Süre',
                         ),
                       ),
-                      if (onApplyBackground != null)
-                        TextButton(
-                          onPressed: () => onApplyBackground!(bg),
-                          style: TextButton.styleFrom(
-                            backgroundColor: AppPalette.inkFill,
-                            foregroundColor: AppPalette.brassBright,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 11,
-                              vertical: 6,
-                            ),
-                            minimumSize: Size.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(9),
-                            ),
+                      VerticalDivider(
+                        width: 1,
+                        thickness: 1,
+                        color: AppPalette.hairline,
+                      ),
+                      Expanded(
+                        child: _EditorialStat(
+                          value: '+${reward.totalCoinsWon}',
+                          label: 'Altın',
+                          highlight: true,
+                        ),
+                      ),
+                      VerticalDivider(
+                        width: 1,
+                        thickness: 1,
+                        color: AppPalette.hairline,
+                      ),
+                      Expanded(
+                        child: _EditorialStat(
+                          value: reward.scoreEarned > 0
+                              ? '+${reward.scoreEarned}'
+                              : '$wordCount',
+                          label: reward.scoreEarned > 0 ? 'Puan' : 'Kelime',
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              if (unlockedBg != null) ...[
+                const SizedBox(height: 12),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppPalette.brassSoft,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.palette_outlined,
+                        size: 16,
+                        color: AppPalette.brass,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Yeni tema: ${unlockedBg.name}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w800,
+                            color: AppPalette.ink,
                           ),
-                          child: const Text(
+                        ),
+                      ),
+                      if (onApplyBackground != null) ...[
+                        const SizedBox(width: 8),
+                        GestureDetector(
+                          onTap: () => onApplyBackground!(unlockedBg),
+                          child: Text(
                             'Kullan',
                             style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w900,
+                              color: AppPalette.brass,
                             ),
                           ),
                         ),
+                      ],
                     ],
                   ),
-                );
-              }),
-            ],
-            const SizedBox(height: 18),
-            if (hasNextLevel) ...[
+                ),
+              ],
+
+              const SizedBox(height: 20),
+
+              // 1 ana buton + altında sade ikincil satır
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: onNextLevel,
+                  onPressed: hasNextLevel ? onNextLevel : onBackToMap,
                   style: FilledButton.styleFrom(
                     backgroundColor: AppPalette.inkFill,
                     foregroundColor: AppPalette.brassBright,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: const Text(
-                    'Sonraki Seviye',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-            ],
-            if (onShare != null) ...[
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: onShare,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppPalette.brass,
-                    backgroundColor: AppPalette.brassSoft,
-                    side: BorderSide(color: AppPalette.brassBorder),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                  child: Text(
+                    hasNextLevel ? 'Sonraki Seviye' : 'Ana Menüye Dön',
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                  child: const Text(
-                    'Sonucu Paylaş',
-                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
-                  ),
                 ),
               ),
-              const SizedBox(height: 8),
+
+              if (hasNextLevel || onShare != null) ...[
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    if (hasNextLevel)
+                      Expanded(
+                        child: TextButton(
+                          onPressed: onBackToMap,
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppPalette.inkSoft,
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: const Text(
+                            'Seviyeler',
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    if (hasNextLevel && onShare != null)
+                      Container(
+                        width: 1,
+                        height: 18,
+                        color: AppPalette.hairline,
+                      ),
+                    if (onShare != null)
+                      Expanded(
+                        child: TextButton.icon(
+                          onPressed: onShare,
+                          icon: const Icon(Icons.share_rounded, size: 16),
+                          label: const Text(
+                            'Paylaş',
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppPalette.brass,
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
             ],
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: onBackToMap,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppPalette.inkSoft,
-                  side: BorderSide(color: AppPalette.hairlineStrong),
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: Text(
-                  hasNextLevel ? 'Seviyelere Dön' : 'Ana Menüye Dön',
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _StatPill extends StatelessWidget {
-  const _StatPill({
-    required this.label,
+class _EditorialStat extends StatelessWidget {
+  const _EditorialStat({
     required this.value,
+    required this.label,
     this.highlight = false,
   });
 
-  final String label;
   final String value;
+  final String label;
   final bool highlight;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
-      decoration: BoxDecoration(
-        color: AppPalette.paper,
-        borderRadius: BorderRadius.circular(11),
-        border: Border.all(
-          color: highlight ? AppPalette.brassBorder : AppPalette.hairline,
-        ),
-      ),
-      child: Column(
-        children: [
-          Text(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
             value,
             style: TextStyle(
-              fontSize: 15.5,
+              fontSize: 17,
               fontWeight: FontWeight.w900,
               color: highlight ? AppPalette.brass : AppPalette.ink,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11,
-              color: AppPalette.inkMuted,
-              fontWeight: FontWeight.w600,
-            ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 11,
+            color: AppPalette.inkMuted,
+            fontWeight: FontWeight.w600,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
