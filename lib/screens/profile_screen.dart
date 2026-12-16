@@ -6,6 +6,7 @@ import '../core/models/sync_basket.dart';
 import '../core/theme/app_theme.dart';
 import '../services/external_url_service.dart';
 import '../state/app_state.dart';
+import '../widgets/game_rules_sheet.dart';
 import '../widgets/screen_header.dart';
 
 /// Kareli tam ekran Profil, Hesap, Oyun Tercihleri ve İstatistikler sayfası.
@@ -139,6 +140,43 @@ class ProfileScreen extends StatelessWidget {
                               value: '${appState.learnedEnglishCount}',
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 12),
+
+                        // OYUN KURALLARI & YILDIZ SİSTEMİ
+                        Material(
+                          color: AppPalette.card,
+                          clipBehavior: Clip.antiAlias,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            side: BorderSide(color: AppPalette.hairline),
+                          ),
+                          child: ListTile(
+                            onTap: () => showGameRulesSheet(context),
+                            leading: Icon(
+                              Icons.menu_book_rounded,
+                              color: AppPalette.brass,
+                            ),
+                            title: Text(
+                              'Oyun Kuralları & Yıldız Sistemi',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: AppPalette.ink,
+                              ),
+                            ),
+                            subtitle: Text(
+                              'Yıldız hesabı, kombo ve kategori kuralları',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppPalette.inkMuted,
+                              ),
+                            ),
+                            trailing: Icon(
+                              Icons.chevron_right_rounded,
+                              color: AppPalette.inkMuted,
+                            ),
+                          ),
                         ),
                         const SizedBox(height: 16),
 

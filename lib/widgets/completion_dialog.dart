@@ -3,6 +3,7 @@ import '../core/theme/app_theme.dart';
 import '../models/background_models.dart';
 import '../state/app_state.dart';
 import '../utils/turkish_text.dart';
+import 'game_rules_sheet.dart';
 
 class CompletionDialog extends StatelessWidget {
   const CompletionDialog({
@@ -99,6 +100,28 @@ class CompletionDialog extends StatelessWidget {
                 );
               }),
             ),
+            if (reward.stars < 3) ...[
+              const SizedBox(height: 8),
+              InkWell(
+                onTap: () => showGameRulesSheet(context),
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  child: Text(
+                    '0 ipucu → 3★ · 1–2 ipucu → 2★ (Kelime ipucu 2 sayılır)',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppPalette.inkMuted,
+                    ),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 16),
             Row(
               children: [

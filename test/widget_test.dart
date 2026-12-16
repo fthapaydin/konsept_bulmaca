@@ -18,6 +18,7 @@ import 'package:konsept_bulmaca/screens/module_screen.dart';
 import 'package:konsept_bulmaca/screens/daily_archive_screen.dart';
 import 'package:konsept_bulmaca/screens/game_screen.dart';
 import 'package:konsept_bulmaca/screens/pack_levels_screen.dart';
+import 'package:konsept_bulmaca/screens/profile_screen.dart';
 import 'package:konsept_bulmaca/services/auth_service.dart';
 import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
@@ -30,6 +31,7 @@ import 'package:konsept_bulmaca/state/game_controller.dart';
 import 'package:konsept_bulmaca/services/reminder_service.dart';
 import 'package:konsept_bulmaca/utils/turkish_text.dart';
 import 'package:konsept_bulmaca/widgets/clue_banner.dart';
+import 'package:konsept_bulmaca/widgets/completion_dialog.dart';
 import 'package:konsept_bulmaca/widgets/crossword_grid.dart';
 import 'package:konsept_bulmaca/widgets/game_keyboard.dart';
 
@@ -2259,6 +2261,93 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(KareliSplashView), findsNothing);
         expect(find.text('Konsept Bulmaca'), findsOneWidget);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+        appState.dispose();
+      },
+    );
+
+    testWidgets(
+      'GameRulesSheet opens from Profile and CompletionDialog explains star rule under 3 stars',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        final appState = _createSilentAppState();
+        await tester.runAsync(() => appState.initialize());
+
+        // 1) Profil ekranından Oyun Kuralları & Yıldız Sistemi alt sayfası açılır
+        await tester.pumpWidget(
+          MaterialApp(home: ProfileScreen(appState: appState)),
+        );
+        await tester.pumpAndSettle();
+
+        final rulesTile = find.text('Oyun Kuralları & Yıldız Sistemi');
+        await tester.ensureVisible(rulesTile);
+        await tester.pumpAndSettle();
+        await tester.tap(rulesTile);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Oyun Kuralları'), findsOneWidget);
+        expect(find.text('Yıldız Sistemi (İpucuya Göre)'), findsOneWidget);
+        expect(find.textContaining('Harf açma 1, Kelime açma 2 ipucu'), findsOneWidget);
+
+        // 2) Bölüm sonu ekranı 1★ için yıldız kuralı notunu gösterir, 3★ için göstermez
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: CompletionDialog(
+                title: 'Yeşilçam · Seviye 1',
+                wordCount: 5,
+                reward: const CompletionReward(
+                  stars: 1,
+                  coinsEarned: 20,
+                  comboCoinsEarned: 0,
+                  scoreEarned: 40,
+                  maxCombo: 1,
+                  elapsedSeconds: 50,
+                  isFirstCompletion: true,
+                  newDailyStreak: null,
+                ),
+                primaryColor: const Color(0xFFA85513),
+                hasNextLevel: true,
+                onNextLevel: () {},
+                onBackToMap: () {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining('0 ipucu → 3★'),
+          findsOneWidget,
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: CompletionDialog(
+                title: 'Yeşilçam · Seviye 1',
+                wordCount: 5,
+                reward: const CompletionReward(
+                  stars: 3,
+                  coinsEarned: 40,
+                  comboCoinsEarned: 0,
+                  scoreEarned: 120,
+                  maxCombo: 3,
+                  elapsedSeconds: 30,
+                  isFirstCompletion: true,
+                  newDailyStreak: null,
+                ),
+                primaryColor: const Color(0xFFA85513),
+                hasNextLevel: true,
+                onNextLevel: () {},
+                onBackToMap: () {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.textContaining('0 ipucu → 3★'), findsNothing);
 
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();

@@ -15,6 +15,7 @@ import '../widgets/completion_dialog.dart';
 import '../widgets/confetti_overlay.dart';
 import '../widgets/crossword_grid.dart';
 import '../widgets/game_keyboard.dart';
+import '../widgets/game_rules_sheet.dart';
 import '../widgets/rewards_center_sheet.dart';
 import 'background_gallery_screen.dart';
 
@@ -612,6 +613,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                       ),
                     ),
                   );
+                case _GameMenuAction.rules:
+                  _withTimerPaused(() => showGameRulesSheet(context));
                 case _GameMenuAction.reset:
                   _confirmReset();
               }
@@ -624,6 +627,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               const PopupMenuItem(
                 value: _GameMenuAction.background,
                 child: Text('Arka Plan'),
+              ),
+              const PopupMenuItem(
+                value: _GameMenuAction.rules,
+                child: Text('Oyun Kuralları'),
               ),
               const PopupMenuItem(
                 value: _GameMenuAction.reset,
@@ -833,4 +840,4 @@ class _JokerButton extends StatelessWidget {
   }
 }
 
-enum _GameMenuAction { shop, background, reset }
+enum _GameMenuAction { shop, background, rules, reset }
