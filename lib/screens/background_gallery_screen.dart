@@ -48,15 +48,18 @@ class BackgroundGalleryScreen extends StatelessWidget {
                     ),
                   Expanded(
                     child: GridView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 26),
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
                       physics: const BouncingScrollPhysics(),
                       itemCount: BackgroundCatalog.all.length,
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        mainAxisSpacing: 13,
-                        crossAxisSpacing: 12,
-                        childAspectRatio: 0.66,
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 10,
+                        mainAxisExtent: (184 *
+                                (MediaQuery.textScalerOf(context).scale(14) /
+                                        14)
+                                    .clamp(1.0, 1.38))
+                            .ceilToDouble(),
                       ),
                       itemBuilder: (context, index) {
                         final bg = BackgroundCatalog.all[index];
@@ -192,26 +195,26 @@ class _BackgroundCard extends StatelessWidget {
 
     return Material(
       color: AppPalette.card,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: unlocked ? onSelect : onUnlockOptions,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: selected ? AppPalette.ink : AppPalette.hairline,
-              width: selected ? 2.0 : 1.0,
+              width: selected ? 1.8 : 1.0,
             ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                flex: 9,
+              SizedBox(
+                height: 76,
                 child: ClipRRect(
                   borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(15),
+                    top: Radius.circular(13),
                   ),
                   child: BackgroundCanvas(
                     background: background,
@@ -225,22 +228,22 @@ class _BackgroundCard extends StatelessWidget {
                         ),
                         if (selected)
                           Positioned(
-                            top: 8,
-                            right: 8,
+                            top: 6,
+                            right: 6,
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 3,
+                                horizontal: 7,
+                                vertical: 2.5,
                               ),
                               decoration: BoxDecoration(
                                 color: AppPalette.inkFill,
-                                borderRadius: BorderRadius.circular(8),
+                                borderRadius: BorderRadius.circular(7),
                               ),
                               child: const Text(
                                 'Seçili',
                                 style: TextStyle(
                                   color: AppPalette.brassBright,
-                                  fontSize: 10.5,
+                                  fontSize: 9.5,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
@@ -248,17 +251,18 @@ class _BackgroundCard extends StatelessWidget {
                           )
                         else if (!unlocked)
                           Positioned(
-                            top: 8,
-                            right: 8,
+                            top: 6,
+                            right: 6,
                             child: Container(
-                              padding: const EdgeInsets.all(5),
+                              padding: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
-                                color: AppPalette.inkFill.withValues(alpha: 0.62),
+                                color:
+                                    AppPalette.inkFill.withValues(alpha: 0.62),
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(
                                 Icons.lock_outline_rounded,
-                                size: 13,
+                                size: 12,
                                 color: Colors.white,
                               ),
                             ),
@@ -269,9 +273,8 @@ class _BackgroundCard extends StatelessWidget {
                 ),
               ),
               Expanded(
-                flex: 11,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 9, 10, 9),
+                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -280,18 +283,18 @@ class _BackgroundCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w900,
                           color: AppPalette.ink,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 1),
                       Text(
                         background.subtitle,
-                        maxLines: 2,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 10.6,
+                          fontSize: 10.5,
                           height: 1.2,
                           color: AppPalette.inkMuted,
                           fontWeight: FontWeight.w500,
@@ -300,7 +303,7 @@ class _BackgroundCard extends StatelessWidget {
                       const Spacer(),
                       if (unlocked)
                         Text(
-                          selected ? 'Şu an seçili' : 'Kullanmak için dokun',
+                          selected ? 'Şu an seçili' : 'Uygula',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -317,36 +320,36 @@ class _BackgroundCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 9.8,
                             fontWeight: FontWeight.w700,
                             color: AppPalette.inkSoft,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 3),
                         ClipRRect(
                           borderRadius: BorderRadius.circular(4),
                           child: LinearProgressIndicator(
                             value: progress,
-                            minHeight: 4.5,
+                            minHeight: 3.5,
                             backgroundColor: AppPalette.cardMuted,
                             valueColor: AlwaysStoppedAnimation<Color>(
                               AppPalette.brass,
                             ),
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 5),
                         Row(
                           children: [
                             Expanded(
                               child: Container(
                                 padding:
-                                    const EdgeInsets.symmetric(vertical: 4),
+                                    const EdgeInsets.symmetric(vertical: 3),
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                   color: canAffordScore
                                       ? AppPalette.paper
                                       : AppPalette.cardMuted,
-                                  borderRadius: BorderRadius.circular(7),
+                                  borderRadius: BorderRadius.circular(6),
                                   border: Border.all(
                                     color: canAffordScore
                                         ? AppPalette.inkSoft
@@ -355,8 +358,10 @@ class _BackgroundCard extends StatelessWidget {
                                 ),
                                 child: Text(
                                   '${background.scoreCost} P',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 9.8,
                                     fontWeight: FontWeight.w800,
                                     color: canAffordScore
                                         ? AppPalette.ink
@@ -369,13 +374,13 @@ class _BackgroundCard extends StatelessWidget {
                             Expanded(
                               child: Container(
                                 padding:
-                                    const EdgeInsets.symmetric(vertical: 4),
+                                    const EdgeInsets.symmetric(vertical: 3),
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                   color: canAffordCoins
                                       ? AppPalette.brassSoft
                                       : AppPalette.cardMuted,
-                                  borderRadius: BorderRadius.circular(7),
+                                  borderRadius: BorderRadius.circular(6),
                                   border: Border.all(
                                     color: canAffordCoins
                                         ? AppPalette.brassBorder
@@ -384,8 +389,10 @@ class _BackgroundCard extends StatelessWidget {
                                 ),
                                 child: Text(
                                   '${background.coinCost} Altın',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 9.8,
                                     fontWeight: FontWeight.w800,
                                     color: canAffordCoins
                                         ? AppPalette.brass
@@ -422,18 +429,18 @@ class _MiniGridPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget cell(String ch, {bool highlight = false}) {
       return Container(
-        width: 22,
-        height: 22,
-        margin: const EdgeInsets.all(1.5),
+        width: 18,
+        height: 18,
+        margin: const EdgeInsets.all(1.2),
         decoration: BoxDecoration(
           color: highlight ? accentColor : AppPalette.card,
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(3.5),
         ),
         alignment: Alignment.center,
         child: Text(
           ch,
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 9.5,
             fontWeight: FontWeight.w900,
             color: highlight ? Colors.white : AppPalette.ink,
           ),
@@ -441,34 +448,40 @@ class _MiniGridPreview extends StatelessWidget {
       );
     }
 
-    return Opacity(
-      opacity: locked ? 0.72 : 0.96,
-      child: Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          color: AppPalette.inkFill.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                cell('K', highlight: true),
-                cell('A'),
-                cell('R'),
-              ],
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                cell('E'),
-                const SizedBox(width: 25, height: 25),
-                cell('E'),
-              ],
-            ),
-          ],
+    Widget darkBlock() => const SizedBox(width: 20.4, height: 20.4);
+
+    return MediaQuery.withNoTextScaling(
+      child: Opacity(
+        opacity: locked ? 0.72 : 0.96,
+        child: Container(
+          padding: const EdgeInsets.all(3.5),
+          decoration: BoxDecoration(
+            color: AppPalette.inkFill.withValues(alpha: 0.90),
+            borderRadius: BorderRadius.circular(7),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  cell('K', highlight: true),
+                  cell('A'),
+                  cell('R'),
+                  cell('E'),
+                ],
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  darkBlock(),
+                  darkBlock(),
+                  cell('L'),
+                  cell('İ'),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
