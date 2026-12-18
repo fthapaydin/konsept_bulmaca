@@ -4,53 +4,60 @@ Aşağıdaki metinler Google Play Console karakter sınırlarına ve mağaza pol
 
 ---
 
-## 1. Uygulama Adı *(maks. 30 karakter — 27/30)*
+## 1. Uygulama Adı *(maks. 30 karakter — 28/30)*
 ```text
 Kareli: Günlük Kare Bulmaca
 ```
-*(Kısa seçenek: `Kareli` — 6/30)*
+*(Alternatif kısa seçenek: `Kareli: Kare Bulmaca` — 20/30)*
 
 ---
 
-## 2. Kısa Açıklama *(maks. 80 karakter — 78/80)*
+## 2. Kısa Açıklama *(maks. 80 karakter — 79/80)*
 ```text
-Yeşilçam, İngilizce, Türkiye ve genel kültür temalı kare bulmaca. İnternetsiz.
+İnternetsiz Türkçe kare bulmaca ve kelime oyunu. Yeşilçam, kültür ve İngilizce.
 ```
 
 ---
 
-## 3. Uzun Açıklama *(maks. 4000 karakter — ~1463 karakter)*
+## 3. Uzun Açıklama *(maks. 4000 karakter — ASO uyumlu)*
 ```text
-Gazetedeki kare bulmacayı telefonunuzda çözün. Kareli'de dört konulu paket, her gün yeni bir bulmaca ve kısa bir hız modu var.
+Klasik gazete bulmacası keyfini modern, sade ve göz yormayan bir tasarımla telefonunuzda yaşayın. Kareli; internetsiz oynanabilen, tamamen Türkçe kare bulmaca ve kelime bulmaca oyunudur.
 
-PAKETLER
-Her pakette 5×5'ten 8×8'e doğru zorlaşan 20 bulmaca var. Bir paketin içinde aynı kelime iki kez çıkmaz.
-- Yeşilçam Klasikleri: Filmler, oyuncular ve replikler
-- İngilizce Kelime Avı: A1–B1 seviyesinde günlük İngilizce kelimeler
-- Türkiye & Mutfak: Şehirler, yöresel yemekler, tarih ve coğrafya
-- Genel Kültür & Bilim: Uzay, sanat, spor ve teknoloji
+İster kahve molasında kısa bir 5×5 çapraz bulmaca çözün, ister akşamları 20×20 dev bulmacalarla zihninizi dinlendirin. Her pakette özenle hazırlanmış, paket içi sıfır kelime tekrarlı özgün Türkçe bulmacalar sizi bekliyor.
 
-GÜNÜN BULMACASI
-Her gün yeni bir bulmaca gelir. Kaçırdığınız günleri arşivden çözebilirsiniz. Bir gün ara verirseniz Seri Kalkanı serinizi korur.
+KONSEPT KARE BULMACA PAKETLERİ
+Her pakette 5×5'ten 8×8'e doğru zorlaşan 20 benzersiz bölüm bulunur. Aynı paket içinde hiçbir kelime tekrar etmez:
+• Yeşilçam Klasikleri: Unutulmaz Türk filmleri, efsane oyuncular ve hafızalara kazınan replikler
+• Türkiye & Mutfak: Şehirler, yöresel yemekler, tarih, coğrafya ve kültürel miras
+• Genel Kültür & Bilim: Uzay, edebiyat, sanat, teknoloji ve spor soruları
+• İngilizce Kelime Avı: Türkçe sorularla A1–B1 seviyesinde günlük İngilizce kelime bulmacaları
 
-MİNİ SPRINT
-90 saniyede art arda 5×5 bulmacalar çözün. Her doğru kelime 5 saniye, biten her bulmaca 15 saniye ekler.
+GÜNÜN BULMACASI, PAZAR EKİ VE GÜNLÜK SIRALAMA
+• Her gün taze bir günlük bulmaca yayınlanır; kaçırdığınız günleri Günlük Arşiv'den tamamlayabilirsiniz.
+• Pazar günleri açılan 10×10 boyutundaki büyük Pazar Eki ile hafta sonu gazete bulmacası keyfini yaşayın.
+• Bir gün ara verirseniz Seri Kalkanı günlük serinizi otomatik korur.
+• İsterseniz Günün Sıralaması'na katılıp ipucusuz çözüm sürenizi diğer oyuncularla karşılaştırabilirsiniz.
 
-KELİME DEFTERİ
-İngilizce bulmacalarda çözdüğünüz kelimeler Türkçe anlamları ve seviyeleriyle deftere eklenir. Anlamları gizleyip kartlarla tekrar edebilirsiniz.
+90 SANİYELİK MİNİ SPRINT VE DEV BULMACALAR
+• Mini Sprint: 90 saniye içinde art arda hızlı 5×5 kelime bulmacaları çözün; her doğru kelime +5 sn, biten her tahta +15 sn ekler.
+• Dev Bulmacalar: İlerledikçe açılan 12×12, 15×15 ve 20×20 büyük çapraz bulmacaları yakınlaştırıp kaydırarak rahatça çözün.
 
-DEV BULMACALAR
-12×12 ile 20×20 arası büyük bulmacalar siz ilerledikçe açılır. Tahtayı yakınlaştırıp kaydırabilirsiniz.
+İNGİLİZCE KELİME DEFTERİ
+İngilizce bulmacalarda çözdüğünüz her kelime, Türkçe anlamı ve A1–B1 seviyesiyle Kelime Defteri'ne otomatik eklenir. Anlamları gizleyip kart tekrarıyla öğrendiğiniz kelimeleri pekiştirebilirsiniz.
 
-DİĞER
-- Harf veya kelime açma, yanlış harfleri gösteren Kontrol
-- İpucu almadan art arda bildiğiniz kelimelerde kombo ödülü
-- 10 arka plan teması
-- Çözümü ele vermeden sonucunuzu paylaşma
-- Türkçe Q / F klavye, karanlık tema, yazı boyutu ayarı, isteğe bağlı günlük hatırlatma, kapatılabilen anında hata uyarısı ve kronometre
-- İnternetsiz ve hesap açmadan oynanır. İsterseniz ilerlemenizi Google hesabınızla yedekleyebilirsiniz.
+RAHAT OYNANIŞ VE KİŞİSELLEŞTİRME
+• Yüksek kontrastlı soru kartı ve tek dokunuşla kesişen soru geçişi
+• Harf açma, kelime açma, hatalı harfleri gösteren Kontrol ve 30 adımlık Geri Al
+• İpucusuz ardışık doğru kelimelerde kombo ödülü ve Puan Mağazası
+• Açık / Koyu (Gece) tema, Normal / Büyük / Çok Büyük yazı boyutu ve 10 arka plan teması
+• Türkçe Q ve F klavye düzeni, kapatılabilen anında hata uyarısı, kronometre ve isteğe bağlı günlük hatırlatma
+• Çözümü ele vermeden gazete küpürü tarzında sonuç paylaşma
 
-Soru ve önerileriniz için: fatalsoft.inc@gmail.com
+İNTERNETSİZ VE HESAPSIZ BAŞLAYIN
+Tüm paketleri ve dev bulmacaları internetsiz (çevrimdışı) ve üye olmadan hemen oynayabilirsiniz. İsterseniz ilerlemenizi, yıldızlarınızı ve kelime defterinizi Google hesabınızla güvenle yedekleyebilirsiniz.
+
+Zeka oyunu ve klasik Türkçe kare bulmaca severler için özenle hazırlandı.
+Görüş ve önerileriniz için: fatalsoft.inc@gmail.com
 FatalSoft Inc.
 ```
 
