@@ -220,6 +220,9 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
           if (!mounted || _isFinished) return;
           setState(() {
             _transitioning = false;
+            // Tahtada yanlış kelimeyle sıfırlanan kombo yeni tahtaya eski
+            // değeriyle taşınmasın.
+            _currentCombo = _boardController?.wordComboCount ?? _currentCombo;
             _loadCurrentBoard();
           });
         });
@@ -619,23 +622,23 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                                           vertical: 3,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: _currentCombo >= 2
+                                          color: ctrl.wordComboCount >= 2
                                               ? AppPalette.brassSoft
                                               : AppPalette.cardMuted,
                                           borderRadius:
                                               BorderRadius.circular(8),
                                           border: Border.all(
-                                            color: _currentCombo >= 2
+                                            color: ctrl.wordComboCount >= 2
                                                 ? AppPalette.brassBorder
                                                 : AppPalette.hairline,
                                           ),
                                         ),
                                         child: Text(
-                                          '${math.max(1, _currentCombo)}×',
+                                          '${math.max(1, ctrl.wordComboCount)}×',
                                           style: TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.w900,
-                                            color: _currentCombo >= 2
+                                            color: ctrl.wordComboCount >= 2
                                                 ? AppPalette.brass
                                                 : AppPalette.inkSoft,
                                           ),
