@@ -122,9 +122,22 @@ class ProfileMerger {
       letterHintTickets: mergedLetterTickets,
       wordHintTickets: mergedWordTickets,
       checkHintTickets: mergedCheckTickets,
-      dailyStreak: math.max(local.dailyStreak, cloud.dailyStreak),
-      streakFreezeCount:
-          math.max(local.streakFreezeCount, cloud.streakFreezeCount),
+      // Seri, en son günlük çözülen taraftan alınır; büyük olanı almak
+      // kırılmış bir seriyi buluttan geri diriltiyordu.
+      dailyStreak: _byLaterDate(
+        local.lastDailyDate,
+        cloud.lastDailyDate,
+        local.dailyStreak,
+        cloud.dailyStreak,
+      ),
+      // Kalkan sayısı en son kalkan kullanılan taraftan alınır; aksi halde
+      // harcanan kalkan bir sonraki birleştirmede geri gelir.
+      streakFreezeCount: _byLaterDate(
+        local.lastStreakFreezeDate,
+        cloud.lastStreakFreezeDate,
+        local.streakFreezeCount,
+        cloud.streakFreezeCount,
+      ),
       lastStreakFreezeDate: _latestIsoDate(
         local.lastStreakFreezeDate,
         cloud.lastStreakFreezeDate,
@@ -185,6 +198,21 @@ class ProfileMerger {
 
     // İkisi de devam ediyorsa daha çok harf girilmiş tahtayı koru
     return a.letters.length >= b.letters.length ? a : b;
+  }
+
+  /// Tarihleri farklıysa daha yeni tarihli tarafın değerini, eşitse büyüğünü verir.
+  static int _byLaterDate(
+    String? localDate,
+    String? cloudDate,
+    int localValue,
+    int cloudValue,
+  ) {
+    final l = localDate ?? '';
+    final c = cloudDate ?? '';
+    final cmp = l.compareTo(c);
+    if (cmp > 0) return localValue;
+    if (cmp < 0) return cloudValue;
+    return math.max(localValue, cloudValue);
   }
 
   static String? _latestIsoDate(String? a, String? b) {

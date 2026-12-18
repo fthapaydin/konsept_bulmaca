@@ -125,6 +125,12 @@ class AppState extends ChangeNotifier {
   MegaBank? _megaBank;
   SprintBank? _sprintBank;
   CrosswordPuzzle? _liveDailyPuzzle;
+  String? _liveDailyDateKey;
+
+  /// Bellekteki canlı günlük yalnızca bugüne aitse kullanılır; gece yarısını
+  /// geçen bir oturumda dünkü bulmaca "bugün" diye oynatılmaz.
+  CrosswordPuzzle? get _currentLiveDaily =>
+      _liveDailyDateKey == todayDateKey ? _liveDailyPuzzle : null;
   final Map<String, CrosswordPuzzle> _liveDailyArchive = {};
   String? _lastStreakFreezeNotice;
   PlayerProfile _profile = const PlayerProfile();
@@ -169,7 +175,7 @@ class AppState extends ChangeNotifier {
   bool get liveDailyEnabled => _profile.liveDailyEnabled;
   bool get canAccessDailyOnline => isOnline;
   bool get isLiveDailyActive =>
-      canAccessDailyOnline && _liveDailyPuzzle != null && _profile.liveDailyEnabled;
+      canAccessDailyOnline && _currentLiveDaily != null && _profile.liveDailyEnabled;
   String get dailySourceLabelTr => !canAccessDailyOnline
       ? 'İnternet Gerekli'
       : (isLiveDailyActive ? 'Canlı Bulut' : 'Çevrimiçi');
@@ -387,14 +393,15 @@ class AppState extends ChangeNotifier {
   /// Günün Bulmacası yalnızca internet bağlantısı varken açılır (çevrimdışı kilitli).
   CrosswordPuzzle? get todayDailyPuzzle {
     if (!canAccessDailyOnline) return null;
-    if (_profile.liveDailyEnabled && _liveDailyPuzzle != null) {
-      return _liveDailyPuzzle;
+    final live = _currentLiveDaily;
+    if (_profile.liveDailyEnabled && live != null) {
+      return live;
     }
     final fromArchive = _liveDailyArchive[todayDateKey];
     if (fromArchive != null) return fromArchive;
     final bank = _dailyBank;
     if (bank == null || bank.puzzles.isEmpty) return null;
-    return bank.puzzleForDate(DateTime.now());
+    return bank.puzzleForDate(_clock());
   }
 
   /// Son 15–31 günün çevrimiçi Günlük Bulmaca Arşivi (internet yoksa boş/kilitli).
@@ -412,10 +419,11 @@ class AppState extends ChangeNotifier {
         );
       }
     }
-    if (_liveDailyPuzzle != null && !byDate.containsKey(todayDateKey)) {
+    final live = _currentLiveDaily;
+    if (live != null && !byDate.containsKey(todayDateKey)) {
       byDate[todayDateKey] = DailyArchiveEntry(
         dateKey: todayDateKey,
-        puzzle: _liveDailyPuzzle!,
+        puzzle: live,
         isFromCloud: true,
       );
     }
@@ -561,6 +569,7 @@ class AppState extends ChangeNotifier {
       _profile = loadedProfile;
       _syncBasket = loadedBasket;
       _liveDailyPuzzle = cachedDaily;
+      _liveDailyDateKey = cachedDaily == null ? null : todayDateKey;
       _lastCloudSync = loadedBasket.lastSyncedAt;
       _isOnline = _connectivity.isOnline;
       _syncFeedbackPrefs();
@@ -616,7 +625,7 @@ class AppState extends ChangeNotifier {
     }
     final lastDate = DateTime.tryParse(lastStr);
     if (lastDate == null) return;
-    final now = DateTime.now();
+    final now = _clock();
     final todayMid = DateTime(now.year, now.month, now.day);
     final lastMid = DateTime(lastDate.year, lastDate.month, lastDate.day);
     final gapDays = todayMid.difference(lastMid).inDays;
@@ -662,6 +671,7 @@ class AppState extends ChangeNotifier {
     if (resolvedToday != null) {
       try {
         _liveDailyPuzzle = CrosswordPuzzle.fromJson(resolvedToday);
+        _liveDailyDateKey = dateKey;
         await _storage.saveCachedLiveDaily(dateKey, resolvedToday);
         changed = true;
       } catch (_) {}
@@ -682,7 +692,7 @@ class AppState extends ChangeNotifier {
     }
     if (online) {
       _lastSyncFailed = false;
-      if (liveDailyEnabled && _auth.isCloudAvailable && _liveDailyPuzzle == null) {
+      if (liveDailyEnabled && _auth.isCloudAvailable && _currentLiveDaily == null) {
         unawaited(_refreshLiveDailySilently());
       }
       if (_signedInUser != null && _auth.isCloudAvailable && autoCloudSyncEnabled) {
@@ -702,6 +712,13 @@ class AppState extends ChangeNotifier {
   /// çevrimdışı biriken Senkronizasyon Sepeti varsa buluta aktarır.
   Future<void> handleAppResumed() async {
     unawaited(_rescheduleReminders());
+    // Uygulama günlerce arka planda kalmış olabilir: Seri Kalkanı yalnızca
+    // soğuk açılışta değil, dönüşte de değerlendirilir.
+    if (!_disposed) {
+      final noticeBefore = _lastStreakFreezeNotice;
+      await _evaluateStreakFreezeIfNeeded();
+      if (_lastStreakFreezeNotice != noticeBefore) _notifySafe();
+    }
     if (_disposed || !_auth.isCloudAvailable || offlineOnlyMode) return;
     final online = await _connectivity.checkOnline();
     if (_disposed) return;
@@ -1188,7 +1205,10 @@ class AppState extends ChangeNotifier {
   }
 
 
-  bool get canClaimDailyGift => _profile.lastDailyGiftDate != todayDateKey;
+  // Saat geri alınarak aynı hediye tekrar alınamasın: yalnızca son hediye
+  // gününden sonraki bir gün hak kazandırır (anahtarlar yyyy-MM-dd).
+  bool get canClaimDailyGift =>
+      todayDateKey.compareTo(_profile.lastDailyGiftDate ?? '') > 0;
 
   int get perfectThreeStarCount => _profile.puzzleStates.values
       .where((s) => s.completed && s.stars == 3)
@@ -1604,7 +1624,7 @@ class AppState extends ChangeNotifier {
         updatedDailyDates.add(targetDate);
         if (targetDate == today) {
           final yesterday = TurkishText.dateKey(
-            DateTime.now().subtract(const Duration(days: 1)),
+            _clock().subtract(const Duration(days: 1)),
           );
           if (_profile.lastDailyDate == yesterday) {
             newStreak = _profile.dailyStreak + 1;

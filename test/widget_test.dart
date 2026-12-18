@@ -536,6 +536,31 @@ void main() {
       expect(after.hasPendingChanges, isTrue);
     });
 
+    test('merge takes streak and shields from the most recent side', () {
+      // Yerelde seri kırıldı (bugün 1), bulutta eski 10'luk seri var.
+      const local = PlayerProfile(
+        dailyStreak: 1,
+        lastDailyDate: '2026-12-18',
+        streakFreezeCount: 0,
+        lastStreakFreezeDate: '2026-12-10',
+      );
+      const cloud = PlayerProfile(
+        dailyStreak: 10,
+        lastDailyDate: '2026-12-14',
+        streakFreezeCount: 1,
+        lastStreakFreezeDate: '2026-12-01',
+      );
+      final merged = ProfileMerger.merge(local: local, cloud: cloud);
+      expect(merged.dailyStreak, 1);
+      expect(merged.streakFreezeCount, 0);
+      // Aynı gün: büyük olan korunur.
+      final tie = ProfileMerger.merge(
+        local: local,
+        cloud: const PlayerProfile(dailyStreak: 4, lastDailyDate: '2026-12-18'),
+      );
+      expect(tie.dailyStreak, 4);
+    });
+
     test('cancelled Google sign-in is flagged and keeps guest mode',
         () async {
       final auth = _FakeAuthService()..cancelNextSignIn = true;
