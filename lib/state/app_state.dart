@@ -1622,10 +1622,21 @@ class AppState extends ChangeNotifier {
       final targetDate = dailyDateKey ?? today;
       if (!updatedDailyDates.contains(targetDate)) {
         updatedDailyDates.add(targetDate);
-        if (targetDate == today) {
-          final yesterday = TurkishText.dateKey(
-            _clock().subtract(const Duration(days: 1)),
+        final yesterday = TurkishText.dateKey(
+          _clock().subtract(const Duration(days: 1)),
+        );
+        final lastDaily = _profile.lastDailyDate;
+        if (targetDate == yesterday &&
+            (lastDaily == null || lastDaily.compareTo(yesterday) < 0)) {
+          // Dünün bulmacası gece yarısından sonra (ya da arşivden) bitirildi:
+          // seri dünü de sayar; bugünün bulmacası çözülünce devam eder.
+          final dayBefore = TurkishText.dateKey(
+            _clock().subtract(const Duration(days: 2)),
           );
+          newStreak = lastDaily == dayBefore ? _profile.dailyStreak + 1 : 1;
+          newLastDaily = yesterday;
+          streakAwarded = newStreak;
+        } else if (targetDate == today) {
           if (_profile.lastDailyDate == yesterday) {
             newStreak = _profile.dailyStreak + 1;
           } else {

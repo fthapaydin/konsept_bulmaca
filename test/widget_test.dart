@@ -561,6 +561,34 @@ void main() {
       expect(tie.dailyStreak, 4);
     });
 
+    test('daily finished after midnight still counts for the streak', () async {
+      var now = DateTime(2026, 12, 16, 23, 58);
+      final appState = _createSilentAppState(clock: () => now);
+      await appState.initialize();
+      Future<void> solveDaily(String dateKey) => appState.completePuzzle(
+            storageKey: 'daily_$dateKey',
+            finalState: PuzzleSaveState(
+              puzzleId: 'daily_$dateKey',
+              elapsedSeconds: 90,
+              completed: true,
+            ),
+            isDaily: true,
+            dailyDateKey: dateKey,
+          );
+      await solveDaily('2026-12-16');
+      expect(appState.dailyStreak, 1);
+
+      // 17'sinin bulmacası 23:58'de açıldı, 00:02'de bitti.
+      now = DateTime(2026, 12, 18, 0, 2);
+      await solveDaily('2026-12-17');
+      expect(appState.dailyStreak, 2);
+
+      // Aynı gün 18'inin bulmacası seriyi sürdürür.
+      await solveDaily('2026-12-18');
+      expect(appState.dailyStreak, 3);
+      appState.dispose();
+    });
+
     test('cancelled Google sign-in is flagged and keeps guest mode',
         () async {
       final auth = _FakeAuthService()..cancelNextSignIn = true;
