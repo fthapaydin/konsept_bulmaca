@@ -485,6 +485,57 @@ void main() {
       appState.dispose();
     });
 
+    test('replaying a solved puzzle gives no extra score unless stars improve',
+        () async {
+      final appState = _createSilentAppState();
+      await appState.initialize();
+      final lvl = appState.packs.first.levels.first;
+      Future<CompletionReward> solve(int hints) => appState.completePuzzle(
+            storageKey: lvl.id,
+            finalState: PuzzleSaveState(
+              puzzleId: lvl.id,
+              elapsedSeconds: 60,
+              completed: true,
+              hintsUsed: hints,
+            ),
+            isDaily: false,
+          );
+      await solve(3); // 1 yıldız, ilk çözüm
+      final scoreAfterFirst = appState.score;
+      final same = await solve(3);
+      expect(same.scoreEarned, 0);
+      expect(appState.score, scoreAfterFirst);
+      final better = await solve(0); // 3 yıldız: rekor
+      expect(better.scoreEarned, 20);
+      appState.dispose();
+    });
+
+    test('partial sync keeps only moves made during the push', () {
+      final t0 = DateTime(2026, 12, 18, 10);
+      final pushed = const SyncBasket(ownerUid: 'u1').record(
+        dedupeKey: 'combo_a',
+        kind: SyncActionKind.wordCombo,
+        summaryTr: 'Kombo',
+        coinDelta: 30,
+        scoreDelta: 12,
+        timestamp: t0,
+      );
+      // Gönderim sürerken yeni bir kazanç geldi.
+      final current = pushed.record(
+        dedupeKey: 'combo_b',
+        kind: SyncActionKind.wordCombo,
+        summaryTr: 'Kombo',
+        coinDelta: 5,
+        timestamp: t0.add(const Duration(seconds: 1)),
+      );
+      final after = current.afterPartialSync(pushed: pushed, uid: 'u1');
+      expect(after.coinDelta, 5);
+      expect(after.scoreDelta, 0);
+      expect(after.items.map((e) => e.dedupeKey), ['combo_b']);
+      expect(after.ownerUid, 'u1');
+      expect(after.hasPendingChanges, isTrue);
+    });
+
     test('cancelled Google sign-in is flagged and keeps guest mode',
         () async {
       final auth = _FakeAuthService()..cancelNextSignIn = true;
@@ -2351,7 +2402,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(
-          find.textContaining('0 ipucu → 3★'),
+          find.textContaining('3★: 0 ipucu'),
           findsOneWidget,
         );
 
@@ -2380,7 +2431,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.textContaining('0 ipucu → 3★'), findsNothing);
+        expect(find.textContaining('3★: 0 ipucu'), findsNothing);
 
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();

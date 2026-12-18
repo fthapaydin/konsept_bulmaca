@@ -202,6 +202,45 @@ class SyncBasket {
     );
   }
 
+  /// Gönderim sürerken yeni hamle kaydedildiyse sepet tamamen temizlenemez.
+  /// Buluta giden profil [pushed] anındaki tüm deltaları zaten içerdiği için
+  /// yalnızca o andan sonra eklenenler kalır; aksi halde bir sonraki
+  /// birleştirmede aynı altın/puan ikinci kez eklenir.
+  SyncBasket afterPartialSync({
+    required SyncBasket pushed,
+    required String uid,
+    DateTime? syncedAt,
+  }) {
+    final syncedIso = (syncedAt ?? DateTime.now()).toIso8601String();
+    if (hasExplicitReset && !pushed.hasExplicitReset) {
+      // Gönderim sırasında sıfırlama yapıldı: sepet zaten yeniden kuruldu.
+      return SyncBasket(
+        ownerUid: uid,
+        lastSyncedUid: uid,
+        lastSyncedAtIso: syncedIso,
+        items: items,
+        hasExplicitReset: true,
+      );
+    }
+    final pushedKeys = {
+      for (final i in pushed.items) '${i.dedupeKey}|${i.updatedAtIso}',
+    };
+    return SyncBasket(
+      ownerUid: uid,
+      lastSyncedUid: uid,
+      lastSyncedAtIso: syncedIso,
+      items: [
+        for (final i in items)
+          if (!pushedKeys.contains('${i.dedupeKey}|${i.updatedAtIso}')) i,
+      ],
+      coinDelta: coinDelta - pushed.coinDelta,
+      scoreDelta: scoreDelta - pushed.scoreDelta,
+      letterTicketDelta: letterTicketDelta - pushed.letterTicketDelta,
+      wordTicketDelta: wordTicketDelta - pushed.wordTicketDelta,
+      checkTicketDelta: checkTicketDelta - pushed.checkTicketDelta,
+    );
+  }
+
   /// En güncel özet kalemleri ters kronolojik sırayla döndürür.
   List<SyncBasketItem> recentItems({int limit = 3}) {
     if (items.isEmpty) return const [];

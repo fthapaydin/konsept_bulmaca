@@ -1568,7 +1568,11 @@ class AppState extends ChangeNotifier {
       coinsEarned = 10;
     }
 
-    final completionBonusScore = !wasCompleted ? (stars * 40 * mult) : 20;
+    // Tekrar oynamada puan yalnızca yıldız rekoru kırılınca verilir;
+    // aksi halde küçük bir bölümü tekrar tekrar çözüp puan biriktirilebilir.
+    final completionBonusScore = !wasCompleted
+        ? (stars * 40 * mult)
+        : (stars > (existing?.stars ?? 0) ? 20 : 0);
 
     final bestTime = existing?.bestTimeSeconds == null
         ? finalState.elapsedSeconds
@@ -2021,6 +2025,7 @@ class AppState extends ChangeNotifier {
       }
 
       final postMergeSeq = _localMutationSeq;
+      final pushedBasket = _syncBasket;
       final pushed = await _cloudSync.pushProfile(user.uid, _profile);
       if (_disposed) {
         return const ActionOutcome(success: false, message: 'Oturum kapandı.');
@@ -2046,7 +2051,14 @@ class AppState extends ChangeNotifier {
         await _storage.saveSyncBasket(_syncBasket);
         _connectivity.stopReconnectWatch();
       } else {
-        // Gönderim sırasında yeni hamle yapıldıysa kaybolmasın, hemen yeniden planla
+        // Gönderim sırasında yeni hamle yapıldı: gönderilen kısmı sepetten düş
+        // (çift sayılmasın), kalan yeni hamleleri hemen yeniden planla.
+        _syncBasket = _syncBasket.afterPartialSync(
+          pushed: pushedBasket,
+          uid: user.uid,
+          syncedAt: syncedNow,
+        );
+        await _storage.saveSyncBasket(_syncBasket);
         _scheduleCloudPush();
       }
 
@@ -2131,6 +2143,7 @@ class AppState extends ChangeNotifier {
       }
 
       final postMergeSeq = _localMutationSeq;
+      final pushedBasket = _syncBasket;
       final pushed = await _cloudSync.pushProfile(res.user!.uid, _profile);
       if (pushed) {
         _lastSyncFailed = false;
@@ -2143,6 +2156,12 @@ class AppState extends ChangeNotifier {
           );
           await _storage.saveSyncBasket(_syncBasket);
         } else {
+          _syncBasket = _syncBasket.afterPartialSync(
+            pushed: pushedBasket,
+            uid: res.user!.uid,
+            syncedAt: syncedNow,
+          );
+          await _storage.saveSyncBasket(_syncBasket);
           _scheduleCloudPush();
         }
         _connectivity.stopReconnectWatch();
