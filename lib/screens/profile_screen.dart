@@ -153,10 +153,6 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           child: ListTile(
                             onTap: () => showGameRulesSheet(context),
-                            leading: Icon(
-                              Icons.menu_book_rounded,
-                              color: AppPalette.brass,
-                            ),
                             title: Text(
                               'Oyun Kuralları & Yıldız Sistemi',
                               style: TextStyle(
@@ -1238,10 +1234,6 @@ class _LeaderboardCard extends StatelessWidget {
             activeThumbColor: AppPalette.brass,
             value: optIn,
             onChanged: canUse ? appState.setLeaderboardOptIn : null,
-            secondary: Icon(
-              Icons.emoji_events_rounded,
-              color: optIn ? AppPalette.brass : AppPalette.inkMuted,
-            ),
             title: Text(
               'Sıralamaya Katıl',
               style: TextStyle(
@@ -1346,10 +1338,6 @@ class _ReminderCard extends StatelessWidget {
             dense: true,
             enabled: enabled,
             onTap: enabled ? () => _pickTime(context) : null,
-            leading: Icon(
-              Icons.schedule_rounded,
-              color: enabled ? AppPalette.inkSoft : AppPalette.inkMuted,
-            ),
             title: Text(
               'Hatırlatma Saati',
               style: titleStyle.copyWith(

@@ -635,21 +635,6 @@ class _SundayEditionCard extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Container(
-                width: 44,
-                height: 44,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppPalette.brass.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  Icons.auto_stories_rounded,
-                  color: AppPalette.brass,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -677,7 +662,7 @@ class _SundayEditionCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${puzzle.gridSizeLabel}, ${puzzle.entries.length} kelime · 2 kat altın',
+                      '${puzzle.gridSizeLabel}, ${puzzle.entries.length} kelime · 4 kat altın',
                       maxLines: 2,
                       style: TextStyle(
                         color: AppPalette.inkMuted,
@@ -967,10 +952,15 @@ class _ModuleCard extends StatelessWidget {
                             : AppPalette.cardMuted,
                         borderRadius: BorderRadius.circular(11),
                       ),
-                      child: Icon(
-                        module.icon,
-                        size: 21,
-                        color: isDark ? Colors.white : AppPalette.inkSoft,
+                      alignment: Alignment.center,
+                      child: Text(
+                        module.label,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.4,
+                          color: isDark ? Colors.white : AppPalette.inkSoft,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),

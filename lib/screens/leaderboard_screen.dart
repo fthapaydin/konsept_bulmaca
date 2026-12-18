@@ -90,14 +90,12 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                           )
                         else if (_failed)
                           _EmptyMessage(
-                            icon: Icons.cloud_off_rounded,
                             text: widget.appState.canAccessDailyOnline
                                 ? 'Sıralama şu an yüklenemedi. Biraz sonra yenilemeyi dene.'
                                 : 'Sıralamayı görmek için internet bağlantısı gerekli.',
                           )
                         else if (entries.isEmpty)
                           const _EmptyMessage(
-                            icon: Icons.emoji_events_outlined,
                             text: 'Bugün henüz kimse sıralamaya girmedi. İlk sen ol!',
                           )
                         else
@@ -167,8 +165,6 @@ class _StatusBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.emoji_events_rounded, color: AppPalette.brass),
-          const SizedBox(width: 10),
           Expanded(
             child: Text(
               text,
@@ -267,9 +263,8 @@ class _RankRow extends StatelessWidget {
 }
 
 class _EmptyMessage extends StatelessWidget {
-  const _EmptyMessage({required this.icon, required this.text});
+  const _EmptyMessage({required this.text});
 
-  final IconData icon;
   final String text;
 
   @override
@@ -278,8 +273,6 @@ class _EmptyMessage extends StatelessWidget {
       padding: const EdgeInsets.only(top: 36),
       child: Column(
         children: [
-          Icon(icon, size: 40, color: AppPalette.inkMuted),
-          const SizedBox(height: 10),
           Text(
             text,
             textAlign: TextAlign.center,

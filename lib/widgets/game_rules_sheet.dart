@@ -85,7 +85,6 @@ class _GameRulesSheet extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
                   children: [
                     _RuleCard(
-                      icon: Icons.star_rounded,
                       title: 'Yıldız Sistemi (İpucuya Göre)',
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,7 +121,6 @@ class _GameRulesSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     _RuleCard(
-                      icon: Icons.bolt_rounded,
                       title: 'Kombo & Altın',
                       child: Text(
                         'İpucu kullanmadan art arda doğru bildiğin kelimelerde '
@@ -139,7 +137,6 @@ class _GameRulesSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     _RuleCard(
-                      icon: Icons.grid_view_rounded,
                       title: 'Kategori Kotası & Kilit Açma',
                       child: Text(
                         'Her pakette aynı anda en fazla 3 açık (çözülmemiş) '
@@ -156,7 +153,6 @@ class _GameRulesSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     _RuleCard(
-                      icon: Icons.calendar_today_rounded,
                       title: 'Günün Bulmacası, Pazar Eki & Sıralama',
                       child: Text(
                         'Günün Bulmacası 2×, her Pazar açılan 10×10 Pazar Eki '
@@ -184,12 +180,10 @@ class _GameRulesSheet extends StatelessWidget {
 
 class _RuleCard extends StatelessWidget {
   const _RuleCard({
-    required this.icon,
     required this.title,
     required this.child,
   });
 
-  final IconData icon;
   final String title;
   final Widget child;
 
@@ -205,21 +199,13 @@ class _RuleCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(icon, size: 18, color: AppPalette.brass),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w900,
-                    color: AppPalette.ink,
-                  ),
-                ),
-              ),
-            ],
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w900,
+              color: AppPalette.ink,
+            ),
           ),
           const SizedBox(height: 10),
           child,

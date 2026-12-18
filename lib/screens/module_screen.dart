@@ -144,12 +144,6 @@ class _NotebookTile extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(
-                Icons.menu_book_rounded,
-                size: 22,
-                color: isDark ? Colors.white70 : AppPalette.inkSoft,
-              ),
-              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
