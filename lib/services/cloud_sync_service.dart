@@ -87,7 +87,17 @@ class FirestoreCloudSyncService implements CloudSyncService {
               'packageId': BrandConfig.androidPackageId,
               'updatedAt': FieldValue.serverTimestamp(),
             },
-            SetOptions(merge: true),
+            // `profile` alanı her seferinde bütün olarak yazılır. `merge: true`
+            // iç içe haritaları anahtar anahtar birleştirdiği için yerelde
+            // silinen harfler/kelimeler bulutta kalıp geri geliyordu.
+            SetOptions(
+              mergeFields: const [
+                'profile',
+                'appVersion',
+                'packageId',
+                'updatedAt',
+              ],
+            ),
           )
           .timeout(_timeout);
       return true;
