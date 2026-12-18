@@ -114,3 +114,139 @@ Ortalama varsayımlar (hibrit TR + %20 Avrupa trafiği, oyuncu başı günde ~2 
 2. **İlk 30 Günde Hemen Reklama Para Yakma:** Önce organik ilk 200–500 oyuncuda **D1 (> %35)**, **D7 (> %15)** ve **Crash-free (> %99.5)** metriklerini doğrula; sızıntısı olan kovaya reklam bütçesi harcama.
 3. **Veri Odaklı Zorluk Ayarı:** Analytics'te oyuncuların %40'ından fazlasının takılıp çıktığı bir seviye görürsen o bölümün ipuçlarını/açık harflerini anında iyileştir.
 4. **Sürekli Canlılık:** Play Store algoritması 3–4 haftada bir düzenli güncellenen (yeni paket / küçük iyileştirme) uygulamaları aramalarda yukarı taşır.
+
+---
+
+## 6. Rakip Analizi ve Önerilen Eklemeler (Aralık 2026)
+
+> Araştırma tarihi: **18.12.2026**. Kaynaklar, alıntılar ve ayrıntılar `research_notes/Kareli rakip analizi/` klasöründe (4 dosya). Play verileri mağaza sayfalarından; AppGoblin, Sensor Tower vb. üçüncü taraf rakamları **tahmini**dir. Bu bölüm yalnızca öneri listesidir; yukarıdaki fazlara henüz işlenmedi.
+
+### 6.1 Pazar Özeti
+
+| Uygulama | Geliştirici | Kurulum (Play) | Puan | Öne çıkan özellik |
+| :--- | :--- | :--- | :--- | :--- |
+| Çengel Bulmaca: Kelime Bul | Planck Games | 1M+ (~1,78M) | 4,0★ | Saf çengelde tek 1M+ oyuncu; ağır reklam, bölüm açmak için altın |
+| Çengel Bulmaca : Kelime Oyunu | Berni Mobile | 500K+ | 4,2★ | Sözlükten "sonsuz" üretim, 3x3–25x25 ızgara; IAP yok, sadece reklam |
+| Çengel Bulmaca - Günlük | WizPie | 100K+ (~191K) | 4,73★ | "Gerçek bulmaca yazarı" vurgusu, günde 3 bulmaca; 1 yıldır güncelleme yok |
+| Çengel Bulmaca - Kelime Ustası | quickpuzzle | 100K+ (~114K) | 4,61★ | Rakiple aynı bulmacayı çözme yarışı; reklam şikâyeti yoğun |
+| Kare Bulmaca - Günlük | WizPie | 10K+ (~17,7K) | 4,76★ | **Klasik kare formatında tek kayda değer rakip**; arşiv, bulut kayıt |
+| Çengel Bulmaca – Kelime Oyunu | Bellis Labs | 5K+ (Kas 2026) | 4,87★ | "Çözerken reklam yok", "seri tehlikede" bildirimi, hatalı soru bildirme |
+| Tipo: Günlük Çengel | Risustech | 1K+ (Haz 2026) | 4,55★ | 81 il turu, mevsimle değişen ana ekran; tekrar eden soru şikâyeti |
+| Çengel Vakti | Çengel Vakti | 1K+ (Kas 2026) | 4,65★ | En zengin set: canlı kapışma, meydan okuma linki, tek seferlik Plus |
+| Punto / Çözmece | Viennasoft / S. Küçükpehlivan | 1K+ / 500+ | 4,64★ / 4,79★ | Kâğıt dokusu, istatistik; Çözmece'de Yılbaşı Takvimi + Premium |
+| Çengel (iOS) | Yogurt Games | — (49.497 puan) | 4,61★ | iOS'un en büyük yerlisi; VoiceOver iddiası olan tek uygulama |
+| Kelimelik / Kelime Gezmece | He2 Apps / Unico | 10M+ / 24M+ (tahmini) | 4,5★ / 4,7★ | Kelime oyunu liderleri: asenkron 1v1 / harf çemberi |
+
+- **Liderler eski ve orta ölçekli:** Saf çengelde 1M+ sadece Planck var; diğerleri 100–500K bandında, WizPie'nin iki uygulaması bir yıldır güncellenmiyor. Kategori zayıf korunuyor.
+- **Klasik kare formatı neredeyse boş:** Pazarın çoğu İsveç tipi (oklu) çengel. Kare formatında yalnızca WizPie Kare (~17K) ve birkaç küçük yeni uygulama var.
+- **2026 yeni giriş dalgası:** Kasım–Aralık 2026'da Play ve App Store'a 15'ten fazla yeni "çengel bulmaca" girdi (muhtemelen YZ destekli). ASO rekabeti sertleşiyor; yeni girişler "reklamsız çözüm" vaadiyle yüksek puan alıyor.
+- **Kitle orta yaş ve üstü:** "Gazete bulmacası", "yaşlılar için gerekli" gibi yorumlar; büyük yazı, zoom ve koyu tema talepleri bu kitleyle uyumlu.
+- **Saf konsept bulmaca yok:** Rakipler temayı ilerleme haritası (Tipo, Bulmaca Dedektifi) ya da tek resimli soru olarak kullanıyor; "bütün sorular tek konsept etrafında" formatını ana kimlik yapan rakip bulunamadı.
+
+### 6.2 Rakiplerden Öğrendiklerimiz
+
+**Gelir modeli**
+- Neredeyse herkes reklam + IAP hibrit. Yükselen model: **bulmaca ortasında reklam yok + isteğe bağlı ödüllü reklam + tek seferlik Plus/reklamsız** (Bellis, Tipo, Çengel Vakti). Bu modeldeki yeni girişler 4,55–4,87★ alıyor.
+- TRY fiyat noktaları: Reklamları Kaldır **59,99 ₺** (Gezmece), **99,99 ₺** (Kelimelik Solo), **399,99 ₺ + 250 altın** (Crossword Jam TR); Çengel Vakti Plus tek seferlik **99,99–154,99 ₺**; WizPie tek IAP **399,99 ₺**; Kelimelik Pro **599 ₺**. Altın paketi girişi ~59,99–119,99 ₺. (Çoğu App Store TR fiyatı; Play TR fiyatları doğrulanmadı.)
+- Türk kullanıcı için tek seferlik satın alma abonelikten daha kabul edilebilir görünüyor (çıkarım). Abonelik az: Punto, Çözmece (7 gün deneme), iOS İnternetsiz.
+- Oyuncunun nefret ettiği: uzun/kapatılamayan reklam, kapat tuşunun Play Store'a yönlendirmesi, bölüm geçmek için para istenmesi, ödenen PRO'nun hesaba yansımaması (Birol).
+- TR reklam eCPM'i düşük (Orta Doğu vekil verisi: ödüllü ~8,4 $ Android); ödüllü reklamın asıl değeri iyi niyet ve ödemeyenleri ekonomiye bağlamak. Bölüm 3'teki reklam geliri varsayımları bu ışıkta temkinli okunmalı.
+- **Google Play Türkiye (20.11.2026 duyurusu):** 31.12.2026'dan itibaren alternatif ödeme sistemleri ve harici satın alma linklerine izin, daha düşük hizmet ücreti; Play Billing alımlarına ek %5 faturalama ücreti. Kesin ücret tablosu Google destek sayfasından kontrol edilmeli.
+
+**Elde tutma**
+- Standart set: günlük bulmaca, seri, hatırlatma, günlük hediye/çark, XP/rozet, haftalık/aylık sıralama.
+- Ayırt ediciler: "seri tehlikede" akşam bildirimi (Bellis), kaçırılan günü arşivden çözme (Bellis, Punto, WizPie), mevsimsel ana ekran (Tipo), Yılbaşı Takvimi 22–31 Aralık (Çözmece), CodyCross'ta seri kalkanı.
+- Hedef kıyas: iyi oyun D1/D7/D30 ≈ %35/%15/%5; Adjust'a göre Türkiye'de tutma küresel ortalamanın altında (Bölüm 5 hedefleriyle uyumlu).
+
+**Sosyal / rekabet**
+- Kanıtlanmış Türk modeli asenkron: Kelimelik (sıra tabanlı) ve Kelime Oyunu "Düello" (aynı 5 soru, puan karşılaştırma).
+- Canlı çok oyunculu, oyuncu havuzu olmadan geri tepiyor (Çengel Vakti'de rakip bulunamadığı şikâyeti).
+- Kelimelik'te sohbet ciddi taciz şikâyeti kaynağı.
+- NYT ve Puzzmo yatırımı **tanıdıklar arası** sıralamaya kaydırdı: NYT Mini arkadaş tablosu (100 kişi, her bulmacada sıfırlanır), Puzzmo kulüpleri (davet URL'i, 2024'ten beri ücretsiz).
+
+**Kullanıcı şikâyetleri (sıklık sırasıyla, ölçülmemiş)**
+1. Reklam: sıklık, süre, bulmaca ortasında reklam ("ikinci gün reklamlar yüzünden kaldırdım", WizPie Kare).
+2. Tekrar eden soru/bulmaca (Tipo, WizPie Çengel, Kelimelik, CodyCross); çözülmüş bulmacanın tekrar verilmesi.
+3. Yanlış anlam, yabancı/nadir kelime, marka sorusu; sözlük hataları (Kelimelik'te en çok şikâyet edilen konu).
+4. Çok kolay / çok küçük bulmaca; daha zor ve gazete boyutu isteği.
+5. Küçük yazı, zoom yok, koyu tema yok; VoiceOver desteği yok (Gezmece).
+6. İlerleme kaybı (CodyCross Facebook), satın alma yansımaması / geri yüklenmemesi.
+
+**Editoryal ürünlerden dersler (NYT, Guardian, Puzzmo, WaPo)**
+- **Günlük ücretsiz, derinlik ücretli:** NYT'de arşiv, ekstra boyutlar (Midi), analiz botları ve istatistik derinliği ücretli; paylaşılan günlük oyunlar ücretsiz.
+- **Altın / mavi yıldız:** Kontrol/Göster kullanılınca çözüm "yardımlı" sayılır, seri bozulur, süre istatistiğe girmez. Yorumcular sistemi fazla kaba buluyor (1 gün geç = yardımlı).
+- NYT günlük bulmacası için 48 saatlik pencere; serisi kaybolması en duygusal an (Wordle 2022 sıfırlama tepkisi).
+- Kalem/kurşun kalem modu, isteğe bağlı Autocheck, Mini → Midi → günlük → Pazar boyut merdiveni.
+- Küçük ekip (Puzzmo ~10 kişi) tasarım ve toplulukla rekabet edebiliyor; her yeni mod tutmuyor (NYT Digits iki kez başarısız) — modlar ucuza test edilmeli.
+
+### 6.3 Kareli'nin Farkları ve Fırsatlar
+
+**Zaten öndeyiz:**
+- Saf konsept bulmaca (Yeşilçam, Türkiye, genel kültür) ve klasik kare formatı: iki boşluğu aynı anda dolduran rakip yok.
+- Hiç reklam yok; rakiplerin 1 numaralı şikâyetine karşı en güçlü pazarlama mesajı.
+- İngilizce bulmaca + Kelime Defteri: kişisel sözlük yalnızca Çengel Vakti'de var.
+- Yazı boyutu, zoom, koyu tema, Dev Bulmacalar ve Pazar Eki: "küçük yazı" ve "gazete boyutu" taleplerini zaten karşılıyor.
+- Seri Kalkanı, 31 günlük arşiv, gece yarısı sonrası dünkü günlüğü sayma, Google ile bulut yedek.
+
+**Pazardaki boşluklar:**
+- Erişilebilirlik (ekran okuyucu): yalnızca Yogurt (iOS) iddia ediyor; Android'de boş.
+- Arkadaş/grup sıralaması ve asenkron düello: Türk çengel uygulamalarında neredeyse yok.
+- Görünür içerik kalitesi garantisi (tekrarsız, denetlenmiş, hatalı soru bildirimi).
+- Zor bulmaca isteyen deneyimli çözücü ("Usta" katmanı).
+
+### 6.4 Önerilen Eklemeler (öncelik sırasıyla)
+
+**Yüksek öncelik**
+1. **Reklam politikası (sözleşme gibi):** Yalnızca isteğe bağlı ödüllü reklam; bulmaca ortasında asla reklam yok; tek seferlik "Reklamsız" ürünü (~59,99–99,99 ₺ bandı; mevcut 49,99–69,99 ₺ planıyla uyumlu). — **S**
+   - Neden: Rakiplerin 1 numaralı şikâyeti; Bellis/Tipo bu vaatle 4,55–4,87★. Bölüm 2B'deki "her 3 bölümde geçiş reklamı" planı lansmanda açılmamalı; açılırsa da yalnızca bulmacalar arasında, 2 bulmacada 1'den seyrek. Play Billing için Türkiye alternatif ödeme değişikliği (31.12.2026) ücretlerle birlikte değerlendirilmeli.
+2. **İçerik tazeliği / tekrarsızlık:** Çözülmüş bulmacayı asla yeniden vermeme, paketler ve günlükler arasında cevap-ipucu tekrar kontrolü (araç/test). — **S–M**
+   - Neden: İkinci büyük şikâyet (Tipo, WizPie, Kelimelik, CodyCross); "denetlenmiş içerik" güven sinyali.
+3. **Uygulama içi hatalı ipucu bildirme:** İpucu kartında "Bu ipucu hatalı" bayrağı, Firestore'a kayıt. — **S**
+   - Neden: Bellis'te var; WizPie'de "yanlış anlam" en büyük problem olarak yazılmış.
+4. **Temiz / yardımlı çözüm ayrımı:** Kontrol/Harf/Kelime kullanılmadan çözüme "temiz" rozeti; paylaşım kartında ve istatistikte görünür. Seri için yardımlı çözüm de sayılsın (NYT'nin kaba sistemine yönelik şikâyetten kaçınmak için). — **S**
+   - Neden: NYT altın/mavi yıldız; Günün Sıralaması zaten ipucusuz kuralı kullanıyor, mantık hazır.
+5. **"Seri tehlikede" akşam bildirimi:** Seri ≥ birkaç gün ve günlük çözülmemişse akşam ikinci bir hatırlatma. — **S**
+   - Neden: Bellis'te var; seri kaybı en duygusal an. Mevcut hatırlatma altyapısının üzerine kurulur.
+6. **Arkadaşına Meydan Oku (Düello tarzı, Faz 4'teki maddenin genişletilmiş hali):** Aynı bulmaca kodu paylaşılır, iki taraf asenkron çözer; süre + hata + temiz/yardımlı karşılaştırması. Sohbet yok. — **M**
+   - Neden: Kelime Oyunu Düello ve Kelimelik asenkron modeli Türkiye'de kanıtlı; canlı mod havuz olmadan çalışmıyor (Çengel Vakti). v1'de deep link yerine kısa kod yeterli.
+
+**Orta**
+7. **Arkadaş / grup sıralaması:** Davet koduyla özel grup, günlük bulmaca süresi (temiz çözümler önce); WhatsApp'a "grup kartı" paylaşımı. Grup kurmak ücretsiz. — **M–L**
+   - Neden: NYT Mini tablosu, Puzzmo kulüpleri (ücretsize döndü); WhatsApp, Puzzmo'nun Slack/Discord kancasının yerel karşılığı (çıkarım).
+8. **İstatistik sayfası:** Çözülen, çözüm oranı, mevcut/en uzun seri, ortalama/en iyi süre, süre dağılım grafiği. — **M**
+   - Neden: NYT, Strands, Punto ("İstatistiklerim"). Histogram NYT'de "çubuk grafik" olarak doğrulandı; ayrıntısı doğrulanmadı.
+9. **Kurşun kalem modu + isteğe bağlı Autocheck:** Kalem zaten Faz 1'de; Autocheck ayarı açıksa çözüm "yardımlı" sayılır. — **S–M**
+   - Neden: NYT; WizPie'de anında doğru/yanlışın kaldırılmasına tepki, iOS İnternetsiz'de anında yeşil övülüyor.
+10. **Zorluk katmanları / "Usta":** Paketlerde Kolay–Orta–Zor etiketi ve günlüğe haftalık zorluk artışı ya da ayrı "Usta" bulmacası. — **M**
+    - Neden: Çengel Vakti "Usta", Vartix 4 seviye, NYT haftaiçi artış; Bellis, Vartix, WizPie Kare, Berni'de "çok kolay" yorumları.
+11. **Mini günlük (5x5):** 1–2 dakikalık giriş bulmacası, aynı seri/profil altında. — **M**
+    - Neden: NYT Mini (paywall öncesi giriş kapısı), Yogurt günlük mini, Çengel Vakti "Isınma". Çok formatlı oynayan abone daha iyi tutuluyor (NYT).
+12. **Mevsimsel etkinlik ve görsel mevsimsellik:** Yılbaşı/Ramazan/bayram gibi dönemlere özel takvim, tema ve küçük ödül. — **M**
+    - Neden: Çözmece Yılbaşı Takvimi, Tipo mevsimsel ekran (yorumlarda övülüyor), Wordscapes sezonluk etkinlikleri. Bu yılbaşı için zaman dar; ilk hedef 2027 olabilir (tahmin).
+13. **Anagram modu tasarımı (mevcut "yakında" kartı):** Harf çemberi, 4→7 harf kademeli; bulunan kelimeler küçük ızgaraya yerleşir (WoW modeli); bonus kelimeler "kumbara"da birikip altına döner; "Karıştır" ücretsiz, "Harf aç" altın/ödüllü reklam. — **L**
+    - Neden: Türkiye'de anagram fiilen Gezmece (24M+, tahmini) ve WoW ile temsil ediliyor; saf tek kelime anagramlar niş.
+
+**Düşük / ileride**
+14. **Kareli Plus (önce tek seferlik):** Ücretsiz kalanlar: günlük, paylaşım, sosyal. Plus: 31 günden eski arşiv + Pazar Eki arşivi, ayrıntılı istatistik/çözüm analizi, reklamsız. Tek seferlik ~99,99–399,99 ₺ bandı; Bölüm 2C'deki aylık/yıllık abonelik ikinci aşama. — **M**
+    - Neden: NYT "derinlik ücretli" modeli; Çengel Vakti Plus tek seferlik; Türk kullanıcı tek seferliği tercih ediyor (çıkarım).
+15. **Erişilebilirlik (TalkBack):** Izgara hücreleri ve ipuçları için anlamlı etiketler, ekran okuyucuyla çözülebilir akış. — **M–L**
+    - Neden: Yalnızca Yogurt (iOS) VoiceOver iddia ediyor; Gezmece'de eksikliği şikâyet ediliyor; yaşlı kitle. Android'de rakipsiz alan.
+16. **Çözüm sonrası analiz ("Kareli Bot"):** İpucu başına süre, kullanılan yardım, medyana göre kıyas. — **M**
+    - Neden: Wordle Bot / Cross Bot NYT'de popüler ücretli özellik; Plus için aday.
+17. **Günün bulmacası istatistik paylaşımı:** "Bugünün en zor kelimesi", ortalama süre gibi spoilersız kartlar. — **S**
+    - Neden: Wordle Türkçe'nin şehir sıralaması verisi basında ilgi gördü (2022, eski veri).
+18. **Aylık koleksiyon:** Günlükleri tamamlayana aylık koleksiyon parçası (ör. konsept kartı). — **M**
+    - Neden: Wordscapes fotoğraf albümü; son parçanın çok nadir olması şikâyet konusu, oranlar cömert tutulmalı.
+
+### 6.5 Kaçınılacaklar
+
+- Bulmaca ortasında, uzun ya da kapatılınca Play Store'a yönlendiren reklam; reklam sayısını zamanla artırmak (CodyCross, Planck, WizPie Kare).
+- Sonraki bölümü para/altın duvarının arkasına koymak (Planck şikâyeti).
+- Mağazada "reklamsız" deyip Play bayrağında "reklam içerir" görünmesi (Birol).
+- Ödenen ürünün yansımaması, "Satın alımları geri yükle"nin çalışmaması (Birol, Kelimelik/Şikayetvar).
+- Tekrarlanan soru/bulmaca, YZ ile denetimsiz hızlı içerik üretimi (Tipo).
+- Marka sorusu ("deterjan markası" tipi) ve sözlükle uyumsuz kelimeler.
+- Moderasyonsuz serbest sohbet (Kelimelik taciz şikâyetleri); gerekirse yalnızca hazır mesaj/emoji.
+- Oyuncu havuzu yokken canlı çok oyunculu mod (Çengel Vakti).
+- İlerlemeyi üçüncü taraf bir girişe bağlayıp kaybettirmek (CodyCross Facebook); seri verisini her zaman yedeklemek.
+- Sosyal özellikleri ücretli yapmak (Puzzmo bundan geri döndü); çocuklara uygunsuz reklam içeriği (CodyCross) — reklam açılırsa içerik filtresi sıkı tutulmalı.
