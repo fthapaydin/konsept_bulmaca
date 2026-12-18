@@ -51,6 +51,9 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
   bool _transitioning = false;
   /// Uygulama arka plandayken veya çıkış onayı açıkken süre durur.
   bool _paused = false;
+
+  /// Çıkış onayı açıkken uygulamaya dönülse de geri sayım başlamaz.
+  bool _exitDialogOpen = false;
   String? _bonusFlashText;
   Timer? _bonusFlashTimer;
   final FocusNode _focusNode = FocusNode();
@@ -68,7 +71,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
         state == AppLifecycleState.inactive ||
         state == AppLifecycleState.hidden) {
       _pauseCountdown();
-    } else if (state == AppLifecycleState.resumed) {
+    } else if (state == AppLifecycleState.resumed && !_exitDialogOpen) {
       _resumeCountdown();
     }
   }
@@ -94,6 +97,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
       return;
     }
     _pauseCountdown();
+    _exitDialogOpen = true;
     final leave = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -114,6 +118,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
         ],
       ),
     );
+    _exitDialogOpen = false;
     if (!mounted) return;
     if (leave == true) {
       _isFinished = true;

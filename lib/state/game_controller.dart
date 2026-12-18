@@ -173,11 +173,14 @@ class GameController extends ChangeNotifier {
       for (final k in protectedKeys)
         if (_letters.containsKey(k)) k: _letters[k]!,
     };
+    final before = Map<String, String>.from(_letters);
     _letters
       ..clear()
       ..addAll(snap.letters)
       ..addAll(preserved);
-    _wrongCells.clear();
+    // Kontrol ile (ücretli) işaretlenen hatalar, harfi değişmeyen karelerde
+    // korunur; yalnızca geri alınan karelerin işareti kalkar.
+    _wrongCells.removeWhere((k) => before[k] != _letters[k]);
     _selectedCell = snap.selectedCell;
     _direction = snap.direction;
     _recomputeSolvedEntries();
@@ -523,17 +526,27 @@ class GameController extends ChangeNotifier {
     final newlySolvedList = _checkNewlySolvedEntries(target);
     _checkCompletedWrongEntries(target);
 
+    final boardDone = _isBoardCompletelyCorrect();
+    if (!boardDone) {
+      // İmleç ödül kaydı beklenmeden ilerler; aksi halde hızlı yazılan bir
+      // sonraki harf, az önce çözülen (korunan) kareye düşüp kaybolur.
+      _advanceAfterEdit(target);
+    }
+
     if (newlySolvedList.isNotEmpty) {
       _clearErrorBanner();
+      if (!boardDone) notifyListeners();
       await _grantComboForSolvedEntries(newlySolvedList);
     }
+
+    // Bekleme sırasında başka bir tuş bulmacayı bitirmiş olabilir.
+    if (_disposed || _isCompleted) return;
 
     if (_isBoardCompletelyCorrect()) {
       await _finishPuzzle();
       return;
     }
 
-    _advanceAfterEdit(target);
     notifyListeners();
     if (persistSession) {
       unawaited(_persistProgress());
@@ -1150,6 +1163,9 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> _finishPuzzle() async {
+    // Eşzamanlı tuş/ipucu çağrıları bulmacayı iki kez bitirmesin
+    // (çift kutlama penceresi ve çift ödül).
+    if (_isCompleted) return;
     _isCompleted = true;
     _timer?.cancel();
     _wrongCells.clear();

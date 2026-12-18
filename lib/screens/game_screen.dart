@@ -68,6 +68,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   HintFeedback? _hintToast;
   Timer? _hintToastTimer;
 
+  /// Açık olan bekleme pencerelerinin sayısı (mağaza, kurallar, onay...).
+  /// Uygulama arka plandan dönse bile bu pencereler açıkken süre işlemez.
+  int _pauseHolds = 0;
+
   bool get _hasNextLevel =>
       widget.pack != null &&
       widget.levelIndex != null &&
@@ -94,7 +98,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.inactive) {
       _controller.pauseTimer();
-    } else if (state == AppLifecycleState.resumed) {
+    } else if (state == AppLifecycleState.resumed && _pauseHolds == 0) {
       _controller.resumeTimer();
     }
   }
@@ -304,11 +308,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   /// Oyuncu tahtadan uzaklaşan bir pencere (mağaza, tema, onay) açtığında
   /// kronometreyi durdurur; en iyi süreler bu bekleme ile bozulmaz.
   Future<T?> _withTimerPaused<T>(Future<T?> Function() open) async {
+    _pauseHolds++;
     _controller.pauseTimer(silent: true);
     try {
       return await open();
     } finally {
-      if (mounted) {
+      _pauseHolds--;
+      if (mounted && _pauseHolds == 0) {
         _controller.resumeTimer();
         // Pencere kapanınca fiziksel klavye odağı oyuna geri dönsün
         _focusNode.requestFocus();
