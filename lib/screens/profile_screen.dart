@@ -627,6 +627,7 @@ class _AccountCloudCard extends StatelessWidget {
                         : () async {
                             final res = await appState
                                 .signInWithGoogleAndSync();
+                            if (res.cancelled) return;
                             onToast(res.message, isError: !res.success);
                           },
                     style: FilledButton.styleFrom(

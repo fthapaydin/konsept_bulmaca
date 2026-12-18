@@ -270,8 +270,28 @@ class HomeScreen extends StatelessWidget {
                           padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
                           child: _GentleBackupStrip(
                             isDark: isDark,
-                            onConnect: () =>
-                                showStatsAndSettingsSheet(context, appState),
+                            onConnect: () async {
+                              if (appState.isAuthBusy) return;
+                              final res =
+                                  await appState.signInWithGoogleAndSync();
+                              if (res.cancelled || !context.mounted) return;
+                              ScaffoldMessenger.of(context)
+                                ..hideCurrentSnackBar()
+                                ..showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      res.message,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    backgroundColor: res.success
+                                        ? AppPalette.inkFill
+                                        : AppPalette.error,
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+                            },
                             onDismiss: appState.dismissCloudBackupBanner,
                           ),
                         ),

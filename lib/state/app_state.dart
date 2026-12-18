@@ -46,10 +46,18 @@ class CompletionReward {
 }
 
 class ActionOutcome {
-  const ActionOutcome({required this.success, required this.message});
+  const ActionOutcome({
+    required this.success,
+    required this.message,
+    this.cancelled = false,
+  });
 
   final bool success;
   final String message;
+
+  /// Kullanıcı işlemi kendisi iptal etti (ör. Google hesap seçiciyi kapattı);
+  /// arayüz hata mesajı göstermemeli.
+  final bool cancelled;
 }
 
 class HintChargeResult {
@@ -2090,7 +2098,11 @@ class AppState extends ChangeNotifier {
 
       final res = await _auth.signInWithGoogle();
       if (!res.success || res.user == null) {
-        return ActionOutcome(success: false, message: res.message);
+        return ActionOutcome(
+          success: false,
+          message: res.message,
+          cancelled: res.cancelled,
+        );
       }
 
       _signedInUser = res.user;

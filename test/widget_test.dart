@@ -60,6 +60,7 @@ class _FakeAuthService implements AuthService {
 
   AuthUserInfo? _user;
   bool shouldFailDelete = false;
+  bool cancelNextSignIn = false;
 
   @override
   bool get isCloudAvailable => true;
@@ -72,6 +73,14 @@ class _FakeAuthService implements AuthService {
 
   @override
   Future<AuthResult> signInWithGoogle() async {
+    if (cancelNextSignIn) {
+      cancelNextSignIn = false;
+      return const AuthResult(
+        success: false,
+        cancelled: true,
+        message: 'Google girişi iptal edildi.',
+      );
+    }
     _user = const AuthUserInfo(
       uid: 'uid_test_1',
       displayName: 'Fatih Test',
@@ -473,6 +482,28 @@ void main() {
         ids.add(appState.todaySundayPuzzle!.id);
       }
       expect(ids.length, 12);
+      appState.dispose();
+    });
+
+    test('cancelled Google sign-in is flagged and keeps guest mode',
+        () async {
+      final auth = _FakeAuthService()..cancelNextSignIn = true;
+      final appState = _createSilentAppState(
+        authService: auth,
+        cloudSyncService: _FakeCloudSyncService(),
+      );
+      await appState.initialize();
+
+      final cancelled = await appState.signInWithGoogleAndSync();
+      expect(cancelled.success, isFalse);
+      expect(cancelled.cancelled, isTrue);
+      expect(appState.isSignedIn, isFalse);
+      expect(appState.isAuthBusy, isFalse);
+
+      final ok = await appState.signInWithGoogleAndSync();
+      expect(ok.success, isTrue);
+      expect(ok.cancelled, isFalse);
+      expect(appState.isSignedIn, isTrue);
       appState.dispose();
     });
 

@@ -146,6 +146,10 @@ class FirebaseGoogleAuthService implements AuthService {
         return 'Google kimlik doğrulaması geçersiz. Tekrar dene.';
       case 'account-exists-with-different-credential':
         return 'Bu e-posta başka bir giriş yöntemiyle kayıtlı.';
+      case 'user-mismatch':
+        return 'Doğrulama için bu cihazda bağlı olan Google hesabını seçmelisin.';
+      case 'requires-recent-login':
+        return 'Güvenlik için yeniden giriş yapman gerekiyor. Tekrar dene.';
       default:
         return 'Hesap bağlanamadı (${e.code}). Tekrar dene.';
     }
@@ -316,6 +320,18 @@ class FirebaseGoogleAuthService implements AuthService {
       return AuthResult(
         success: false,
         message: _googleSignInErrorMessage(e),
+      );
+    } on FirebaseAuthException catch (e) {
+      debugPrint(
+        'Delete account FirebaseAuthException: code=${e.code}, message=${e.message}',
+      );
+      return AuthResult(
+        success: false,
+        message: e.code == 'network-request-failed' ||
+                e.code == 'user-mismatch' ||
+                e.code == 'requires-recent-login'
+            ? _firebaseAuthErrorMessage(e)
+            : 'Hesap silinemedi (${e.code}). Tekrar dene.',
       );
     } catch (e, st) {
       debugPrint('Hesap silme beklenmeyen hata: $e\n$st');
