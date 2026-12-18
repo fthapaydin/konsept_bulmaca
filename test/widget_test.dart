@@ -383,6 +383,60 @@ void main() {
       appState.dispose();
     });
 
+    test('a half-finished replay resumes where the player left off',
+        () async {
+      final appState = _createSilentAppState();
+      await appState.initialize();
+      final lvl = appState.packs.first.levels.first;
+      GameController open() => GameController(
+            puzzle: lvl,
+            storageKey: lvl.id,
+            language: 'tr',
+            isDaily: false,
+            appState: appState,
+            enableInternalTimer: false,
+          );
+      await appState.completePuzzle(
+        storageKey: lvl.id,
+        finalState: PuzzleSaveState(
+          puzzleId: lvl.id,
+          completed: true,
+          letters: {
+            for (final e in lvl.entries)
+              for (var i = 0; i < e.cells.length; i++)
+                e.cells[i].key: e.answer.characters.elementAt(i),
+          },
+        ),
+        isDaily: false,
+      );
+
+      // Tam çözüm kayıtlıyken tekrar oyun boş tahtayla başlar.
+      final replay = open();
+      expect(replay.isReplay, isTrue);
+      final entry = lvl.entries.firstWhere(
+        (e) => !lvl.revealed.any((r) => r.key == e.cells.first.key),
+      );
+      final cell = entry.cells.first;
+      expect(replay.letterAt(cell.row, cell.col), anyOf(isNull, isEmpty));
+
+      replay.selectCell(cell.row, cell.col);
+      await replay.inputLetter(entry.answer.characters.first);
+      replay.pauseTimer(silent: true);
+      await Future<void>.delayed(Duration.zero);
+      replay.dispose();
+
+      // Yarım bırakılan tekrar oyunu kaldığı yerden açılır.
+      final again = open();
+      expect(again.isReplay, isTrue);
+      expect(
+        again.letterAt(cell.row, cell.col),
+        entry.answer.characters.first,
+      );
+      expect(appState.stateFor(lvl.id)!.completed, isTrue);
+      again.dispose();
+      appState.dispose();
+    });
+
     test('replaying a completed puzzle gives no combo coins or score',
         () async {
       final appState = _createSilentAppState();

@@ -295,7 +295,11 @@ class GameController extends ChangeNotifier {
     if (persistSession) {
       final saved = appState.stateFor(storageKey);
       _isReplay = saved?.completed ?? false;
-      if (saved != null && !saved.completed) {
+      // Çözülmüş bölümde kayıtlı tahta tam çözüm değilse yarım bırakılmış bir
+      // tekrar oyunudur: kaldığı yerden devam eder. Tam çözümse boş başlar.
+      final resumeReplay =
+          saved != null && saved.completed && !_isFullSolution(saved.letters);
+      if (saved != null && (!saved.completed || resumeReplay)) {
         _letters.addAll(saved.letters);
         _lockedCells.addAll(saved.lockedCells);
         _elapsedSeconds = saved.elapsedSeconds;
@@ -310,6 +314,16 @@ class GameController extends ChangeNotifier {
 
     _recomputeSolvedEntries();
     _awardedEntryIds.addAll(_solvedEntryIds);
+  }
+
+  bool _isFullSolution(Map<String, String> letters) {
+    for (var r = 0; r < puzzle.rows; r++) {
+      for (var c = 0; c < puzzle.cols; c++) {
+        final sol = puzzle.solutionAt(r, c);
+        if (sol != null && letters['$r,$c'] != sol) return false;
+      }
+    }
+    return true;
   }
 
   void _selectInitialCell() {
