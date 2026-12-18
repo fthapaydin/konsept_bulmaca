@@ -383,6 +383,57 @@ void main() {
       appState.dispose();
     });
 
+    test('clue arrows skip solved clues and cycle only unsolved ones',
+        () async {
+      final appState = _createSilentAppState();
+      await appState.initialize();
+      final lvl = appState.packs
+          .expand((p) => p.levels)
+          .firstWhere((l) => l.orderedEntries.length >= 6);
+      final ctrl = GameController(
+        puzzle: lvl,
+        storageKey: 'nav_${lvl.id}',
+        language: 'tr',
+        isDaily: false,
+        appState: appState,
+        enableInternalTimer: false,
+        persistSession: false,
+      );
+      // İlk üç soruyu çöz.
+      for (final entry in lvl.orderedEntries.take(3)) {
+        final chars = entry.answer.characters.toList();
+        for (var i = 0; i < entry.cells.length; i++) {
+          final cell = entry.cells[i];
+          if (ctrl.letterAt(cell.row, cell.col) == chars[i]) continue;
+          if (ctrl.isCellProtected(cell.row, cell.col)) continue;
+          ctrl.selectCell(cell.row, cell.col);
+          if (ctrl.activeEntry?.id != entry.id) ctrl.toggleDirection();
+          await ctrl.inputLetter(chars[i]);
+        }
+      }
+      final unsolved = lvl.orderedEntries
+          .where((e) => !ctrl.isEntrySolved(e))
+          .map((e) => e.id)
+          .toSet();
+      expect(unsolved.length, lessThan(lvl.orderedEntries.length));
+      expect(unsolved, isNotEmpty);
+
+      final seenForward = <String>{};
+      for (var i = 0; i < lvl.orderedEntries.length * 2; i++) {
+        ctrl.nextClue();
+        final id = ctrl.activeEntry!.id;
+        expect(unsolved, contains(id));
+        seenForward.add(id);
+      }
+      expect(seenForward, unsolved);
+      for (var i = 0; i < lvl.orderedEntries.length * 2; i++) {
+        ctrl.previousClue();
+        expect(unsolved, contains(ctrl.activeEntry!.id));
+      }
+      ctrl.dispose();
+      appState.dispose();
+    });
+
     test('a half-finished replay resumes where the player left off',
         () async {
       final appState = _createSilentAppState();

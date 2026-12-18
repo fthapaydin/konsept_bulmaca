@@ -449,24 +449,37 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void nextClue() {
-    final ordered = puzzle.orderedEntries;
-    if (ordered.isEmpty) return;
-    final current = activeEntry;
-    final idx =
-        current == null ? -1 : ordered.indexWhere((e) => e.id == current.id);
-    final next = ordered[(idx + 1) % ordered.length];
-    selectEntry(next);
-  }
+  void nextClue() => _stepClue(1);
 
-  void previousClue() {
+  void previousClue() => _stepClue(-1);
+
+  /// İpucu oklarıyla gezinirken çözülmüş soruları atlar; yalnızca henüz
+  /// çözülmemiş sorular arasında döner. Başka çözülmemiş soru yoksa yerinde
+  /// kalır (tümü çözülmüşse sıradakine geçer).
+  void _stepClue(int step) {
     final ordered = puzzle.orderedEntries;
     if (ordered.isEmpty) return;
+    final n = ordered.length;
     final current = activeEntry;
-    final idx =
-        current == null ? 0 : ordered.indexWhere((e) => e.id == current.id);
-    final prev = ordered[(idx - 1 + ordered.length) % ordered.length];
-    selectEntry(prev);
+    var idx =
+        current == null ? -1 : ordered.indexWhere((e) => e.id == current.id);
+    if (idx < 0) idx = step > 0 ? -1 : 0;
+
+    for (var offset = 1; offset <= n; offset++) {
+      final candidate = ordered[((idx + step * offset) % n + n) % n];
+      if (candidate.id == current?.id) break;
+      if (!isEntrySolved(candidate)) {
+        selectEntry(candidate);
+        return;
+      }
+    }
+    final anyUnsolved = ordered.any((e) => !isEntrySolved(e));
+    if (anyUnsolved) {
+      // Tek çözülmemiş soru zaten seçili.
+      if (current != null) selectEntry(current);
+      return;
+    }
+    selectEntry(ordered[((idx + step) % n + n) % n]);
   }
 
   Future<void> inputLetter(String raw) async {
