@@ -286,8 +286,8 @@ class _CrosswordGridState extends State<CrosswordGrid> {
         }
 
         final inset = (outerPadding + outerBorder) * 2 + 1.0;
-        final availW = math.max(120.0, constraints.maxWidth - inset);
-        final availH = math.max(120.0, constraints.maxHeight - inset);
+        final availW = math.max(40.0, constraints.maxWidth - inset);
+        final availH = math.max(40.0, constraints.maxHeight - inset);
 
         final maxCellW = (availW - gap * (puzzle.cols - 1)) / puzzle.cols;
         final maxCellH = (availH - gap * (puzzle.rows - 1)) / puzzle.rows;
@@ -296,7 +296,7 @@ class _CrosswordGridState extends State<CrosswordGrid> {
         final dim = math.max(puzzle.rows, puzzle.cols);
         final maxCell = dim <= 6 ? 52.0 : 46.0;
         final cellSize =
-            math.max(16.0, math.min(math.min(maxCellW, maxCellH), maxCell));
+            math.max(4.0, math.min(math.min(maxCellW, maxCellH), maxCell));
 
         return Center(
           child: _buildBoardContainer(

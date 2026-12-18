@@ -50,7 +50,11 @@ class PackLevelsScreen extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               slivers: [
                 SliverAppBar(
-                  expandedHeight: 136,
+                  // Açıklama (2 satır) + ilerleme satırı büyük yazı boyutunda
+                  // da taşmasın diye yükseklik metin ölçeğiyle büyür.
+                  expandedHeight: 80 +
+                      62 *
+                          (MediaQuery.textScalerOf(context).scale(14) / 14),
                   pinned: true,
                   backgroundColor: AppPalette.inkFill,
                   foregroundColor: AppPalette.onInk,
