@@ -2052,6 +2052,9 @@ class AppState extends ChangeNotifier {
       reminderEnabled: _profile.reminderEnabled,
       reminderHour: _profile.reminderHour,
       reminderMinute: _profile.reminderMinute,
+      // Katılım açık kalmalı: sessizce kapanırsa herkese açık kayıtlar
+      // silinmeden "kapalı" görünürdü. Kayıtları kapatma düğmesi siler.
+      leaderboardOptIn: _profile.leaderboardOptIn,
     );
     // Misafirken yapılan sıfırlama yalnızca bu cihazı ilgilendirir. Sepet
     // önceki hesaba bağlı kalırsa tekrar girişte o hesabın yedeği silinirdi.

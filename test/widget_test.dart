@@ -1154,6 +1154,27 @@ void main() {
       expect(await StorageService().loadPendingLeaderboardDelete(), isNull);
     });
 
+    test('G-7: a reset never hides public leaderboard entries', () async {
+      final board = _FakeLeaderboardService();
+      final app = _createSilentAppState(
+        authService: _FakeAuthService(),
+        cloudSyncService: _FakeCloudSyncService(),
+        leaderboardService: board,
+      );
+      await app.initialize();
+      addTearDown(app.dispose);
+      await app.signInWithGoogleAndSync();
+      await app.setLeaderboardOptIn(true);
+
+      await app.resetAllProgress();
+      expect(app.leaderboardOptIn, isTrue);
+      expect(board.deletedFor, isEmpty);
+
+      await app.setLeaderboardOptIn(false);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(board.deletedFor, ['uid_test_1']);
+    });
+
     test('G-3: public names are cleaned, offensive ones become an alias', () {
       String show(String? n) => PlayerName.forPublic(n, uid: 'abcd1234');
       for (final ok in [
