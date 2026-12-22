@@ -62,9 +62,13 @@
       ],
       "letterPool": "AKOZT",
       "bonusWords": [
+        "AZOT",
         "KAT",
+        "KOT",
         "KOZ",
+        "KOZA",
         "OTAK",
+        "TOZ",
         "ZAT"
       ]
     },
@@ -121,7 +125,9 @@
       "letterPool": "BTEİL",
       "bonusWords": [
         "BEL",
-        "BİT"
+        "BET",
+        "BİT",
+        "TEL"
       ]
     },
     {
@@ -176,8 +182,23 @@
       ],
       "letterPool": "RAKIÇ",
       "bonusWords": [
+        "AKI",
+        "ARI",
+        "ARK",
+        "AÇI",
+        "AÇKI",
+        "IRAK",
+        "IRK",
+        "KAR",
+        "KARI",
+        "KAÇ",
         "KIR",
-        "ÇIK"
+        "KIRAÇ",
+        "RAKI",
+        "ÇAR",
+        "ÇARK",
+        "ÇIK",
+        "ÇIRA"
       ]
     },
     {
@@ -232,9 +253,14 @@
       ],
       "letterPool": "EAKLM",
       "bonusWords": [
+        "AMEL",
+        "ELMA",
+        "EMLAK",
+        "KALE",
         "KALEM",
         "KAM",
         "KEL",
+        "KELAM",
         "KEM"
       ]
     },
@@ -298,7 +324,10 @@
       ],
       "letterPool": "ARGTYE",
       "bonusWords": [
+        "AYET",
+        "GAR",
         "RAY",
+        "REY",
         "TAY",
         "YAR"
       ]
@@ -363,9 +392,21 @@
       ],
       "letterPool": "ASIĞKL",
       "bonusWords": [
+        "AKI",
         "AKS",
+        "ASIL",
+        "ASKI",
+        "AĞI",
+        "ISKA",
         "ISLAK",
-        "KAL"
+        "KAL",
+        "KAS",
+        "KISA",
+        "LIĞ",
+        "SALIK",
+        "SIK",
+        "SILA",
+        "SIĞ"
       ]
     },
     {
@@ -429,10 +470,22 @@
       "letterPool": "AKRPMA",
       "bonusWords": [
         "AKMA",
+        "AMA",
+        "APAK",
+        "ARK",
+        "ARPA",
         "KAM",
         "KAMA",
         "KAP",
-        "PAK"
+        "KAPMA",
+        "KAR",
+        "KARMA",
+        "KRAMP",
+        "MARKA",
+        "PAK",
+        "PARK",
+        "RAMAK",
+        "RAP"
       ]
     },
     {
@@ -495,11 +548,19 @@
       ],
       "letterPool": "ERSTMO",
       "bonusWords": [
+        "MERT",
+        "MEST",
         "MET",
         "RET",
+        "ROM",
+        "ROT",
+        "SEMT",
         "SER",
+        "SOM",
         "SOR",
-        "TER"
+        "STOR",
+        "TER",
+        "TOS"
       ]
     },
     {
@@ -571,9 +632,27 @@
       "letterPool": "ANEİKM",
       "bonusWords": [
         "AKNE",
+        "AKİM",
+        "AMİN",
+        "ANEMİ",
+        "ANİ",
+        "EKİM",
+        "EKİN",
+        "ENİK",
         "KAM",
+        "KAN",
+        "KEMAN",
+        "KİN",
+        "MAKİ",
+        "MANİ",
+        "MEKAN",
+        "NAME",
+        "NEM",
+        "İKNA",
         "İMA",
-        "İMAN"
+        "İMAN",
+        "İNEK",
+        "İNME"
       ]
     },
     {
@@ -645,8 +724,16 @@
       "letterPool": "TUUOKRF",
       "bonusWords": [
         "KOF",
+        "KORU",
+        "KOT",
         "KURT",
-        "TOK"
+        "KURU",
+        "KUTU",
+        "KUTUR",
+        "OKUR",
+        "ROT",
+        "TOK",
+        "TORK"
       ]
     },
     {
@@ -717,9 +804,24 @@
       ],
       "letterPool": "AIŞPAMK",
       "bonusWords": [
+        "AKI",
+        "AKIM",
+        "AMA",
+        "APAK",
+        "AŞI",
+        "AŞIK",
         "AŞK",
         "KAM",
+        "KAMIŞ",
+        "KAPI",
+        "KAPMA",
+        "KAŞ",
+        "KAŞIMA",
+        "KIŞ",
+        "MAŞA",
+        "PAŞA",
         "ŞAP",
+        "ŞAPKA",
         "ŞIK"
       ]
     },
@@ -793,9 +895,16 @@
       "bonusWords": [
         "DAM",
         "DAR",
+        "DERE",
+        "EDA",
+        "ERDEM",
         "EREN",
         "MEN",
-        "NAM"
+        "MERA",
+        "NAM",
+        "NAME",
+        "NAR",
+        "NEM"
       ]
     },
     {
@@ -874,8 +983,19 @@
       ],
       "letterPool": "ASUMNVA",
       "bonusWords": [
+        "AMA",
+        "AMAN",
         "ANA",
-        "NAM"
+        "AVANS",
+        "MASA",
+        "MASUN",
+        "NAM",
+        "NAMUS",
+        "SAUNA",
+        "SAV",
+        "SAVMA",
+        "SUNA",
+        "SUNMA"
       ]
     },
     {
@@ -955,14 +1075,32 @@
       "letterPool": "KMAATLU",
       "bonusWords": [
         "AKMA",
+        "AKUT",
+        "ALMA",
+        "AMA",
+        "ATAK",
+        "ATMA",
         "KAL",
+        "KALMA",
         "KAM",
         "KAMA",
         "KAMU",
+        "KATMA",
         "KUT",
+        "LAMA",
+        "LATA",
+        "MAKAT",
+        "MAKTUL",
+        "MAKUL",
         "MAL",
+        "MALA",
+        "MALT",
         "MUT",
-        "TAK"
+        "MUTLAK",
+        "TAK",
+        "TAKA",
+        "TAKMA",
+        "TALAK"
       ]
     },
     {
@@ -1042,13 +1180,39 @@
       "letterPool": "LANFİRAK",
       "bonusWords": [
         "AKAR",
+        "ALAN",
         "ANA",
+        "ANİ",
+        "ARK",
         "ARKA",
+        "FAKİR",
+        "FALAN",
         "FAN",
+        "FARK",
+        "FRANK",
+        "FİNAL",
+        "KAFA",
         "KAL",
+        "KALAN",
+        "KAN",
+        "KANAL",
+        "KAR",
         "KARA",
+        "KRAL",
+        "KİL",
+        "KİN",
         "KİRA",
-        "İLAN"
+        "LAF",
+        "LAKİN",
+        "LİRA",
+        "NAL",
+        "NAR",
+        "NARA",
+        "NİFAK",
+        "RAF",
+        "İKNA",
+        "İLAN",
+        "İRFAN"
       ]
     },
     {
@@ -1136,11 +1300,29 @@
       "letterPool": "NVDERİME",
       "bonusWords": [
         "DEM",
+        "DEMİR",
+        "DENİM",
+        "DERE",
+        "DEVE",
+        "DEVİNME",
+        "DEVİR",
+        "DEVİRME",
+        "DİRENME",
         "EDER",
+        "EDİM",
         "EMİN",
+        "ERDEM",
+        "ERİME",
+        "EVREN",
         "MEN",
         "MİNE",
-        "RENDE"
+        "NEM",
+        "RENDE",
+        "VERME",
+        "VERİ",
+        "VERİM",
+        "İNME",
+        "İVME"
       ]
     },
     {
@@ -1227,13 +1409,43 @@
       ],
       "letterPool": "ASIKALNC",
       "bonusWords": [
+        "ACI",
+        "AKI",
         "AKIL",
+        "AKIN",
+        "AKSAN",
+        "ALAN",
+        "ALIN",
         "ANA",
+        "ANCAK",
+        "ANI",
+        "ASIL",
+        "ASKI",
+        "ASLAN",
+        "ISKA",
         "KAL",
+        "KALAN",
+        "KALAS",
+        "KALIN",
+        "KAN",
+        "KANAL",
+        "KAS",
+        "KASA",
         "KIL",
+        "KIN",
+        "KISA",
+        "KISACA",
+        "NACAK",
+        "NAL",
+        "NASIL",
+        "SAKIN",
         "SAL",
+        "SALIK",
         "SAN",
-        "SANA"
+        "SANA",
+        "SICAK",
+        "SIK",
+        "SILA"
       ]
     },
     {
@@ -1320,8 +1532,22 @@
       ],
       "letterPool": "LTREEEKK",
       "bonusWords": [
+        "ELEK",
+        "ERKE",
+        "ERKEK",
+        "ETEK",
+        "ETER",
+        "KEK",
+        "KEKRE",
+        "KELER",
+        "KERTE",
+        "KETE",
+        "LEKE",
         "RET",
-        "TER"
+        "TEL",
+        "TELEK",
+        "TER",
+        "TERK"
       ]
     },
     {
@@ -1416,7 +1642,22 @@
       ],
       "letterPool": "APİNHELV",
       "bonusWords": [
+        "ALEV",
+        "ANİ",
         "ELA",
+        "HALE",
+        "HANE",
+        "HAİN",
+        "HELA",
+        "HELVA",
+        "HİLE",
+        "LİVA",
+        "NAL",
+        "PENA",
+        "PLAN",
+        "PİL",
+        "PİLAV",
+        "VALİ",
         "VEL",
         "İLE"
       ]
@@ -1513,11 +1754,30 @@
       ],
       "letterPool": "DLNASEYA",
       "bonusWords": [
+        "ADA",
+        "ALAN",
+        "ASLAN",
+        "AYNA",
+        "DAL",
+        "DALYA",
+        "DANA",
         "DANE",
+        "EDA",
         "ELA",
+        "ESNA",
+        "NAL",
+        "NEY",
+        "SADE",
         "SAL",
+        "SALYA",
         "SAN",
-        "SANA"
+        "SANA",
+        "SAYA",
+        "SAYE",
+        "SEDA",
+        "SEL",
+        "YASAL",
+        "YEL"
       ]
     }
   ]

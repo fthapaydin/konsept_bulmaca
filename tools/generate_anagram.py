@@ -52,6 +52,26 @@ GROUPS = {
     "KURAKLIK": "KIL KIR KUL AKIL ULAK KULAK KURAKLIK KUR KAL KURAK KURA KILIK",
 }
 
+# Havuzlardan türetilebilen ama tahtalarda kullanılmayan yaygın sözcükler.
+# Oyuncu bunları bulduğunda "tahtada yok" yerine "ek kelime" yanıtı alır.
+EXTRA_WORDS = """
+KOT TOZ KOZA AZOT TEL BET KAR ARK ÇARK RAKI KARI IRAK ÇAR AKI ÇIRA KIRAÇ AÇKI
+ARI AÇI KAÇ IRK KELAM EMLAK AMEL KALE ELMA GAR AYET REY KAS ASIL SIĞ AĞI LIĞ
+KISA SIK ASKI SALIK SILA ARPA PARK KARMA KRAMP AMA RAMAK MARKA RAP STOR ROM SOM
+TOS MEST MERT SEMT ROT KİN NEM ANİ AKİM EKİM MANİ ANEMİ MAKİ İNEK KEMAN AMİN
+ENİK MEKAN İNME İKNA EKİN NAME OKUR KURU TORK KORU KUTU KUTUR KAŞ KIŞ ŞAPKA
+KAPI MAŞA KAŞIMA APAK PAŞA AŞIK AKIM AŞI KAMIŞ KAPMA DERE MERA ERDEM NAR
+SAV MASA SAUNA SAVMA SUNA NAMUS MASUN AMAN AVANS SUNMA MALT KALMA ATAK TAKA
+MUTLAK LATA TALAK TAKMA ATMA ALMA KATMA MALA AKUT LAMA MAKTUL MAKUL MAKAT
+FAKİR KAFA LİRA KRAL FRANK KANAL LAKİN ALAN LAF RAF NAL KAN KİL FİNAL İRFAN
+KALAN FARK NARA FALAN NİFAK İVME VERİM DEVİR VERME DEMİR EDİM DENİM VERİ EVREN
+DİRENME DEVE ERİME DEVİNME DEVİRME ACI KASA ANI KALAS SICAK ISKA NASIL SAKIN
+AKIN KIN ALIN KALIN ASLAN NACAK AKSAN ANCAK KISACA KEK ETEK KERTE KETE TERK
+KELER ERKEK ELEK ERKE LEKE KEKRE ETER TELEK HELVA HAİN PLAN HİLE PİL PİLAV HANE
+VALİ HELA ALEV HALE PENA LİVA ADA DAL SEDA SAYE SADE AYNA DANA YASAL SALYA YEL
+SEL NEY DALYA SAYA EDA ESNA
+""".split()
+
 # Havuz boyutu, tahta boyutu, en az hedef kelime sayısı ve zorluk.
 LEVEL_PLAN = [
     (5, 5, 5, "Başlangıç"), (5, 5, 5, "Başlangıç"),
@@ -94,7 +114,8 @@ def main():
     reserved = reserved_answers()
     used_groups = set()
     levels = []
-    lexicon = sorted({w for raw in GROUPS.values() for w in raw.split()})
+    lexicon = sorted({w for raw in GROUPS.values() for w in raw.split()}
+                     | set(EXTRA_WORDS))
     for level, (pool_size, size, count, difficulty) in enumerate(LEVEL_PLAN, 1):
         options = []
         for name, raw in GROUPS.items():
