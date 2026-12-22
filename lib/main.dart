@@ -228,7 +228,7 @@ class _KareliSplashViewState extends State<KareliSplashView>
   static const List<_SplashHighlight> _highlights = [
     _SplashHighlight(
       tag: 'KONSEPT DÜNYALARI',
-      title: '5 Paket · 149 Bulmaca',
+      title: '5 Paket · 173 Bulmaca',
       body: 'Yeşilçam, İngilizce ve Türkçe anagram bulmacaları.',
     ),
     _SplashHighlight(

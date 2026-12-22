@@ -3240,7 +3240,7 @@ void main() {
 
         // Başlangıçta landing ekranı ve ilk kart görünür
         expect(find.byType(KareliSplashView), findsOneWidget);
-        expect(find.text('5 Paket · 149 Bulmaca'), findsOneWidget);
+        expect(find.text('5 Paket · 173 Bulmaca'), findsOneWidget);
 
         // 3.5 sn: hâlâ landing ekranında, ikinci kart aktif
         await tester.pump(const Duration(milliseconds: 3500));
