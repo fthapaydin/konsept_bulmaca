@@ -28,13 +28,13 @@ PACKS = BANKS[:4]
 KNOWN = {1: 0.90, 2: 0.75, 3: 0.55}
 # Zorluk etiketi -> (kabul edilen en çok beklenen takılma, en çok açık kare oranı).
 TARGETS = {
-    "Başlangıç": (0.5, 0.20),
-    "Kolay": (0.8, 0.16),
-    "Orta": (1.4, 0.14),
-    "Zorlu": (2.0, 0.12),
-    "Usta": (2.6, 0.10),
-    "Pazar Eki": (2.6, 0.10),
+    "Başlangıç": (0.5, 0.10),
+    "Kolay": (0.8, 0.14),
+    "Orta": (1.5, 0.10),
+    "Zorlu": (2.4, 0.10),
 }
+# Usta bilerek zor kalır; açık harfi yoktur.
+ORDER = ["Başlangıç", "Kolay", "Orta", "Zorlu", "Usta"]
 RUNS = 400
 
 
@@ -81,7 +81,7 @@ def balance(job):
     revealed = [tuple(c) for c in board["revealed"]]
     before = expected_stalls(board, revealed, tiers)
     after = before
-    goal = TARGETS.get(board["difficulty"])
+    goal = TARGETS.get(board["difficulty"]) if name in PACKS else None
     words = [cells_of(e) for e in board["entries"]]
     every = sorted({c for w in words for c in w})
     if apply and goal:
@@ -126,6 +126,12 @@ def main():
     with ProcessPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(balance, jobs, chunksize=2))
 
+    if apply:
+        # Yedek günlüklerin etiketi ölçülen sıraya göredir: beşer beşer.
+        ranked = sorted((r[3], j[1]["id"], j[1]) for r, j in zip(results, jobs) if j[0] == "daily")
+        for i, (_, _, board) in enumerate(ranked):
+            board["difficulty"] = ORDER[1 + i * 3 // len(ranked)]
+
     by_label = {}
     for (name, board, _, _), (_, _, before, after, revealed, size) in zip(jobs, results):
         key = (name if name not in PACKS else "paket", board["difficulty"])
@@ -138,6 +144,11 @@ def main():
         print(f"{group:8s} {label:12s} {n:3d}   {avg[0]:.2f} → {avg[1]:.2f} "
               f"({max(r[0] for r in rows):.2f} → {max(r[1] for r in rows):.2f})   "
               f"{avg[2]:.1f} → {avg[3]:.1f}")
+    for group, labels in (("paket", ORDER), ("daily", ORDER[1:4])):
+        means = [sum(r[1] for r in by_label[group, x]) / len(by_label[group, x]) for x in labels]
+        if means != sorted(means):
+            sys.exit(f"{group}: zorluk sırası bozuk {means}")
+    print("[OK] Zorluk etiketleri ölçülen sırayla uyumlu.")
     if not apply:
         return
     for name, bank in banks.items():

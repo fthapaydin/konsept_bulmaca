@@ -457,7 +457,16 @@
       "difficulty": "Zorlu",
       "rows": 10,
       "cols": 10,
-      "revealed": [],
+      "revealed": [
+        [
+          1,
+          7
+        ],
+        [
+          8,
+          5
+        ]
+      ],
       "entries": [
         {
           "number": 3,
@@ -1323,7 +1332,16 @@
       "difficulty": "Zorlu",
       "rows": 10,
       "cols": 10,
-      "revealed": [],
+      "revealed": [
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
       "entries": [
         {
           "number": 1,
@@ -2037,7 +2055,16 @@
       "difficulty": "Zorlu",
       "rows": 10,
       "cols": 10,
-      "revealed": [],
+      "revealed": [
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
       "entries": [
         {
           "number": 2,
