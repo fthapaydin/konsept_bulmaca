@@ -197,7 +197,18 @@ class _CrosswordGridState extends State<CrosswordGrid> {
         const double outerBorder = 1.5;
         const double gap = 2.6;
 
-        if (_isLargeGrid) {
+        final inset = (outerPadding + outerBorder) * 2 + 1.0;
+        final availW = math.max(40.0, constraints.maxWidth - inset);
+        final availH = math.max(40.0, constraints.maxHeight - inset);
+
+        final maxCellW = (availW - gap * (_cols - 1)) / _cols;
+        final maxCellH = (availH - gap * (_rows - 1)) / _rows;
+        // 10-12'lik tahta okunaklı boyda sığıyorsa yakınlaştırma çubuğuna
+        // gerek yok; çubuk alt karelerin üstünü kapatıyordu.
+        final fitsComfortably = math.max(_rows, _cols) <= 12 &&
+            math.min(maxCellW, maxCellH) >= 32;
+
+        if (_isLargeGrid && !fitsComfortably) {
           final vp = Size(constraints.maxWidth, constraints.maxHeight);
           if (_lastViewportSize != vp) {
             _lastViewportSize = vp;
@@ -284,12 +295,6 @@ class _CrosswordGridState extends State<CrosswordGrid> {
           );
         }
 
-        final inset = (outerPadding + outerBorder) * 2 + 1.0;
-        final availW = math.max(40.0, constraints.maxWidth - inset);
-        final availH = math.max(40.0, constraints.maxHeight - inset);
-
-        final maxCellW = (availW - gap * (_cols - 1)) / _cols;
-        final maxCellH = (availH - gap * (_rows - 1)) / _rows;
         // Küçük ızgaralar (5×5, 6×6) ekranı doldurmasın: kare boyutu üst
         // sınırlı. Alt sınır yok; kısa ekranlarda tahta her zaman sığar.
         final dim = math.max(_rows, _cols);
