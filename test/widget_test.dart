@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -276,7 +278,7 @@ void main() {
 
   group('PuzzleRepository & Zero-Repeat Assets', () {
     test(
-        'all 149 current boards have unique answers and consistent crossings',
+        'all 173 current boards have unique answers and consistent crossings',
         () async {
       final repo = PuzzleRepository();
       final content = await repo.loadAll();
@@ -284,7 +286,8 @@ void main() {
       expect(content.packs.length, 5);
       expect(content.packs.any((p) => p.id == 'atasozleri'), isFalse);
       expect(content.dailyBank.puzzles.length, 15);
-      expect(content.sprintBank.items.length, 16);
+      expect(content.sprintBank.items.length, 40);
+      expect(content.calendar, hasLength(90));
       expect(content.megaBank.items.length, 6);
 
       expect(content.sundayBank!.puzzles, hasLength(12));
@@ -304,7 +307,7 @@ void main() {
         for (final item in content.megaBank.items) item.puzzle,
         for (final item in content.sprintBank.items) item.puzzle,
       ];
-      expect(boards, hasLength(149));
+      expect(boards, hasLength(173));
       expect(boards.map((p) => p.id).toSet(), hasLength(boards.length));
       final answers = <String, String>{};
       final clues = <String>{};
@@ -325,7 +328,7 @@ void main() {
         }
       }
 
-      expect(answers, hasLength(1868));
+      expect(answers, hasLength(1986));
       for (final item in content.sprintBank.items) {
         expect(item.puzzle.rows, 5);
         expect(item.puzzle.cols, 5);
@@ -1251,6 +1254,47 @@ void main() {
       expect(again.isReplay, isTrue);
       expect(rewards, hasLength(1));
       again.dispose();
+    });
+
+    test('K-1: every calendar day has its own board, started ones are kept',
+        () async {
+      var now = DateTime(2027, 3, 30, 12);
+      final app = _createSilentAppState(clock: () => now);
+      await app.initialize();
+      addTearDown(app.dispose);
+      final archive = app.dailyArchiveEntries;
+      expect(archive, hasLength(31));
+      expect(archive.map((e) => e.puzzle.id).toSet(), hasLength(31));
+      expect(app.todayDailyPuzzle!.id, 'daily_2027-03-30');
+      final answers = [
+        for (final day in archive)
+          for (final e in day.puzzle.entries) e.answer,
+      ];
+      expect(answers.toSet(), hasLength(answers.length));
+
+      final rotating = app.dailyBank!.puzzleForDate(now);
+      await app.savePuzzleProgress(app.todayDailyStorageKey,
+          PuzzleSaveState(puzzleId: rotating.id, letters: const {'0,0': 'A'}));
+      expect(app.todayDailyPuzzle!.id, rotating.id);
+
+      now = DateTime(2027, 3, 31, 12);
+      expect(app.todayDailyPuzzle!.id, app.dailyBank!.puzzleForDate(now).id);
+    });
+
+    test('K-2: Sprint shows every board before repeating one', () async {
+      final app = _createSilentAppState();
+      await app.initialize();
+      addTearDown(app.dispose);
+      final total = app.sprintBank!.items.length;
+      expect(total, greaterThanOrEqualTo(40));
+      final random = math.Random(7);
+      final seen = <String>{};
+      for (var run = 0; run < total ~/ 8; run++) {
+        for (final item in app.shuffledSprintDeck(random).take(8)) {
+          expect(seen.add(item.puzzle.id), isTrue);
+          app.markSprintBoardSeen(item.puzzle.id);
+        }
+      }
     });
 
     test('P-1: overlapping saves end with the newest profile', () async {

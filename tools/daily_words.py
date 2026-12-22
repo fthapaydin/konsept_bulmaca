@@ -67,7 +67,7 @@ DAILY_WORDS = {
         "BUZDAĞI": "Denizde yüzen, büyük bölümü su altında olan buz kütlesi",
         "ÇIĞ": "Yamaçtan kopup hızla kayan kar kütlesi",
         "DOLU": "Buz taneleri hâlinde düşen yağış",
-        "TIPI": "Kuvvetli rüzgârla savrulan kar yağışı",
+        "TİPİ": "Kuvvetli rüzgârla savrulan kar yağışı",
         "KIRAĞI": "Soğuk gecelerde yapraklarda oluşan ince buz kristalleri",
         "POYRAZ": "Kuzeydoğudan esen serin rüzgâr",
         "LODOS": "Güneybatıdan esen ılık rüzgâr",

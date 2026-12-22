@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import '../core/economy/hint_pricing.dart';
 import '../core/models/notebook_models.dart';
@@ -124,6 +125,7 @@ class AppState extends ChangeNotifier {
   List<ConceptPack> _packs = const [];
   DailyBank? _dailyBank;
   DailyBank? _sundayBank;
+  Map<String, CrosswordPuzzle> _calendar = const {};
   MegaBank? _megaBank;
   SprintBank? _sprintBank;
   Map<int, Map<String, CrosswordPuzzle>> _previousEditions = const {};
@@ -411,14 +413,22 @@ class AppState extends ChangeNotifier {
             _liveDailyArchive[key]
         : null;
     final bank = _dailyBank;
-    final local = bank != null && bank.puzzles.isNotEmpty
+    final rotating = bank != null && bank.puzzles.isNotEmpty
         ? bank.puzzleForDate(day)
         : null;
+    // Takvim gelmeden önce dönen havuzdan başlanmış günlük kendi tahtasıyla
+    // sürer; diğer günlerde tarihe ait bulmaca önceliklidir.
+    final dated = _calendar[key];
+    final local = saved != null && saved.puzzleId == rotating?.id
+        ? rotating
+        : dated ?? rotating;
     // Bir tarih için tek kayıt var. Diğer cihazda başlanan canlı bulmaca
     // indirilmeden farklı bir tahtanın bu kaydın üzerine yazılmasını önle.
     final useCloud =
         cloud != null && (saved == null || saved.puzzleId == cloud.id);
-    final useLocal = saved == null ? allowLocal : saved.puzzleId == local?.id;
+    final useLocal = saved == null
+        ? allowLocal || dated != null
+        : saved.puzzleId == local?.id;
     final board = useCloud ? cloud : (useLocal ? local : null);
     if (board == null) return null;
     return DailyArchiveEntry(
@@ -585,6 +595,7 @@ class AppState extends ChangeNotifier {
       _packs = content.packs;
       _dailyBank = content.dailyBank;
       _sundayBank = content.sundayBank;
+      _calendar = content.calendar;
       _megaBank = content.megaBank;
       _sprintBank = content.sprintBank;
       _previousEditions = content.previousEditions;
@@ -783,6 +794,7 @@ class AppState extends ChangeNotifier {
       for (final bank in [_dailyBank, _sundayBank])
         if (bank != null)
           for (final board in bank.puzzles) board.id: board,
+      for (final board in _calendar.values) board.id: board,
     };
     return profile.copyWith(
       puzzleStates: profile.puzzleStates.map((key, state) {
@@ -985,6 +997,7 @@ class AppState extends ChangeNotifier {
       for (final bank in [_dailyBank, _sundayBank])
         if (bank != null)
           for (final board in bank.puzzles) board.id: board.entries.length,
+      for (final board in _calendar.values) board.id: board.entries.length,
     };
     var count = 0;
     for (final state in _profile.puzzleStates.values) {
@@ -1228,6 +1241,29 @@ class AppState extends ChangeNotifier {
       score: (sprintScore ~/ 4 - record ~/ 4).clamp(0, 80),
     );
   }
+
+  final Map<String, int> _sprintLastSeen = {};
+  int _sprintSeenSeq = 0;
+
+  /// Mini Sprint tahtalarını, oyuncunun bu açılışta hiç görmedikleri önce,
+  /// gördükleri en eskiden yeniye gelecek biçimde karıştırır.
+  List<SprintPuzzleItem> shuffledSprintDeck(math.Random random) {
+    final deck = List.of(_sprintBank?.items ?? const <SprintPuzzleItem>[])
+      ..shuffle(random);
+    // Listenin sort'u kararlı değil; karışık sıra eşitlikte korunmalı.
+    final order = {for (final (i, item) in deck.indexed) item.puzzle.id: i};
+    int seen(SprintPuzzleItem item) => _sprintLastSeen[item.puzzle.id] ?? 0;
+    return deck
+      ..sort((a, b) {
+        final bySeen = seen(a).compareTo(seen(b));
+        return bySeen != 0
+            ? bySeen
+            : order[a.puzzle.id]!.compareTo(order[b.puzzle.id]!);
+      });
+  }
+
+  void markSprintBoardSeen(String puzzleId) =>
+      _sprintLastSeen[puzzleId] = ++_sprintSeenSeq;
 
   /// 90 saniyelik Mini Sprint tur sonu rekor ve ödüllerini kaydeder.
   Future<bool> recordSprintResult({

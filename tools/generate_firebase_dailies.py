@@ -4,7 +4,7 @@ Kareli — Firebase Firestore (`daily_puzzles/{YYYY-MM-DD}`) Canlı Günlük Bul
 
 Kullanım:
     python tools/generate_firebase_dailies.py
-    python tools/generate_firebase_dailies.py --start 2026-12-31 --days 45 --output tools/next_daily_puzzles.json
+    python tools/generate_firebase_dailies.py --start 2027-03-31 --days 45 --history assets/puzzles/calendar.json --output tools/yeni_takvim.json
 
 Türkçe konsept havuzlarının (Yeşilçam, Türkiye & Mutfak, Genel Kültür)
 tamamından karma, doğrulanmış 6x6 ve 7x7 günlük bulmacalar üretir ve
@@ -97,7 +97,8 @@ def build_dated_dailies(
     for offset in range(30, 0, -1):
         prev = (start_date - dt.timedelta(days=offset)).isoformat()
         recent.append({e["answer"] for e in history.get(prev, {}).get("entries", [])})
-    used = set().union(*recent)
+    # Önceki takvimde geçenler en son çare olarak kullanılır.
+    used = {e["answer"] for board in history.values() for e in board["entries"]}
 
     for i in range(days):
         day = start_date + dt.timedelta(days=i)

@@ -26,7 +26,7 @@ Klasik gazete bulmacası keyfini modern, sade ve göz yormayan bir tasarımla te
 İster kahve molasında kısa bir 5×5 çapraz bulmaca çözün, ister akşamları 20×20 dev bulmacalarla zihninizi dinlendirin. Her pakette özenle hazırlanmış, paket içi sıfır kelime tekrarlı özgün Türkçe bulmacalar sizi bekliyor.
 
 KONSEPT KARE BULMACA PAKETLERİ
-Her pakette 5×5'ten 8×8'e doğru zorlaşan 20 benzersiz bölüm bulunur. Aynı paket içinde hiçbir kelime tekrar etmez:
+Her pakette 6×6'dan 10×10'a, kolayı ve zoru karışık 20 benzersiz bölüm bulunur. Aynı paket içinde hiçbir kelime tekrar etmez:
 • Yeşilçam Klasikleri: Unutulmaz Türk filmleri, efsane oyuncular ve hafızalara kazınan replikler
 • Türkiye & Mutfak: Şehirler, yöresel yemekler, tarih, coğrafya ve kültürel miras
 • Genel Kültür & Bilim: Uzay, edebiyat, sanat, teknoloji ve spor soruları

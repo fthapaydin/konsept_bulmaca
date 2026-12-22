@@ -2024,7 +2024,7 @@ def main() -> None:
     ]
     # Anagram ve takvime yüklenmiş günlük bulmacaların cevapları ayrılmıştır.
     anagram_path = OUT_DIR / "anagram.json"
-    upcoming_path = ROOT / "tools" / "next_daily_puzzles.json"
+    upcoming_path = OUT_DIR / "calendar.json"
     blocked = {
         e["answer"]
         for board in [
@@ -2130,6 +2130,7 @@ def main() -> None:
                     "2": "assets/puzzles/previous_v2.json",
                 },
                 "sunday": "assets/puzzles/sunday.json",
+                "calendar": "assets/puzzles/calendar.json",
             },
             ensure_ascii=False,
             indent=2,

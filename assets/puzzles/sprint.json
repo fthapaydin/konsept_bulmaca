@@ -1057,6 +1057,1574 @@
           }
         ]
       }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_17",
+        "level": 17,
+        "title": "Mini Sprint #17",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "DURAK",
+            "clue": "[Günlük Yaşam] Otobüsten inilen veya otobüse binilen yer"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "PENSE",
+            "clue": "[Günlük Yaşam] Teli tutmaya ve bükmeye yarayan iki saplı alet"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "DOLAP",
+            "clue": "[Günlük Yaşam] Kıyafetlerin asıldığı kapaklı eşya"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "REYON",
+            "clue": "[Genel Kültür] Mağazada belirli bir ürün grubuna ayrılan bölüm"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "KEPÇE",
+            "clue": "[Günlük Yaşam] Çorbayı kâseye aktaran derin kaşık"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_18",
+        "level": 18,
+        "title": "Mini Sprint #18",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "ESKİ",
+            "clue": "[Günlük Yaşam] Yeninin karşıtı"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "ERKEN",
+            "clue": "[Günlük Yaşam] Geçin karşıtı"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "TEMİZ",
+            "clue": "[Günlük Yaşam] Kirlinin karşıtı"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 1,
+            "answer": "SİRKE",
+            "clue": "[Günlük Yaşam] Turşu kurarken kullanılan ekşi sıvı"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 3,
+            "answer": "İLERİ",
+            "clue": "[Günlük Yaşam] Gerinin karşıtı"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_19",
+        "level": 19,
+        "title": "Mini Sprint #19",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "entries": [
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "KİLİT",
+            "clue": "[Günlük Yaşam] Anahtarla açılan"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "ÇAKAL",
+            "clue": "[Doğa] Tilkiye benzeyen, ulumasıyla tanınan yaban hayvanı"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "ÇEKİÇ",
+            "clue": "[Günlük Yaşam] Çivi çakmaya yarayan araç"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "BALIK",
+            "clue": "[Günlük Yaşam] Solungaçlarıyla suda yaşayan hayvan"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "TATİL",
+            "clue": "[Günlük Yaşam] Okulun kapalı olduğu dönem"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_20",
+        "level": 20,
+        "title": "Mini Sprint #20",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "KAKAO",
+            "clue": "[Mutfak] Çikolataya rengini ve tadını veren toz"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "DAVUL",
+            "clue": "[Günlük Yaşam] Ramazanda tokmakla çalınan çalgı"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "KEDER",
+            "clue": "[Genel Kültür] Derin üzüntü"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "KOVAN",
+            "clue": "[Doğa] Arı kolonisinin barındığı yuva"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "OMLET",
+            "clue": "[Mutfak] Çırpılmış yumurtanın tavada pişirilmesiyle yapılan yemek"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_21",
+        "level": 21,
+        "title": "Mini Sprint #21",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "YAMAÇ",
+            "clue": "[Doğa] Bir tepenin eğimli yanı"
+          },
+          {
+            "number": 3,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "TARTI",
+            "clue": "[Günlük Yaşam] Üzerine çıkıp kilomuzu ölçtüğümüz araç"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "KOLAY",
+            "clue": "[Günlük Yaşam] Zorun karşıtı"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "YATAK",
+            "clue": "[Günlük Yaşam] Gece üzerinde uyunan eşya"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "MARUL",
+            "clue": "[Günlük Yaşam] Salatanın yeşil yaprağı"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_22",
+        "level": 22,
+        "title": "Mini Sprint #22",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "BOŞ",
+            "clue": "[Günlük Yaşam] Dolunun karşıtı"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "GORİL",
+            "clue": "[Doğa] En iri insansı maymun"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "BUGÜN",
+            "clue": "[Günlük Yaşam] Dün ile yarının arası"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "ŞERİF",
+            "clue": "[Yeşilçam] Yerli western filmlerinde göğsünde yıldız taşıyan kanun adamı"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "EYLÜL",
+            "clue": "[Günlük Yaşam] Okulların açıldığı ay"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_23",
+        "level": 23,
+        "title": "Mini Sprint #23",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "entries": [
+          {
+            "number": 2,
+            "direction": "across",
+            "row": 0,
+            "col": 2,
+            "answer": "SİS",
+            "clue": "[Günlük Yaşam] Yolda görüşü azaltan duman gibi hava"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "FİLİZ",
+            "clue": "[Yeşilçam] Yeşilçam'ın 'dört büyükler'inden ... Akın"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "KEFİR",
+            "clue": "[Mutfak] Mayalanmış sütten yapılan hafif ekşi içecek"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "SİLGİ",
+            "clue": "[Günlük Yaşam] Kurşun kalem yazısını yok eden"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "SAZAN",
+            "clue": "[Doğa] Göletlerde yaşayan, ağzının yanında bıyıkları olan balık"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_24",
+        "level": 24,
+        "title": "Mini Sprint #24",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "entries": [
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "SOĞAN",
+            "clue": "[Günlük Yaşam] Doğrarken gözü yaşartan sebze"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 1,
+            "answer": "KEÇİ",
+            "clue": "[Doğa] Sarp kayalıklara tırmanabilen, oğlağın annesi"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "BÜST",
+            "clue": "[Genel Kültür] Baş ve göğüs bölümünü gösteren heykel"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "DÜĞME",
+            "clue": "[Günlük Yaşam] Gömleğin önünü ilikleyen"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "HİNDİ",
+            "clue": "[Mutfak] Yılbaşı sofralarında bütün pişirilen iri kümes hayvanı"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_25",
+        "level": 25,
+        "title": "Mini Sprint #25",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "GEYİK",
+            "clue": "[Doğa] Erkekleri dallı boynuzlarıyla tanınan memeli"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "HOROZ",
+            "clue": "[Günlük Yaşam] Sabahları öten kümes hayvanı"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "DÜŞ",
+            "clue": "[Günlük Yaşam] Uykuda görülen, rüya"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "YARIŞ",
+            "clue": "[Günlük Yaşam] Birinci gelmek için koşulan"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "KAZMA",
+            "clue": "[Günlük Yaşam] Kürekle birlikte anılan sivri uçlu araç"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_26",
+        "level": 26,
+        "title": "Mini Sprint #26",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "entries": [
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "DENİZ",
+            "clue": "[Günlük Yaşam] Yazın yüzülen tuzlu su"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 1,
+            "answer": "SODA",
+            "clue": "[Mutfak] Karbondioksit eklenmiş içme suyu"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "VİDA",
+            "clue": "[Günlük Yaşam] Tornavidayla sıkılan"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "MANGO",
+            "clue": "[Mutfak] İri ve yassı çekirdekli, turuncu etli tropik meyve"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "PİZZA",
+            "clue": "[Mutfak] İtalya kökenli, yuvarlak ve malzemeli hamur işi"
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "primaryColor": "#1D4ED8",
+      "secondaryColor": "#1E3A8A",
+      "surfaceColor": "#EFF6FF",
+      "puzzle": {
+        "id": "sprint_27",
+        "level": 27,
+        "title": "Mini Sprint #27",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "BLACK",
+            "clue": "[İngilizce] Siyah (A1)"
+          },
+          {
+            "number": 3,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "AUNT",
+            "clue": "[İngilizce] Teyze, hala (A1)"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "EIGHT",
+            "clue": "[İngilizce] Sekiz (A1)"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "BRAVE",
+            "clue": "[İngilizce] Cesur (A2)"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 3,
+            "answer": "CATCH",
+            "clue": "[İngilizce] Yakalamak (A2)"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_28",
+        "level": 28,
+        "title": "Mini Sprint #28",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "ZAYIF",
+            "clue": "[Günlük Yaşam] Şişmanın karşıtı"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "CİĞER",
+            "clue": "[Türkiye] Edirne'nin yaprak gibi doğranıp kızartılan lezzeti"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "TUŞ",
+            "clue": "[Günlük Yaşam] Klavyede basılan"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "YAĞIŞ",
+            "clue": "[Günlük Yaşam] Kar ve dolunun ortak adı"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "FIRIN",
+            "clue": "[Günlük Yaşam] Ekmeğin pişirildiği yer"
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "primaryColor": "#1D4ED8",
+      "secondaryColor": "#1E3A8A",
+      "surfaceColor": "#EFF6FF",
+      "puzzle": {
+        "id": "sprint_29",
+        "level": 29,
+        "title": "Mini Sprint #29",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "UNDER",
+            "clue": "[İngilizce] Altında (A1)"
+          },
+          {
+            "number": 3,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "CHEAP",
+            "clue": "[İngilizce] Ucuz (A1)"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 4,
+            "col": 2,
+            "answer": "SAD",
+            "clue": "[İngilizce] Üzgün (A1)"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "UNCLE",
+            "clue": "[İngilizce] Amca, dayı (A1)"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "DRESS",
+            "clue": "[İngilizce] Elbise (A1)"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_30",
+        "level": 30,
+        "title": "Mini Sprint #30",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "SAVAŞ",
+            "clue": "[Yeşilçam] Tarihi filmlerde orduların karşı karşıya gelmesi"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 3,
+            "col": 1,
+            "answer": "VADİ",
+            "clue": "[Günlük Yaşam] İki dağ arasındaki uzun çukur"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "SAÇ",
+            "clue": "[Günlük Yaşam] Kuaförde kestirilen"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "VAŞAK",
+            "clue": "[Doğa] Kulak uçlarında siyah püskülleri olan yaban kedisi"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "ŞAHİN",
+            "clue": "[Doğa] Doğangillerle sık karıştırılan yırtıcı kuş"
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "primaryColor": "#1D4ED8",
+      "secondaryColor": "#1E3A8A",
+      "surfaceColor": "#EFF6FF",
+      "puzzle": {
+        "id": "sprint_31",
+        "level": 31,
+        "title": "Mini Sprint #31",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "entries": [
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 2,
+            "answer": "EAR",
+            "clue": "[İngilizce] Kulak (A1)"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "EMPTY",
+            "clue": "[İngilizce] Boş (A2)"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "SNAKE",
+            "clue": "[İngilizce] Yılan (A1)"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "SHEEP",
+            "clue": "[İngilizce] Koyun (A1)"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "DIRTY",
+            "clue": "[İngilizce] Kirli (A1)"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_32",
+        "level": 32,
+        "title": "Mini Sprint #32",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "entries": [
+          {
+            "number": 3,
+            "direction": "across",
+            "row": 1,
+            "col": 0,
+            "answer": "ZEBRA",
+            "clue": "[Doğa] Siyah beyaz çizgili Afrika atı"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 3,
+            "col": 0,
+            "answer": "KAĞIT",
+            "clue": "[Günlük Yaşam] Üzerine yazı yazılan ince yaprak"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "UZAK",
+            "clue": "[Günlük Yaşam] Yakının karşıtı"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "LAVTA",
+            "clue": "[Genel Kültür] Uda benzeyen telli çalgı"
+          },
+          {
+            "number": 4,
+            "direction": "down",
+            "row": 1,
+            "col": 2,
+            "answer": "BUĞU",
+            "clue": "[Doğa] Soğuk camda yoğunlaşan su damlacıklarının oluşturduğu tabaka"
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "primaryColor": "#1D4ED8",
+      "secondaryColor": "#1E3A8A",
+      "surfaceColor": "#EFF6FF",
+      "puzzle": {
+        "id": "sprint_33",
+        "level": 33,
+        "title": "Mini Sprint #33",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "entries": [
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 1,
+            "col": 0,
+            "answer": "THREE",
+            "clue": "[İngilizce] Üç (A1)"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 2,
+            "answer": "DRY",
+            "clue": "[İngilizce] Kuru (A2)"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "START",
+            "clue": "[İngilizce] Başlamak (A1)"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "BREAD",
+            "clue": "[İngilizce] Ekmek (A2)"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "HEAVY",
+            "clue": "[İngilizce] Ağır (A2)"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_34",
+        "level": 34,
+        "title": "Mini Sprint #34",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "KUKLA",
+            "clue": "[Günlük Yaşam] İplerle oynatılan bebek"
+          },
+          {
+            "number": 3,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "ZOR",
+            "clue": "[Günlük Yaşam] Kolayın karşıtı"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 4,
+            "col": 1,
+            "answer": "UZUN",
+            "clue": "[Günlük Yaşam] Kısanın karşıtı"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "KUZU",
+            "clue": "[Günlük Yaşam] Koyunun yavrusu"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "AYDAN",
+            "clue": "[Yeşilçam] Çalıkuşu uyarlamasıyla hafızalara kazınan oyuncu ... Şener"
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "primaryColor": "#1D4ED8",
+      "secondaryColor": "#1E3A8A",
+      "surfaceColor": "#EFF6FF",
+      "puzzle": {
+        "id": "sprint_35",
+        "level": 35,
+        "title": "Mini Sprint #35",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "entries": [
+          {
+            "number": 3,
+            "direction": "across",
+            "row": 1,
+            "col": 2,
+            "answer": "TWO",
+            "clue": "[İngilizce] İki (A1)"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 3,
+            "col": 0,
+            "answer": "RULER",
+            "clue": "[İngilizce] Cetvel (A1)"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "SKIRT",
+            "clue": "[İngilizce] Etek (A1)"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "SORRY",
+            "clue": "[İngilizce] Üzgünüm, pardon (A1)"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 1,
+            "col": 2,
+            "answer": "TALL",
+            "clue": "[İngilizce] Uzun boylu (A1)"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_36",
+        "level": 36,
+        "title": "Mini Sprint #36",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "ÇİVİ",
+            "clue": "[Günlük Yaşam] Duvara çekiçle çakılan"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 4,
+            "col": 1,
+            "answer": "İNCE",
+            "clue": "[Günlük Yaşam] Kalının karşıtı"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "ÇİFT",
+            "clue": "[Günlük Yaşam] Tekin karşıtı"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "VAGON",
+            "clue": "[Günlük Yaşam] Trenin yolcu veya yük taşıyan bölümü"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 1,
+            "col": 4,
+            "answer": "LALE",
+            "clue": "[Günlük Yaşam] İstanbul'da adına festival düzenlenen soğanlı çiçek"
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "primaryColor": "#1D4ED8",
+      "secondaryColor": "#1E3A8A",
+      "surfaceColor": "#EFF6FF",
+      "puzzle": {
+        "id": "sprint_37",
+        "level": 37,
+        "title": "Mini Sprint #37",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            4,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "entries": [
+          {
+            "number": 1,
+            "direction": "across",
+            "row": 0,
+            "col": 0,
+            "answer": "MOUTH",
+            "clue": "[İngilizce] Ağız (A1)"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "LEARN",
+            "clue": "[İngilizce] Öğrenmek (A1)"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "SLOW",
+            "clue": "[İngilizce] Yavaş (A1)"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 1,
+            "answer": "ONE",
+            "clue": "[İngilizce] Bir (sayı) (A1)"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 0,
+            "col": 3,
+            "answer": "THROW",
+            "clue": "[İngilizce] Atmak, fırlatmak (A2)"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_38",
+        "level": 38,
+        "title": "Mini Sprint #38",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "entries": [
+          {
+            "number": 3,
+            "direction": "across",
+            "row": 1,
+            "col": 0,
+            "answer": "BALON",
+            "clue": "[Günlük Yaşam] Doğum gününde şişirilen"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 3,
+            "col": 0,
+            "answer": "KOYUN",
+            "clue": "[Doğa] Yünü kırkılan, sürü hâlinde otlayan küçükbaş hayvan"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 1,
+            "answer": "MAYO",
+            "clue": "[Günlük Yaşam] Denize girerken giyilen"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 3,
+            "answer": "DOĞU",
+            "clue": "[Doğa] Güneşin doğduğu ana yön"
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "primaryColor": "#1D4ED8",
+      "secondaryColor": "#1E3A8A",
+      "surfaceColor": "#EFF6FF",
+      "puzzle": {
+        "id": "sprint_39",
+        "level": 39,
+        "title": "Mini Sprint #39",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "entries": [
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "SPOON",
+            "clue": "[İngilizce] Kaşık (A1)"
+          },
+          {
+            "number": 5,
+            "direction": "across",
+            "row": 4,
+            "col": 1,
+            "answer": "GREY",
+            "clue": "[İngilizce] Gri (İngiltere yazımı) (A1)"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 0,
+            "answer": "NOSE",
+            "clue": "[İngilizce] Burun (A1)"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 4,
+            "answer": "SUNNY",
+            "clue": "[İngilizce] Güneşli (A2)"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "row": 1,
+            "col": 2,
+            "answer": "FOUR",
+            "clue": "[İngilizce] Dört (A1)"
+          }
+        ]
+      }
+    },
+    {
+      "language": "tr",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#9A3412",
+      "surfaceColor": "#FFF7ED",
+      "puzzle": {
+        "id": "sprint_40",
+        "level": 40,
+        "title": "Mini Sprint #40",
+        "difficulty": "Hız Turu",
+        "rows": 5,
+        "cols": 5,
+        "revealed": [
+          [
+            4,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "entries": [
+          {
+            "number": 3,
+            "direction": "across",
+            "row": 2,
+            "col": 0,
+            "answer": "SKOR",
+            "clue": "[Günlük Yaşam] Maçın sonucunu gösteren sayılar"
+          },
+          {
+            "number": 4,
+            "direction": "across",
+            "row": 4,
+            "col": 0,
+            "answer": "FİDAN",
+            "clue": "[Doğa] Yeni yetişen küçük ağaç"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "row": 0,
+            "col": 1,
+            "answer": "BEKÇİ",
+            "clue": "[Yeşilçam] Eski filmlerde geceleri mahalleyi dolaşan görevli"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 3,
+            "answer": "HURMA",
+            "clue": "[Mutfak] İftar sofralarının çekirdekli palmiye meyvesi"
+          }
+        ]
+      }
     }
   ]
 }

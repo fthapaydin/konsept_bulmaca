@@ -133,32 +133,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
     _bonusFlashTimer?.cancel();
     _boardController?.dispose();
 
-    final bankItems = List<SprintPuzzleItem>.from(
-      widget.appState.sprintBank?.items ?? const [],
-    );
-    // Havuzu, oyuncunun ZATEN ÇÖZDÜĞÜ 5×5 paket bölümleriyle zenginleştir
-    // (çözülmemiş/kilitli bölümlerin cevapları sprintte ele verilmesin).
-    for (final pack in widget.appState.packs) {
-      if (pack.moduleId == "anagram") continue;
-      for (final lvl in pack.levels) {
-        if (lvl.rows == 5 &&
-            lvl.cols == 5 &&
-            widget.appState.isLevelCompleted(lvl)) {
-          bankItems.add(
-            SprintPuzzleItem(
-              language: pack.language,
-              primaryColor: pack.primaryColor,
-              secondaryColor: pack.secondaryColor,
-              surfaceColor: pack.surfaceColor,
-              puzzle: lvl,
-            ),
-          );
-        }
-      }
-    }
-    bankItems.shuffle(math.Random());
-
-    _deck = bankItems;
+    _deck = widget.appState.shuffledSprintDeck(math.Random());
     _deckIndex = 0;
     _remainingSeconds = _initialSeconds;
     _sprintScore = 0;
@@ -180,6 +155,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
     _boardController?.dispose();
     if (_deck.isEmpty) return;
     final item = _deck[_deckIndex % _deck.length];
+    widget.appState.markSprintBoardSeen(item.puzzle.id);
     _boardController = GameController(
       puzzle: item.puzzle,
       storageKey: 'sprint_session_${_deckIndex}_${item.puzzle.id}',
@@ -515,7 +491,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
           child: Padding(
             padding: EdgeInsets.all(24),
             child: Text(
-              'Mini Sprint için önce paketlerden birkaç 5×5 bulmaca çöz.',
+              'Mini Sprint bulmacaları yüklenemedi. Uygulamayı yeniden aç.',
               textAlign: TextAlign.center,
             ),
           ),

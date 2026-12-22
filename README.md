@@ -4,7 +4,7 @@ Türkçe arayüzlü, Flutter ile geliştirilmiş Android kare bulmaca oyunu. Tem
 
 ## İçerik
 
-Uygulamayla gelen **149 güncel bulmacada 1.868 farklı cevap** var. Testler, içerik dosyaları arasında aynı yazılıştaki cevapların ve klasik bulmacalardaki soru metinlerinin tekrarlanmasını denetler.
+Uygulamayla gelen **173 güncel bulmacada 1.986 farklı cevap** var. Bunlara ek olarak 31 Aralık 2026 – 30 Mart 2027 için 90 günlük takvimde 375 farklı cevap daha bulunur. Testler, içerik dosyaları arasında aynı yazılıştaki cevapların ve klasik bulmacalardaki soru metinlerinin tekrarlanmasını denetler.
 
 | İçerik | Bulmaca | Cevap | Boyut |
 | --- | ---: | ---: | --- |
@@ -14,16 +14,16 @@ Uygulamayla gelen **149 güncel bulmacada 1.868 farklı cevap** var. Testler, i�
 | İngilizce Kelime Avı | 20 | 260 | 6×6 – 10×10 |
 | Günlük yedek havuz | 15 | 164 | 7×7 ve 8×8 |
 | Pazar Eki | 12 | 204 | 10×10 |
-| Mini Sprint | 16 | 80 | 5×5 |
+| Mini Sprint | 40 | 198 | 5×5 |
 | Dev Bulmacalar | 6 | 175 | 12×12, 15×15 ve 20×20 |
 | Türkçe Anagram | 20 | 277 | 12×12 |
-| **Toplam** | **149** | **1.868** | |
+| **Toplam** | **173** | **1.986** | |
 
 - Seviyelerde zorluk düz artmaz: kolay ve zor bölümler karışık gelir.
 - Türkçe Anagramda bir seviyedeki tüm kelimeler tek bir 5–8 harfli havuzdan türetilir. Kelime anlamları gösterilmez. Gönderilen hedef kelime tahtadaki yerine otomatik yerleşir. Bilinen ek kelimeler tahtayı veya cüzdanı değiştirmez.
-- Mini Sprint 90 saniye sürer. Her kelime 5 saniye, tamamlanan her tahta 15 saniye kazandırır. Pas geçmek 5 saniye götürür. Daha önce çözülen 5×5 paket bulmacaları da Sprint destesine katılabilir.
+- Mini Sprint 90 saniye sürer. Her kelime 5 saniye, tamamlanan her tahta 15 saniye kazandırır. Pas geçmek 5 saniye götürür. Tahtalar bitmeden tekrar etmez, önceki turda görülenler sona atılır.
 - İngilizce Kelime Defteri A1, A2, B1 ve B2 düzeyindeki kelimeleri Türkçe anlamlarıyla kaydeder. Arama, favori ve seviye filtreleri kart tekrarında da geçerlidir.
-- Günün Bulmacası ilk bitirmede 2 kat, pazar günleri açılan Pazar Eki 4 kat bitirme ödülü verir. Günlük arşiv son 31 günün çevrimiçi içeriğini, eksik günlerde ise son 15 gün için yerel havuzu kullanır. Döngü tamamlanınca yerel bulmacalar yeniden gelebilir.
+- Günün Bulmacası ilk bitirmede 2 kat, pazar günleri açılan Pazar Eki 4 kat bitirme ödülü verir. Günlük arşiv son 31 günün çevrimiçi içeriğini ya da uygulamayla gelen takvimi (`assets/puzzles/calendar.json`) gösterir. Takvim dışındaki günlerde son 15 gün için yerel havuz kullanılır. Döngü tamamlanınca yerel bulmacalar yeniden gelebilir.
 - Eski kayıtları açmak için saklanan `assets/puzzles/previous.json` (1. baskı) ve `previous_v2.json` (2. baskı) ile tarihli çevrimiçi takvimler bu sayılara dahil değildir.
 
 ## Ödüller ve ipuçları
@@ -64,10 +64,10 @@ lib/
 python tools/generate_puzzles.py --relayout
 
 # Eski takvimi koruyarak sonraki 45 günü ayrı bir dosyada üret
-python tools/generate_firebase_dailies.py --start 2026-12-31 --days 45 --history tools/firebase_daily_puzzles.json --output tools/next_daily_puzzles.json
+python tools/generate_firebase_dailies.py --start 2027-03-31 --days 45 --history assets/puzzles/calendar.json --output tools/yeni_takvim.json
 
 # Firestore belge biçimini yerelde kontrol et
-node tools/seed_daily_puzzles.mjs --dry-run --data tools/next_daily_puzzles.json
+node tools/seed_daily_puzzles.mjs --dry-run --data assets/puzzles/calendar.json
 
 # Özel ses efektleri (8 WAV) ve uygulama ikonlarını yeniden üret
 python tools/generate_sounds.py

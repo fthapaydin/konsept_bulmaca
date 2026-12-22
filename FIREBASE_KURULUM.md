@@ -31,7 +31,7 @@ firebase apps:android:sha:create 1:510425224989:android:245d5e8f6127faf42bf3f4 <
 ```
 
 ### 2. Canlı Günlük Bulmacaları & Arşivi Firestore'a Toplu Yükleme
-Günün Bulmacası ve Günlük Arşiv yalnızca internet bağlantısı varken açılır ve Firestore `daily_puzzles/{YYYY-MM-DD}` koleksiyonundan okunur. 45 günlük yeni bulmaca üretip tek komutla Firestore'a yüklemek için:
+Günün Bulmacası ve Günlük Arşiv yalnızca internet bağlantısı varken açılır. Önce Firestore `daily_puzzles/{YYYY-MM-DD}` koleksiyonuna, o günün belgesi yoksa uygulamayla gelen `assets/puzzles/calendar.json` takvimine bakılır. 45 günlük yeni bulmaca üretip tek komutla Firestore'a yüklemek için:
 ```powershell
 python tools/generate_firebase_dailies.py --start 2026-11-16 --days 45
 # Firebase Console -> Proje Ayarları -> Hizmet Hesapları -> "Yeni özel anahtar oluştur" ile JSON anahtarını indirin (Git'e EKLEMEYİN!)

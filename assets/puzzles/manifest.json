@@ -13,5 +13,6 @@
     "1": "assets/puzzles/previous.json",
     "2": "assets/puzzles/previous_v2.json"
   },
-  "sunday": "assets/puzzles/sunday.json"
+  "sunday": "assets/puzzles/sunday.json",
+  "calendar": "assets/puzzles/calendar.json"
 }

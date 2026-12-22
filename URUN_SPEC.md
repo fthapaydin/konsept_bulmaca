@@ -12,20 +12,22 @@
 
 | Kod | Bulgu | Kabul kriteri | Durum |
 |---|---|---|---|
-| G-1 | Çıkış yapmışken "Tüm İlerlemeyi Sıfırla" denip aynı hesaba dönülünce boş profil bulut yedeğinin üzerine yazılıyordu. | Misafirken yapılan sıfırlama hiçbir hesabın bulut yedeğini silmez. Tekrar girişte yedek geri gelir. Giriş yapmışken sıfırlama eskisi gibi bulutu da sıfırlar. | ⬜ |
-| G-2 | Sıralama kaydı veya bulut yedeği silinemezse hata yutuluyor, oyuncuya "silindi" deniyordu. Hesap gittikten sonra kayıt artık silinemez. | Hesap silmede iki silme de doğrulanır. Biri başarısızsa hesap silinmez ve oyuncu uyarılır. Katılım kapatılırken silme başarısızsa istek cihazda saklanır, bağlantı gelince yeniden denenir. | ⬜ |
-| G-3 | Oyuncu adı herkese açık. Küfür, bağlantı veya görünmez karakter süzülmüyordu. | Sıralamada uygunsuz ad yerine "Oyuncu XXXX" görünür. Süzgeç hem gönderirken hem listelerken çalışır. | ⬜ |
-| G-4 | Kurallar geçmiş veya gelecek tarihe skor yazılmasına ve bütün oyuncuların kayıtlarının topluca okunmasına izin veriyordu. | Skor yalnızca tahtanın gününde yazılır (saat dilimi payıyla). Tahtalar arası sorgu yalnızca kişinin kendi kayıtlarını döndürür. Profil belgesine yalnızca bilinen alanlar yazılır. | ⬜ |
-| G-5 | Bulut profili her harf için dizin kaydı üretiyor. Firestore sınırı belge başına 40.000. Bütün tahtalar yaklaşık 21.000, her günlük yaklaşık 100 kayıt ekliyor. Her gün oynayan biri 6 ay kadar sonra sınırı aşar ve yedekleme sessizce durur. | Biten bulmacanın harfleri saklanmaz. `users.profile` dizinden çıkarılır. | ⬜ |
-| G-6 | Uygulama her türlü bağlantıyı açabiliyordu. | Yalnızca `https` adresleri açılır. | ⬜ |
+| G-1 | Çıkış yapmışken "Tüm İlerlemeyi Sıfırla" denip aynı hesaba dönülünce boş profil bulut yedeğinin üzerine yazılıyordu. | Misafirken yapılan sıfırlama hiçbir hesabın bulut yedeğini silmez. Tekrar girişte yedek geri gelir. Giriş yapmışken sıfırlama eskisi gibi bulutu da sıfırlar. | ✅ |
+| G-2 | Sıralama kaydı veya bulut yedeği silinemezse hata yutuluyor, oyuncuya "silindi" deniyordu. Hesap gittikten sonra kayıt artık silinemez. | Hesap silmede iki silme de doğrulanır. Biri başarısızsa hesap silinmez ve oyuncu uyarılır. Katılım kapatılırken silme başarısızsa istek cihazda saklanır, bağlantı gelince yeniden denenir. | ✅ |
+| G-3 | Oyuncu adı herkese açık. Küfür, bağlantı veya görünmez karakter süzülmüyordu. | Sıralamada uygunsuz ad yerine "Oyuncu XXXX" görünür. Süzgeç hem gönderirken hem listelerken çalışır. | ✅ |
+| G-4 | Kurallar geçmiş veya gelecek tarihe skor yazılmasına ve bütün oyuncuların kayıtlarının topluca okunmasına izin veriyordu. | Skor yalnızca tahtanın gününde yazılır (saat dilimi payıyla). Tahtalar arası sorgu yalnızca kişinin kendi kayıtlarını döndürür. Profil belgesine yalnızca bilinen alanlar yazılır. | 🟡 |
+| G-5 | Bulut profili her harf için dizin kaydı üretiyor. Firestore sınırı belge başına 40.000. Bütün tahtalar yaklaşık 21.000, her günlük yaklaşık 100 kayıt ekliyor. Her gün oynayan biri 6 ay kadar sonra sınırı aşar ve yedekleme sessizce durur. | Biten bulmacanın harfleri saklanmaz. `users.profile` dizinden çıkarılır. | 🟡 |
+| G-6 | Uygulama her türlü bağlantıyı açabiliyordu. | Yalnızca `https` adresleri açılır. | ✅ |
+
+**🟡 maddeler:** Kural ve dizin değişiklikleri `firebase deploy --only firestore:rules,firestore:indexes` ile yüklenince geçerli olur. Kurallar Firestore öykünücüsünde denenmedi. Yüklemeden sonra bir test hesabıyla sıralamaya kayıt, listeleme ve katılımı kapatma akışları denenmeli.
 
 ## 2. Oynanış hataları (H)
 
 | Kod | Bulgu | Kabul kriteri | Durum |
 |---|---|---|---|
-| H-1 | Son harfte uygulama kapanırsa tahta dolu ama "bitmedi" kaydediliyor, bulmaca bir daha bitirilemiyordu. | Dolu ve doğru kaydedilmiş tahta açılınca tamamlanır, ödül bir kez verilir. | ⬜ |
-| H-2 | Kayıtlı yanlış harf, sonradan eklenen açık harfin üzerine yazılıp kilitlenirse tahta çözülemez hâle gelir. | Açık ve kilitli kareler yüklemede her zaman doğru harfi gösterir. | ⬜ |
-| H-3 | `TIPI` cevabı yanlış yazılmış. | Cevap `TİPİ`. | ⬜ |
+| H-1 | Son harfte uygulama kapanırsa tahta dolu ama "bitmedi" kaydediliyor, bulmaca bir daha bitirilemiyordu. | Dolu ve doğru kaydedilmiş tahta açılınca tamamlanır, ödül bir kez verilir. | ✅ |
+| H-2 | Kayıtlı yanlış harf, sonradan eklenen açık harfin üzerine yazılıp kilitlenirse tahta çözülemez hâle gelir. | Açık ve kilitli kareler yüklemede her zaman doğru harfi gösterir. | ✅ |
+| H-3 | `TIPI` cevabı yanlış yazılmış. | Cevap `TİPİ`. | ✅ |
 
 ## 3. Zorluk ve oyuncuyu oyunda tutma (Z)
 
@@ -33,11 +35,13 @@
 
 | Kod | Bulgu | Kabul kriteri | Durum |
 |---|---|---|---|
-| Z-1 | "Zorlu" (3,15) ile "Usta" (3,03) arasında fark yok, ikisinde de hiç açık harf yok. Türkiye 11 "Kolay" etiketli ama takılma 2,2. | Paketlerde ortalama takılma Başlangıç < Kolay < Orta < Zorlu < Usta sırasındadır. "Kolay" bir tahta ortalama "Orta"dan zor değildir. | ⬜ |
-| Z-2 | Yedek günlükte "Zorlu" (0,94) "Orta"dan (1,60) kolay. | Günlük etiketleri ölçülen zorluğa göredir. | ⬜ |
-| Z-3 | Bölümler tek tek açılıyor. Zorluk karışık olduğu için 5. bölümde 10×10 bir tahtaya takılan oyuncunun altın harcamadan başka yolu yok. | Her pakette çözülmemiş en az iki bölüm ücretsiz açıktır. Aynı anda en çok üç açık bölüm kuralı sürer. | ⬜ |
+| Z-1 | "Zorlu" (3,15) ile "Usta" (3,03) arasında fark yok, ikisinde de hiç açık harf yok. Türkiye 11 "Kolay" etiketli ama takılma 2,2. | Paketlerde ortalama takılma Başlangıç < Kolay < Orta < Zorlu < Usta sırasındadır. "Kolay" bir tahta ortalama "Orta"dan zor değildir. | ✅ |
+| Z-2 | Yedek günlükte "Zorlu" (0,94) "Orta"dan (1,60) kolay. | Günlük etiketleri ölçülen zorluğa göredir. | ✅ |
+| Z-3 | Bölümler tek tek açılıyor. Zorluk karışık olduğu için 5. bölümde 10×10 bir tahtaya takılan oyuncunun altın harcamadan başka yolu yok. | Her pakette çözülmemiş en az iki bölüm ücretsiz açıktır. Aynı anda en çok üç açık bölüm kuralı sürer. | ✅ |
 
-**Rakiplerden gelen sınır:** Rakip yorumlarında "çok kolay" şikâyeti de var ([yol haritası, 6.2](MONETIZATION_AND_GROWTH_ROADMAP.md)). Bu yüzden Usta tahtalar bilerek zor kalır, açık kare oranı %10'u geçmez.
+**Sonuç (uygulandı, önce → sonra):** Kolay 0,64 → 0,55 · Orta 1,51 → 1,35 · Zorlu 3,15 → 2,29 · Usta 3,03, değişmedi. En zor "Kolay" bölüm 2,22'den 1,34'e indi. Yedek günlükte Kolay 0,62, Orta 1,14, Zorlu 1,71. Sırayı `python tools/difficulty_report.py` denetler, bozulursa hata verir.
+
+**Rakiplerden gelen sınır:** Rakip yorumlarında "çok kolay" şikâyeti de var ([yol haritası, 6.2](MONETIZATION_AND_GROWTH_ROADMAP.md)). Bu yüzden Usta tahtalar bilerek zor kalır, açık harfleri yoktur.
 
 **Ekonomi:** Kelime artışıyla ipucusuz biten bir paket bölümü ortalama 38 yerine 63 altın kazandırıyor. Bir Harf ipucu 10, bir Kelime ipucu 25 altından başlıyor. Reklam ve satın alma olmadığı için şimdilik değiştirilmedi. Satın alma eklenmeden önce yeniden ayarlanmalı.
 
@@ -45,8 +49,9 @@
 
 | Kod | Bulgu | Kabul kriteri | Durum |
 |---|---|---|---|
-| K-1 | Canlı Firestore'da hiç günlük bulmaca yok. Oyuncular 15 günde bir başa dönen yedek havuzu görüyor. Hazır takvim yalnızca `tools/` içinde duruyor. | 90 günlük takvim uygulamayla gelir, Firestore boş olsa da 31 Aralık 2026 – 30 Mart 2027 arasında her gün farklı bulmaca çıkar. 31 günlük arşivde cevap tekrarı olmaz. Yarım kalmış günlükler kendi tahtasıyla açılır. | ⬜ |
-| K-2 | Mini Sprint 16 tahtaya düşmüş. Havuzu çözülmüş 5×5 bölümlerle büyüten kod, paketlerde 5×5 kalmadığı için çalışmıyor. | En az 40 tahta. Tahtalar bitmeden tekrar etmez, önceki turda görülenler sona atılır. | ⬜ |
+| K-1 | Canlı Firestore'da hiç günlük bulmaca yok. Oyuncular 15 günde bir başa dönen yedek havuzu görüyor. Hazır takvim yalnızca `tools/` içinde duruyor. | 90 günlük takvim uygulamayla gelir, Firestore boş olsa da 31 Aralık 2026 – 30 Mart 2027 arasında her gün farklı bulmaca çıkar. 31 günlük arşivde cevap tekrarı olmaz. Yarım kalmış günlükler kendi tahtasıyla açılır. | ✅ |
+| K-2 | Mini Sprint 16 tahtaya düşmüş. Havuzu çözülmüş 5×5 bölümlerle büyüten kod, paketlerde 5×5 kalmadığı için çalışmıyor. | En az 40 tahta. Tahtalar bitmeden tekrar etmez, önceki turda görülenler sona atılır. | ✅ |
+| K-3 | Günün Bulmacası takvimi artık uygulamanın içinde, yine de internet olmadan açılmıyor. | Bağlantı yokken takvimdeki günlük oynanır, sıralama kaydı yalnızca bağlantı varken gönderilir. Ürün kararı bekliyor. | ⬜ |
 
 **Genel kural:** Paketler, Anagram, yedek günlük, Pazar Eki, Dev ve Mini Sprint arasında bir cevap ve bir tanım yalnızca bir kez geçer. Testler denetler.
 
@@ -54,8 +59,8 @@
 
 | Kod | Bulgu | Kabul kriteri | Durum |
 |---|---|---|---|
-| P-1 | Her harfte bütün profil diske yazılıyor. Kayıt, biten bulmacaların harfleriyle büyüyor. | Biten bulmacanın harfleri kayıttan çıkar (G-5 ile aynı değişiklik). Üst üste gelen kayıtlar birleştirilir, son hâl her zaman yazılır. | ⬜ |
-| P-2 | Açılışta içerik dosyaları sırayla okunuyor. | Dosyalar aynı anda okunur. | ⬜ |
+| P-1 | Her harfte bütün profil diske yazılıyor. Kayıt, biten bulmacaların harfleriyle büyüyor. | Biten bulmacanın harfleri kayıttan çıkar (G-5 ile aynı değişiklik). Üst üste gelen kayıtlar birleştirilir, son hâl her zaman yazılır. | ✅ |
+| P-2 | Açılışta içerik dosyaları sırayla okunuyor. | Dosyalar aynı anda okunur. | ✅ |
 
 ---
 
@@ -77,7 +82,7 @@ Sıralama üç soruya göre: Yeni içerik gerekiyor mu? Rakiplerde karşılığ�
 
 1. Bir tahtada aynı uzunlukta olması gerekmeyen 6–8 satır vardır, en az üç satır 5 harf veya daha uzundur.
 2. Karışık hâl cevabın kendisi değildir ve oyunun kelime listesindeki başka bir kelimeyi vermez.
-3. Aynı harflerden geçerli ikinci bir kelime çıkıyorsa (`KOZA` / `KAZO` gibi yalnız gerçek kelimeler) o cevap kullanılmaz.
+3. Aynı harflerden geçerli ikinci bir kelime çıkıyorsa (`KALEM` / `KELAM` gibi) o cevap kullanılmaz.
 4. Tanım ilk başta kapalıdır. Oyuncu isterse açar, açılan satır yıldızı bir düşürür.
 5. Tanımlar oyuncunun çözmediği paket bölümlerinin cevabını ele vermez. Yalnızca çözülmüş bölümler ve ayrılmış havuz kullanılır.
 6. Sürükleme tek elle çalışır, dokunarak yer değiştirme de vardır.

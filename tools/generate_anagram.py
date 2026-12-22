@@ -108,8 +108,8 @@ def reserved_answers():
             item["puzzle"] for item in data["items"]
         ]
         words.update(e["answer"] for board in boards for e in board["entries"])
-    for name in ("firebase_daily_puzzles", "next_daily_puzzles"):
-        data = json.loads((ROOT / "tools" / f"{name}.json").read_text(encoding="utf-8"))
+    for path in (ROOT / "tools/firebase_daily_puzzles.json", directory / "calendar.json"):
+        data = json.loads(path.read_text(encoding="utf-8"))
         words.update(e["answer"] for board in data.values() for e in board["entries"])
     return words
 
