@@ -3,7 +3,8 @@
 Konsept Bulmaca — Otomatik Kare Bulmaca Üreteci ve Doğrulayıcısı (v2 — 20 Seviye / Konsept).
 
 Kullanım:
-    python tools/generate_puzzles.py
+    python tools/generate_puzzles.py              # kayıtlı yerleşimlerle üret
+    python tools/generate_puzzles.py --relayout   # konseptleri baştan diz (yeni baskı)
 
 Her konsept paketi için oyuncuyu sıkmadan bağlayan 20 kademeli seviye
 (5x5 -> 6x6 -> 7x7 -> 8x8), yüksek kesişimli, kopuksuz ve matematiksel
@@ -13,6 +14,7 @@ olarak doğrulanmış kare bulmacalar üretip assets/puzzles/ klasörüne yazar.
 from __future__ import annotations
 
 import json
+import multiprocessing
 import random
 import re
 import sys
@@ -20,6 +22,7 @@ from collections import deque
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from dense_fill import dense_fill
 from editorial import EXCLUDED, EXTRA_SHORT, PACK_CLUES
 from extra_word_banks import (
     EXTRA_GENEL_KULTUR,
@@ -27,6 +30,7 @@ from extra_word_banks import (
     EXTRA_TURKIYE,
     EXTRA_YESILCAM,
 )
+from more_words import MORE_GENEL, MORE_TURKIYE, MORE_YESILCAM
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "assets" / "puzzles"
@@ -59,35 +63,26 @@ def normalize_word(word: str, lang: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# OPTİMUM 20 SEVİYELİ MOBİL AKICILIK EĞRİSİ (Her konsept için 20 bulmaca)
-# (level, rows, cols, min_words, max_words, initial_reveals, difficulty_label, tier)
+# 20 SEVİYE: zorluk düz bir merdiven değil, kolay ve zor bölümler karışık gelir.
+# (level, rows, cols, min_words, max_words, ingilizce_ek, initial_reveals,
+#  difficulty_label, tier, title_no) — title_no, paketin başlık listesindeki sıra (1-20).
 # ---------------------------------------------------------------------------
+_KINDS = {
+    "B": (6, 7, 8, 1, 2, "Başlangıç", 1),
+    "K": (7, 8, 10, 2, 1, "Kolay", 1),
+    "O": (9, 11, 13, 4, 1, "Orta", 2),
+    "Z": (10, 12, 15, 5, 0, "Zorlu", 3),
+    "U": (10, 12, 16, 5, 0, "Usta", 3),
+}
+_ORDER = [
+    ("B", 1), ("K", 5), ("O", 10), ("B", 2), ("Z", 15),
+    ("K", 6), ("O", 11), ("U", 18), ("B", 3), ("O", 12),
+    ("K", 7), ("Z", 16), ("O", 13), ("K", 8), ("U", 19),
+    ("B", 4), ("O", 14), ("Z", 17), ("K", 9), ("U", 20),
+]
 LEVEL_BLUEPRINTS = [
-    # Başlangıç (5x5 — hızlı tatmin, 2 harf açık)
-    (1,  5, 5,  4,  5, 2, "Başlangıç", 1),
-    (2,  5, 5,  4,  5, 2, "Başlangıç", 1),
-    (3,  5, 5,  4,  6, 2, "Başlangıç", 1),
-    (4,  5, 5,  5,  6, 1, "Başlangıç", 1),
-    # Kolay (6x6 — akıcı tempo, 1-2 harf açık)
-    (5,  6, 6,  5,  6, 2, "Kolay",     1),
-    (6,  6, 6,  5,  7, 1, "Kolay",     1),
-    (7,  6, 6,  5,  7, 1, "Kolay",     1),
-    (8,  6, 6,  6,  8, 1, "Kolay",     2),
-    (9,  6, 6,  6,  8, 1, "Kolay",     2),
-    # Orta (7x7 — mobilin altın boyutu, zengin kesişim)
-    (10, 7, 7,  6,  8, 1, "Orta",      2),
-    (11, 7, 7,  6,  9, 1, "Orta",      2),
-    (12, 7, 7,  7,  9, 1, "Orta",      2),
-    (13, 7, 7,  7,  9, 1, "Orta",      2),
-    (14, 7, 7,  7, 10, 0, "Orta",      2),
-    # Zorlu (7x7 -> 8x8 — sıfır açık harf, tatlı meydan okuma)
-    (15, 7, 7,  7, 10, 0, "Zorlu",     2),
-    (16, 8, 8,  8, 10, 0, "Zorlu",     3),
-    (17, 8, 8,  8, 11, 0, "Zorlu",     3),
-    # Usta (8x8 — final bölümü)
-    (18, 8, 8,  8, 11, 0, "Usta",      3),
-    (19, 8, 8,  8, 12, 0, "Usta",      3),
-    (20, 8, 8,  8, 12, 0, "Usta",      3),
+    (i, _KINDS[k][0], _KINDS[k][0], *_KINDS[k][1:], title)
+    for i, (k, title) in enumerate(_ORDER, 1)
 ]
 
 # ---------------------------------------------------------------------------
@@ -1311,6 +1306,40 @@ def build_single_puzzle(
     return best_result
 
 
+_WORKERS = None
+
+
+def build_dense(
+    rows, cols, min_words, max_words, pools, rng, rounds=150, must_have=None,
+    use_topics=True,
+):
+    """[pools] sırayla denenir; en çok kelimeli yerleşim seçilir.
+
+    Aynı tahta 8 farklı tohumla paralel kurulur, sonuç makineden bağımsızdır.
+    """
+    global _WORKERS
+    if _WORKERS is None:
+        _WORKERS = multiprocessing.Pool(min(8, max(1, multiprocessing.cpu_count() - 4)))
+    best = None
+    for pool in pools:
+        clues = dict(pool)
+        topics = {w: t for w, c in pool if use_topics and (t := extract_topics(w, c))}
+        base = rng.randrange(10**9)
+        jobs = [
+            (rows, cols, list(clues), topics, max_words, base + i, rounds, must_have)
+            for i in range(8)
+        ]
+        score, placed = max(_WORKERS.starmap(dense_fill, jobs, chunksize=1),
+                            key=lambda result: result[0])
+        if best is None or score > best[0]:
+            best = score, [(w, clues[w], r, c, d) for w, r, c, d in placed]
+        if score[0] >= max_words:
+            break
+    if best[0][0] < min_words:
+        raise RuntimeError(f"{rows}x{cols}: yalnızca {best[0][0]} kelime sığdı")
+    return center_placements(rows, cols, best[1])
+
+
 def assign_numbers_and_format(
     puzzle_id: str,
     level: int,
@@ -1483,6 +1512,8 @@ def generate_pack(
     raw_words: List[Tuple[str, str, int]],
     level_titles: List[str],
     seed: int,
+    blocked: Set[str],
+    relayout: bool,
 ) -> dict:
     assert len(level_titles) == len(LEVEL_BLUEPRINTS), f"{pack_id} başlık sayısı 20 olmalı"
     rng = random.Random(seed)
@@ -1494,13 +1525,16 @@ def generate_pack(
     clues.update(PACK_CLUES)
     used_in_pack: Set[str] = set()
     topic_counts: Dict[str, int] = {}
-    prev_level_topics: Set[str] = set()
+    level_topics: Dict[int, Set[str]] = {}
     max_per_topic = 2
     levels = []
 
-    for idx, (lvl, rows, cols, min_w, max_w, rev, diff_label, tier) in enumerate(LEVEL_BLUEPRINTS):
+    # Küçük tahtalar kısa kelimeye muhtaç olduğu için önce onlar kurulur.
+    order = sorted(LEVEL_BLUEPRINTS, key=lambda plan: (plan[1], plan[0]))
+    for (lvl, rows, cols, min_w, max_w, extra, rev, diff_label, tier, title_no) in order:
+        neighbour_topics = level_topics.get(lvl - 1, set()) | level_topics.get(lvl + 1, set())
         puzzle_id = f"{pack_id}_{lvl:02d}"
-        layout = layouts.get(puzzle_id)
+        layout = None if relayout else layouts.get(puzzle_id)
         if layout:
             placements = [
                 (word, clues[word], row, col, direction)
@@ -1513,12 +1547,12 @@ def generate_pack(
             # 2) Aynı kişi/film teması 20 seviyede en fazla 2 kez çıkar ve art arda gelmez.
             unused_all = [
                 (w, c, t) for (w, c, t) in pool
-                if w not in used_in_pack
+                if w not in used_in_pack and w not in blocked
                 and all(topic_counts.get(tp, 0) < max_per_topic for tp in extract_topics(w, c))
             ]
             fresh_topic_unused = [
                 (w, c, t) for (w, c, t) in unused_all
-                if not (extract_topics(w, c) & prev_level_topics)
+                if not (extract_topics(w, c) & neighbour_topics)
             ]
             source_pool = fresh_topic_unused if len(fresh_topic_unused) >= min_w * 4 else unused_all
 
@@ -1538,16 +1572,9 @@ def generate_pack(
                     (w, c) for (w, c, _) in unused_all if (w, c) not in tier_unused and (w, c) not in other_unused
                 ]
 
-            _, placements = build_single_puzzle(
-                rows=rows,
-                cols=cols,
-                min_words=min_w,
-                max_words=max_w,
-                primary_pool=primary,
-                fallback_pool=fallback,
-                rng=rng,
-                trials=340,
-                enforce_topic_uniqueness=True,
+            placements = build_dense(
+                rows, cols, min_w, max_w + (extra if lang == "en" else 0),
+                [primary, fallback], rng,
             )
 
         curr_topics: Set[str] = set()
@@ -1557,12 +1584,12 @@ def generate_pack(
             for tp in extract_topics(w, cl):
                 topic_counts[tp] = topic_counts.get(tp, 0) + 1
                 curr_topics.add(tp)
-        prev_level_topics = curr_topics
+        level_topics[lvl] = curr_topics
 
         puzzle = assign_numbers_and_format(
             puzzle_id=puzzle_id,
             level=lvl,
-            title=level_titles[idx],
+            title=level_titles[title_no - 1],
             difficulty=diff_label,
             rows=rows,
             cols=cols,
@@ -1573,8 +1600,10 @@ def generate_pack(
         if layout:
             puzzle["revealed"] = layout["revealed"]
             validate_puzzle(puzzle)
+        print(f"[OK] {puzzle_id} -> {rows}x{cols} | {len(placements)} kelime", flush=True)
         levels.append(puzzle)
 
+    levels.sort(key=lambda puzzle: puzzle["level"])
     # Paket genelinde %0 kelime tekrarı matematiksel garantisi
     all_answers = [e["answer"] for lvl in levels for e in lvl["entries"]]
     assert len(all_answers) == len(set(all_answers)), (
@@ -1691,24 +1720,15 @@ def generate_daily_bank(
     daily_puzzles = []
 
     daily_configs = [
-        (6, 6, 5, 7, 1, "Kolay"),
-        (7, 7, 6, 8, 1, "Orta"),
-        (7, 7, 7, 9, 0, "Zorlu"),
+        (7, 7, 8, 10, 1, "Kolay"),
+        (8, 8, 9, 12, 1, "Orta"),
+        (7, 7, 8, 11, 0, "Zorlu"),
     ]
 
     for i in range(1, 16):
         rows, cols, min_w, max_w, rev, diff = daily_configs[(i - 1) % len(daily_configs)]
         primary = [(w, c) for (w, c) in combined if w not in used]
-        _, placements = build_single_puzzle(
-            rows=rows,
-            cols=cols,
-            min_words=min_w,
-            max_words=max_w,
-            primary_pool=primary,
-            fallback_pool=primary,
-            rng=rng,
-            trials=240,
-        )
+        placements = build_dense(rows, cols, min_w, max_w, [primary], rng)
         for w, _, _, _, _ in placements:
             used.add(w)
         puzzle = assign_numbers_and_format(
@@ -1756,16 +1776,7 @@ def generate_sunday_bank(
     puzzles = []
     for i in range(1, count + 1):
         primary = [(w, c) for (w, c) in combined if w not in used]
-        _, placements = build_single_puzzle(
-            rows=10,
-            cols=10,
-            min_words=10,
-            max_words=18,
-            primary_pool=primary,
-            fallback_pool=primary,
-            rng=rng,
-            trials=120,
-        )
+        placements = build_dense(10, 10, 14, 20, [primary], rng)
         for w, _, _, _, _ in placements:
             used.add(w)
         puzzle = assign_numbers_and_format(
@@ -1797,17 +1808,17 @@ def generate_mega_bank(reserved: Set[str], seed: int = 202699) -> dict:
     """
     rng = random.Random(seed)
 
-    yesilcam_all = YESILCAM_WORDS + EXTRA_YESILCAM
-    turkiye_all = TURKIYE_WORDS + EXTRA_TURKIYE
+    yesilcam_all = YESILCAM_WORDS + EXTRA_YESILCAM + MORE_YESILCAM
+    turkiye_all = TURKIYE_WORDS + EXTRA_TURKIYE + MORE_TURKIYE
     ingilizce_all = INGILIZCE_WORDS + EXTRA_INGILIZCE
-    gk_all = GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR
+    gk_all = GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR + MORE_GENEL
 
     combined_tr: List[Tuple[str, str]] = []
     seen_tr: Set[str] = set()
     for tag, raw in [
         ("Yeşilçam", yesilcam_all),
         ("Türkiye", turkiye_all),
-        ("Genel Kültür", gk_all),
+        ("Genel Kültür", gk_all + EXTRA_SHORT),
     ]:
         for w, c, _ in dedupe_pool(raw, "tr"):
             if w not in seen_tr:
@@ -1822,32 +1833,32 @@ def generate_mega_bank(reserved: Set[str], seed: int = 202699) -> dict:
     specs = [
         (
             "mega_01", 1, "Yeşilçam Dev Gala", "Büyük Kare", 12, 12,
-            15, 22, 2, "tr", "#B45309", "#7C2D12", "#FFFBEB",
+            18, 28, 2, "tr", "#B45309", "#7C2D12", "#FFFBEB",
             4, 80, 300, 2, yesilcam_pool,
         ),
         (
             "mega_02", 2, "Türkiye Dev Haritası", "Büyük Kare", 12, 12,
-            15, 22, 2, "tr", "#0F766E", "#115E59", "#F0FDFA",
+            18, 28, 2, "tr", "#0F766E", "#115E59", "#F0FDFA",
             6, 100, 400, 2, turkiye_pool,
         ),
         (
             "mega_03", 3, "İngilizce Mega Pratik", "Dev Bulmaca", 15, 15,
-            22, 32, 3, "en", "#1D4ED8", "#1E3A8A", "#EFF6FF",
+            26, 50, 3, "en", "#1D4ED8", "#1E3A8A", "#EFF6FF",
             8, 140, 550, 2, ingilizce_pool,
         ),
         (
             "mega_04", 4, "Bilim & Kültür Maratonu", "Dev Bulmaca", 15, 15,
-            22, 32, 3, "tr", "#6D28D9", "#4C1D95", "#F5F3FF",
+            26, 45, 3, "tr", "#6D28D9", "#4C1D95", "#F5F3FF",
             10, 160, 650, 2, gk_pool,
         ),
         (
             "mega_05", 5, "Büyük Anadolu Efsanesi", "Dev Bulmaca", 15, 15,
-            24, 34, 3, "tr", "#0E7490", "#155E75", "#ECFEFF",
+            26, 45, 3, "tr", "#0E7490", "#155E75", "#ECFEFF",
             12, 180, 750, 3, combined_tr,
         ),
         (
             "mega_06", 6, "20×20 Büyük Şampiyona", "Efsane Dev", 20, 20,
-            38, 56, 4, "tr", "#BE123C", "#881337", "#FFF1F2",
+            43, 80, 4, "tr", "#BE123C", "#881337", "#FFF1F2",
             16, 240, 1000, 3, combined_tr,
         ),
     ]
@@ -1860,16 +1871,12 @@ def generate_mega_bank(reserved: Set[str], seed: int = 202699) -> dict:
         reward_mult, pool,
     ) in specs:
         pool = [(w, c) for w, c in pool if w not in used]
-        trials = 40 if rows >= 15 else 80
-        _, placements = build_single_puzzle(
-            rows=rows,
-            cols=cols,
-            min_words=min_w,
-            max_words=max_w,
-            primary_pool=pool,
-            fallback_pool=pool,
-            rng=rng,
-            trials=trials,
+        placements = build_dense(
+            rows, cols, min_w, max_w,
+            # Tema havuzu yetmezse Türkçe karma havuzdan tamamlanır.
+            [pool] + ([[(w, c) for w, c in combined_tr if w not in used]]
+                      if lang == "tr" else []),
+            rng,
         )
         puzzle = assign_numbers_and_format(
             puzzle_id=pid,
@@ -1913,10 +1920,10 @@ def main() -> None:
         if idx + 1 < len(sys.argv):
             pack_only = sys.argv[idx + 1]
 
-    yesilcam_all = YESILCAM_WORDS + EXTRA_YESILCAM
+    yesilcam_all = YESILCAM_WORDS + EXTRA_YESILCAM + MORE_YESILCAM
     ingilizce_all = INGILIZCE_WORDS + EXTRA_INGILIZCE
-    turkiye_all = TURKIYE_WORDS + EXTRA_TURKIYE
-    gk_all = GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR
+    turkiye_all = TURKIYE_WORDS + EXTRA_TURKIYE + MORE_TURKIYE
+    gk_all = GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR + MORE_GENEL
 
     packs_spec = [
         (
@@ -2015,6 +2022,25 @@ def main() -> None:
         ("Türkiye", turkiye_all),
         ("Genel Kültür", gk_all + EXTRA_SHORT),
     ]
+    # Anagram ve takvime yüklenmiş günlük bulmacaların cevapları ayrılmıştır.
+    anagram_path = OUT_DIR / "anagram.json"
+    upcoming_path = ROOT / "tools" / "next_daily_puzzles.json"
+    blocked = {
+        e["answer"]
+        for board in [
+            *json.loads(anagram_path.read_text(encoding="utf-8"))["levels"],
+            *json.loads(upcoming_path.read_text(encoding="utf-8")).values(),
+        ]
+        for e in board["entries"]
+    } | EXCLUDED
+    # Mini Sprint 90 saniyeliktir; --relayout onu olduğu gibi bırakır.
+    relayout = "--relayout" in sys.argv
+    if relayout:
+        blocked |= {
+            e["answer"]
+            for item in json.loads((OUT_DIR / "sprint.json").read_text(encoding="utf-8"))["items"]
+            for e in item["puzzle"]["entries"]
+        }
     reserved: Set[str] = set()
     pending = {}
     total = 0
@@ -2034,17 +2060,21 @@ def main() -> None:
         total += len(puzzles)
 
     builders = {
-        spec[0]: (lambda spec=spec: generate_pack(*spec)) for spec in packs_spec
+        spec[0]: (lambda spec=spec: generate_pack(
+            *spec, blocked | reserved, relayout)) for spec in packs_spec
     }
     extras = {
-        "sprint": lambda: generate_sprint_bank(tr_pools, ingilizce_all, reserved | EXCLUDED),
-        "mega": lambda: generate_mega_bank(reserved | EXCLUDED),
-        "daily": lambda: generate_daily_bank(tr_pools, reserved | EXCLUDED),
-        "sunday": lambda: generate_sunday_bank(tr_pools, reserved | EXCLUDED),
+        "sprint": lambda: generate_sprint_bank(tr_pools, ingilizce_all, reserved | blocked),
+        "daily": lambda: generate_daily_bank(tr_pools, reserved | blocked),
+        "sunday": lambda: generate_sunday_bank(tr_pools, reserved | blocked),
+        # Geniş tahtalar uzun kelimeyle de dolar; kısa kelimeyi en son kullanır.
+        "mega": lambda: generate_mega_bank(reserved | blocked),
     }
     builders.update(extras)
     single = "sunday" if sunday_only else "mega" if mega_only else pack_only
     targets = {single} if single else set(extras if extras_only else builders)
+    if relayout:
+        targets.discard("sprint")
     for name in builders:
         if name not in targets:
             register(json.loads((OUT_DIR / f"{name}.json").read_text(encoding="utf-8")))
@@ -2056,9 +2086,28 @@ def main() -> None:
 
     # Anagram bağımsız bir editoryal havuzdur. Diğer bankalar yeniden
     # üretilirken bu havuzla çakışma varsa yayımlamadan önce dur.
-    anagram_path = ROOT / "assets/puzzles/anagram.json"
     if anagram_path.exists():
         register(json.loads(anagram_path.read_text(encoding="utf-8")))
+
+    if relayout:
+        layouts = {
+            puzzle["id"]: {
+                "revealed": puzzle["revealed"],
+                **{
+                    direction: [
+                        [e["answer"], e["row"], e["col"]]
+                        for e in puzzle["entries"] if e["direction"] == direction
+                    ]
+                    for direction in ("across", "down")
+                },
+            }
+            for spec in packs_spec if spec[0] in pending
+            for puzzle in pending[spec[0]]["levels"]
+        }
+        lines = [f"    {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in layouts.items()]
+        (ROOT / "tools" / "pack_layouts.json").write_text(
+            "{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8"
+        )
 
     # Tüm doğrulamalar bitmeden yayımlanmış dosyaların üzerine yazma.
     for name, bank in pending.items():
@@ -2076,7 +2125,10 @@ def main() -> None:
                 "daily": "assets/puzzles/daily.json",
                 "mega": "assets/puzzles/mega.json",
                 "sprint": "assets/puzzles/sprint.json",
-                "previousEdition": "assets/puzzles/previous.json",
+                "previousEditions": {
+                    "1": "assets/puzzles/previous.json",
+                    "2": "assets/puzzles/previous_v2.json",
+                },
                 "sunday": "assets/puzzles/sunday.json",
             },
             ensure_ascii=False,

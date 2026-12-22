@@ -11,1208 +11,147 @@
   "surfaceColor": "#F4EDF8",
   "levels": [
     {
-      "id": "anagram_v2_01",
+      "id": "anagram_v3_01",
       "level": 1,
-      "title": "7 kelime",
+      "title": "8 kelime",
       "difficulty": "Başlangıç",
-      "rows": 9,
-      "cols": 9,
+      "rows": 12,
+      "cols": 12,
       "revealed": [],
       "entries": [
         {
           "number": 2,
           "direction": "across",
-          "row": 1,
-          "col": 5,
-          "answer": "BEL",
+          "row": 3,
+          "col": 3,
+          "answer": "BİL",
           "clue": ""
         },
         {
           "number": 3,
           "direction": "across",
           "row": 3,
-          "col": 3,
-          "answer": "BİLET",
+          "col": 7,
+          "answer": "BİT",
           "clue": ""
         },
         {
           "number": 4,
           "direction": "across",
+          "row": 4,
+          "col": 5,
+          "answer": "İLE",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "across",
           "row": 5,
           "col": 1,
-          "answer": "BİT",
+          "answer": "BİLET",
           "clue": ""
         },
         {
           "number": 1,
           "direction": "down",
-          "row": 0,
-          "col": 7,
+          "row": 2,
+          "col": 5,
           "answer": "ELİT",
           "clue": ""
         },
         {
           "number": 2,
           "direction": "down",
-          "row": 1,
-          "col": 5,
-          "answer": "BİLE",
+          "row": 3,
+          "col": 3,
+          "answer": "BEL",
           "clue": ""
         },
         {
           "number": 3,
           "direction": "down",
           "row": 3,
-          "col": 3,
+          "col": 7,
           "answer": "BET",
           "clue": ""
         },
         {
-          "number": 4,
+          "number": 5,
           "direction": "down",
           "row": 5,
           "col": 1,
-          "answer": "BİL",
+          "answer": "BİLE",
           "clue": ""
         }
       ],
-      "letterPool": "LTEBİ",
+      "letterPool": "TELBİ",
       "bonusWords": [
-        "TEL",
-        "İLE"
+        "TEL"
       ]
     },
     {
-      "id": "anagram_v2_02",
+      "id": "anagram_v3_02",
       "level": 2,
-      "title": "7 kelime",
-      "difficulty": "Başlangıç",
-      "rows": 9,
-      "cols": 9,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 1,
-          "col": 1,
-          "answer": "KAT",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 3,
-          "col": 3,
-          "answer": "KOT",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 5,
-          "col": 3,
-          "answer": "TOKA",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 7,
-          "col": 3,
-          "answer": "KOZ",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 1,
-          "col": 3,
-          "answer": "TOK",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 3,
-          "col": 5,
-          "answer": "TAKOZ",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 5,
-          "col": 3,
-          "answer": "TAK",
-          "clue": ""
-        }
-      ],
-      "letterPool": "AOKTZ",
-      "bonusWords": [
-        "AZOT",
-        "KAZ",
-        "KOZA",
-        "OTAK",
-        "TOZ",
-        "ZAT"
-      ]
-    },
-    {
-      "id": "anagram_v2_03",
-      "level": 3,
-      "title": "8 kelime",
+      "title": "15 kelime",
       "difficulty": "Kolay",
-      "rows": 9,
-      "cols": 9,
+      "rows": 12,
+      "cols": 12,
       "revealed": [],
       "entries": [
         {
           "number": 3,
-          "direction": "across",
-          "row": 1,
-          "col": 3,
-          "answer": "ÇIRAK",
-          "clue": ""
-        },
-        {
-          "number": 4,
           "direction": "across",
           "row": 2,
-          "col": 0,
-          "answer": "ÇIRA",
+          "col": 7,
+          "answer": "ÇIK",
           "clue": ""
         },
         {
-          "number": 5,
+          "number": 4,
           "direction": "across",
           "row": 3,
-          "col": 3,
-          "answer": "RAKI",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
+          "col": 4,
           "answer": "KARI",
           "clue": ""
         },
         {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "IRAK",
+          "number": 5,
+          "direction": "across",
+          "row": 5,
+          "col": 6,
+          "answer": "KAÇ",
           "clue": ""
         },
         {
-          "number": 2,
-          "direction": "down",
-          "row": 1,
-          "col": 0,
-          "answer": "AÇIK",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 3,
+          "number": 7,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
           "answer": "ÇARIK",
           "clue": ""
         },
         {
-          "number": 7,
-          "direction": "down",
-          "row": 4,
-          "col": 1,
-          "answer": "AÇKI",
-          "clue": ""
-        }
-      ],
-      "letterPool": "RAIÇK",
-      "bonusWords": [
-        "AKI",
-        "ARI",
-        "ARK",
-        "AÇI",
-        "IRK",
-        "KAR",
-        "KAÇ",
-        "KIR",
-        "KIRAÇ",
-        "ÇAK",
-        "ÇAKI",
-        "ÇAR",
-        "ÇARK",
-        "ÇIK"
-      ]
-    },
-    {
-      "id": "anagram_v2_04",
-      "level": 4,
-      "title": "8 kelime",
-      "difficulty": "Kolay",
-      "rows": 9,
-      "cols": 9,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 4,
-          "answer": "TER",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
-          "col": 4,
-          "answer": "YAT",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 4,
-          "col": 1,
-          "answer": "GAYRET",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 6,
-          "col": 1,
-          "answer": "YER",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 6,
-          "answer": "RET",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "AYET",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 4,
-          "col": 1,
-          "answer": "GAYE",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 4,
-          "col": 3,
-          "answer": "YAR",
-          "clue": ""
-        }
-      ],
-      "letterPool": "GRAEYT",
-      "bonusWords": [
-        "GAR",
-        "RAY",
-        "REY",
-        "TAY"
-      ]
-    },
-    {
-      "id": "anagram_v2_05",
-      "level": 5,
-      "title": "9 kelime",
-      "difficulty": "Kolay",
-      "rows": 10,
-      "cols": 10,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 3,
-          "answer": "ETKİ",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
-          "col": 5,
-          "answer": "TEK",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 4,
-          "col": 4,
-          "answer": "ALET",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 6,
-          "col": 2,
-          "answer": "KALİTE",
-          "clue": ""
-        },
-        {
           "number": 9,
           "direction": "across",
           "row": 8,
+          "col": 1,
+          "answer": "ÇAKI",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 10,
+          "col": 4,
+          "answer": "AÇIK",
+          "clue": ""
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 11,
           "col": 2,
-          "answer": "İLKE",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "KATİL",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 7,
-          "answer": "KİTLE",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 4,
-          "col": 2,
-          "answer": "TEKLİ",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "down",
-          "row": 6,
-          "col": 4,
-          "answer": "LİKE",
-          "clue": ""
-        }
-      ],
-      "letterPool": "TİLKEA",
-      "bonusWords": [
-        "ALT",
-        "ELA",
-        "ELİT",
-        "ETİK",
-        "KAL",
-        "KALE",
-        "KAT",
-        "KEL",
-        "KİL",
-        "KİLE",
-        "LAKE",
-        "TAK",
-        "TAKİ",
-        "TEL",
-        "İLE",
-        "İLK"
-      ]
-    },
-    {
-      "id": "anagram_v2_06",
-      "level": 6,
-      "title": "9 kelime",
-      "difficulty": "Kolay",
-      "rows": 10,
-      "cols": 10,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 2,
-          "col": 4,
-          "answer": "TERS",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 3,
-          "col": 1,
-          "answer": "SOM",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 4,
-          "col": 5,
-          "answer": "MERT",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 1,
-          "answer": "MET",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 6,
-          "col": 3,
-          "answer": "REST",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 1,
-          "col": 5,
-          "answer": "TERMOS",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 2,
-          "col": 7,
-          "answer": "SERT",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 3,
-          "col": 1,
-          "answer": "SEMT",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 3,
-          "col": 3,
-          "answer": "METRO",
-          "clue": ""
-        }
-      ],
-      "letterPool": "RMOETS",
-      "bonusWords": [
-        "MEST",
-        "MOR",
-        "RET",
-        "ROM",
-        "ROT",
-        "SER",
-        "SOR",
-        "STOR",
-        "TER",
-        "TOS"
-      ]
-    },
-    {
-      "id": "anagram_v2_07",
-      "level": 7,
-      "title": "9 kelime",
-      "difficulty": "Orta",
-      "rows": 10,
-      "cols": 10,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 1,
-          "col": 3,
-          "answer": "KISA",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 3,
-          "col": 3,
-          "answer": "SALIK",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 6,
-          "col": 1,
-          "answer": "ISLAK",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 8,
-          "col": 3,
-          "answer": "KIL",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 4,
-          "answer": "SILA",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 6,
-          "answer": "ASIL",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 3,
-          "col": 3,
-          "answer": "SAĞLIK",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 4,
-          "col": 1,
-          "answer": "AĞIL",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 5,
-          "col": 5,
-          "answer": "AKIL",
-          "clue": ""
-        }
-      ],
-      "letterPool": "KSAILĞ",
-      "bonusWords": [
-        "AKI",
-        "AKS",
-        "ASKI",
-        "AĞI",
-        "ISKA",
-        "KAL",
-        "KAS",
-        "LIĞ",
-        "SAL",
-        "SAĞ",
-        "SIK",
-        "SIĞ"
-      ]
-    },
-    {
-      "id": "anagram_v2_08",
-      "level": 8,
-      "title": "9 kelime",
-      "difficulty": "Orta",
-      "rows": 10,
-      "cols": 10,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 3,
-          "col": 1,
-          "answer": "AKAR",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 5,
-          "col": 4,
-          "answer": "MARKA",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 6,
-          "col": 1,
-          "answer": "ARKA",
-          "clue": ""
-        },
-        {
-          "number": 9,
-          "direction": "across",
-          "row": 7,
-          "col": 4,
-          "answer": "KRAMP",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "KARA",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 2,
-          "col": 1,
-          "answer": "PARMAK",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 3,
-          "col": 4,
-          "answer": "RAMAK",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 3,
-          "col": 6,
-          "answer": "KARMA",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "down",
-          "row": 5,
-          "col": 8,
-          "answer": "ARPA",
-          "clue": ""
-        }
-      ],
-      "letterPool": "KRMPAA",
-      "bonusWords": [
-        "AKMA",
-        "AMA",
-        "APAK",
-        "ARK",
-        "ARMA",
-        "KAM",
-        "KAMA",
-        "KAP",
-        "KAPMA",
-        "KAR",
-        "PAK",
-        "PARA",
-        "PARK",
-        "RAP"
-      ]
-    },
-    {
-      "id": "anagram_v2_09",
-      "level": 9,
-      "title": "10 kelime",
-      "difficulty": "Orta",
-      "rows": 10,
-      "cols": 10,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 0,
-          "col": 5,
-          "answer": "MAKİ",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 1,
-          "col": 2,
-          "answer": "İKNA",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 3,
-          "col": 1,
-          "answer": "ANEMİ",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 5,
-          "col": 4,
-          "answer": "MEKAN",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 8,
-          "col": 4,
-          "answer": "İMAN",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "AKNE",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "MAKİNE",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 3,
-          "col": 1,
-          "answer": "AKİM",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 5,
-          "col": 4,
-          "answer": "MANİ",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 5,
-          "col": 7,
-          "answer": "AMİN",
-          "clue": ""
-        }
-      ],
-      "letterPool": "İAKNEM",
-      "bonusWords": [
-        "ANİ",
-        "EKİM",
-        "EKİN",
-        "EMİN",
-        "ENİK",
-        "KAM",
-        "KAN",
-        "KEM",
-        "KEMAN",
-        "KİN",
-        "MEN",
-        "MİKA",
-        "MİNE",
-        "NAM",
-        "NAME",
-        "NEM",
-        "İMA",
-        "İNEK",
-        "İNME"
-      ]
-    },
-    {
-      "id": "anagram_v2_10",
-      "level": 10,
-      "title": "10 kelime",
-      "difficulty": "Orta",
-      "rows": 11,
-      "cols": 11,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 1,
-          "col": 2,
-          "answer": "OKUR",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "FOKURTU",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 5,
-          "answer": "KUTUR",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 7,
-          "col": 7,
-          "answer": "KUR",
-          "clue": ""
-        },
-        {
-          "number": 9,
-          "direction": "across",
-          "row": 9,
-          "col": 5,
-          "answer": "TUR",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 2,
-          "answer": "TORK",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 5,
-          "answer": "ROT",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 3,
-          "col": 6,
-          "answer": "UFUK",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 4,
-          "col": 8,
-          "answer": "KURU",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "down",
-          "row": 7,
-          "col": 7,
-          "answer": "KOR",
-          "clue": ""
-        }
-      ],
-      "letterPool": "UFUOKTR",
-      "bonusWords": [
-        "FOK",
-        "KOF",
-        "KORU",
-        "KOT",
-        "KURT",
-        "KUT",
-        "KUTU",
-        "TOK"
-      ]
-    },
-    {
-      "id": "anagram_v2_11",
-      "level": 11,
-      "title": "10 kelime",
-      "difficulty": "Orta",
-      "rows": 11,
-      "cols": 11,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 1,
-          "col": 2,
-          "answer": "MERA",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 3,
-          "col": 1,
-          "answer": "EREN",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 5,
-          "col": 1,
-          "answer": "DANE",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 6,
-          "col": 6,
-          "answer": "EDER",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 7,
-          "col": 1,
-          "answer": "DERMAN",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 1,
-          "col": 2,
-          "answer": "MERDANE",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 1,
-          "col": 4,
-          "answer": "RENDE",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 3,
-          "col": 6,
-          "answer": "MADEN",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 3,
-          "col": 8,
-          "answer": "ERDEM",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "down",
-          "row": 7,
-          "col": 1,
-          "answer": "DAM",
-          "clue": ""
-        }
-      ],
-      "letterPool": "MREDNAE",
-      "bonusWords": [
-        "DAR",
-        "DEM",
-        "DERE",
-        "EDA",
-        "MEN",
-        "NAM",
-        "NAME",
-        "NAR",
-        "NEM"
-      ]
-    },
-    {
-      "id": "anagram_v2_12",
-      "level": 12,
-      "title": "11 kelime",
-      "difficulty": "Zorlu",
-      "rows": 11,
-      "cols": 11,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 8,
-          "answer": "SAN",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 1,
-          "col": 5,
-          "answer": "ASMA",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 3,
-          "col": 3,
-          "answer": "SAVUNMA",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 5,
-          "col": 3,
-          "answer": "MANA",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "SUNA",
-          "clue": ""
-        },
-        {
-          "number": 9,
-          "direction": "across",
-          "row": 9,
-          "col": 5,
-          "answer": "SANA",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 8,
-          "answer": "SAVMA",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 6,
-          "answer": "SAUNA",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 3,
-          "col": 3,
-          "answer": "SAMAN",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 5,
-          "col": 5,
-          "answer": "NAMUS",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "down",
-          "row": 6,
-          "col": 7,
-          "answer": "AMAN",
-          "clue": ""
-        }
-      ],
-      "letterPool": "MUNVSAA",
-      "bonusWords": [
-        "AMA",
-        "ANA",
-        "AVAM",
-        "AVANS",
-        "MASA",
-        "MASUN",
-        "MAVNA",
-        "NAM",
-        "SAV",
-        "SUNMA"
-      ]
-    },
-    {
-      "id": "anagram_v2_13",
-      "level": 13,
-      "title": "11 kelime",
-      "difficulty": "Zorlu",
-      "rows": 11,
-      "cols": 11,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 2,
-          "col": 7,
-          "answer": "KAP",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 4,
-          "col": 7,
-          "answer": "MAŞA",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 6,
-          "col": 6,
-          "answer": "AŞMA",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 7,
-          "col": 3,
-          "answer": "AŞIK",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 9,
-          "col": 0,
-          "answer": "ŞAKA",
-          "clue": ""
-        },
-        {
-          "number": 9,
-          "direction": "across",
-          "row": 9,
-          "col": 6,
-          "answer": "AKI",
+          "answer": "IRK",
           "clue": ""
         },
         {
@@ -1220,43 +159,457 @@
           "direction": "down",
           "row": 0,
           "col": 9,
-          "answer": "KAPIŞMA",
+          "answer": "RAKI",
           "clue": ""
         },
         {
           "number": 2,
           "direction": "down",
           "row": 2,
-          "col": 7,
-          "answer": "KAMIŞ",
+          "col": 5,
+          "answer": "ÇAR",
           "clue": ""
         },
         {
-          "number": 4,
+          "number": 3,
           "direction": "down",
-          "row": 6,
-          "col": 3,
-          "answer": "PAŞA",
+          "row": 2,
+          "col": 7,
+          "answer": "ÇIRA",
           "clue": ""
         },
         {
           "number": 5,
           "direction": "down",
-          "row": 6,
+          "row": 5,
           "col": 6,
-          "answer": "AKMA",
+          "answer": "KIR",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "ÇAK",
           "clue": ""
         },
         {
           "number": 7,
           "direction": "down",
+          "row": 7,
+          "col": 4,
+          "answer": "ÇIRAK",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 7,
+          "col": 7,
+          "answer": "IRAK",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "down",
           "row": 8,
-          "col": 1,
-          "answer": "ŞAP",
+          "col": 2,
+          "answer": "AÇKI",
           "clue": ""
         }
       ],
-      "letterPool": "KŞAMAIP",
+      "letterPool": "RKIAÇ",
+      "bonusWords": [
+        "AKI",
+        "ARI",
+        "ARK",
+        "AÇI",
+        "KAR",
+        "KIRAÇ",
+        "ÇARK"
+      ]
+    },
+    {
+      "id": "anagram_v3_03",
+      "level": 3,
+      "title": "13 kelime",
+      "difficulty": "Orta",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 2,
+          "col": 5,
+          "answer": "RAMAK",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "ARPA",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "AKAR",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 7,
+          "answer": "KRAMP",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 3,
+          "answer": "MARKA",
+          "clue": ""
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 9,
+          "col": 1,
+          "answer": "ARK",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 2,
+          "col": 6,
+          "answer": "ARKA",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 2,
+          "col": 9,
+          "answer": "KARMA",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "AMA",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 4,
+          "col": 3,
+          "answer": "PARMAK",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 5,
+          "col": 5,
+          "answer": "PARA",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 6,
+          "col": 1,
+          "answer": "KARA",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 6,
+          "col": 7,
+          "answer": "KAP",
+          "clue": ""
+        }
+      ],
+      "letterPool": "RAKPAM",
+      "bonusWords": [
+        "AKMA",
+        "APAK",
+        "ARMA",
+        "KAM",
+        "KAMA",
+        "KAPMA",
+        "KAR",
+        "PAK",
+        "PARK",
+        "RAP"
+      ]
+    },
+    {
+      "id": "anagram_v3_04",
+      "level": 4,
+      "title": "14 kelime",
+      "difficulty": "Kolay",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 1,
+          "col": 1,
+          "answer": "İLK",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 1,
+          "col": 8,
+          "answer": "ELA",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 3,
+          "answer": "ALT",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 1,
+          "answer": "KEL",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 5,
+          "answer": "KATİL",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 2,
+          "answer": "TEK",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 8,
+          "col": 2,
+          "answer": "KAT",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 10,
+          "col": 1,
+          "answer": "LİKE",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 1,
+          "col": 1,
+          "answer": "İLKE",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 3,
+          "answer": "KALİTE",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 8,
+          "answer": "ETKİ",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 5,
+          "answer": "TAK",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 6,
+          "col": 2,
+          "answer": "TEKLİ",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 6,
+          "col": 4,
+          "answer": "KİTLE",
+          "clue": ""
+        }
+      ],
+      "letterPool": "İLETAK",
+      "bonusWords": [
+        "ALET",
+        "ELİT",
+        "ETİK",
+        "KAL",
+        "KALE",
+        "KİL",
+        "KİLE",
+        "LAKE",
+        "TAKİ",
+        "TEL",
+        "İLE"
+      ]
+    },
+    {
+      "id": "anagram_v3_05",
+      "level": 5,
+      "title": "13 kelime",
+      "difficulty": "Zorlu",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 3,
+          "col": 1,
+          "answer": "KAMIŞ",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 4,
+          "col": 5,
+          "answer": "AŞIK",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 6,
+          "col": 2,
+          "answer": "PAŞA",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 7,
+          "answer": "AŞMA",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 8,
+          "col": 2,
+          "answer": "KAPIŞMA",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 1,
+          "col": 1,
+          "answer": "ŞIK",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 3,
+          "col": 3,
+          "answer": "MAŞA",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 3,
+          "col": 5,
+          "answer": "ŞAKA",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 4,
+          "col": 8,
+          "answer": "KIŞ",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 6,
+          "col": 2,
+          "answer": "PAK",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 6,
+          "col": 4,
+          "answer": "ŞAP",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 6,
+          "col": 7,
+          "answer": "AKMA",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 6,
+          "col": 10,
+          "answer": "AKI",
+          "clue": ""
+        }
+      ],
+      "letterPool": "ŞKAPIMA",
       "bonusWords": [
         "AKIM",
         "AMA",
@@ -1265,71 +618,357 @@
         "AŞK",
         "KAM",
         "KAMA",
+        "KAP",
         "KAPI",
         "KAPMA",
         "KAŞ",
         "KAŞIMA",
-        "KIŞ",
-        "PAK",
-        "ŞAPKA",
-        "ŞIK"
+        "ŞAPKA"
       ]
     },
     {
-      "id": "anagram_v2_14",
-      "level": 14,
-      "title": "12 kelime",
-      "difficulty": "Zorlu",
-      "rows": 11,
-      "cols": 11,
+      "id": "anagram_v3_06",
+      "level": 6,
+      "title": "13 kelime",
+      "difficulty": "Kolay",
+      "rows": 12,
+      "cols": 12,
       "revealed": [],
       "entries": [
         {
-          "number": 2,
+          "number": 1,
           "direction": "across",
           "row": 1,
+          "col": 7,
+          "answer": "MERT",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 3,
+          "col": 5,
+          "answer": "MET",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "TERMOS",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 7,
           "col": 1,
-          "answer": "ULAK",
+          "answer": "SOR",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 7,
+          "col": 6,
+          "answer": "SOM",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 8,
+          "col": 3,
+          "answer": "SERT",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 1,
+          "col": 7,
+          "answer": "METRO",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 9,
+          "answer": "REST",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 3,
+          "col": 5,
+          "answer": "MOR",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 5,
+          "col": 3,
+          "answer": "TERS",
           "clue": ""
         },
         {
           "number": 5,
+          "direction": "down",
+          "row": 5,
+          "col": 6,
+          "answer": "MEST",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "SEMT",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 8,
+          "col": 5,
+          "answer": "ROT",
+          "clue": ""
+        }
+      ],
+      "letterPool": "ERMOTS",
+      "bonusWords": [
+        "RET",
+        "ROM",
+        "SER",
+        "STOR",
+        "TER",
+        "TOS"
+      ]
+    },
+    {
+      "id": "anagram_v3_07",
+      "level": 7,
+      "title": "13 kelime",
+      "difficulty": "Orta",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 1,
+          "col": 1,
+          "answer": "MADEN",
+          "clue": ""
+        },
+        {
+          "number": 3,
           "direction": "across",
           "row": 3,
-          "col": 1,
-          "answer": "TAKMA",
+          "col": 0,
+          "answer": "EREN",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 4,
+          "col": 3,
+          "answer": "EDER",
           "clue": ""
         },
         {
           "number": 7,
           "direction": "across",
           "row": 5,
-          "col": 1,
-          "answer": "MUTLAK",
+          "col": 0,
+          "answer": "DAM",
           "clue": ""
         },
         {
-          "number": 9,
+          "number": 8,
           "direction": "across",
-          "row": 6,
+          "row": 5,
           "col": 6,
-          "answer": "ATAK",
-          "clue": ""
-        },
-        {
-          "number": 10,
-          "direction": "across",
-          "row": 7,
-          "col": 2,
-          "answer": "MAKUL",
+          "answer": "ERDEM",
           "clue": ""
         },
         {
           "number": 11,
           "direction": "across",
+          "row": 6,
+          "col": 4,
+          "answer": "MEN",
+          "clue": ""
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 6,
+          "answer": "DAR",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 1,
+          "col": 1,
+          "answer": "MERDANE",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 3,
+          "answer": "DANE",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 4,
+          "col": 4,
+          "answer": "DEM",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 4,
+          "col": 6,
+          "answer": "RENDE",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "DERMAN",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 10,
+          "answer": "MERA",
+          "clue": ""
+        }
+      ],
+      "letterPool": "DERNEAM",
+      "bonusWords": [
+        "DERE",
+        "EDA",
+        "NAM",
+        "NAME",
+        "NAR",
+        "NEM"
+      ]
+    },
+    {
+      "id": "anagram_v3_08",
+      "level": 8,
+      "title": "20 kelime",
+      "difficulty": "Usta",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 4,
+          "answer": "KIN",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "CANLI",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 1,
+          "col": 6,
+          "answer": "AKSAN",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 4,
+          "answer": "AKIN",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 3,
+          "col": 9,
+          "answer": "CAN",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 1,
+          "answer": "SAKAL",
+          "clue": ""
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 1,
+          "answer": "KALIN",
+          "clue": ""
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 7,
+          "col": 7,
+          "answer": "SANCI",
+          "clue": ""
+        },
+        {
+          "number": 15,
+          "direction": "across",
           "row": 9,
           "col": 3,
-          "answer": "ATMA",
+          "answer": "SALINCAK",
+          "clue": ""
+        },
+        {
+          "number": 17,
+          "direction": "across",
+          "row": 11,
+          "col": 2,
+          "answer": "ALIN",
+          "clue": ""
+        },
+        {
+          "number": 18,
+          "direction": "across",
+          "row": 11,
+          "col": 8,
+          "answer": "KINA",
           "clue": ""
         },
         {
@@ -1337,39 +976,191 @@
           "direction": "down",
           "row": 0,
           "col": 2,
-          "answer": "ALMA",
+          "answer": "ANI",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "KISACA",
           "clue": ""
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "TAKA",
+          "row": 0,
+          "col": 6,
+          "answer": "NASIL",
           "clue": ""
         },
         {
           "number": 4,
           "direction": "down",
-          "row": 2,
+          "row": 0,
+          "col": 9,
+          "answer": "KANCA",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 1,
+          "answer": "SAKIN",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 3,
+          "answer": "KALAS",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 5,
+          "col": 10,
+          "answer": "SICAK",
+          "clue": ""
+        },
+        {
+          "number": 14,
+          "direction": "down",
+          "row": 7,
           "col": 8,
-          "answer": "KATMA",
+          "answer": "ANCAK",
+          "clue": ""
+        },
+        {
+          "number": 16,
+          "direction": "down",
+          "row": 9,
+          "col": 4,
+          "answer": "ACI",
+          "clue": ""
+        }
+      ],
+      "letterPool": "CLNSAAKI",
+      "bonusWords": [
+        "AKI",
+        "AKIL",
+        "AKS",
+        "ALAN",
+        "ANA",
+        "ASIL",
+        "ASKI",
+        "ASLAN",
+        "ISKA",
+        "ISLAK",
+        "KAL",
+        "KALAN",
+        "KAN",
+        "KANAL",
+        "KAS",
+        "KASA",
+        "KIL",
+        "KISA",
+        "NACAK",
+        "NAL",
+        "SAL",
+        "SALIK",
+        "SAN",
+        "SANA",
+        "SIK",
+        "SILA"
+      ]
+    },
+    {
+      "id": "anagram_v3_09",
+      "level": 9,
+      "title": "13 kelime",
+      "difficulty": "Orta",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 3,
+          "col": 1,
+          "answer": "İCRA",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 3,
+          "col": 6,
+          "answer": "ALET",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "LACİVERT",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 3,
+          "answer": "LİRA",
+          "clue": ""
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 8,
+          "answer": "LAV",
+          "clue": ""
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 9,
+          "col": 5,
+          "answer": "RET",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 1,
+          "col": 3,
+          "answer": "VARİL",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 2,
+          "col": 7,
+          "answer": "ALEV",
           "clue": ""
         },
         {
           "number": 5,
           "direction": "down",
           "row": 3,
-          "col": 1,
-          "answer": "TAM",
+          "col": 9,
+          "answer": "TER",
           "clue": ""
         },
         {
-          "number": 6,
+          "number": 7,
           "direction": "down",
-          "row": 3,
-          "col": 3,
-          "answer": "KUTLAMA",
+          "row": 5,
+          "col": 4,
+          "answer": "ACİL",
           "clue": ""
         },
         {
@@ -1377,41 +1168,1033 @@
           "direction": "down",
           "row": 5,
           "col": 6,
-          "answer": "KALMA",
+          "answer": "İLAVE",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "EVLİ",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 10,
+          "answer": "TAV",
           "clue": ""
         }
       ],
-      "letterPool": "AKLUMTA",
+      "letterPool": "İARCVETL",
       "bonusWords": [
-        "AKMA",
-        "AKUT",
         "ALT",
+        "ARİ",
+        "ELA",
+        "ELİT",
+        "LİVA",
+        "TEL",
+        "VALİ",
+        "VELİ",
+        "VERİ",
+        "İLE",
+        "İRAT"
+      ]
+    },
+    {
+      "id": "anagram_v3_10",
+      "level": 10,
+      "title": "12 kelime",
+      "difficulty": "Kolay",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 3,
+          "col": 6,
+          "answer": "FOK",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 4,
+          "col": 1,
+          "answer": "TUR",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 6,
+          "col": 1,
+          "answer": "KOT",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 6,
+          "col": 6,
+          "answer": "UFUK",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 7,
+          "col": 3,
+          "answer": "OKUR",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 8,
+          "col": 1,
+          "answer": "KOR",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 9,
+          "col": 3,
+          "answer": "KURU",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 2,
+          "col": 3,
+          "answer": "KUR",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 3,
+          "col": 6,
+          "answer": "FOKURTU",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 3,
+          "col": 8,
+          "answer": "KUTUR",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 4,
+          "col": 1,
+          "answer": "TOK",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 6,
+          "col": 3,
+          "answer": "TORK",
+          "clue": ""
+        }
+      ],
+      "letterPool": "OKFURTU",
+      "bonusWords": [
+        "KOF",
+        "KORU",
+        "KURT",
+        "KUT",
+        "KUTU",
+        "ROT"
+      ]
+    },
+    {
+      "id": "anagram_v3_11",
+      "level": 11,
+      "title": "18 kelime",
+      "difficulty": "Usta",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 9,
+          "answer": "LAF",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "NARA",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 2,
+          "col": 4,
+          "answer": "KARANFİL",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "FAKİR",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 4,
+          "col": 8,
+          "answer": "KAFA",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 6,
+          "col": 6,
+          "answer": "FALAN",
+          "clue": ""
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "KALAN",
+          "clue": ""
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 10,
+          "col": 1,
+          "answer": "FİLAN",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "FRANK",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 9,
+          "answer": "LİF",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 11,
+          "answer": "FAL",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 1,
+          "col": 6,
+          "answer": "KRAL",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "KİR",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 2,
+          "col": 8,
+          "answer": "NAKİL",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 2,
+          "col": 10,
+          "answer": "İRFAN",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "FARK",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 6,
+          "col": 6,
+          "answer": "FAN",
+          "clue": ""
+        },
+        {
+          "number": 13,
+          "direction": "down",
+          "row": 7,
+          "col": 2,
+          "answer": "LAKİN",
+          "clue": ""
+        }
+      ],
+      "letterPool": "RFANİLAK",
+      "bonusWords": [
+        "AKAR",
+        "ALAN",
+        "ANA",
+        "ANİ",
+        "ARK",
+        "ARKA",
+        "ARİ",
+        "FİNAL",
+        "KAL",
+        "KAN",
+        "KANAL",
+        "KAR",
+        "KARA",
+        "KİL",
+        "KİN",
+        "KİRA",
+        "LİRA",
+        "NAL",
+        "NAR",
+        "NİFAK",
+        "RAF",
+        "İKNA",
+        "İLAN",
+        "İLK"
+      ]
+    },
+    {
+      "id": "anagram_v3_12",
+      "level": 12,
+      "title": "16 kelime",
+      "difficulty": "Orta",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 1,
+          "col": 7,
+          "answer": "İNME",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "ANEMİ",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 7,
+          "answer": "AMİN",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "MİNE",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 6,
+          "answer": "MEKAN",
+          "clue": ""
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 9,
+          "col": 0,
+          "answer": "MANİ",
+          "clue": ""
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 10,
+          "col": 3,
+          "answer": "MAKİNE",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "KİN",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 10,
+          "answer": "EMİN",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "AKİM",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 4,
+          "col": 2,
+          "answer": "EKİN",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 4,
+          "col": 7,
+          "answer": "AKNE",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 9,
+          "answer": "İKNA",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 7,
+          "col": 1,
+          "answer": "İMAN",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 7,
+          "col": 3,
+          "answer": "EKİM",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 7,
+          "col": 6,
+          "answer": "MAKİ",
+          "clue": ""
+        }
+      ],
+      "letterPool": "KMAENİ",
+      "bonusWords": [
+        "ANİ",
+        "ENİK",
+        "KAM",
+        "KAN",
+        "KEM",
+        "KEMAN",
+        "MEN",
+        "MİKA",
+        "NAM",
+        "NAME",
+        "NEM",
+        "İMA",
+        "İNEK"
+      ]
+    },
+    {
+      "id": "anagram_v3_13",
+      "level": 13,
+      "title": "13 kelime",
+      "difficulty": "Zorlu",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 7,
+          "answer": "SUNA",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 3,
+          "col": 3,
+          "answer": "SAUNA",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 4,
+          "col": 7,
+          "answer": "NAMUS",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 6,
+          "col": 8,
+          "answer": "ASMA",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
+          "answer": "SAMAN",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "SAVMA",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 10,
+          "col": 4,
+          "answer": "ANA",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 1,
+          "col": 10,
+          "answer": "SAVUNMA",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "SAV",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 2,
+          "col": 7,
+          "answer": "SAN",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 4,
+          "col": 8,
+          "answer": "AMAN",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 7,
+          "col": 4,
+          "answer": "SANA",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 7,
+          "col": 6,
+          "answer": "MANA",
+          "clue": ""
+        }
+      ],
+      "letterPool": "ANVAUSM",
+      "bonusWords": [
+        "AMA",
+        "AVAM",
+        "AVANS",
+        "MASA",
+        "MASUN",
+        "MAVNA",
+        "NAM",
+        "SUNMA"
+      ]
+    },
+    {
+      "id": "anagram_v3_14",
+      "level": 14,
+      "title": "15 kelime",
+      "difficulty": "Orta",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 1,
+          "col": 1,
+          "answer": "YAMALIK",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "KALMA",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 7,
+          "answer": "LAMA",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 4,
+          "col": 4,
+          "answer": "YAKA",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "YAK",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 5,
+          "col": 7,
+          "answer": "YIL",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 6,
+          "col": 3,
+          "answer": "YALI",
+          "clue": ""
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "ALMA",
+          "clue": ""
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 8,
+          "col": 3,
+          "answer": "MALA",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 2,
+          "answer": "AYLIK",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 4,
+          "answer": "ALAY",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 7,
+          "answer": "KALAY",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 0,
+          "answer": "KIYMA",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 9,
+          "answer": "MAL",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 6,
+          "col": 3,
+          "answer": "YAMA",
+          "clue": ""
+        }
+      ],
+      "letterPool": "AILMYAK",
+      "bonusWords": [
+        "AKI",
+        "AKIL",
+        "AKIM",
+        "AKMA",
         "AMA",
         "KAL",
         "KAM",
         "KAMA",
-        "KAMU",
-        "KAT",
-        "KUL",
-        "KUMA",
-        "KUT",
-        "LAMA",
-        "LATA",
-        "MAKAT",
-        "MAKTUL",
-        "MAL",
-        "MALA",
-        "MALT",
-        "MAT",
-        "MUT",
-        "TAK",
-        "TALAK"
+        "KIL",
+        "YAL"
       ]
     },
     {
-      "id": "anagram_v2_15",
+      "id": "anagram_v3_15",
       "level": 15,
-      "title": "12 kelime",
+      "title": "13 kelime",
+      "difficulty": "Usta",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 1,
+          "answer": "YAN",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 1,
+          "answer": "SANDALYE",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 5,
+          "answer": "SALYA",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 5,
+          "answer": "SANDAL",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 7,
+          "col": 2,
+          "answer": "SADE",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 9,
+          "col": 2,
+          "answer": "DANA",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "YAS",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "SAL",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 4,
+          "answer": "EDA",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 7,
+          "answer": "YALAN",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 9,
+          "answer": "YASA",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 6,
+          "col": 3,
+          "answer": "YASAL",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 6,
+          "col": 5,
+          "answer": "SEDA",
+          "clue": ""
+        }
+      ],
+      "letterPool": "NESYLAAD",
+      "bonusWords": [
+        "ADA",
+        "ALAN",
+        "ALAY",
+        "ANA",
+        "ASLAN",
+        "AYNA",
+        "DAL",
+        "DALYA",
+        "DANE",
+        "ELA",
+        "ESNA",
+        "NAL",
+        "NEY",
+        "SAN",
+        "SANA",
+        "SAYA",
+        "SAYE",
+        "SEL",
+        "SELA",
+        "YAL",
+        "YEL"
+      ]
+    },
+    {
+      "id": "anagram_v3_16",
+      "level": 16,
+      "title": "13 kelime",
+      "difficulty": "Kolay",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 1,
+          "col": 2,
+          "answer": "ASIL",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 4,
+          "col": 1,
+          "answer": "KIL",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "ISLAK",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 1,
+          "answer": "SIK",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 7,
+          "answer": "AĞIL",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
+          "answer": "AKIL",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 8,
+          "col": 8,
+          "answer": "SAĞ",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 3,
+          "answer": "SAĞLIK",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 3,
+          "col": 5,
+          "answer": "SALIK",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 4,
+          "col": 1,
+          "answer": "KISA",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "KAL",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 5,
+          "col": 9,
+          "answer": "SILA",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 8,
+          "col": 8,
+          "answer": "SIĞ",
+          "clue": ""
+        }
+      ],
+      "letterPool": "ILKASĞ",
+      "bonusWords": [
+        "AKI",
+        "AKS",
+        "ASKI",
+        "AĞI",
+        "ISKA",
+        "KAS",
+        "LIĞ",
+        "SAL"
+      ]
+    },
+    {
+      "id": "anagram_v3_17",
+      "level": 17,
+      "title": "15 kelime",
       "difficulty": "Zorlu",
       "rows": 12,
       "cols": 12,
@@ -1420,106 +2203,260 @@
         {
           "number": 4,
           "direction": "across",
-          "row": 3,
+          "row": 2,
           "col": 3,
-          "answer": "DEMİRBAŞ",
+          "answer": "TAKMA",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 7,
+          "answer": "TAKA",
           "clue": ""
         },
         {
           "number": 7,
           "direction": "across",
-          "row": 5,
-          "col": 4,
-          "answer": "İRADE",
+          "row": 4,
+          "col": 3,
+          "answer": "KATMA",
           "clue": ""
         },
         {
           "number": 8,
           "direction": "across",
-          "row": 6,
+          "row": 5,
           "col": 0,
-          "answer": "DEM",
+          "answer": "ATMA",
           "clue": ""
         },
         {
           "number": 9,
           "direction": "across",
-          "row": 7,
-          "col": 2,
-          "answer": "İDARE",
-          "clue": ""
-        },
-        {
-          "number": 11,
-          "direction": "across",
-          "row": 8,
-          "col": 0,
-          "answer": "BİR",
+          "row": 5,
+          "col": 7,
+          "answer": "KUL",
           "clue": ""
         },
         {
           "number": 12,
           "direction": "across",
+          "row": 7,
+          "col": 2,
+          "answer": "KUTLAMA",
+          "clue": ""
+        },
+        {
+          "number": 14,
+          "direction": "across",
           "row": 9,
           "col": 4,
-          "answer": "İMA",
+          "answer": "MAT",
           "clue": ""
         },
         {
           "number": 1,
           "direction": "down",
           "row": 1,
-          "col": 10,
-          "answer": "BEŞ",
+          "col": 0,
+          "answer": "MUTLAK",
+          "clue": ""
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 5,
+          "answer": "AKUT",
+          "clue": ""
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 9,
+          "answer": "MAKUL",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 7,
+          "answer": "ATAK",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 3,
+          "answer": "KAMU",
+          "clue": ""
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "ULAK",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 6,
+          "col": 6,
+          "answer": "MALT",
+          "clue": ""
+        },
+        {
+          "number": 13,
+          "direction": "down",
+          "row": 7,
+          "col": 4,
+          "answer": "TAM",
+          "clue": ""
+        }
+      ],
+      "letterPool": "AUKAMLT",
+      "bonusWords": [
+        "AKMA",
+        "ALMA",
+        "ALT",
+        "AMA",
+        "KAL",
+        "KALMA",
+        "KAM",
+        "KAMA",
+        "KAT",
+        "KUMA",
+        "KUT",
+        "LAMA",
+        "LATA",
+        "MAKAT",
+        "MAKTUL",
+        "MAL",
+        "MALA",
+        "MUT",
+        "TAK",
+        "TALAK"
+      ]
+    },
+    {
+      "id": "anagram_v3_18",
+      "level": 18,
+      "title": "12 kelime",
+      "difficulty": "Orta",
+      "rows": 12,
+      "cols": 12,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 3,
+          "answer": "İBARE",
+          "clue": ""
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 1,
+          "answer": "BİR",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "DEMİRBAŞ",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "İBRE",
+          "clue": ""
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 9,
+          "col": 5,
+          "answer": "DEBİ",
+          "clue": ""
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 1,
+          "col": 5,
+          "answer": "BAR",
           "clue": ""
         },
         {
           "number": 2,
           "direction": "down",
           "row": 2,
-          "col": 4,
-          "answer": "DEBİ",
+          "col": 1,
+          "answer": "ABİ",
           "clue": ""
         },
         {
           "number": 3,
           "direction": "down",
           "row": 2,
-          "col": 8,
-          "answer": "İBRE",
+          "col": 3,
+          "answer": "İRADE",
           "clue": ""
         },
         {
-          "number": 5,
+          "number": 4,
           "direction": "down",
-          "row": 3,
-          "col": 6,
-          "answer": "İBARE",
+          "row": 2,
+          "col": 7,
+          "answer": "EMİR",
           "clue": ""
         },
         {
           "number": 6,
           "direction": "down",
+          "row": 3,
+          "col": 9,
+          "answer": "İMA",
+          "clue": ""
+        },
+        {
+          "number": 8,
+          "direction": "down",
           "row": 5,
-          "col": 2,
-          "answer": "EMİR",
+          "col": 6,
+          "answer": "İDARE",
           "clue": ""
         },
         {
           "number": 10,
           "direction": "down",
-          "row": 7,
-          "col": 4,
-          "answer": "ABİ",
+          "row": 6,
+          "col": 1,
+          "answer": "BEŞ",
           "clue": ""
         }
       ],
-      "letterPool": "RBDMEİAŞ",
+      "letterPool": "AMEŞİDBR",
       "bonusWords": [
         "ARİ",
-        "BAR",
         "DAM",
         "DAR",
+        "DEM",
         "DEMİR",
         "EDA",
         "EDİM",
@@ -1530,8 +2467,8 @@
       ]
     },
     {
-      "id": "anagram_v2_16",
-      "level": 16,
+      "id": "anagram_v3_19",
+      "level": 19,
       "title": "13 kelime",
       "difficulty": "Usta",
       "rows": 12,
@@ -1539,198 +2476,51 @@
       "revealed": [],
       "entries": [
         {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 4,
+          "answer": "İHALE",
+          "clue": ""
+        },
+        {
           "number": 4,
           "direction": "across",
-          "row": 3,
-          "col": 4,
-          "answer": "DANA",
+          "row": 4,
+          "col": 7,
+          "answer": "HAL",
           "clue": ""
         },
         {
           "number": 5,
           "direction": "across",
           "row": 5,
-          "col": 4,
-          "answer": "SANDAL",
+          "col": 5,
+          "answer": "ANİ",
           "clue": ""
         },
         {
           "number": 7,
           "direction": "across",
           "row": 7,
-          "col": 5,
-          "answer": "SALYA",
+          "col": 6,
+          "answer": "VELİ",
           "clue": ""
         },
         {
           "number": 9,
           "direction": "across",
           "row": 8,
-          "col": 2,
-          "answer": "SADE",
+          "col": 1,
+          "answer": "HANE",
           "clue": ""
         },
         {
           "number": 11,
           "direction": "across",
-          "row": 9,
-          "col": 7,
-          "answer": "ELA",
-          "clue": ""
-        },
-        {
-          "number": 12,
-          "direction": "across",
           "row": 10,
           "col": 2,
-          "answer": "YALAN",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 1,
-          "col": 9,
-          "answer": "YASAL",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "YASA",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 2,
-          "col": 7,
-          "answer": "SANDALYE",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 6,
-          "col": 2,
-          "answer": "YAS",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "down",
-          "row": 7,
-          "col": 5,
-          "answer": "SEDA",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "down",
-          "row": 7,
-          "col": 9,
-          "answer": "ALAY",
-          "clue": ""
-        },
-        {
-          "number": 10,
-          "direction": "down",
-          "row": 8,
-          "col": 3,
-          "answer": "ANA",
-          "clue": ""
-        }
-      ],
-      "letterPool": "SEALNAYD",
-      "bonusWords": [
-        "ADA",
-        "ALAN",
-        "ASLAN",
-        "AYNA",
-        "DAL",
-        "DALYA",
-        "DANE",
-        "EDA",
-        "ESNA",
-        "NAL",
-        "NEY",
-        "SAL",
-        "SAN",
-        "SANA",
-        "SAYA",
-        "SAYE",
-        "SEL",
-        "SELA",
-        "YAL",
-        "YAN",
-        "YEL"
-      ]
-    },
-    {
-      "id": "anagram_v2_17",
-      "level": 17,
-      "title": "13 kelime",
-      "difficulty": "Usta",
-      "rows": 12,
-      "cols": 12,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 0,
-          "col": 7,
-          "answer": "HAİN",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 1,
-          "col": 3,
-          "answer": "LEVHA",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 3,
-          "col": 2,
-          "answer": "VALİ",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 3,
-          "col": 7,
-          "answer": "EVLİ",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 1,
-          "answer": "İLAVE",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 7,
-          "col": 3,
-          "answer": "ANİ",
-          "clue": ""
-        },
-        {
-          "number": 10,
-          "direction": "across",
-          "row": 9,
-          "col": 2,
-          "answer": "HELA",
+          "answer": "PEHLİVAN",
           "clue": ""
         },
         {
@@ -1738,58 +2528,65 @@
           "direction": "down",
           "row": 0,
           "col": 4,
-          "answer": "PEHLİVAN",
+          "answer": "HAİN",
           "clue": ""
         },
         {
           "number": 2,
           "direction": "down",
-          "row": 0,
+          "row": 1,
+          "col": 8,
+          "answer": "HELA",
+          "clue": ""
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 4,
           "col": 7,
-          "answer": "HANE",
+          "answer": "HİLE",
           "clue": ""
         },
         {
-          "number": 3,
+          "number": 6,
           "direction": "down",
-          "row": 0,
-          "col": 9,
-          "answer": "İHALE",
+          "row": 7,
+          "col": 4,
+          "answer": "LEVHA",
           "clue": ""
         },
         {
-          "number": 5,
+          "number": 7,
           "direction": "down",
-          "row": 3,
-          "col": 2,
-          "answer": "VELİ",
+          "row": 7,
+          "col": 6,
+          "answer": "VALİ",
           "clue": ""
         },
         {
           "number": 8,
           "direction": "down",
           "row": 7,
-          "col": 3,
-          "answer": "ALEV",
+          "col": 9,
+          "answer": "İLAN",
           "clue": ""
         },
         {
-          "number": 9,
+          "number": 10,
           "direction": "down",
-          "row": 7,
-          "col": 5,
-          "answer": "İLAN",
+          "row": 8,
+          "col": 2,
+          "answer": "ALP",
           "clue": ""
         }
       ],
-      "letterPool": "AİLEHNVP",
+      "letterPool": "LANİPHEV",
       "bonusWords": [
-        "ALP",
+        "ALEV",
         "ELA",
-        "HAL",
+        "EVLİ",
         "HALE",
         "HELVA",
-        "HİLE",
         "LAV",
         "LİVA",
         "NAL",
@@ -1797,54 +2594,55 @@
         "PLAN",
         "PİL",
         "PİLAV",
+        "İLAVE",
         "İLE"
       ]
     },
     {
-      "id": "anagram_v2_18",
-      "level": 18,
-      "title": "14 kelime",
+      "id": "anagram_v3_20",
+      "level": 20,
+      "title": "15 kelime",
       "difficulty": "Usta",
       "rows": 12,
       "cols": 12,
       "revealed": [],
       "entries": [
         {
-          "number": 1,
+          "number": 3,
           "direction": "across",
-          "row": 0,
+          "row": 1,
           "col": 6,
-          "answer": "VERİM",
+          "answer": "DEVİR",
           "clue": ""
         },
         {
           "number": 4,
           "direction": "across",
           "row": 2,
-          "col": 3,
-          "answer": "DEVİR",
+          "col": 0,
+          "answer": "DİRENME",
           "clue": ""
         },
         {
-          "number": 6,
+          "number": 5,
           "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "EVRE",
+          "row": 5,
+          "col": 1,
+          "answer": "DEVRİM",
           "clue": ""
         },
         {
           "number": 7,
           "direction": "across",
-          "row": 4,
+          "row": 7,
           "col": 5,
-          "answer": "MİNDER",
+          "answer": "DİN",
           "clue": ""
         },
         {
-          "number": 9,
+          "number": 10,
           "direction": "across",
-          "row": 6,
+          "row": 9,
           "col": 3,
           "answer": "MERDİVEN",
           "clue": ""
@@ -1852,84 +2650,91 @@
         {
           "number": 11,
           "direction": "across",
-          "row": 8,
-          "col": 6,
+          "row": 11,
+          "col": 1,
+          "answer": "EVREN",
+          "clue": ""
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 11,
+          "col": 7,
           "answer": "VERME",
           "clue": ""
         },
         {
-          "number": 13,
-          "direction": "across",
-          "row": 10,
+          "number": 1,
+          "direction": "down",
+          "row": 0,
           "col": 4,
-          "answer": "ERİME",
+          "answer": "MİNDER",
           "clue": ""
         },
         {
           "number": 2,
           "direction": "down",
-          "row": 0,
-          "col": 7,
-          "answer": "EVREN",
+          "row": 1,
+          "col": 2,
+          "answer": "ERİME",
           "clue": ""
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 2,
-          "col": 0,
-          "answer": "DERİN",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 3,
-          "answer": "DENİM",
+          "row": 1,
+          "col": 6,
+          "answer": "DEV",
           "clue": ""
         },
         {
           "number": 5,
           "direction": "down",
-          "row": 2,
-          "col": 10,
-          "answer": "DİRENME",
+          "row": 5,
+          "col": 1,
+          "answer": "DEVİRME",
+          "clue": ""
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 5,
+          "col": 3,
+          "answer": "VERİM",
+          "clue": ""
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 7,
+          "col": 5,
+          "answer": "DERİN",
           "clue": ""
         },
         {
           "number": 8,
           "direction": "down",
-          "row": 4,
+          "row": 7,
+          "col": 10,
+          "answer": "DENİM",
+          "clue": ""
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 8,
           "col": 8,
-          "answer": "DEVİRME",
-          "clue": ""
-        },
-        {
-          "number": 10,
-          "direction": "down",
-          "row": 6,
-          "col": 6,
-          "answer": "DEVRİM",
-          "clue": ""
-        },
-        {
-          "number": 12,
-          "direction": "down",
-          "row": 9,
-          "col": 4,
-          "answer": "DEV",
+          "answer": "EVRE",
           "clue": ""
         }
       ],
-      "letterPool": "İEDMNRVE",
+      "letterPool": "RDİENMVE",
       "bonusWords": [
         "DEM",
         "DEMİR",
         "DERE",
         "DEVE",
         "DEVİNME",
-        "DİN",
         "EDER",
         "EDİM",
         "EMİN",
@@ -1943,339 +2748,6 @@
         "VERİ",
         "İNME",
         "İVME"
-      ]
-    },
-    {
-      "id": "anagram_v2_19",
-      "level": 19,
-      "title": "15 kelime",
-      "difficulty": "Usta",
-      "rows": 12,
-      "cols": 12,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 8,
-          "answer": "KRAL",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
-          "col": 7,
-          "answer": "FRANK",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 5,
-          "col": 6,
-          "answer": "İRFAN",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 6,
-          "col": 4,
-          "answer": "FAL",
-          "clue": ""
-        },
-        {
-          "number": 10,
-          "direction": "across",
-          "row": 7,
-          "col": 8,
-          "answer": "LİRA",
-          "clue": ""
-        },
-        {
-          "number": 11,
-          "direction": "across",
-          "row": 8,
-          "col": 2,
-          "answer": "KALAN",
-          "clue": ""
-        },
-        {
-          "number": 12,
-          "direction": "across",
-          "row": 10,
-          "col": 0,
-          "answer": "KİR",
-          "clue": ""
-        },
-        {
-          "number": 13,
-          "direction": "across",
-          "row": 10,
-          "col": 4,
-          "answer": "NAKİL",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 8,
-          "answer": "KARANFİL",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 11,
-          "answer": "LAKİN",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 4,
-          "col": 6,
-          "answer": "FİLAN",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 5,
-          "col": 10,
-          "answer": "NARA",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "down",
-          "row": 6,
-          "col": 2,
-          "answer": "FAKİR",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "down",
-          "row": 6,
-          "col": 4,
-          "answer": "FALAN",
-          "clue": ""
-        },
-        {
-          "number": 9,
-          "direction": "down",
-          "row": 7,
-          "col": 0,
-          "answer": "FARK",
-          "clue": ""
-        }
-      ],
-      "letterPool": "NFİKALRA",
-      "bonusWords": [
-        "AKAR",
-        "ALAN",
-        "ANA",
-        "ANİ",
-        "ARK",
-        "ARKA",
-        "ARİ",
-        "FAN",
-        "FİNAL",
-        "KAFA",
-        "KAL",
-        "KAN",
-        "KANAL",
-        "KAR",
-        "KARA",
-        "KİL",
-        "KİN",
-        "KİRA",
-        "LAF",
-        "LİF",
-        "NAL",
-        "NAR",
-        "NİFAK",
-        "RAF",
-        "İKNA",
-        "İLAN",
-        "İLK"
-      ]
-    },
-    {
-      "id": "anagram_v2_20",
-      "level": 20,
-      "title": "16 kelime",
-      "difficulty": "Usta",
-      "rows": 12,
-      "cols": 12,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 1,
-          "answer": "SALINCAK",
-          "clue": ""
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 1,
-          "col": 8,
-          "answer": "ALIN",
-          "clue": ""
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 2,
-          "col": 1,
-          "answer": "KAL",
-          "clue": ""
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 4,
-          "col": 4,
-          "answer": "AKSAN",
-          "clue": ""
-        },
-        {
-          "number": 9,
-          "direction": "across",
-          "row": 6,
-          "col": 4,
-          "answer": "KALAS",
-          "clue": ""
-        },
-        {
-          "number": 11,
-          "direction": "across",
-          "row": 8,
-          "col": 4,
-          "answer": "SAKIN",
-          "clue": ""
-        },
-        {
-          "number": 13,
-          "direction": "across",
-          "row": 9,
-          "col": 0,
-          "answer": "KANCA",
-          "clue": ""
-        },
-        {
-          "number": 14,
-          "direction": "across",
-          "row": 10,
-          "col": 4,
-          "answer": "CANLI",
-          "clue": ""
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 1,
-          "answer": "SAKAL",
-          "clue": ""
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 8,
-          "answer": "KALIN",
-          "clue": ""
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 10,
-          "answer": "SICAK",
-          "clue": ""
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 2,
-          "col": 6,
-          "answer": "NASIL",
-          "clue": ""
-        },
-        {
-          "number": 8,
-          "direction": "down",
-          "row": 5,
-          "col": 0,
-          "answer": "ANCAK",
-          "clue": ""
-        },
-        {
-          "number": 9,
-          "direction": "down",
-          "row": 6,
-          "col": 4,
-          "answer": "KISACA",
-          "clue": ""
-        },
-        {
-          "number": 10,
-          "direction": "down",
-          "row": 6,
-          "col": 8,
-          "answer": "SANCI",
-          "clue": ""
-        },
-        {
-          "number": 12,
-          "direction": "down",
-          "row": 8,
-          "col": 6,
-          "answer": "KINA",
-          "clue": ""
-        }
-      ],
-      "letterPool": "NSAAKICL",
-      "bonusWords": [
-        "ACI",
-        "AKI",
-        "AKIL",
-        "AKIN",
-        "AKS",
-        "ALAN",
-        "ANA",
-        "ANI",
-        "ASIL",
-        "ASKI",
-        "ASLAN",
-        "CAN",
-        "ISKA",
-        "ISLAK",
-        "KALAN",
-        "KAN",
-        "KANAL",
-        "KAS",
-        "KASA",
-        "KIL",
-        "KIN",
-        "KISA",
-        "NACAK",
-        "NAL",
-        "SAL",
-        "SALIK",
-        "SAN",
-        "SANA",
-        "SIK",
-        "SILA"
       ]
     }
   ]

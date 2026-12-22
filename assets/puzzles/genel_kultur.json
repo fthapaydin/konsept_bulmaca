@@ -15,135 +15,95 @@
       "level": 1,
       "title": "Temel Bilgi",
       "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "rows": 6,
+      "cols": 6,
       "revealed": [
         [
-          4,
-          0
+          3,
+          1
         ],
         [
-          4,
-          4
+          5,
+          1
         ]
       ],
       "entries": [
         {
-          "number": 3,
+          "number": 1,
           "direction": "across",
-          "row": 2,
+          "row": 0,
           "col": 0,
+          "answer": "TOPLAM",
+          "clue": "Artı işleminin sonucu"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 3,
+          "col": 1,
           "answer": "KEMİK",
           "clue": "İskelet sistemimizi oluşturan sert doku"
         },
         {
-          "number": 5,
+          "number": 6,
           "direction": "across",
-          "row": 4,
+          "row": 5,
           "col": 0,
-          "answer": "TENİS",
-          "clue": "Raket ve file ile kortta oynanan spor"
+          "answer": "ADALET",
+          "clue": "Terazinin simgelediği hak kavramı"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
           "col": 0,
-          "answer": "ROKET",
-          "clue": "Uzaya araç taşımak için itki üreten fırlatma sistemi"
+          "answer": "TÜY",
+          "clue": "Kuşun vücudunu kaplayan hafif yapı"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
           "col": 2,
-          "answer": "ZAMAN",
-          "clue": "Saatle ölçtüğümüz, geçmişten geleceğe akan kavram"
+          "answer": "PİRE",
+          "clue": "Köpeklerin tüyünde yaşayan zıplayan böcek"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "MİSKET",
+          "clue": "Çocukların yere atıp yuvarladığı cam bilye"
         },
         {
           "number": 4,
           "direction": "down",
-          "row": 2,
-          "col": 4,
-          "answer": "KAS",
-          "clue": "İskeleti hareket ettiren, uzayıp kısalabilen doku"
+          "row": 3,
+          "col": 1,
+          "answer": "KOD",
+          "clue": "Bilgisayarlara ne yapacağını söyleyen komut dizisi"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 3,
+          "answer": "MİL",
+          "clue": "Denizcilikte ve havacılıkta kullanılan mesafe birimi"
         }
       ]
     },
     {
       "id": "genel_kultur_02",
       "level": 2,
-      "title": "Isınma Turu",
-      "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "title": "Karışık Sepet",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
       "revealed": [
         [
           2,
-          0
-        ],
-        [
-          0,
-          2
-        ]
-      ],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "KUTUP",
-          "clue": "Dünya'nın en kuzey ve en güney buzlu uçları"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "DAVUL",
-          "clue": "Tokmakla vurularak ritim tutulan vurmalı çalgı"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "KOD",
-          "clue": "Bilgisayarlara ne yapacağını söyleyen komut dizisi"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 2,
-          "answer": "TUVAL",
-          "clue": "Yağlı boya resim yapılan gergin bez yüzey"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 4,
-          "answer": "PİL",
-          "clue": "Kimyasal enerjiyi elektriğe çeviren taşınabilir güç kaynağı"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_03",
-      "level": 3,
-      "title": "Merak Durağı",
-      "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
-      "revealed": [
-        [
-          0,
-          0
-        ],
-        [
-          4,
           4
         ]
       ],
@@ -153,180 +113,415 @@
           "direction": "across",
           "row": 0,
           "col": 0,
-          "answer": "EVRİM",
-          "clue": "Canlı türlerinin uzun zaman içinde değişim süreci"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 2,
-          "answer": "SİS",
-          "clue": "Yere yakın su damlacıklarının görüşü azalttığı hava olayı"
+          "answer": "KITA",
+          "clue": "Asya ve Afrika gibi büyük kara parçası"
         },
         {
           "number": 5,
           "direction": "across",
-          "row": 4,
-          "col": 2,
-          "answer": "MİL",
-          "clue": "Denizcilikte ve havacılıkta kullanılan mesafe birimi"
+          "row": 2,
+          "col": 0,
+          "answer": "SERİN",
+          "clue": "Ne sıcak ne soğuk, hafif üşüten"
         },
         {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 4,
+          "answer": "CİN",
+          "clue": "Alaaddin'in lambasından çıkan varlık"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
           "col": 0,
-          "answer": "ELMAS",
-          "clue": "Doğadaki en sert mineral, saf karbon"
+          "answer": "NİNNİ",
+          "clue": "Bebeği uyutmak için söylenen ezgi"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "KRALİÇE",
+          "clue": "Arı kovanının yumurtlayan başı"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
           "col": 2,
-          "answer": "RESİM",
-          "clue": "Boya ve fırçayla yüzeyde oluşturulan görsel sanat"
+          "answer": "TIR",
+          "clue": "Uzun yolda yük taşıyan çok tekerlekli kamyon"
         },
         {
           "number": 3,
           "direction": "down",
           "row": 0,
+          "col": 6,
+          "answer": "TURNİKE",
+          "clue": "Metroya kart basarak geçilen döner engel"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
           "col": 4,
-          "answer": "MASAL",
-          "clue": "Olağanüstü olaylarla dolu, 'Bir varmış bir yokmuş' anlatısı"
+          "answer": "İNCİ",
+          "clue": "İstiridyenin içinde oluşan değerli tane"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 0,
+          "answer": "SİNEK",
+          "clue": "Vızıldayan küçük kanatlı böcek"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 3,
+          "answer": "NİL",
+          "clue": "Kuzeye akan, Afrika'nın en uzun nehri"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_03",
+      "level": 3,
+      "title": "Ufuk Açıcı",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          7,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 2,
+          "answer": "NAKARAT",
+          "clue": "Şarkının her kıtadan sonra tekrarlanan bölümü"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 2,
+          "answer": "PAPAĞAN",
+          "clue": "İnsan sesini taklit edebilen renkli kuş"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "FARE",
+          "clue": "Ekrandaki imleci yönlendiren giriş aygıtı"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 4,
+          "answer": "HACİM",
+          "clue": "Üç boyutlu cismin uzayda kapladığı yer"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "BANKA",
+          "clue": "Paranın yatırılıp çekildiği kurum"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 8,
+          "col": 6,
+          "answer": "GÜÇ",
+          "clue": "Watt ile ölçülen büyüklük"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "VANA",
+          "clue": "Borudaki akışı açıp kapatan parça"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "BATARYA",
+          "clue": "Telefonlara enerji sağlayan yeniden şarj edilebilir pil"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "GALAKSİ",
+          "clue": "Milyarlarca yıldızdan oluşan sistem, gökada"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 0,
+          "answer": "ALFABE",
+          "clue": "Bir dilin seslerini gösteren harfler dizisi"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 2,
+          "answer": "PİRİNÇ",
+          "clue": "Pilavı yapılan beyaz tahıl"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 6,
+          "col": 4,
+          "answer": "HAP",
+          "clue": "Suyla yutulan küçük ilaç"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 6,
+          "col": 8,
+          "answer": "MAÇ",
+          "clue": "İki takım veya sporcu arasındaki resmi karşılaşma"
         }
       ]
     },
     {
       "id": "genel_kultur_04",
       "level": 4,
-      "title": "Bilgi Yarışı",
+      "title": "Isınma Turu",
       "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "rows": 6,
+      "cols": 6,
       "revealed": [
         [
           2,
-          0
+          2
+        ],
+        [
+          3,
+          4
         ]
       ],
       "entries": [
         {
-          "number": 2,
+          "number": 1,
           "direction": "across",
           "row": 0,
-          "col": 2,
-          "answer": "KÖK",
-          "clue": "Bitkilerin toprağa tutunup su aldığı kısım"
+          "col": 0,
+          "answer": "DOMİNO",
+          "clue": "Noktalı taşların uç uca dizildiği oyun"
         },
         {
           "number": 4,
           "direction": "across",
           "row": 2,
           "col": 0,
-          "answer": "GİTAR",
-          "clue": "Altı telli, akor ve solo çalınan popüler enstrüman"
+          "answer": "DIŞ",
+          "clue": "İçin karşıtı"
         },
         {
           "number": 5,
           "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "KUPA",
-          "clue": "Turnuva şampiyonlarına verilen simgesel ödül"
+          "row": 3,
+          "col": 2,
+          "answer": "AĞAÇ",
+          "clue": "Fotosentezle oksijen üreten odunsu büyük bitki"
         },
         {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "LİG",
-          "clue": "Takımların sezon boyu puan topladığı yarışma düzeni"
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 1,
+          "answer": "BETON",
+          "clue": "Çimento, kum ve çakıldan yapılan yapı malzemesi"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
           "col": 2,
-          "answer": "KİTAP",
-          "clue": "Sayfaları ciltlenmiş basılı eser"
+          "answer": "MEŞALE",
+          "clue": "Olimpiyatlarda elden ele taşınan ateş"
         },
         {
           "number": 3,
           "direction": "down",
           "row": 0,
           "col": 4,
-          "answer": "KARE",
-          "clue": "Dört kenarı eşit ve açıları 90 derece olan şekil"
+          "answer": "NOTA",
+          "clue": "Müzik seslerini kağıda aktaran işaretler"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 0,
+          "answer": "DAL",
+          "clue": "Ağacın gövdesinden uzanan kolları"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 5,
+          "answer": "ÇİN",
+          "clue": "Büyük Seddi'yle ünlü ülke"
         }
       ]
     },
     {
       "id": "genel_kultur_05",
       "level": 5,
-      "title": "Karışık Sepet",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          0,
-          0
-        ],
-        [
-          4,
-          2
-        ]
-      ],
+      "title": "Keşif Yolu",
+      "difficulty": "Zorlu",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
       "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "DALGA",
-          "clue": "Deniz yüzeyinde kabarıp ilerleyen su"
-        },
         {
           "number": 3,
           "direction": "across",
-          "row": 2,
-          "col": 2,
-          "answer": "KITA",
-          "clue": "Asya ve Afrika gibi büyük kara parçası"
+          "row": 0,
+          "col": 7,
+          "answer": "GEN",
+          "clue": "Kalıtsal özellikleri nesilden nesile aktaran DNA parçası"
         },
         {
-          "number": 4,
+          "number": 5,
           "direction": "across",
-          "row": 4,
+          "row": 1,
           "col": 0,
-          "answer": "ROMAN",
-          "clue": "Geniş kurgulu, uzun edebi anlatı türü"
+          "answer": "ATMOSFER",
+          "clue": "Dünya'yı saran koruyucu gaz tabakası"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "ASTRONOM",
+          "clue": "Gök cisimlerini ve evreni inceleyen bilim insanı"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "ARP",
+          "clue": "Parmakla çalınan büyük, çok telli çalgı"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
+          "answer": "YELKEN",
+          "clue": "Rüzgar gücüyle denizde yarış yapılan olimpik spor"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "BANJO",
+          "clue": "Country müziğinin yuvarlak gövdeli telli çalgısı"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 4,
+          "answer": "TAKVİM",
+          "clue": "Gün, hafta ve ayları düzenli gösteren zaman çizelgesi"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
           "col": 0,
-          "answer": "DEMİR",
-          "clue": "Simgesi Fe olan, hemoglobinde bulunan metal"
+          "answer": "MADALYA",
+          "clue": "Olimpiyatlarda ilk üçe giren sporculara takılan ödül"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
           "col": 4,
-          "answer": "ANTEN",
-          "clue": "Radyo dalgalarını alan veya yayan düzenek"
+          "answer": "OSLO",
+          "clue": "Norveç'in başkenti"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 2,
+          "row": 0,
+          "col": 7,
+          "answer": "GRAM",
+          "clue": "Bin tanesi bir kiloyu eden kütle birimi"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 9,
+          "answer": "NİNE",
+          "clue": "Anne veya babanın annesi"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
           "col": 2,
-          "answer": "KÜME",
-          "clue": "Matematikte belirli nesneler topluluğu"
+          "answer": "TIRPAN",
+          "clue": "Ot biçilen uzun saplı araç"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 3,
+          "col": 6,
+          "answer": "OKÇULUK",
+          "clue": "Yay ve okla hedefi on ikiden vurma sporu"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 4,
+          "col": 8,
+          "answer": "BATERİ",
+          "clue": "Modern müzikte ritim tutan davul ve zil seti"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 6,
+          "col": 4,
+          "answer": "İYOT",
+          "clue": "Sofra tuzuna katılan, tiroide gerekli element"
         }
       ]
     },
@@ -335,216 +530,1484 @@
       "level": 6,
       "title": "Hızlı Sorular",
       "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
+      "rows": 7,
+      "cols": 7,
       "revealed": [
         [
-          3,
-          0
+          0,
+          5
         ]
       ],
       "entries": [
         {
           "number": 2,
           "direction": "across",
-          "row": 1,
-          "col": 0,
-          "answer": "BİLİM",
-          "clue": "Deney ve gözleme dayalı sistemli bilgi bütünü"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "KOTA",
-          "clue": "Bir ürünün ithalatına konan miktar sınırı"
+          "row": 0,
+          "col": 3,
+          "answer": "BAKÜ",
+          "clue": "Azerbaycan'ın başkenti"
         },
         {
           "number": 5,
           "direction": "across",
-          "row": 4,
-          "col": 3,
-          "answer": "SAÇ",
-          "clue": "İnsan başını kaplayan, keratinden oluşan kıllar"
+          "row": 2,
+          "col": 0,
+          "answer": "İSİM",
+          "clue": "Varlıkları karşılayan sözcük türü"
         },
         {
           "number": 6,
           "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "ROMA",
-          "clue": "Kolezyum ve hukukuyla antik çağın büyük imparatorluğu"
+          "row": 3,
+          "col": 4,
+          "answer": "YEM",
+          "clue": "Balık tutarken oltaya takılan"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 4,
+          "col": 1,
+          "answer": "NEŞE",
+          "clue": "Sevinç, keyif"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 1,
+          "answer": "KANEPE",
+          "clue": "Birkaç kişinin oturabildiği döşemeli mobilya"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
-          "col": 3,
-          "answer": "PİYASA",
-          "clue": "Ekonomide alıcılarla satıcıların buluştuğu ortam"
+          "col": 0,
+          "answer": "İKİZ",
+          "clue": "Aynı doğumda dünyaya gelen iki kardeşten her biri"
         },
         {
-          "number": 2,
+          "number": 3,
           "direction": "down",
-          "row": 1,
-          "col": 0,
-          "answer": "BAKIR",
-          "clue": "Elektrik kablolarında kullanılan kızıl iletken metal"
+          "row": 0,
+          "col": 5,
+          "answer": "KARE",
+          "clue": "Dört kenarı eşit ve açıları 90 derece olan şekil"
         },
         {
           "number": 4,
           "direction": "down",
+          "row": 1,
+          "col": 2,
+          "answer": "SİNEMA",
+          "clue": "Yedinci sanat olarak adlandırılan hareketli görüntü sanatı"
+        },
+        {
+          "number": 6,
+          "direction": "down",
           "row": 3,
-          "col": 5,
-          "answer": "AÇI",
-          "clue": "Başlangıç noktaları ortak iki ışının oluşturduğu şekil"
+          "col": 4,
+          "answer": "YELE",
+          "clue": "Erkek aslanın boynunu çevreleyen kıllar"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 6,
+          "answer": "MÜZE",
+          "clue": "Tarihi ve sanatsal eserlerin sergilendiği kurum"
         }
       ]
     },
     {
       "id": "genel_kultur_07",
       "level": 7,
-      "title": "Bilgi Avı",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
+      "title": "Geniş Kültür",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
       "revealed": [
         [
           0,
-          2
+          4
         ]
       ],
       "entries": [
         {
-          "number": 1,
+          "number": 2,
           "direction": "across",
           "row": 0,
+          "col": 4,
+          "answer": "PLATO",
+          "clue": "Akarsularca derin yarılmış yüksek geniş düzlük"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 1,
           "col": 0,
-          "answer": "ÇİZİM",
-          "clue": "Kalem veya kömürle oluşturulan görsel tasarım"
+          "answer": "DELHİ",
+          "clue": "Hindistan'ın başkentinin adında geçen şehir"
         },
         {
           "number": 4,
           "direction": "across",
-          "row": 3,
-          "col": 1,
-          "answer": "TARİH",
-          "clue": "İnsanlığın geçmişini belgelerle inceleyen bilim dalı"
+          "row": 2,
+          "col": 4,
+          "answer": "RAKET",
+          "clue": "Tenis topuna vurulan saplı araç"
         },
         {
-          "number": 5,
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "MALTA",
+          "clue": "Sicilya'nın güneyindeki ada ülkesi"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 4,
+          "answer": "MAKAM",
+          "clue": "Türk müziğinde hicaz veya nihavent gibi ezgi düzeni"
+        },
+        {
+          "number": 9,
           "direction": "across",
           "row": 5,
           "col": 0,
-          "answer": "UZAY",
-          "clue": "Atmosferin ötesindeki boşluk"
+          "answer": "SEVGİ",
+          "clue": "Birine duyulan sıcak bağlılık"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 4,
+          "answer": "TORBA",
+          "clue": "İçine eşya konan ağzı açık kese"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 8,
+          "col": 1,
+          "answer": "OKYANUS",
+          "clue": "Kıtaları birbirinden ayıran büyük su kütlesi"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
-          "col": 0,
-          "answer": "ÇAP",
-          "clue": "Merkezden geçip çemberin iki noktasını birleştiren doğru parçası"
+          "col": 1,
+          "answer": "ZEKA",
+          "clue": "Öğrenme, akıl yürütme ve problem çözme yetisi"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 2,
-          "answer": "ZEKA",
-          "clue": "Öğrenme, akıl yürütme ve problem çözme yetisi"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
           "col": 4,
-          "answer": "MAVİ",
-          "clue": "Gökyüzünün ve derin denizlerin rengi"
+          "answer": "PİRAMİT",
+          "clue": "Mısır firavunları için inşa edilen dev anıt mezar"
         },
         {
-          "number": 4,
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 8,
+          "answer": "TİMSAH",
+          "clue": "Nehirlerde yaşayan güçlü çeneli sürüngen"
+        },
+        {
+          "number": 6,
           "direction": "down",
           "row": 3,
-          "col": 1,
-          "answer": "TOZ",
-          "clue": "Havada uçuşan çok küçük katı parçacıklar"
+          "col": 0,
+          "answer": "MASAL",
+          "clue": "Olağanüstü olaylarla dolu, 'Bir varmış bir yokmuş' anlatısı"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 6,
+          "answer": "KORKU",
+          "clue": "Tehlike karşısında duyulan kaygı"
         }
       ]
     },
     {
       "id": "genel_kultur_08",
       "level": 8,
-      "title": "Meraklı Zihin",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          3,
-          2
-        ]
-      ],
+      "title": "Atomdan Okyanusa",
+      "difficulty": "Usta",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
       "entries": [
         {
-          "number": 2,
+          "number": 1,
           "direction": "across",
-          "row": 1,
+          "row": 0,
           "col": 0,
-          "answer": "MİKROP",
-          "clue": "Hastalık yapan, çıplak gözle görülmeyen canlı"
+          "answer": "KUMAŞ",
+          "clue": "Terzinin kesip diktiği dokuma"
         },
         {
           "number": 4,
           "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "RİTİM",
-          "clue": "Müzikte vuruşların düzenli ve ölçülü akışı"
+          "row": 1,
+          "col": 5,
+          "answer": "BAHAR",
+          "clue": "Ağaçların çiçek açtığı mevsim"
         },
         {
-          "number": 5,
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "ATLETİZM",
+          "clue": "Koşu, atlama ve atma branşlarını kapsayan temel spor"
+        },
+        {
+          "number": 9,
           "direction": "across",
           "row": 5,
-          "col": 1,
-          "answer": "NEON",
-          "clue": "Işıklı tabelalarda parlak ışık veren soygaz"
+          "col": 4,
+          "answer": "ANDLAR",
+          "clue": "Güney Amerika’nın batısı boyunca uzanan sıra dağlar"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "ANTEN",
+          "clue": "Radyo ve kablosuz sinyalleri alıp gönderen yapı"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
+          "answer": "TOYNAK",
+          "clue": "Atın ayağındaki sert tabaka"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "TEORİ",
+          "clue": "Gözlem ve deneylerle güçlü biçimde desteklenen bilimsel kuram"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 4,
+          "answer": "KÜL",
+          "clue": "Odun yandıktan sonra kalan toz"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
-          "col": 4,
-          "answer": "HORMON",
-          "clue": "Vücut dengesini düzenleyen kimyasal haberci"
+          "col": 0,
+          "answer": "KANAL",
+          "clue": "Süveyş ve Panama gibi insan yapımı su geçidi"
         },
         {
           "number": 2,
           "direction": "down",
-          "row": 1,
-          "col": 0,
-          "answer": "MARS",
-          "clue": "Kızıl Gezegen olarak bilinen komşu gezegen"
+          "row": 0,
+          "col": 6,
+          "answer": "FAİZ",
+          "clue": "Bankanın borç paradan aldığı ek ücret"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 1,
+          "row": 0,
+          "col": 9,
+          "answer": "KRATER",
+          "clue": "Yanardağ zirvesinde veya meteor çarpmasıyla oluşan çukur"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
           "col": 2,
-          "answer": "KÜTLE",
-          "clue": "Bir cismin içerdiği değişmeyen madde miktarı"
+          "answer": "ELEKTRON",
+          "clue": "Atom çekirdeği etrafında dönen eksi yüklü parçacık"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "ATLANTİK",
+          "clue": "Avrupa ile Amerika kıtalarını ayıran okyanus"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 3,
+          "col": 7,
+          "answer": "MİLANO",
+          "clue": "İtalya'nın moda başkenti sayılan şehri"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 6,
+          "col": 0,
+          "answer": "ALTI",
+          "clue": "Zarın en büyük sayısı"
+        },
+        {
+          "number": 12,
+          "direction": "down",
+          "row": 7,
+          "col": 9,
+          "answer": "KAS",
+          "clue": "İskeleti hareket ettiren, uzayıp kısalabilen doku"
         }
       ]
     },
     {
       "id": "genel_kultur_09",
       "level": 9,
-      "title": "Bilgi Hazinesi",
-      "difficulty": "Kolay",
+      "title": "Merak Durağı",
+      "difficulty": "Başlangıç",
       "rows": 6,
       "cols": 6,
+      "revealed": [
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "KÜPE",
+          "clue": "Kulağa takılan süs"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 3,
+          "col": 2,
+          "answer": "UZAY",
+          "clue": "Atmosferin ötesindeki boşluk"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "KİBRİT",
+          "clue": "Kutusuna sürtülerek yakılan küçük çöp"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "TIRNAK",
+          "clue": "Parmak ucundaki sert, uzayan yapı"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "KUĞU",
+          "clue": "Uzun boyunlu, zarif beyaz su kuşu"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "POTA",
+          "clue": "Basketbolda topun atıldığı çember ve levha"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 3,
+          "answer": "ZAR",
+          "clue": "Oyunlarda atılan, yüzleri noktalı küp"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 5,
+          "answer": "YAT",
+          "clue": "Zenginlerin gezinti teknesi"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_10",
+      "level": 10,
+      "title": "Zorlu Sorular",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          6,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "MAYDANOZ",
+          "clue": "Yemeklerin üstüne doğranan yeşil yapraklı ot"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 5,
+          "answer": "SOLO",
+          "clue": "Tek bir sanatçı tarafından icra edilen bölüm"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "CADI",
+          "clue": "Masallarda süpürgeye binen kötü kadın"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 4,
+          "answer": "ELMAS",
+          "clue": "Doğadaki en sert mineral, saf karbon"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "KUZEN",
+          "clue": "Teyze, hala, amca veya dayının çocuğu"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 4,
+          "answer": "SİNİR",
+          "clue": "Beyinle vücut arasında elektrik sinyali taşıyan ağ"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "YENGE",
+          "clue": "Amcanın veya dayının eşi"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 8,
+          "col": 5,
+          "answer": "FIÇI",
+          "clue": "Turşu kurulan tahta çemberli kap"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "YILDIZ",
+          "clue": "Kendi ışığını nükleer füzyonla üreten gök cismi"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 8,
+          "answer": "KONSER",
+          "clue": "Dinleyici önünde verilen müzik gösterisi"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 6,
+          "answer": "OSMANLI",
+          "clue": "Üç kıtada altı yüz yıl hüküm süren büyük imparatorluk"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 4,
+          "answer": "ENSE",
+          "clue": "Boynun arka tarafı"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 0,
+          "answer": "KUYU",
+          "clue": "Kovayla su çekilen derin çukur"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_11",
+      "level": 11,
+      "title": "Bilgi Avı",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          4,
+          0
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "TABURE",
+          "clue": "Arkalıksız sandalye"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "YANAK",
+          "clue": "Yüzün gözle çene arasındaki etli kısmı"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "RİNG",
+          "clue": "Boks maçının yapıldığı ipli alan"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "ARTI",
+          "clue": "Toplama işleminin işareti"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 1,
+          "answer": "GÜZ",
+          "clue": "Sonbaharın diğer adı"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "BOYUN",
+          "clue": "Başı gövdeye bağlayan bölüm"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "RENK",
+          "clue": "Işığın dalga boyuna göre gözde uyandırdığı algı"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 0,
+          "answer": "SORU",
+          "clue": "Cevabı aranan cümle"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 6,
+          "answer": "KARIN",
+          "clue": "Midenin ve bağırsakların bulunduğu vücut bölgesi"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 3,
+          "answer": "GAZ",
+          "clue": "Maddenin hacim ve şekli sabit olmayan hali"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_12",
+      "level": 12,
+      "title": "Akıl Oyunu",
+      "difficulty": "Zorlu",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "FAS",
+          "clue": "Başkenti Rabat olan ülke"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 0,
+          "col": 6,
+          "answer": "SMAÇ",
+          "clue": "Voleybolda sert vuruşla yapılan hücum"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 1,
+          "col": 2,
+          "answer": "İVME",
+          "clue": "Hızın birim zamandaki değişim oranı"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "PİL",
+          "clue": "Kimyasal enerjiyi elektriğe çeviren taşınabilir güç kaynağı"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 2,
+          "col": 6,
+          "answer": "DANS",
+          "clue": "Müzik eşliğinde bedenin ritmik hareket sanatı"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "DONANIM",
+          "clue": "Bilgisayarın elle tutulabilir fiziksel bileşenleri"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 5,
+          "col": 6,
+          "answer": "ETİK",
+          "clue": "Ahlaki değerler ve doğru davranış ilkeleri felsefesi"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "KRİSTAL",
+          "clue": "Atomları düzenli geometrik örgüde dizilmiş katı yapı"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 5,
+          "answer": "RİTİM",
+          "clue": "Müzikte vuruşların düzenli ve ölçülü akışı"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "SİLİNDİR",
+          "clue": "İki dairesel tabanlı boru biçimli geometrik cisim"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "MAAŞ",
+          "clue": "Çalışana her ay ödenen para"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 1,
+          "col": 4,
+          "answer": "MIKNATIS",
+          "clue": "Demir ve nikeli çeken manyetik cisim"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 2,
+          "col": 9,
+          "answer": "SPEKTRUM",
+          "clue": "Işığın dalga boylarına göre ayrılmış renk tayfı"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "DOKUZ",
+          "clue": "Tek basamaklı en büyük sayı"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 4,
+          "col": 6,
+          "answer": "MELODİ",
+          "clue": "Bir şarkının akılda kalan ezgisi"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_13",
+      "level": 13,
+      "title": "Bilgi Labirenti",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          0,
+          7
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "DİSK",
+          "clue": "Atletizmde uzağa fırlatılan dairesel spor aleti"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 5,
+          "answer": "MİDE",
+          "clue": "Sindirim sisteminde besinleri parçalayan organ"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "SATRANÇ",
+          "clue": "64 karede şah mat etmek için oynanan zeka oyunu"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "TUĞLA",
+          "clue": "Duvar örülen pişmiş kil blok"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 2,
+          "answer": "KOALA",
+          "clue": "Okaliptüs yaprağıyla beslenen keseli hayvan"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "KASIRGA",
+          "clue": "Tropikal okyanuslarda doğan çok şiddetli dönen fırtına"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "DİJİTAL",
+          "clue": "Veriyi sıfır ve birlerle işleyen sayısal sistem"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "DÜN",
+          "clue": "Bugünden önceki gün"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 4,
+          "answer": "ATMACA",
+          "clue": "Küçük kuşları avlayan yırtıcı kuş"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 2,
+          "answer": "SOĞUK",
+          "clue": "Sıcağın karşıtı"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 6,
+          "answer": "ATİNA",
+          "clue": "Demokrasinin doğduğu Yunanistan başkenti"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 2,
+          "col": 8,
+          "answer": "ÇİFTÇİ",
+          "clue": "Toprağı işleyerek geçinen kişi"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 6,
+          "col": 5,
+          "answer": "LİG",
+          "clue": "Takımların sezon boyu puan topladığı yarışma düzeni"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_14",
+      "level": 14,
+      "title": "Meraklı Zihin",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          3,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "PAY",
+          "clue": "Kesirde çizginin üstündeki sayı"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 1,
+          "col": 4,
+          "answer": "AÇI",
+          "clue": "Başlangıç noktaları ortak iki ışının oluşturduğu şekil"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "DİZ",
+          "clue": "Bacağın ortasındaki eklem"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 4,
+          "answer": "AŞI",
+          "clue": "Bağışıklık sistemini hastalıklara karşı eğiten biyolojik ürün"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "LİDER",
+          "clue": "Puan sıralamasının başındaki takım"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "PERVANE",
+          "clue": "Helikopteri havalandıran dönen kanatlar"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "PEDAL",
+          "clue": "Bisiklette ayakla çevrilen parça"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "YÜZ",
+          "clue": "Bir metredeki santimetre sayısı"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "MAKARNA",
+          "clue": "İtalyan mutfağının haşlanan hamur ürünü"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "SIFIR",
+          "clue": "Kendisiyle çarpılan her sayıyı yok eden rakam"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_15",
+      "level": 15,
+      "title": "Uzman Turu",
+      "difficulty": "Usta",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "KULAÇ",
+          "clue": "Yüzücünün her kol hareketi"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 0,
+          "col": 6,
+          "answer": "SAYI",
+          "clue": "Çokluğu belirten, rakamla yazılan kavram"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 3,
+          "answer": "ELEMENT",
+          "clue": "Aynı cins atomlardan oluşan saf madde"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "ÜST",
+          "clue": "Altın karşıtı olan konum"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 3,
+          "answer": "DOST",
+          "clue": "Güvenilen yakın arkadaş"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "TEPE",
+          "clue": "Dağdan alçak yükselti"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 3,
+          "answer": "VANİLYA",
+          "clue": "Orkide meyvesinden elde edilen tatlı koku"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 8,
+          "col": 2,
+          "answer": "BENZİN",
+          "clue": "Arabaya konan petrol ürünü yakıt"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "KÜKÜRT",
+          "clue": "Bağlarda kullanılan sarı renkli element"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "ÇELLO",
+          "clue": "Derin ve sıcak sesli büyük yaylı çalgı"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "SİMETRİ",
+          "clue": "Bir eksene göre iki tarafın birebir ayna uyumu"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 8,
+          "answer": "YUNUS",
+          "clue": "Zekasıyla bilinen, sesle yön bulan deniz memelisi"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 3,
+          "answer": "DEVLET",
+          "clue": "Sınırları ve hükûmeti olan siyasi kurum"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 9,
+          "answer": "TAVLA",
+          "clue": "Zar ve pullarla oynanan iki kişilik oyun"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 6,
+          "col": 5,
+          "answer": "NAZ",
+          "clue": "Sevilen kişinin kendini ağırdan satması"
+        },
+        {
+          "number": 12,
+          "direction": "down",
+          "row": 6,
+          "col": 7,
+          "answer": "LİNK",
+          "clue": "İnternette bir sayfadan diğerine götüren bağlantı"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_16",
+      "level": 16,
+      "title": "Bilgi Yarışı",
+      "difficulty": "Başlangıç",
+      "rows": 6,
+      "cols": 6,
+      "revealed": [
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 3,
+          "answer": "İKİ",
+          "clue": "En küçük asal sayı"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "PAS",
+          "clue": "Takım sporlarında topu arkadaşına aktarma hamlesi"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 3,
+          "answer": "DNA",
+          "clue": "Canlıların genetik şifresini taşıyan çift sarmallı molekül"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "ÇİTA",
+          "clue": "En hızlı koşan kara hayvanı"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "KANADA",
+          "clue": "Bayrağında akçaağaç yaprağı olan ülke"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "DAKİKA",
+          "clue": "Altmış saniyelik süre"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "İTALYA",
+          "clue": "Çizmeye benzeyen Avrupa ülkesi"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 3,
+          "answer": "DAMA",
+          "clue": "Taşların çapraz ilerleyip rakibin üstünden atladığı oyun"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_17",
+      "level": 17,
+      "title": "Sanat ve Bilim",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          7,
+          1
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "BOR",
+          "clue": "En büyük rezervi Türkiye'de bulunan element"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "JÜPİTER",
+          "clue": "Güneş sisteminin en büyük gaz devi gezegeni"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "KELEBEK",
+          "clue": "Tırtıldan başkalaşım geçirerek doğan renkli kanatlı canlı"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 3,
+          "answer": "DİRSEK",
+          "clue": "Kolun ortasındaki eklem"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "ŞİLİ",
+          "clue": "Güney Amerika'nın batısında ince uzun ülke"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 8,
+          "col": 3,
+          "answer": "SPARTA",
+          "clue": "Disiplinli savaşçılarıyla tanınan antik Yunan kenti"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "BÖCEK",
+          "clue": "Altı bacaklı, en çok türü olan hayvan grubu"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "ÖDEV",
+          "clue": "Öğretmenin evde yapılması için verdiği çalışma"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 3,
+          "answer": "MÜHENDİS",
+          "clue": "Bilimi kullanarak pratik sistem ve yapılar tasarlayan uzman"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 5,
+          "answer": "ŞİŞE",
+          "clue": "Su konan dar boyunlu kap"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 1,
+          "answer": "EKSİ",
+          "clue": "Çıkarma işleminin işareti"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 6,
+          "answer": "KESİR",
+          "clue": "Bütünün eşit parçalarından alınan miktarı gösteren sayı"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 4,
+          "col": 8,
+          "answer": "NOKTA",
+          "clue": "Cümlenin sonuna konan işaret"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_18",
+      "level": 18,
+      "title": "Bilim Köşesi",
+      "difficulty": "Zorlu",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 0,
+          "col": 4,
+          "answer": "BASKET",
+          "clue": "Topun potadan geçmesiyle kazanılan sayı"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "İLİK",
+          "clue": "Kemiğin içindeki yumuşak doku"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 3,
+          "col": 1,
+          "answer": "YAZILIM",
+          "clue": "Bilgisayarda çalışan programların bütünü"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 5,
+          "col": 2,
+          "answer": "SÜRTÜNME",
+          "clue": "Temas eden yüzeyler arasında hareketi zorlaştıran kuvvet"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 2,
+          "answer": "DİSTOPYA",
+          "clue": "Baskıcı ve karanlık gelecek kurgusu"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 9,
+          "col": 0,
+          "answer": "ÇAP",
+          "clue": "Merkezden geçip çemberin iki noktasını birleştiren doğru parçası"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 4,
+          "answer": "MECLİS",
+          "clue": "Milletvekillerinin toplandığı kurum"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "ÇİT",
+          "clue": "Bahçeyi çevreleyen alçak engel"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "BİZANS",
+          "clue": "Doğu Roma İmparatorluğu'nun tarih kitaplarındaki adı"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "SARI",
+          "clue": "Üç ana renkten biri, limon rengi"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "KIBRIS",
+          "clue": "Lefkoşa'nın bulunduğu Akdeniz adası"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 2,
+          "col": 9,
+          "answer": "RÖNESANS",
+          "clue": "Avrupa'da sanat ve bilimin yeniden doğuş çağı"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "NORVEÇ",
+          "clue": "Fiyortlarıyla ünlü İskandinav ülkesi"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "NEPAL",
+          "clue": "Bayrağı dikdörtgen olmayan Himalaya ülkesi"
+        },
+        {
+          "number": 12,
+          "direction": "down",
+          "row": 7,
+          "col": 2,
+          "answer": "DİP",
+          "clue": "Denizin en alt kısmı"
+        }
+      ]
+    },
+    {
+      "id": "genel_kultur_19",
+      "level": 19,
+      "title": "Bilgi Hazinesi",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
       "revealed": [
         [
           2,
@@ -557,810 +2020,80 @@
           "direction": "across",
           "row": 0,
           "col": 0,
-          "answer": "TAKVİM",
-          "clue": "Gün, hafta ve ayları düzenli gösteren zaman çizelgesi"
+          "answer": "KİREMİT",
+          "clue": "Çatıya dizilen kırmızı kil parça"
         },
         {
           "number": 4,
           "direction": "across",
           "row": 2,
-          "col": 0,
-          "answer": "ALPLER",
-          "clue": "Avrupa'nın karlı zirveleriyle ünlü yüksek sıradağları"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "ALFABE",
-          "clue": "Bir dilin seslerini gösteren harfler dizisi"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "VOLKAN",
-          "clue": "Magmanın yeryüzüne püskürdüğü yanardağ"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "MERCEK",
-          "clue": "Gözlük ve kameralarda ışığı kıran cam parça"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 0,
-          "answer": "ASAL",
-          "clue": "1'den büyük, yalnız 1'e ve kendine bölünen sayı"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_10",
-      "level": 10,
-      "title": "Ufuk Açıcı",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [
-        [
-          1,
-          1
-        ]
-      ],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 1,
-          "col": 1,
-          "answer": "MADRİD",
-          "clue": "Prado Müzesi ile ünlü İspanya başkenti"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "KRİSTAL",
-          "clue": "Atomları düzenli geometrik örgüde dizilmiş katı yapı"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 5,
-          "col": 3,
-          "answer": "ASİT",
-          "clue": "pH değeri 7'nin altında olan ekşi kimyasal madde"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "ORAN",
-          "clue": "İki büyüklüğün birbirine bölünerek karşılaştırılması"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "PİRAMİT",
-          "clue": "Mısır firavunları için inşa edilen dev anıt mezar"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 1,
-          "col": 1,
-          "answer": "MERKÜR",
-          "clue": "Güneş'e en yakın gezegen"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 3,
-          "answer": "DESTAN",
-          "clue": "Milletlerin kahramanlıklarını anlatan uzun manzum eser"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_11",
-      "level": 11,
-      "title": "Geniş Kültür",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [
-        [
-          1,
-          6
-        ]
-      ],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "AKOR",
-          "clue": "Aynı anda tınlayan üç veya daha fazla nota uyumu"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 1,
-          "col": 4,
-          "answer": "ADA",
-          "clue": "Dört tarafı sularla çevrili kara parçası"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 4,
-          "col": 1,
-          "answer": "ANDLAR",
-          "clue": "Güney Amerika’nın batısı boyunca uzanan sıra dağlar"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "BASKET",
-          "clue": "Topun potadan geçmesiyle kazanılan sayı"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "ATEŞ",
-          "clue": "Yanma tepkimesiyle ortaya çıkan ışık ve sıcaklık"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
           "col": 2,
-          "answer": "OKYANUS",
-          "clue": "Kıtaları birbirinden ayıran büyük su kütlesi"
+          "answer": "KAZAK",
+          "clue": "Kışın giyilen örgü üst"
         },
         {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 6,
-          "answer": "KAHİRE",
-          "clue": "Nil kıyısında Giza piramitlerine komşu Mısır başkenti"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 1,
-          "col": 4,
-          "answer": "ATÖLYE",
-          "clue": "Sanatçı veya zanaatkarın üretim yaptığı çalışma alanı"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_12",
-      "level": 12,
-      "title": "Zorlu Sorular",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [
-        [
-          1,
-          6
-        ]
-      ],
-      "entries": [
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 1,
-          "col": 1,
-          "answer": "ŞELALE",
-          "clue": "Akarsuyun yüksek bir kayalıktan döküldüğü yer"
-        },
-        {
-          "number": 6,
+          "number": 5,
           "direction": "across",
           "row": 4,
           "col": 0,
-          "answer": "İŞLEMCİ",
-          "clue": "Bilgisayarın beyni sayılan çip, CPU"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "AĞIRLIK",
-          "clue": "Yerçekiminin bir kütleye uyguladığı çekim kuvveti"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 2,
-          "answer": "PENALTI",
-          "clue": "Futbolda ceza sahası ihlali sonrası beyaz noktadan atış"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 4,
-          "answer": "HACİM",
-          "clue": "Üç boyutlu cismin uzayda kapladığı yer"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 6,
-          "answer": "TEORİ",
-          "clue": "Gözlem ve deneylerle güçlü biçimde desteklenen bilimsel kuram"
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 2,
-          "col": 0,
-          "answer": "ATİNA",
-          "clue": "Demokrasinin doğduğu Yunanistan başkenti"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_13",
-      "level": 13,
-      "title": "Bilgi Labirenti",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [
-        [
-          1,
-          5
-        ]
-      ],
-      "entries": [
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 1,
-          "col": 1,
-          "answer": "KORNO",
-          "clue": "Sarmal pirinç borulu orkestra çalgısı"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "DİJİTAL",
-          "clue": "Veriyi sıfır ve birlerle işleyen sayısal sistem"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "GEN",
-          "clue": "Kalıtsal özellikleri nesilden nesile aktaran DNA parçası"
+          "answer": "MOTOR",
+          "clue": "Arabayı hareket ettiren makine"
         },
         {
           "number": 8,
           "direction": "across",
-          "row": 6,
-          "col": 3,
-          "answer": "ETİK",
-          "clue": "Ahlaki değerler ve doğru davranış ilkeleri felsefesi"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 1,
-          "answer": "OKSİJEN",
-          "clue": "Solunum için vazgeçilmez, atmosferin %21'ini oluşturan gaz"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "ARŞİV",
-          "clue": "Tarihi ve resmi belgelerin düzenli saklandığı yer"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "BOYA",
-          "clue": "Resim sanatında renk vermek için kullanılan malzeme"
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 3,
-          "col": 6,
-          "answer": "LİNK",
-          "clue": "İnternette bir sayfadan diğerine götüren bağlantı"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_14",
-      "level": 14,
-      "title": "Sanat ve Bilim",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 0,
-          "col": 3,
-          "answer": "FLÜT",
-          "clue": "Yan tutularak üflenen nefesli çalgı"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "ÇELLO",
-          "clue": "Derin ve sıcak sesli büyük yaylı çalgı"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "GALERİ",
-          "clue": "Tablo ve heykellerin sergilendiği sanat mekanı"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "GAZETE",
-          "clue": "Günlük haber veren süreli yayın"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 1,
-          "answer": "OPERA",
-          "clue": "Şarkılarla sahnelenen müzikli tiyatro eseri"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "FELSEFE",
-          "clue": "Varlık, bilgi ve değer üzerine derin düşünme disiplini"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 6,
-          "answer": "TON",
-          "clue": "Bin kilograma eşit büyük kütle birimi"
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 3,
-          "col": 5,
-          "answer": "MİDE",
-          "clue": "Sindirim sisteminde besinleri parçalayan organ"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_15",
-      "level": 15,
-      "title": "Keşif Yolu",
-      "difficulty": "Zorlu",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 0,
-          "col": 2,
-          "answer": "SAYI",
-          "clue": "Çokluğu belirten, rakamla yazılan kavram"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "MADALYA",
-          "clue": "Olimpiyatlarda ilk üçe giren sporculara takılan ödül"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 2,
-          "answer": "SİNİR",
-          "clue": "Beyinle vücut arasında elektrik sinyali taşıyan ağ"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "SİMETRİ",
-          "clue": "Bir eksene göre iki tarafın birebir ayna uyumu"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 4,
-          "answer": "YELKEN",
-          "clue": "Rüzgar gücüyle denizde yarış yapılan olimpik spor"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 1,
-          "col": 6,
-          "answer": "BATERİ",
-          "clue": "Modern müzikte ritim tutan davul ve zil seti"
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 2,
-          "col": 2,
-          "answer": "DANS",
-          "clue": "Müzik eşliğinde bedenin ritmik hareket sanatı"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_16",
-      "level": 16,
-      "title": "Akıl Oyunu",
-      "difficulty": "Zorlu",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "TARAYICI",
-          "clue": "Web sayfalarını açıp görüntülemeye yarayan uygulama"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "AZOT",
-          "clue": "Dünya atmosferinin %78'ini oluşturan gaz"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "ELEKTRON",
-          "clue": "Atom çekirdeği etrafında dönen eksi yüklü parçacık"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 6,
-          "col": 2,
-          "answer": "MANTAR",
-          "clue": "Ne bitki ne hayvan sayılan ayrı canlı alemi"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "TRAJEDİ",
-          "clue": "Kader ve derin çatışma işleyen klasik tiyatro türü"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "ANTİKÇAĞ",
-          "clue": "Yazının icadından Batı Roma'nın yıkılışına dek süren dönem"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "HARİTA",
-          "clue": "Yeryüzünü belirli bir ölçekte gösteren çizim"
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 2,
-          "col": 7,
-          "answer": "LONDRA",
-          "clue": "Thames Nehri ve Big Ben ile ünlü başkent"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_17",
-      "level": 17,
-      "title": "Bilim Köşesi",
-      "difficulty": "Zorlu",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "SAHRA",
-          "clue": "Kuzey Afrika’yı boydan boya kaplayan büyük çöl"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 5,
-          "answer": "PAS",
-          "clue": "Takım sporlarında topu arkadaşına aktarma hamlesi"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "KÜREK",
-          "clue": "Sandalı palalarla çekerek ilerletmeye dayanan olimpik su sporu"
-        },
-        {
-          "number": 7,
-          "direction": "across",
           "row": 5,
           "col": 4,
-          "answer": "VİDA",
-          "clue": "Tornavidayla sıkılan, yivli bağlantı parçası"
+          "answer": "UFO",
+          "clue": "Kimliği belirsiz uçan cisim"
         },
         {
-          "number": 8,
+          "number": 9,
           "direction": "across",
-          "row": 7,
+          "row": 6,
           "col": 0,
-          "answer": "MANTIK",
-          "clue": "Doğru akıl yürütmenin kurallarını inceleyen bilim"
+          "answer": "TARİH",
+          "clue": "İnsanlığın geçmişini belgelerle inceleyen bilim dalı"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
           "col": 0,
-          "answer": "SPEKTRUM",
-          "clue": "Işığın dalga boylarına göre ayrılmış renk tayfı"
+          "answer": "KASIM",
+          "clue": "Yılın on birinci ayı"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
           "col": 2,
-          "answer": "HİDROJEN",
-          "clue": "Evrende en bol bulunan, atom numarası 1 olan element"
+          "answer": "ROKET",
+          "clue": "Uzaya araç taşımak için itki üreten fırlatma sistemi"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 1,
-          "col": 7,
-          "answer": "TSUNAMİ",
-          "clue": "Deniz tabanı depremiyle oluşan dev okyanus dalgası"
+          "row": 0,
+          "col": 5,
+          "answer": "İRAN",
+          "clue": "Başkenti Tahran olan komşumuz"
         },
         {
           "number": 6,
           "direction": "down",
           "row": 4,
-          "col": 5,
-          "answer": "DİSK",
-          "clue": "Atletizmde uzağa fırlatılan dairesel spor aleti"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_18",
-      "level": 18,
-      "title": "Atomdan Okyanusa",
-      "difficulty": "Usta",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "ATOM",
-          "clue": "Maddenin kimyasal özelliklerini taşıyan temel yapı taşı"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 0,
-          "col": 5,
-          "answer": "GAZ",
-          "clue": "Maddenin hacim ve şekli sabit olmayan hali"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "ATMOSFER",
-          "clue": "Dünya'yı saran koruyucu gaz tabakası"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 5,
-          "col": 2,
-          "answer": "FORMÜL",
-          "clue": "Matematik veya kimyada ilişkileri gösteren sembolik ifade"
+          "col": 4,
+          "answer": "RUH",
+          "clue": "Bedenin karşıtı olan manevi varlık"
         },
         {
           "number": 7,
-          "direction": "across",
-          "row": 7,
-          "col": 2,
-          "answer": "NİL",
-          "clue": "Kuzeye akan, Afrika'nın en uzun nehri"
-        },
-        {
-          "number": 1,
           "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "ATLANTİK",
-          "clue": "Avrupa ile Amerika kıtalarını ayıran okyanus"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "MİTOLOJİ",
-          "clue": "Antik toplumların tanrı ve kahraman efsaneleri bütünü"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "GOLF",
-          "clue": "Topu en az vuruşla deliğe sokmaya dayalı açık alan sporu"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 7,
-          "answer": "PROLOG",
-          "clue": "Bir eserin başındaki giriş bölümü"
-        }
-      ]
-    },
-    {
-      "id": "genel_kultur_19",
-      "level": 19,
-      "title": "Uzman Turu",
-      "difficulty": "Usta",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 0,
-          "col": 2,
-          "answer": "ODAK",
-          "clue": "Mercekten geçen ışınların toplandığı nokta"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "KLOROFİL",
-          "clue": "Bitkilere yeşil rengi veren fotosentez pigmenti"
-        },
-        {
-          "number": 7,
-          "direction": "across",
           "row": 4,
-          "col": 0,
-          "answer": "MERİDYEN",
-          "clue": "Kutupları birleştiren hayali boylam yayı"
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 7,
-          "col": 1,
-          "answer": "KÜRATÖR",
-          "clue": "Bir serginin konsept ve eser seçimini yöneten uzman"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "HAKEM",
-          "clue": "Karşılaşmalarda kuralların uygulanmasını sağlayan görevli"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "DERBİ",
-          "clue": "Aynı şehrin ezeli rakip takımları arasındaki maç"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 0,
-          "col": 7,
-          "answer": "SİLİNDİR",
-          "clue": "İki dairesel tabanlı boru biçimli geometrik cisim"
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "FİYORT",
-          "clue": "Norveç kıyılarında buzulların oyduğu derin deniz girintisi"
+          "col": 6,
+          "answer": "BOT",
+          "clue": "Kışın giyilen bilekli ayakkabı"
         }
       ]
     },
@@ -1369,81 +2102,137 @@
       "level": 20,
       "title": "Büyük Usta",
       "difficulty": "Usta",
-      "rows": 8,
-      "cols": 8,
+      "rows": 10,
+      "cols": 10,
       "revealed": [],
       "entries": [
         {
-          "number": 1,
+          "number": 3,
           "direction": "across",
           "row": 0,
           "col": 4,
-          "answer": "KALP",
-          "clue": "Vücuda sürekli kan pompalayan hayati organ"
+          "answer": "BÜTÇE",
+          "clue": "Gelir ve giderlerin planı"
         },
         {
           "number": 5,
           "direction": "across",
-          "row": 2,
+          "row": 1,
           "col": 0,
-          "answer": "AYNA",
-          "clue": "Işığı düzgün yansıtan parlak cam yüzey"
+          "answer": "BAĞ",
+          "clue": "Üzüm yetiştirilen arazi"
         },
         {
           "number": 6,
           "direction": "across",
-          "row": 2,
-          "col": 5,
-          "answer": "DNA",
-          "clue": "Canlıların genetik şifresini taşıyan çift sarmallı molekül"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 2,
-          "answer": "ORGAN",
-          "clue": "Belirli bir görevi yapan dokuların oluşturduğu yapı"
+          "row": 3,
+          "col": 0,
+          "answer": "ATEŞ",
+          "clue": "Yanma tepkimesiyle ortaya çıkan ışık ve sıcaklık"
         },
         {
           "number": 8,
           "direction": "across",
+          "row": 3,
+          "col": 5,
+          "answer": "DALAK",
+          "clue": "Karnın solunda, eski kan hücrelerini süzen organ"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "EVEREST",
+          "clue": "8848 metre ile dünyanın en yüksek dağı"
+        },
+        {
+          "number": 12,
+          "direction": "across",
           "row": 7,
           "col": 0,
-          "answer": "METAFOR",
-          "clue": "Bir kavramı başka bir şeye benzeterek anlatma sanatı, eğretileme"
+          "answer": "KAHİRE",
+          "clue": "Nil kıyısında Giza piramitlerine komşu Mısır başkenti"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 8,
+          "col": 6,
+          "answer": "YEDİ",
+          "clue": "Gökkuşağındaki renk sayısı"
+        },
+        {
+          "number": 15,
+          "direction": "across",
+          "row": 9,
+          "col": 0,
+          "answer": "KİRPİK",
+          "clue": "Göz kapağının kenarındaki kıl"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "OBUA",
+          "clue": "Orkestranın akort sesini veren üflemeli çalgı"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 7,
-          "answer": "PLATO",
-          "clue": "Akarsularca derin yarılmış yüksek geniş düzlük"
+          "col": 2,
+          "answer": "ÖĞLE",
+          "clue": "Günün ortası"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 1,
-          "col": 0,
-          "answer": "YAZILIM",
-          "clue": "Bilgisayarda çalışan programların bütünü"
+          "row": 0,
+          "col": 4,
+          "answer": "BOL",
+          "clue": "Kıtın karşıtı, çok miktarda"
         },
         {
           "number": 4,
           "direction": "down",
-          "row": 1,
-          "col": 3,
-          "answer": "BATARYA",
-          "clue": "Telefonlara enerji sağlayan yeniden şarj edilebilir pil"
+          "row": 0,
+          "col": 6,
+          "answer": "TİYATRO",
+          "clue": "Oyuncuların seyirci önünde canlı sahnelediği sanat"
         },
         {
-          "number": 6,
+          "number": 7,
           "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "DİNAMO",
-          "clue": "Mekanik hareketi elektrik enerjisine dönüştüren araç"
+          "row": 3,
+          "col": 1,
+          "answer": "TSUNAMİ",
+          "clue": "Deniz tabanı depremiyle oluşan dev okyanus dalgası"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 3,
+          "col": 9,
+          "answer": "KATALİZ",
+          "clue": "Tepkimenin katalizörle hızlanması"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 5,
+          "col": 4,
+          "answer": "VERGİ",
+          "clue": "Devletin gelirden aldığı pay"
+        },
+        {
+          "number": 13,
+          "direction": "down",
+          "row": 7,
+          "col": 7,
+          "answer": "CEP",
+          "clue": "Pantolonda anahtar konan küçük bölme"
         }
       ]
     }

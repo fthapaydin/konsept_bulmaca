@@ -15,76 +15,96 @@
       "level": 1,
       "title": "İlk Perde",
       "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "rows": 6,
+      "cols": 6,
       "revealed": [
         [
-          2,
-          4
+          3,
+          3
         ],
         [
-          4,
-          0
+          3,
+          5
         ]
       ],
       "entries": [
         {
-          "number": 4,
+          "number": 1,
           "direction": "across",
-          "row": 2,
+          "row": 0,
           "col": 0,
-          "answer": "SOKAK",
-          "clue": "Türk sinemasına adını veren, Beyoğlu'ndaki Yeşilçam ..."
+          "answer": "KOVBOY",
+          "clue": "Yerli western filmlerinin atlı silahşoru"
         },
         {
           "number": 5,
           "direction": "across",
-          "row": 4,
+          "row": 2,
           "col": 0,
-          "answer": "ATLAS",
-          "clue": "İstiklal Caddesi'nin tarihi pasajındaki ünlü sinema salonu"
+          "answer": "BANK",
+          "clue": "Park sahnelerinde dertleşilen ahşap oturma yeri"
         },
         {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "POSTA",
-          "clue": "Âşıkların hasret mektuplarını ulaştıran iletişim hizmeti"
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 3,
+          "answer": "KÖR",
+          "clue": "Filmlerde kazadan sonra gözleri görmeyen kişi"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 2,
+          "answer": "PLAK",
+          "clue": "Eski pikaplarda dönen 45'lik müzik kaydı"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 2,
-          "answer": "ÖZKUL",
-          "clue": "Hababam Sınıfı'nın Mahmut Hoca'sı Münir ..."
+          "col": 1,
+          "answer": "ODA",
+          "clue": "Sette dekor olarak kurulan ev bölümü"
         },
         {
           "number": 3,
           "direction": "down",
           "row": 0,
-          "col": 4,
-          "answer": "FOKUS",
-          "clue": "Kamera merceğinde görüntünün netleştirilmesi ayarı"
+          "col": 3,
+          "answer": "BAKKAL",
+          "clue": "Veresiye defteriyle bilinen eski İstanbul mahalle esnafı"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "YUMRUK",
+          "clue": "Kavga sahnelerinde savrulan sıkılmış el"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 0,
+          "answer": "BABA",
+          "clue": "Filmlerde kızını fakir gence vermek istemeyen aile reisi"
         }
       ]
     },
     {
       "id": "yesilcam_02",
       "level": 2,
-      "title": "Hababam Zili",
-      "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "title": "Beyaz Perde",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
       "revealed": [
         [
-          0,
-          3
-        ],
-        [
-          0,
-          1
+          2,
+          0
         ]
       ],
       "entries": [
@@ -93,57 +113,428 @@
           "direction": "across",
           "row": 0,
           "col": 1,
-          "answer": "SAMİ",
-          "clue": "Komedi filmlerinin kısa boylu emektarı ... Hazinses"
+          "answer": "MEKTUP",
+          "clue": "Gurbetteki sevgiliye yazılan nostaljik el yazısı satırlar"
         },
         {
-          "number": 3,
+          "number": 5,
           "direction": "across",
           "row": 2,
           "col": 0,
-          "answer": "SAHNE",
-          "clue": "Filmde tek bir mekan ve zamanda geçen bölüm"
+          "answer": "OYUNCU",
+          "clue": "Filmde bir karakteri canlandıran sanatçı"
         },
         {
-          "number": 4,
+          "number": 6,
           "direction": "across",
           "row": 4,
           "col": 0,
-          "answer": "SELVİ",
-          "clue": "Cengiz Aytmatov uyarlaması '... Boylum Al Yazmalım' başyapıtı"
+          "answer": "TOP",
+          "clue": "Mahalle filmlerinde çocukların sokakta peşinden koştuğu"
         },
         {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 1,
-          "answer": "SUARE",
-          "clue": "Akşam saatlerinde düzenlenen sinema gösterim seansı"
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 2,
+          "answer": "OĞLAN",
+          "clue": "Zengin kız, fakir ...: eski filmlerin değişmez konusu"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "KIZ",
+          "clue": "Zengin ..., fakir oğlan: eski filmlerin değişmez konusu"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
           "col": 3,
-          "answer": "MANAV",
-          "clue": "Vesikalı Yarim'de Halil'in işlettiği eski mahalle dükkanı"
+          "answer": "KONU",
+          "clue": "Bir filmin anlattığı olay"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "UMUT",
+          "clue": "Faytoncu Cabbar'ın hikayesini anlatan 1970 yapımı başyapıt"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "KOLTUK",
+          "clue": "Sinema salonunda film izlenen kırmızı kadife oturak"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 2,
+          "answer": "POZ",
+          "clue": "Oyuncunun fotoğrafçıya verdiği duruş"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 4,
+          "answer": "ALİ",
+          "clue": "Usta karakter oyuncusu, Şener Şen'in babası ... Şen"
         }
       ]
     },
     {
       "id": "yesilcam_03",
       "level": 3,
-      "title": "Yazlık Sinema",
+      "title": "Yeşil Vadi",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          5,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 3,
+          "answer": "İFLAS",
+          "clue": "Filmlerde fabrikatörün bütün servetini yitirmesi"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "EROL",
+          "clue": "Sert bakışlı kötü adam rollerinin unutulmaz ustası ... Taş"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "ŞORAY",
+          "clue": "'Sultan' lakabıyla anılan oyuncu Türkan ..."
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 4,
+          "answer": "PERDE",
+          "clue": "Sinema salonunda görüntünün yansıtıldığı büyük beyaz yüzey"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "EMEK",
+          "clue": "Beyoğlu'nda yıllarca festivallere ev sahipliği yapan tarihi sinema"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 5,
+          "answer": "APTİ",
+          "clue": "Çöpçüler Kralı'nda mahalleyi süpüren temiz kalpli aşık"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 8,
+          "col": 1,
+          "answer": "DEKOR",
+          "clue": "Stüdyoda mekan yaratmak için kurulan sahne düzeni"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "HEMŞİRE",
+          "clue": "Filmlerin hastane sahnelerinde hastaya bakan görevli"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "İLYAS",
+          "clue": "Al Yazmalım'da Kadir İnanır'ın canlandırdığı şoför"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "ATLI",
+          "clue": "Tarihi filmlerde at üstünde savaşan kişi"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 8,
+          "answer": "JENERİK",
+          "clue": "Filmin başında veya sonunda akan ekip isimleri listesi"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 5,
+          "answer": "MEZAR",
+          "clue": "Filmlerde kahramanın başında ağladığı yer"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 2,
+          "answer": "GECE",
+          "clue": "Filmlerde gazinonun müşteriyle dolduğu vakit"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_04",
+      "level": 4,
+      "title": "Hababam Zili",
       "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "rows": 6,
+      "cols": 6,
       "revealed": [
         [
           0,
-          2
+          5
         ],
         [
           2,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "EŞEK",
+          "clue": "Köy filmlerinde yük taşıyan uzun kulaklı hayvan"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "MUM",
+          "clue": "Eski filmlerde elektrik yokken yakılan"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "ESİR",
+          "clue": "Tarihi filmlerde düşmanın eline düşen asker"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "ROL",
+          "clue": "Oyuncunun kamera karşısında büründüğü karakter"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "IŞIKÇI",
+          "clue": "Sette lambaları kuran görevli"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "EMEL",
+          "clue": "Mavi Boncuk'ta kaçırılan şarkıcıyı oynayan ... Sayın"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "KİRACI",
+          "clue": "Ev sahibiyle kira kavgası eden kişi"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "MARTI",
+          "clue": "Boğaz vapurunda simit atılan İstanbul'un simge kuşu"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_05",
+      "level": 5,
+      "title": "Taçsız Kral",
+      "difficulty": "Zorlu",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "BELİNDA",
+          "clue": "Bir reklam çekiminde başka hayata geçen kadının filmi: Aaahh ..."
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "NEY",
+          "clue": "Tasavvuf müziğinin üflemeli kamış çalgısı"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "YETİM",
+          "clue": "Filmlerde babasını kaybetmiş çocuk"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 4,
+          "col": 6,
+          "answer": "KALE",
+          "clue": "Tarihi macera filmlerinde fethedilen yüksek taş burç"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 6,
+          "col": 4,
+          "answer": "TURİST",
+          "clue": "Uzay Yolu'na bile giden gezgin komedi serisi: ... Ömer"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "TAKSİ",
+          "clue": "Eski İstanbul sokaklarının damalı sarı binek aracı"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 8,
+          "col": 4,
+          "answer": "NECATİ",
+          "clue": "70'ler ve 80'ler filmlerinin yan rol oyuncusu ... Bilgiç"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 0,
+          "answer": "ÇARE",
+          "clue": "Filmde hasta sevgili için aranan çözüm"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "BEY",
+          "clue": "Muhsin ...: müzik yapımcısını Şener Şen'in oynadığı film"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "İŞÇİ",
+          "clue": "Toplumcu gerçekçi filmlerin fabrikada çalışan kahramanı"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "ANAYURT",
+          "clue": "Ömer Kavur'un Zebercet karakterli başyapıtı: ... Oteli"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 1,
+          "col": 9,
+          "answer": "CÜNEYT",
+          "clue": "Tarihi aksiyon ve macera sinemamızın efsane aktörü ... Arkın"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 7,
+          "answer": "YADİGAR",
+          "clue": "İriyarı ama kalbi pamuk karakterlerin emektarı ... Ejder"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 2,
+          "answer": "TÜRKER",
+          "clue": "Erler Film'in kurucusu yapımcı ... İnanoğlu"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 4,
+          "col": 4,
+          "answer": "METİN",
+          "clue": "Sevmek Zamanı ve Susuz Yaz'ın dahi yönetmeni ... Erksan"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_06",
+      "level": 6,
+      "title": "Çamlıca Lisesi",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          6,
           2
         ]
       ],
@@ -153,29 +544,388 @@
           "direction": "across",
           "row": 0,
           "col": 0,
-          "answer": "AYŞEN",
-          "clue": "Tiyatroda ve Yeşilçam komedilerinde parlayan ... Gruda"
+          "answer": "MAKARA",
+          "clue": "Eski 35 mm sinema filmlerinin sarıldığı metal disk"
         },
         {
-          "number": 3,
+          "number": 4,
           "direction": "across",
           "row": 2,
-          "col": 2,
-          "answer": "NEY",
-          "clue": "Tasavvuf müziğinin üflemeli kamış çalgısı"
+          "col": 0,
+          "answer": "SARAY",
+          "clue": "Tarihi filmlerde padişahın yaşadığı yapı"
         },
         {
           "number": 5,
           "direction": "across",
+          "row": 3,
+          "col": 4,
+          "answer": "AŞK",
+          "clue": "Melodramların ana konusu olan sevgi"
+        },
+        {
+          "number": 7,
+          "direction": "across",
           "row": 4,
-          "col": 2,
-          "answer": "ROL",
-          "clue": "Oyuncunun kamera karşısında büründüğü karakter"
+          "col": 0,
+          "answer": "MASA",
+          "clue": "Gazino sahnesinde müşterinin oturduğu yer"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "GÖZYAŞI",
+          "clue": "Melodram izlerken yanaktan süzülen damla"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
+          "col": 0,
+          "answer": "MASUM",
+          "clue": "Filmde suçsuz olduğu hâlde hapse düşen"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "KAR",
+          "clue": "Kış sahnelerinde yapay olarak da yağdırılan"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "RÜYA",
+          "clue": "Filmde kahramanın uyurken gördüğü sahne"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 6,
+          "answer": "KAPI",
+          "clue": "Filmlerde kovulan damat adayının yüzüne çarpılan"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 2,
+          "answer": "SAZ",
+          "clue": "Anadolu temalı filmlerde türkülere eşlik eden telli çalgı"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_07",
+      "level": 7,
+      "title": "Gülen Gözler",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          5,
+          6
+        ]
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 3,
+          "answer": "MAKYAJ",
+          "clue": "Oyuncuyu yaşlandıran veya karaktere büründüren sanat"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "PİPO",
+          "clue": "Köşk sahibinin tütün içtiği saplı araç"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "SİLAH",
+          "clue": "Filmlerde kötü adamların belinden çıkardığı ateşli araç"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 2,
+          "answer": "ÖKSÜZ",
+          "clue": "Filmlerde annesini kaybetmiş çocuk"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
+          "answer": "ESPRİ",
+          "clue": "Komedi filminde seyirciyi güldüren söz"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "HALİT",
+          "clue": "Güdük Necmi rolüyle sevilen sıcakkanlı oyuncu ... Akçatepe"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "MİMİK",
+          "clue": "Oyuncunun duyguyu yüzüyle anlatması"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "MODA",
+          "clue": "Kadıköy'ün çay bahçeleriyle ünlü nostaljik sahil semti"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "YILMAZ",
+          "clue": "Umut ve Sürü filmlerinin yaratıcısı ... Güney"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 4,
+          "answer": "HASRET",
+          "clue": "Uzaktaki sevgiliye duyulan özlem"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 8,
+          "answer": "BELGİN",
+          "clue": "Küçük Hanımefendi filmlerinin yıldızı ... Doruk"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 0,
+          "answer": "ZIRH",
+          "clue": "Tarihi filmlerde askerin giydiği metal koruyucu"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 2,
+          "answer": "ÖDÜL",
+          "clue": "Film festivallerinde yılın en iyilerine verilen onur"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_08",
+      "level": 8,
+      "title": "Usta Yönetmenler",
+      "difficulty": "Usta",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 0,
+          "col": 6,
+          "answer": "BİLO",
+          "clue": "Almanya hayaliyle İstanbul'a bırakılan saf köylü Banker ..."
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "NAMUSLU",
+          "clue": "Dürüst bir veznedarın hiciv dolu hikayesini anlatan 1984 filmi"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 6,
+          "answer": "SOBA",
+          "clue": "Eski film evlerinde odayı ısıtan odunlu araç"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "FAHRİYE",
+          "clue": "Ahmet Muhip Dıranas şiirinden uyarlanan '... Abla' filmi"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 6,
+          "answer": "SPOT",
+          "clue": "Film setinde oyuncuyu aydınlatan güçlü sahne ışığı"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 7,
+          "col": 4,
+          "answer": "MEMDUH",
+          "clue": "Üç Arkadaş'ın yönetmeni ... Ün"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 1,
+          "answer": "FABRİKA",
+          "clue": "Emek ve patron-işçi temalı filmlerin geçtiği üretim yeri"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "GALA",
+          "clue": "Yeni bir filmin oyuncularla yapılan ilk özel gösterimi"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "SUARE",
+          "clue": "Akşam saatlerinde düzenlenen sinema gösterim seansı"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "BUSE",
+          "clue": "Eski filmlerde öpücüğe verilen zarif ad"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 8,
+          "answer": "BALO",
+          "clue": "Filmlerde zenginlerin düzenlediği danslı gece"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 0,
+          "answer": "FİKRET",
+          "clue": "Yılanların Öcü'nün güçlü aktörü ... Hakan"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 2,
+          "answer": "HÜLYA",
+          "clue": "Susuz Yaz ve Gelin filmlerinin ödüllü yıldızı ... Koçyiğit"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "PUDRA",
+          "clue": "Makyajda yüze sürülen ince toz"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 5,
+          "col": 9,
+          "answer": "TAHTA",
+          "clue": "Sınıflarda soru çözülen yeşil veya siyah duvar panosu"
+        },
+        {
+          "number": 12,
+          "direction": "down",
+          "row": 6,
+          "col": 5,
+          "answer": "REJİ",
+          "clue": "Film veya oyun yönetme işi"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_09",
+      "level": 9,
+      "title": "Yazlık Sinema",
+      "difficulty": "Başlangıç",
+      "rows": 6,
+      "cols": 6,
+      "revealed": [
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "ARTİST",
+          "clue": "Eskiden film yıldızlarına verilen ad"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "AJDA",
+          "clue": "60'larda filmlerde de başrol oynayan Süperstar ... Pekkan"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 3,
+          "answer": "YAZ",
+          "clue": "Açık hava bahçe sinemalarının açıldığı sıcak mevsim"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
           "col": 0,
           "answer": "AYHAN",
           "clue": "'Taçsız Kral' diye anılan aktör ... Işık"
@@ -184,27 +934,163 @@
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 2,
-          "answer": "ŞENER",
-          "clue": "Eşkıya'nın Baran'ı, Muhsin Bey'in kendisi ... Şen"
+          "col": 1,
+          "answer": "RUJ",
+          "clue": "Kadın oyuncuların dudağına sürülen boya"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "TERZİ",
+          "clue": "Eski mahalle filmlerinde elbise diken zanaatkar"
         },
         {
           "number": 4,
           "direction": "down",
           "row": 2,
-          "col": 4,
-          "answer": "YOL",
-          "clue": "Cannes Film Festivali’nde Altın Palmiye kazanan Türk filmi"
+          "col": 0,
+          "answer": "ABLA",
+          "clue": "Filmlerde kardeşlerine annelik eden büyük kız"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 3,
+          "answer": "AYNA",
+          "clue": "Oyuncunun kuliste karşısında makyaj yaptığı"
         }
       ]
     },
     {
-      "id": "yesilcam_04",
-      "level": 4,
-      "title": "Turşu Kavgası",
-      "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "id": "yesilcam_10",
+      "level": 10,
+      "title": "Banker Bilo",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          7,
+          4
+        ]
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "BEYOĞLU",
+          "clue": "Türk sinemasının doğduğu tarihi İstanbul ilçesi"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "SAHNE",
+          "clue": "Filmde tek bir mekan ve zamanda geçen bölüm"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 1,
+          "answer": "REJİSÖR",
+          "clue": "Yönetmenin eski filmlerdeki adı"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 2,
+          "answer": "ARABESK",
+          "clue": "Melodram klişeleriyle zekice dalga geçen 1988 müzikali"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "FON",
+          "clue": "Sahnenin arkasında kalan görüntü veya müzik"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "JEST",
+          "clue": "Oyuncunun duygu anlatan el veya baş hareketi"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "BAHÇE",
+          "clue": "Yaz akşamları perde kurulan açık hava sineması alanı"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 8,
+          "answer": "UÇAK",
+          "clue": "Vecihi'nin sevgilisini etkilemek için kullandığı hava aracı"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "EMİRGAN",
+          "clue": "Çınaraltı çay bahçesiyle anılan Boğaz semti"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 6,
+          "answer": "GÖKSEL",
+          "clue": "Samanyolu ve Altın Çocuk filmlerinin yakışıklı jönü ... Arsoy"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "ZEKİ",
+          "clue": "Köyden İndim Şehire'nin usta komedyeni ... Alasya"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 6,
+          "col": 0,
+          "answer": "GAF",
+          "clue": "Komedi filminde yanlış yerde söylenen söz, pot"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 6,
+          "col": 2,
+          "answer": "ÇAN",
+          "clue": "Filmlerde kilise kulesinde çalan"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_11",
+      "level": 11,
+      "title": "Mavi Boncuk",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
       "revealed": [
         [
           0,
@@ -221,12 +1107,44 @@
           "clue": "Görüntüyle birlikte kaydedilen, kulakla algılanan öge"
         },
         {
-          "number": 4,
+          "number": 3,
+          "direction": "across",
+          "row": 1,
+          "col": 2,
+          "answer": "EVLAT",
+          "clue": "Filmlerde yıllar sonra anne babasına kavuşan çocuk"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "NOT",
+          "clue": "Filmde kahramanın masaya bırakıp gittiği kısa yazı"
+        },
+        {
+          "number": 6,
           "direction": "across",
           "row": 3,
+          "col": 3,
+          "answer": "STAR",
+          "clue": "Dönemin gişe rekorları kıran parlak sinema yıldızı"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
           "col": 0,
-          "answer": "ADİLE",
-          "clue": "Masalcı Teyze ve sıcak kahkahasıyla hafızalara kazınan ... Naşit"
+          "answer": "LOCA",
+          "clue": "Eski sinema salonlarının üst kattaki özel izleme bölümü"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "MATİNE",
+          "clue": "Gündüz saatlerinde yapılan sinema veya tiyatro seansı"
         },
         {
           "number": 1,
@@ -241,580 +1159,155 @@
           "direction": "down",
           "row": 0,
           "col": 2,
-          "answer": "SAHİL",
-          "clue": "Âşıkların gün batımında yürüdüğü deniz kıyısı"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 4,
-          "answer": "MÜREN",
-          "clue": "'Sanat Güneşi' diye anılan Zeki ..."
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_05",
-      "level": 5,
-      "title": "Beyaz Perde",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          3,
-          0
-        ],
-        [
-          3,
-          4
-        ]
-      ],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 1,
-          "col": 1,
-          "answer": "ŞARKI",
-          "clue": "Müzikli filmlerde başrolün seslendirdiği ezgi"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "MAKARA",
-          "clue": "Eski 35 mm sinema filmlerinin sarıldığı metal disk"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "KOLTUK",
-          "clue": "Sinema salonunda film izlenen kırmızı kadife oturak"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 2,
-          "answer": "BAKKAL",
-          "clue": "Veresiye defteriyle bilinen eski İstanbul mahalle esnafı"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 4,
-          "answer": "KURGU",
-          "clue": "Çekilen görüntüleri sıraya koyup filme dönüştürme sanatı"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 0,
-          "answer": "EMEK",
-          "clue": "Beyoğlu'nda yıllarca festivallere ev sahipliği yapan tarihi sinema"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_06",
-      "level": 6,
-      "title": "Çamlıca Lisesi",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          1,
-          2
-        ]
-      ],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 0,
-          "col": 3,
-          "answer": "ALİ",
-          "clue": "Usta karakter oyuncusu, Şener Şen'in babası ... Şen"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 1,
-          "col": 0,
-          "answer": "AŞK",
-          "clue": "Melodramların ana konusu olan sevgi"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "KADRAJ",
-          "clue": "Kameranın objektifinden görünen sahne çerçevesi"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "KARTAL",
-          "clue": "Hem Tarkan'ın yıldızı hem usta yönetmen ... Tibet"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "PARK",
-          "clue": "Eski filmlerde sevgililerin buluştuğu, banklarla dolu yeşil alan"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 4,
-          "answer": "LOCA",
-          "clue": "Eski sinema salonlarının üst kattaki özel izleme bölümü"
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 1,
-          "col": 2,
-          "answer": "KADİR",
-          "clue": "Tatar Ramazan'ın ve Al Yazmalım'daki İlyas'ın oyuncusu ... İnanır"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_07",
-      "level": 7,
-      "title": "Mavi Boncuk",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          2,
-          1
-        ]
-      ],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 1,
-          "answer": "FATMA",
-          "clue": "Şişli belediye başkanlığı da yapan oyuncu ... Girik"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
-          "col": 1,
-          "answer": "PERDE",
-          "clue": "Sinema salonunda görüntünün yansıtıldığı büyük beyaz yüzey"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "MATİNE",
-          "clue": "Gündüz saatlerinde yapılan sinema veya tiyatro seansı"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "TERZİ",
-          "clue": "Eski mahalle filmlerinde elbise diken zanaatkar"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 2,
-          "col": 1,
-          "answer": "PLAK",
-          "clue": "Eski filmlerde gramofona konan siyah müzik diski"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "EMEL",
-          "clue": "Mavi Boncuk'ta kaçırılan şarkıcıyı oynayan ... Sayın"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_08",
-      "level": 8,
-      "title": "Süt Kardeşler",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          3,
-          1
-        ]
-      ],
-      "entries": [
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 1,
-          "col": 0,
-          "answer": "KASABA",
-          "clue": "Köyden büyük, şehirden küçük film mekânı"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "VAHİ",
-          "clue": "Sayısız komedide oynayan emektar oyuncu ... Öz"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "KOMEDİ",
-          "clue": "Seyirciyi kahkahaya boğan neşeli sinema türü"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 1,
-          "answer": "DAVARO",
-          "clue": "Kemal Sunal'ın oynadığı, töreyi alaya alan 1981 yapımı komedi"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "HAFİZE",
-          "clue": "Hababam Sınıfı'nın şefkatli hademesi ... Ana"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "HAYATİ",
-          "clue": "Tarihi ve dram filmlerinin gür sesli oyuncusu ... Hamzaoğlu"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_09",
-      "level": 9,
-      "title": "Çiçek Abbas",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          0,
-          2
-        ]
-      ],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "KAMERA",
-          "clue": "Sette 'Motor!' komutuyla kayda başlayan görüntü cihazı"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "SİNEMA",
-          "clue": "Film izlemek için gidilen salon"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 4,
-          "col": 2,
-          "answer": "AJDA",
-          "clue": "60'larda filmlerde de başrol oynayan Süperstar ... Pekkan"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "KOSTÜM",
-          "clue": "Dönem filmlerinde oyuncuların giydiği tarihi kıyafet"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 2,
-          "answer": "MONTAJ",
-          "clue": "Film sahnelerinin kesilip birleştirilmesi işlemi"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "ADALAR",
-          "clue": "Fayton sahnelerinin çekildiği huzurlu İstanbul ilçesi"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_10",
-      "level": 10,
-      "title": "Yeşil Vadi",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [
-        [
-          4,
-          6
-        ]
-      ],
-      "entries": [
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 0,
-          "col": 2,
-          "answer": "KURT",
-          "clue": "Çizgi roman uyarlaması Tarkan'ın sadık yoldaşı"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "TARABYA",
-          "clue": "Otelleriyle ünlü Sarıyer'deki Boğaz koyu"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "FRAGMAN",
-          "clue": "Vizyona girecek filmin kısa tanıtım gösterimi"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "ÇEHRE",
-          "clue": "1960'ta Türkiye güzeli seçilen oyuncu Nebahat ..."
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
           "answer": "SET",
           "clue": "Kamera ve ışıkların kurulduğu film çekim alanı"
         },
         {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 2,
-          "answer": "KIRCA",
-          "clue": "Olacak O Kadar ve komedi filmlerinin ustası Levent ..."
-        },
-        {
-          "number": 3,
+          "number": 4,
           "direction": "down",
           "row": 1,
           "col": 6,
-          "answer": "KARNE",
-          "clue": "Dönem sonunda öğrencilerin heyecanla eve götürdüğü belge"
+          "answer": "TARIK",
+          "clue": "Maden ve Sürü gibi başyapıtların yakışıklı yıldızı ... Akan"
         },
         {
           "number": 6,
           "direction": "down",
-          "row": 4,
+          "row": 3,
           "col": 3,
-          "answer": "GAR",
-          "clue": "Haydarpaşa'daki kavuşma ve ayrılık sahnelerinin mekanı"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_11",
-      "level": 11,
-      "title": "Gülen Gözler",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [
-        [
-          2,
-          2
-        ]
-      ],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "GAZOZ",
-          "clue": "Yazlık sinemalarda çekirdek yanında içilen serin içecek"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "DOMATES",
-          "clue": "Menemenin salçaya da dönüştürülen kırmızı malzemesi"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "JENERİK",
-          "clue": "Filmin başında veya sonunda akan ekip isimleri listesi"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "OYA",
-          "clue": "Neşeli ve güçlü kadın rollerinin sevilen yüzü ... Aydoğan"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 6,
-          "answer": "VESİKA",
-          "clue": "Lütfi Akad'ın manav Halil ile Sabiha aşkı: ...lı Yarim"
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 2,
-          "col": 2,
-          "answer": "MANÇO",
-          "clue": "Baba Bizi Eversene filminde de oynayan müzisyen Barış ..."
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 2,
-          "col": 4,
-          "answer": "TORON",
-          "clue": "Yeşilçam'ın usta dublaj seslerinden ... Karacaoğlu"
-        },
-        {
-          "number": 7,
-          "direction": "down",
-          "row": 4,
-          "col": 0,
-          "answer": "JÖN",
-          "clue": "Eski sinemada başroldeki yakışıklı erkek yıldız"
+          "answer": "SAMİ",
+          "clue": "Komedi filmlerinin kısa boylu emektarı ... Hazinses"
         }
       ]
     },
     {
       "id": "yesilcam_12",
       "level": 12,
-      "title": "Banker Bilo",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [
-        [
-          4,
-          1
-        ]
-      ],
+      "title": "Turist Ömer",
+      "difficulty": "Zorlu",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
       "entries": [
         {
           "number": 1,
           "direction": "across",
           "row": 0,
-          "col": 0,
-          "answer": "HABABAM",
-          "clue": "Rıfat Ilgaz'ın romanından uyarlanan lise komedisi: ... Sınıfı"
+          "col": 1,
+          "answer": "TARABYA",
+          "clue": "Otelleriyle ünlü Sarıyer'deki Boğaz koyu"
         },
         {
-          "number": 4,
+          "number": 5,
           "direction": "across",
           "row": 2,
-          "col": 0,
-          "answer": "RAMAZAN",
-          "clue": "Kadir İnanır'ın canlandırdığı Tatar ..."
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "GİŞE",
-          "clue": "Sinema girişinde bilet satılan küçük camlı pencere"
+          "col": 4,
+          "answer": "SALMAN",
+          "clue": "Bilo ve Çiçek Abbas'a hayat veren oyuncu İlyas ..."
         },
         {
           "number": 7,
           "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "FİDYE",
+          "clue": "Filmlerde kaçırılan kişi için istenen para"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 4,
+          "col": 4,
+          "answer": "ATİLLA",
+          "clue": "Sinema eleştirmeni ve yazar ... Dorsay"
+        },
+        {
+          "number": 9,
+          "direction": "across",
           "row": 5,
-          "col": 3,
-          "answer": "SÜRÜ",
-          "clue": "Zeki Ökten'in yönettiği ödüllü Anadolu draması"
+          "col": 0,
+          "answer": "ROMAN",
+          "clue": "Edebiyattan beyaz perdeye uyarlanan uzun anlatı türü"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "ANNE",
+          "clue": "Filmlerde evladına yıllar sonra kavuşan fedakâr kadın"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 5,
+          "answer": "KIRCA",
+          "clue": "Olacak O Kadar ve komedi filmlerinin ustası Levent ..."
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 9,
+          "col": 2,
+          "answer": "VEDA",
+          "clue": "Gar sahnelerinde ayrılırken edilen son söz"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 3,
-          "answer": "ARABESK",
-          "clue": "Melodram klişeleriyle zekice dalga geçen 1988 müzikali"
+          "col": 2,
+          "answer": "AKAD",
+          "clue": "Türk sinemasına modern dili kazandıran yönetmen Ömer Lütfi ..."
         },
         {
           "number": 3,
           "direction": "down",
           "row": 0,
           "col": 6,
-          "answer": "MİNİBÜS",
-          "clue": "Çiçek Abbas'ta rekabetin yaşandığı ulaşım aracı"
+          "answer": "YOL",
+          "clue": "Cannes Film Festivali’nde Altın Palmiye kazanan Türk filmi"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 9,
+          "answer": "ZİNDAN",
+          "clue": "Tarihi filmlerde kahramanın kapatıldığı karanlık yer"
         },
         {
           "number": 5,
           "direction": "down",
           "row": 2,
-          "col": 1,
-          "answer": "AFİŞ",
-          "clue": "Sinema cephelerini süsleyen elle boyanmış film posteri"
+          "col": 4,
+          "answer": "SEANS",
+          "clue": "Sinemada bir filmin gösterildiği her oturum"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 7,
+          "answer": "MELODRAM",
+          "clue": "Yoğun duygusallık ve tesadüflerle örülü sinema türü"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 0,
+          "answer": "FERHAN",
+          "clue": "Ortaoyuncular tiyatrosunun kurucusu ... Şensoy"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 2,
+          "answer": "MANAV",
+          "clue": "Vesikalı Yarim'de Halil'in işlettiği eski mahalle dükkanı"
         }
       ]
     },
@@ -823,12 +1316,451 @@
       "level": 13,
       "title": "Kibar Feyzo",
       "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          6,
+          3
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "SENARYO",
+          "clue": "Filmin sahne ve diyaloglarını içeren yazılı taslak"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "DERT",
+          "clue": "Meyhane sahnesinde dosta anlatılan sıkıntı"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 3,
+          "answer": "REPLİK",
+          "clue": "Filmlerden günlük dile geçen söz"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "İMZA",
+          "clue": "Hayranların film yıldızından istediği"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "KADEH",
+          "clue": "Meyhane sahnelerinde tokuşturulan ayaklı bardak"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "KURT",
+          "clue": "Çizgi roman uyarlaması Tarkan'ın sadık yoldaşı"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 5,
+          "answer": "AVLU",
+          "clue": "Eski mahalle evlerinin ortasındaki üstü açık alan"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 8,
+          "col": 1,
+          "answer": "VEREM",
+          "clue": "Eski filmlerde âşıkları ayıran akciğer hastalığı"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "SADRİ",
+          "clue": "Turist Ömer'e hayat veren oyuncu ... Alışık"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 8,
+          "answer": "ŞARKI",
+          "clue": "Müzikli filmlerde başrolün seslendirdiği ezgi"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 3,
+          "answer": "TRAKTÖR",
+          "clue": "Köy filmlerinde tarlayı süren motorlu araç"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 5,
+          "answer": "DRAM",
+          "clue": "Gözyaşlarıyla izlenen duygusal sinema türü"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "HALA",
+          "clue": "Filmlerde babanın kız kardeşi rolündeki akraba"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_14",
+      "level": 14,
+      "title": "Süt Kardeşler",
+      "difficulty": "Kolay",
       "rows": 7,
       "cols": 7,
       "revealed": [
         [
           1,
-          4
+          3
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "İLAÇ",
+          "clue": "Filmde hasta anne için parası bulunamayan"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 3,
+          "answer": "EDİZ",
+          "clue": "Filiz Akın'la pek çok filmde eşleşen jön ... Hun"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 2,
+          "answer": "BEBEK",
+          "clue": "Filmlerde cami avlusuna bırakılan minik çocuk"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "GURUR",
+          "clue": "Fakir gencin paraya değişmediği onur duygusu"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "ÇETE",
+          "clue": "Filmlerde kötü adamın yönettiği suç grubu"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "GİŞE",
+          "clue": "Sinema girişinde bilet satılan küçük camlı pencere"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 0,
+          "answer": "KURGU",
+          "clue": "Çekilen görüntüleri sıraya koyup filme dönüştürme sanatı"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 2,
+          "answer": "BORA",
+          "clue": "Soğukkanlı jön ve ağır rollerin ustası Ekrem ..."
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 4,
+          "answer": "BORÇ",
+          "clue": "Filmlerde esnafın tefeciye ödeyemediği para"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 3,
+          "col": 6,
+          "answer": "KUPA",
+          "clue": "Futbol filmlerinde şampiyonun kaldırdığı"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_15",
+      "level": 15,
+      "title": "Beyoğlu Nostaljisi",
+      "difficulty": "Usta",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 5,
+          "answer": "YÜZÜK",
+          "clue": "Söz ve nişan sahnelerinin parlak simgesi"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "PATRON",
+          "clue": "Eski filmlerde fabrika sahibi zengin karakter"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "MİNİBÜS",
+          "clue": "Çiçek Abbas'ta rekabetin yaşandığı ulaşım aracı"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 6,
+          "answer": "AŞÇI",
+          "clue": "Filmlerdeki köşkün mutfağında yemek pişiren kişi"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 6,
+          "col": 3,
+          "answer": "YARA",
+          "clue": "Kavga sahnesinden sonra pansumanı yapılan yer"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "ARZU",
+          "clue": "Ertem Eğilmez'in aile komedileri çeken yapım şirketi ... Film"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 7,
+          "col": 6,
+          "answer": "TAHT",
+          "clue": "Tarihi filmlerde hükümdarın oturduğu süslü koltuk"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 2,
+          "answer": "GAZANFER",
+          "clue": "Kuruntu Ailesi ve tiyatro sahnelerinin ustası ... Özcan"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "FERDİ",
+          "clue": "Çeşme ve Derbeder filmlerinin gişe rekorlu yıldızı ... Tayfur"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "ZİYA",
+          "clue": "Neşeli Günler’de abartılı av hikâyeleriyle tanınan ... Dayı"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 9,
+          "answer": "KAPICI",
+          "clue": "Bir Kemal Sunal filminde krallığa yükselen apartman görevlisi"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 1,
+          "col": 1,
+          "answer": "VAHİ",
+          "clue": "Sayısız komedide oynayan emektar oyuncu ... Öz"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "MİRAS",
+          "clue": "Komedi filmlerinde akrabaları birbirine düşüren servet"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 6,
+          "answer": "SAAT",
+          "clue": "Buluşma sahnelerinde heyecanla bakılan zaman ölçer"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "ÇEHRE",
+          "clue": "1960'ta Türkiye güzeli seçilen oyuncu Nebahat ..."
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 6,
+          "col": 3,
+          "answer": "YUVA",
+          "clue": "Filmin sonunda âşıkların evlenip kurduğu"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_16",
+      "level": 16,
+      "title": "Turşu Kavgası",
+      "difficulty": "Başlangıç",
+      "rows": 6,
+      "cols": 6,
+      "revealed": [
+        [
+          4,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "FİLM",
+          "clue": "Beyaz perdede izlenen yedinci sanat eseri"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 3,
+          "answer": "OYA",
+          "clue": "Neşeli ve güçlü kadın rollerinin sevilen yüzü ... Aydoğan"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "TREN",
+          "clue": "Gurbete gidenlerin bindiği raylı taşıt"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "AMCA",
+          "clue": "Filmlerde baba tarafından gelen erkek akraba"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "JÖN",
+          "clue": "Eski sinemada başroldeki yakışıklı erkek yıldız"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "FATMA",
+          "clue": "Şişli belediye başkanlığı da yapan oyuncu ... Girik"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "MONTAJ",
+          "clue": "Film sahnelerinin kesilip birleştirilmesi işlemi"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "BALKON",
+          "clue": "Sinema salonunda perdeye yüksekten bakan üst kat"
+        }
+      ]
+    },
+    {
+      "id": "yesilcam_17",
+      "level": 17,
+      "title": "Dört Yapraklı Yonca",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          0,
+          8
         ]
       ],
       "entries": [
@@ -836,499 +1768,332 @@
           "number": 2,
           "direction": "across",
           "row": 0,
-          "col": 4,
-          "answer": "ÇAM",
-          "clue": "Yeşil... adını tamamlayan iğne yapraklı ağaç"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 1,
-          "col": 0,
-          "answer": "KAVGA",
-          "clue": "Kahramanlık filmlerinin yumruklu dövüş sahnesi"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "MAHALLE",
-          "clue": "Sıcak komşuluk ilişkilerinin yaşandığı eski semt dokusu"
+          "col": 3,
+          "answer": "STÜDYO",
+          "clue": "Film çekmek için hazırlanmış kapalı mekân"
         },
         {
           "number": 6,
           "direction": "across",
-          "row": 6,
-          "col": 3,
-          "answer": "SAAT",
-          "clue": "Buluşma sahnelerinde heyecanla bakılan zaman ölçer"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 1,
-          "answer": "SALAKO",
-          "clue": "Kemal Sunal'ın köyün saf delikanlısını oynadığı film"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 4,
-          "answer": "ÇAMLICA",
-          "clue": "Âşıkların İstanbul manzarasını izlediği tarihi tepe"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 6,
-          "answer": "NEJAT",
-          "clue": "Tiyatro ve komedi sinemasının büyük ustası ... Uygur"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_14",
-      "level": 14,
-      "title": "Dört Yapraklı Yonca",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 1,
-          "answer": "KEMAN",
-          "clue": "Hüzünlü ayrılık sahnelerinde inleyen yaylı çalgı"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
-          "col": 1,
-          "answer": "TURİST",
-          "clue": "Uzay Yolu'na bile giden gezgin komedi serisi: ... Ömer"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "AKPINAR",
-          "clue": "Devekuşu Kabare'nin kurucularından Metin ..."
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "DİYET",
-          "clue": "Lütfi Akad'ın Gelin ve Düğün'den sonra gelen göç filmi"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 3,
-          "answer": "MARTI",
-          "clue": "Boğaz vapurunda simit atılan İstanbul'un simge kuşu"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 2,
-          "col": 1,
-          "answer": "TAKSİ",
-          "clue": "Eski İstanbul sokaklarının damalı sarı binek aracı"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 6,
-          "answer": "TARIK",
-          "clue": "Maden ve Sürü gibi başyapıtların yakışıklı yıldızı ... Akan"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_15",
-      "level": 15,
-      "title": "Taçsız Kral",
-      "difficulty": "Zorlu",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "YILAN",
-          "clue": "Fakir Baykurt'un eserinden uyarlanan '...ların Öcü' filmi"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
-          "col": 2,
-          "answer": "SÜRER",
-          "clue": "Uçurtmayı Vurmasınlar'ın oyuncusu Nur ..."
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "KUMKAPI",
-          "clue": "Fasıl ve meyhane sahneleriyle bilinen tarihi semt"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "BATTAL",
-          "clue": "Bizans kalelerini tek başına aşan tarihi kahraman ... Gazi"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "YÜZÜK",
-          "clue": "Söz ve nişan sahnelerinin parlak simgesi"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 1,
-          "col": 5,
-          "answer": "SERPİL",
-          "clue": "80'ler sinemasının popüler kadın oyuncusu ... Çakmaklı"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 2,
-          "col": 2,
-          "answer": "SİMİT",
-          "clue": "Vapurda martılara atılan susamlı halka"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_16",
-      "level": 16,
-      "title": "Turist Ömer",
-      "difficulty": "Zorlu",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 1,
-          "col": 2,
-          "answer": "MACERA",
-          "clue": "Heyecan ve aksiyon dolu serüven sineması türü"
-        },
-        {
-          "number": 5,
-          "direction": "across",
           "row": 3,
           "col": 0,
-          "answer": "NOSTALJİ",
-          "clue": "Eski Türk filmlerini izlerken hissedilen tatlı geçmiş özlemi"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "TREN",
-          "clue": "Gurbete gidenlerin bindiği raylı taşıt"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 7,
-          "col": 0,
-          "answer": "KÖROĞLU",
-          "clue": "Bolu Beyi'ne başkaldıran halk kahramanının sinema uyarlaması"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "REPLİK",
-          "clue": "Filmlerden günlük dile geçen söz"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 7,
-          "answer": "YADİGAR",
-          "clue": "İriyarı ama kalbi pamuk karakterlerin emektarı ... Ejder"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 1,
-          "col": 3,
-          "answer": "ALTIN",
-          "clue": "Festival ödüllerinin değerli madeni: ... Portakal ve Koza"
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 3,
-          "col": 0,
-          "answer": "NATUK",
-          "clue": "Korkusuz Korkak ve Sakar Şakir'in yönetmeni ... Baytan"
-        }
-      ]
-    },
-    {
-      "id": "yesilcam_17",
-      "level": 17,
-      "title": "Vesikalı Yarim",
-      "difficulty": "Zorlu",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "ÇEKİRDEK",
-          "clue": "Yazlık sinemada çitlenip kabuğu yere atılan ayçiçeği atıştırmalığı"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "GAZANFER",
-          "clue": "Kuruntu Ailesi ve tiyatro sahnelerinin ustası ... Özcan"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "MAZLUM",
-          "clue": "Haksızlığa uğramış, ezilmiş kimse"
+          "answer": "MÜZİKAL",
+          "clue": "Şarkı ve dansla ilerleyen film türü"
         },
         {
           "number": 8,
           "direction": "across",
-          "row": 7,
+          "row": 5,
           "col": 0,
-          "answer": "NECATİ",
-          "clue": "70'ler ve 80'ler filmlerinin yan rol oyuncusu ... Bilgiç"
+          "answer": "HUN",
+          "clue": "Romantik filmlerin sevilen jönü Ediz ..."
         },
         {
-          "number": 2,
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 4,
+          "answer": "NURİ",
+          "clue": "Kötü adam rolleriyle hatırlanan ... Alço"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "AFİŞ",
+          "clue": "Sinema cephelerini süsleyen elle boyanmış film posteri"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 8,
+          "col": 4,
+          "answer": "PROVA",
+          "clue": "Kayıttan önce sahnenin denenmesi"
+        },
+        {
+          "number": 1,
           "direction": "down",
           "row": 0,
-          "col": 7,
-          "answer": "KÖRLÜK",
-          "clue": "Duygusal filmlerde mucizevi ameliyatla iyileşen dram motifi"
+          "col": 1,
+          "answer": "SÜRÜ",
+          "clue": "Zeki Ökten'in yönettiği ödüllü Anadolu draması"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "TARKAN",
+          "clue": "Sezgin Burak'ın çizgi romanından uyarlanan Hun savaşçısı"
         },
         {
           "number": 4,
           "direction": "down",
-          "row": 2,
-          "col": 3,
-          "answer": "ATİLLA",
-          "clue": "Sinema eleştirmeni ve yazar ... Dorsay"
+          "row": 0,
+          "col": 6,
+          "answer": "DUBLÖR",
+          "clue": "Tehlikeli sahnelerde oyuncunun yerine geçen kişi"
         },
         {
           "number": 5,
           "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "FİLM",
-          "clue": "Beyaz perdede izlenen yedinci sanat eseri"
+          "row": 0,
+          "col": 8,
+          "answer": "ORMAN",
+          "clue": "Kaçış sahnelerinin geçtiği sık ağaçlık alan"
         },
         {
           "number": 6,
           "direction": "down",
-          "row": 4,
-          "col": 1,
-          "answer": "HALE",
-          "clue": "Yeşilçam oyuncusu ... Soygazi"
+          "row": 3,
+          "col": 0,
+          "answer": "MUHTAR",
+          "clue": "Mahalle filmlerinde herkesin danıştığı seçilmiş yönetici"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 2,
+          "answer": "ZENGİN",
+          "clue": "Filmlerde fakir gencin âşık olduğu kızın ailesi böyledir"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 5,
+          "answer": "UĞUR",
+          "clue": "Muhsin Bey ve Eşkıya'nın ödüllü aktörü ... Yücel"
         }
       ]
     },
     {
       "id": "yesilcam_18",
       "level": 18,
-      "title": "Usta Yönetmenler",
-      "difficulty": "Usta",
-      "rows": 8,
-      "cols": 8,
+      "title": "Vesikalı Yarim",
+      "difficulty": "Zorlu",
+      "rows": 10,
+      "cols": 10,
       "revealed": [],
       "entries": [
         {
           "number": 1,
           "direction": "across",
           "row": 0,
-          "col": 1,
-          "answer": "BEYOĞLU",
-          "clue": "Türk sinemasının doğduğu tarihi İstanbul ilçesi"
-        },
-        {
-          "number": 2,
-          "direction": "across",
-          "row": 2,
           "col": 0,
-          "answer": "ORMAN",
-          "clue": "Kaçış sahnelerinin geçtiği sık ağaçlık alan"
+          "answer": "GÖZ",
+          "clue": "Melodramlarda ameliyatla açılan organ"
         },
         {
           "number": 5,
           "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "SENARİST",
-          "clue": "Filmin hikayesini ve diyaloglarını kaleme alan yazar"
+          "row": 1,
+          "col": 6,
+          "answer": "ALÇO",
+          "clue": "İçkiye ilaç atan kötü adam rolleriyle bilinen Nuri ..."
         },
         {
-          "number": 7,
+          "number": 6,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "NEBAHAT",
+          "clue": "Sezer Sezin'in taksici rolü: Şoför ..."
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "MARABA",
+          "clue": "Köy filmlerinde ağanın toprağında çalışan ortakçı"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 6,
+          "col": 5,
+          "answer": "TARLA",
+          "clue": "Köy filmlerinde ırgatların çalıştığı ekili arazi"
+        },
+        {
+          "number": 12,
           "direction": "across",
           "row": 7,
-          "col": 2,
-          "answer": "MUHSİN",
-          "clue": "Yavuz Turgul'un Şener Şen'li filmi: ... Bey"
+          "col": 0,
+          "answer": "MENDİL",
+          "clue": "Gar sahnesinde giden trenin arkasından sallanan bez"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 9,
+          "col": 0,
+          "answer": "HALI",
+          "clue": "Tezgâhta ilmek ilmek dokunan yer örtüsü"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 5,
+          "answer": "SÜRER",
+          "clue": "Uçurtmayı Vurmasınlar'ın oyuncusu Nur ..."
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
-          "col": 1,
-          "answer": "BERBER",
-          "clue": "Mahalle sohbetlerinin döndüğü nostaljik tıraş dükkanı"
+          "col": 0,
+          "answer": "GONG",
+          "clue": "Sinemada film başlamadan önce çalınan vurmalı araç"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "NATUK",
+          "clue": "Korkusuz Korkak ve Sakar Şakir'in yönetmeni ... Baytan"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 2,
-          "col": 7,
-          "answer": "PATRON",
-          "clue": "Eski filmlerde fabrika sahibi zengin karakter"
+          "row": 0,
+          "col": 9,
+          "answer": "PORTAKAL",
+          "clue": "Antalya'nın köklü sinema festivalinin simgesi: Altın ..."
         },
         {
           "number": 4,
           "direction": "down",
-          "row": 3,
-          "col": 5,
-          "answer": "MİRAS",
-          "clue": "Komedi filmlerinde akrabaları birbirine düşüren servet"
+          "row": 1,
+          "col": 3,
+          "answer": "KAHYA",
+          "clue": "Köy filmlerinde ağanın işlerini yürüten adam"
         },
         {
-          "number": 6,
+          "number": 7,
           "direction": "down",
           "row": 4,
-          "col": 3,
-          "answer": "ARZU",
-          "clue": "Ertem Eğilmez'in aile komedileri çeken yapım şirketi ... Film"
+          "col": 1,
+          "answer": "MACERA",
+          "clue": "Heyecan ve aksiyon dolu serüven sineması türü"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 5,
+          "answer": "ATLAS",
+          "clue": "İstiklal Caddesi'nin tarihi pasajındaki ünlü sinema salonu"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "ERLER",
+          "clue": "Türker İnanoğlu'nun kurduğu köklü yapım şirketi ... Film"
         }
       ]
     },
     {
       "id": "yesilcam_19",
       "level": 19,
-      "title": "Beyoğlu Nostaljisi",
-      "difficulty": "Usta",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
+      "title": "Çiçek Abbas",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          1,
+          2
+        ]
+      ],
       "entries": [
         {
           "number": 1,
           "direction": "across",
           "row": 0,
-          "col": 2,
-          "answer": "YAĞMUR",
-          "clue": "Ayrılık sahnelerinde camdan süzülen hava olayı"
+          "col": 0,
+          "answer": "GÖÇ",
+          "clue": "Birçok filme konu olan köyden kente yolculuk"
         },
         {
-          "number": 5,
+          "number": 4,
           "direction": "across",
-          "row": 2,
+          "row": 1,
           "col": 2,
-          "answer": "ŞAPKA",
-          "clue": "Dönem filmlerinde kibar beylerin taktığı fötr aksesuar"
+          "answer": "ADİLE",
+          "clue": "Masalcı Teyze ve sıcak kahkahasıyla hafızalara kazınan ... Naşit"
         },
         {
-          "number": 7,
+          "number": 6,
           "direction": "across",
-          "row": 4,
-          "col": 2,
-          "answer": "HULUSİ",
-          "clue": "Babacan zengin rolleriyle bilinen oyuncu ... Kentmen"
+          "row": 3,
+          "col": 3,
+          "answer": "KAN",
+          "clue": "Kavga sahnesinde dudaktan sızan"
         },
         {
           "number": 8,
           "direction": "across",
-          "row": 6,
+          "row": 4,
           "col": 0,
-          "answer": "SPOT",
-          "clue": "Film setinde oyuncuyu aydınlatan güçlü sahne ışığı"
+          "answer": "SÖZ",
+          "clue": "Filmlerde nişandan önce iki aile arasında kesilen"
         },
         {
-          "number": 9,
+          "number": 10,
           "direction": "across",
-          "row": 7,
-          "col": 5,
-          "answer": "SAZ",
-          "clue": "Anadolu temalı filmlerde türkülere eşlik eden telli çalgı"
+          "row": 6,
+          "col": 0,
+          "answer": "AKPINAR",
+          "clue": "Devekuşu Kabare'nin kurucularından Metin ..."
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 3,
-          "answer": "ANAYURT",
-          "clue": "Ömer Kavur'un Zebercet karakterli başyapıtı: ... Oteli"
+          "col": 2,
+          "answer": "ÇAY",
+          "clue": "Kahvehanede ince belli bardakta içilen içecek"
         },
         {
           "number": 3,
           "direction": "down",
           "row": 0,
           "col": 5,
-          "answer": "MEKTUP",
-          "clue": "Gurbetteki sevgiliye yazılan nostaljik el yazısı satırlar"
+          "answer": "PLAN",
+          "clue": "Kameranın kesintisiz kaydettiği görüntü bölümü"
         },
         {
-          "number": 4,
+          "number": 5,
           "direction": "down",
-          "row": 1,
+          "row": 2,
           "col": 0,
-          "answer": "BELKIS",
-          "clue": "Yeşilçam filmlerinde pek çok şarkıyı seslendiren ... Özener"
+          "answer": "POSTA",
+          "clue": "Âşıkların hasret mektuplarını ulaştıran iletişim hizmeti"
         },
         {
-          "number": 6,
+          "number": 7,
           "direction": "down",
           "row": 3,
-          "col": 7,
-          "answer": "FİLİZ",
-          "clue": "Yeşilçam'ın 'dört büyükler'inden ... Akın"
+          "col": 4,
+          "answer": "AJAN",
+          "clue": "Casusluk filmlerinin gizli görevlisi"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 4,
+          "col": 6,
+          "answer": "GAR",
+          "clue": "Haydarpaşa'daki kavuşma ve ayrılık sahnelerinin mekanı"
         }
       ]
     },
@@ -1337,73 +2102,137 @@
       "level": 20,
       "title": "Yeşilçam Galası",
       "difficulty": "Usta",
-      "rows": 8,
-      "cols": 8,
+      "rows": 10,
+      "cols": 10,
       "revealed": [],
       "entries": [
         {
           "number": 2,
           "direction": "across",
-          "row": 1,
-          "col": 0,
-          "answer": "NEBAHAT",
-          "clue": "Sezer Sezin'in taksici rolü: Şoför ..."
+          "row": 0,
+          "col": 2,
+          "answer": "GÖZLÜK",
+          "clue": "Sert ama babacan okul yöneticilerinin karakteristik aksesuarı"
         },
         {
           "number": 4,
           "direction": "across",
-          "row": 3,
+          "row": 2,
           "col": 0,
-          "answer": "MELODRAM",
-          "clue": "Yoğun duygusallık ve tesadüflerle örülü sinema türü"
+          "answer": "FERİDE",
+          "clue": "Reşat Nuri Güntekin uyarlaması Çalıkuşu'nun idealist öğretmeni"
         },
         {
           "number": 6,
           "direction": "across",
-          "row": 6,
-          "col": 4,
-          "answer": "ZEKİ",
-          "clue": "Köyden İndim Şehire'nin usta komedyeni ... Alasya"
+          "row": 3,
+          "col": 6,
+          "answer": "DAYI",
+          "clue": "Filmlerde anne tarafından gelen erkek akraba"
         },
         {
-          "number": 7,
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "SERPİL",
+          "clue": "80'ler sinemasının popüler kadın oyuncusu ... Çakmaklı"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "PURO",
+          "clue": "Fabrikatörün ağzından düşmeyen kalın sarma tütün"
+        },
+        {
+          "number": 12,
           "direction": "across",
           "row": 7,
+          "col": 3,
+          "answer": "KÖRLÜK",
+          "clue": "Duygusal filmlerde mucizevi ameliyatla iyileşen dram motifi"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 8,
           "col": 0,
-          "answer": "UÇAK",
-          "clue": "Vecihi'nin sevgilisini etkilemek için kullandığı hava aracı"
+          "answer": "KAZA",
+          "clue": "Filmlerde kahramanın hafızasını yitirdiği olay"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 3,
+          "answer": "KAMYON",
+          "clue": "Al Yazmalım'da İlyas'ın kullandığı yük aracı"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
-          "col": 5,
-          "answer": "FAHRİYE",
-          "clue": "Ahmet Muhip Dıranas şiirinden uyarlanan '... Abla' filmi"
+          "col": 0,
+          "answer": "ŞOFÖR",
+          "clue": "Kamyon veya dolmuş direksiyonundaki emekçi film kahramanı"
         },
         {
           "number": 2,
           "direction": "down",
-          "row": 1,
-          "col": 0,
-          "answer": "NAMUSLU",
-          "clue": "Dürüst bir veznedarın hiciv dolu hikayesini anlatan 1984 filmi"
+          "row": 0,
+          "col": 2,
+          "answer": "GİRİK",
+          "clue": "Dört yapraklı yoncanın mavi gözlü yıldızı Fatma ..."
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 1,
-          "col": 2,
-          "answer": "BELİNDA",
-          "clue": "Bir reklam çekiminde başka hayata geçen kadının filmi: Aaahh ..."
+          "row": 0,
+          "col": 7,
+          "answer": "KOZA",
+          "clue": "Adana'da düzenlenen köklü film festivali: Altın ..."
         },
         {
           "number": 5,
           "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "DEDE",
+          "clue": "Filmlerde torununu yıllar sonra bulan yaşlı adam"
+        },
+        {
+          "number": 7,
+          "direction": "down",
           "row": 3,
-          "col": 7,
-          "answer": "MEKİN",
-          "clue": "Al Yazmalım'da Cemşit'i oynayan aktör Ahmet ..."
+          "col": 8,
+          "answer": "YELEK",
+          "clue": "Takım elbisenin kolsuz parçası"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 1,
+          "answer": "TUZAK",
+          "clue": "Kötü adamın kahramana kurduğu gizli düzen"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 3,
+          "answer": "SOKAK",
+          "clue": "Türk sinemasına adını veren, Beyoğlu'ndaki Yeşilçam ..."
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 6,
+          "answer": "PALAY",
+          "clue": "Yeşilçam'ın usta dublaj sanatçılarından Abdurrahman ..."
         }
       ]
     }

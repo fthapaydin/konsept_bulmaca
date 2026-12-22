@@ -15,29 +15,25 @@ void main() {
     pack = ConceptPack.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   });
 
-  test('Anagram açık, 20 bölüm ve en az 7 kelime, artan sayı', () {
+  test('Anagram açık, 20 bölüm ve en az 8 kelime, karışık zorluk', () {
     expect(GameModule.anagram.comingSoon, isFalse);
     expect(pack.moduleId, GameModule.anagram.id);
     expect(pack.language, 'tr');
     expect(pack.levels, hasLength(20));
-    expect(pack.levels.first.rows, 9);
-    expect(pack.levels.first.entries, hasLength(7));
-    expect(pack.levels.last.rows, 12);
     expect(pack.levels.first.letterPool.length, 5);
     expect(pack.levels.last.letterPool.length, 8);
     for (var i = 0; i < pack.levels.length; i++) {
       final board = pack.levels[i];
       expect(board.level, i + 1);
-      expect(board.entries.length, greaterThanOrEqualTo(7));
+      expect(board.entries.length, greaterThanOrEqualTo(8));
       expect(board.rows, board.cols);
-      if (i > 0) {
-        expect(board.rows, greaterThanOrEqualTo(pack.levels[i - 1].rows));
-        expect(board.entries.length,
-            greaterThanOrEqualTo(pack.levels[i - 1].entries.length));
-        expect(board.letterPool.length,
-            greaterThanOrEqualTo(pack.levels[i - 1].letterPool.length));
-      }
     }
+    final difficulties = [for (final b in pack.levels) b.difficulty];
+    expect(difficulties.first, 'Başlangıç');
+    expect(difficulties.last, 'Usta');
+    // Kolay seviyeler zorların arasına da dağılır.
+    expect(difficulties.lastIndexOf('Kolay'),
+        greaterThan(difficulties.indexOf('Usta')));
   });
 
   test('Tek Türkçe harf havuzundan bütün cevaplar üretilebiliyor', () {
@@ -60,6 +56,6 @@ void main() {
         expect(board.entries.any((entry) => entry.answer == word), isFalse);
       }
     }
-    expect(answers, hasLength(213));
+    expect(answers, hasLength(277));
   });
 }

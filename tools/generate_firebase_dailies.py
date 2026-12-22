@@ -27,12 +27,13 @@ from extra_word_banks import (
     EXTRA_TURKIYE,
     EXTRA_YESILCAM,
 )
+from more_words import MORE_GENEL, MORE_TURKIYE, MORE_YESILCAM
 from generate_puzzles import (
     GENEL_KULTUR_WORDS,
     TURKIYE_WORDS,
     YESILCAM_WORDS,
     assign_numbers_and_format,
-    build_single_puzzle,
+    build_dense,
     normalize_word,
 )
 
@@ -68,9 +69,9 @@ def build_dated_dailies(
     if days < 1:
         raise ValueError("Gün sayısı pozitif olmalı.")
     labeled_pools: List[Tuple[str, List[Tuple[str, str, int]]]] = [
-        ("Yeşilçam", YESILCAM_WORDS + EXTRA_YESILCAM),
-        ("Türkiye", TURKIYE_WORDS + EXTRA_TURKIYE),
-        ("Genel Kültür", GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR + EXTRA_SHORT),
+        ("Yeşilçam", YESILCAM_WORDS + EXTRA_YESILCAM + MORE_YESILCAM),
+        ("Türkiye", TURKIYE_WORDS + EXTRA_TURKIYE + MORE_TURKIYE),
+        ("Genel Kültür", GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR + EXTRA_SHORT + MORE_GENEL),
     ]
 
     for category, pairs in DAILY_WORDS.items():
@@ -115,16 +116,9 @@ def build_dated_dailies(
             used = blocked.copy()
             fresh_pool = [item for item in combined if item[0] not in blocked]
 
-        _, placements = build_single_puzzle(
-            rows=rows,
-            cols=cols,
-            min_words=min_w,
-            max_words=max_w,
-            primary_pool=fresh_pool,
-            fallback_pool=fresh_pool,
-            rng=rng,
-            trials=140,
-        )
+        # Taze kelimeler yetmezse 30 günden eski günlük cevaplar da kullanılır.
+        older = [item for item in combined if item[0] not in blocked]
+        placements = build_dense(rows, cols, min_w, max_w, [fresh_pool, older], rng)
         puzzle = assign_numbers_and_format(
             puzzle_id=f"daily_{date_key}",
             level=i + 1,

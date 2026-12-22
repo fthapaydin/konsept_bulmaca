@@ -15,16 +15,16 @@
       "level": 1,
       "title": "İlk Adımlar (A1)",
       "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "rows": 6,
+      "cols": 6,
       "revealed": [
         [
-          4,
-          4
+          2,
+          0
         ],
         [
           2,
-          4
+          3
         ]
       ],
       "entries": [
@@ -32,119 +32,87 @@
           "number": 1,
           "direction": "across",
           "row": 0,
-          "col": 1,
-          "answer": "SOUP",
-          "clue": "Çorba (A1)"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
           "col": 0,
-          "answer": "PASTA",
-          "clue": "Makarna (A1)"
+          "answer": "SHIP",
+          "clue": "Gemi (A1)"
         },
         {
           "number": 4,
           "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "OPEN",
+          "clue": "Açık, açmak (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 3,
+          "answer": "OLD",
+          "clue": "Eski, yaşlı (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "across",
           "row": 4,
-          "col": 1,
-          "answer": "LIVE",
-          "clue": "Yaşamak (A1)"
+          "col": 0,
+          "answer": "TEXT",
+          "clue": "Metin (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "EAT",
+          "clue": "Yemek (fiil) (A1)"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
-          "col": 1,
-          "answer": "SMALL",
-          "clue": "Küçük (A1)"
+          "col": 0,
+          "answer": "SHORT",
+          "clue": "Kısa (A1)"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 4,
-          "answer": "PLATE",
-          "clue": "Tabak (A1)"
+          "col": 2,
+          "answer": "ICE",
+          "clue": "Buz (A1)"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "HAND",
+          "clue": "El (A1)"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 3,
+          "answer": "NOTE",
+          "clue": "Not (A1)"
         }
       ]
     },
     {
       "id": "ingilizce_02",
       "level": 2,
-      "title": "Temel Kelimeler (A1)",
-      "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "title": "Kelime Sepeti (A1-A2)",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
       "revealed": [
         [
-          2,
-          1
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "ICE",
-          "clue": "Buz (A1)"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "SLEEP",
-          "clue": "Uyumak (A1)"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "WRITE",
-          "clue": "Yazmak (A1)"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 1,
-          "answer": "COLOR",
-          "clue": "Renk (A1)"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 4,
-          "answer": "APPLE",
-          "clue": "Elma (A1)"
-        }
-      ]
-    },
-    {
-      "id": "ingilizce_03",
-      "level": 3,
-      "title": "Kolay Karışım (A1)",
-      "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
-      "revealed": [
-        [
-          4,
-          3
-        ],
-        [
-          4,
-          1
+          3,
+          5
         ]
       ],
       "entries": [
@@ -159,56 +127,104 @@
         {
           "number": 4,
           "direction": "across",
-          "row": 2,
+          "row": 1,
           "col": 0,
-          "answer": "DANCE",
-          "clue": "Dans etmek (A1)"
+          "answer": "SEE",
+          "clue": "Görmek (A1)"
         },
         {
-          "number": 6,
+          "number": 5,
           "direction": "across",
-          "row": 4,
-          "col": 1,
-          "answer": "NOTE",
-          "clue": "Not (A1)"
+          "row": 3,
+          "col": 2,
+          "answer": "THANK",
+          "clue": "Teşekkür etmek (A1)"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "WAIT",
+          "clue": "Beklemek (A1)"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 4,
+          "answer": "BED",
+          "clue": "Yatak (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "BELT",
+          "clue": "Kemer (A1)"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
           "col": 4,
-          "answer": "SEE",
-          "clue": "Görmek (A1)"
+          "answer": "SOFA",
+          "clue": "Koltuk, kanepe (A1)"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 1,
-          "col": 1,
-          "answer": "RAIN",
-          "clue": "Yağmur (A1)"
+          "row": 0,
+          "col": 6,
+          "answer": "BOOK",
+          "clue": "Kitap (A1)"
         },
         {
-          "number": 5,
+          "number": 4,
           "direction": "down",
-          "row": 2,
+          "row": 1,
+          "col": 0,
+          "answer": "SKY",
+          "clue": "Gökyüzü (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
           "col": 3,
-          "answer": "CAT",
-          "clue": "Kedi (A1)"
+          "answer": "HAT",
+          "clue": "Şapka (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 5,
+          "answer": "NINE",
+          "clue": "Dokuz (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 1,
+          "answer": "MAP",
+          "clue": "Harita (A1)"
         }
       ]
     },
     {
-      "id": "ingilizce_04",
-      "level": 4,
-      "title": "Isınma Turu (A1)",
-      "difficulty": "Başlangıç",
-      "rows": 5,
-      "cols": 5,
+      "id": "ingilizce_03",
+      "level": 3,
+      "title": "Geniş Sepet (A2)",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
       "revealed": [
         [
-          0,
-          0
+          5,
+          5
         ]
       ],
       "entries": [
@@ -216,66 +232,146 @@
           "number": 1,
           "direction": "across",
           "row": 0,
-          "col": 0,
-          "answer": "HORSE",
-          "clue": "At (A2)"
+          "col": 1,
+          "answer": "BIG",
+          "clue": "Büyük (A1)"
         },
         {
           "number": 4,
           "direction": "across",
-          "row": 2,
-          "col": 2,
-          "answer": "DOG",
-          "clue": "Köpek (A1)"
+          "row": 1,
+          "col": 3,
+          "answer": "ISLAND",
+          "clue": "Etrafı suyla çevrili kara parçası (A2)"
         },
         {
-          "number": 5,
+          "number": 6,
           "direction": "across",
-          "row": 4,
+          "row": 2,
+          "col": 0,
+          "answer": "HAIR",
+          "clue": "Saç (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 3,
+          "answer": "LIST",
+          "clue": "Liste (A1)"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 5,
+          "col": 5,
+          "answer": "HOPE",
+          "clue": "Umut (A1)"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 6,
           "col": 2,
-          "answer": "HAT",
-          "clue": "Şapka (A1)"
+          "answer": "PAGE",
+          "clue": "Sayfa (A1)"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 7,
+          "col": 5,
+          "answer": "MEAT",
+          "clue": "Et (A1)"
+        },
+        {
+          "number": 15,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "CREATE",
+          "clue": "Yaratmak, oluşturmak (B1)"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
-          "col": 0,
-          "answer": "HELLO",
-          "clue": "Merhaba (A1)"
+          "col": 1,
+          "answer": "BEAR",
+          "clue": "Ayı (A1)"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 2,
-          "answer": "RED",
-          "clue": "Kırmızı (A1)"
+          "col": 3,
+          "answer": "GIRL",
+          "clue": "Kız çocuk (A1)"
         },
         {
           "number": 3,
           "direction": "down",
           "row": 0,
-          "col": 4,
-          "answer": "EIGHT",
-          "clue": "Sekiz (A1)"
+          "col": 6,
+          "answer": "SALT",
+          "clue": "Tuz (A1)"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 1,
+          "col": 8,
+          "answer": "DANCE",
+          "clue": "Dans etmek (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 3,
+          "col": 5,
+          "answer": "SCHEME",
+          "clue": "Plan, düzen, tasarı (B1)"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "MUSIC",
+          "clue": "Müzik (A2)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 4,
+          "col": 2,
+          "answer": "APPLE",
+          "clue": "Elma (A1)"
+        },
+        {
+          "number": 12,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "PLAY",
+          "clue": "Oynamak, oyun (A1)"
         }
       ]
     },
     {
-      "id": "ingilizce_05",
-      "level": 5,
-      "title": "Kelime Sepeti (A1-A2)",
-      "difficulty": "Kolay",
+      "id": "ingilizce_04",
+      "level": 4,
+      "title": "Temel Kelimeler (A1)",
+      "difficulty": "Başlangıç",
       "rows": 6,
       "cols": 6,
       "revealed": [
         [
-          2,
-          0
+          3,
+          2
         ],
         [
-          2,
+          5,
           2
         ]
       ],
@@ -285,48 +381,219 @@
           "direction": "across",
           "row": 0,
           "col": 0,
-          "answer": "CAKE",
-          "clue": "Pasta, kek (A1)"
+          "answer": "BLUE",
+          "clue": "Mavi (A1)"
         },
         {
-          "number": 4,
+          "number": 3,
           "direction": "across",
           "row": 2,
-          "col": 0,
-          "answer": "MONTH",
-          "clue": "Ay (takvim) (A1)"
+          "col": 2,
+          "answer": "BIRD",
+          "clue": "Kuş (A1)"
         },
         {
           "number": 5,
           "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "SEA",
+          "clue": "Deniz (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 2,
+          "answer": "BOOT",
+          "clue": "Bot, çizme (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "across",
           "row": 5,
           "col": 0,
-          "answer": "KNIFE",
-          "clue": "Bıçak (A1)"
+          "answer": "BOY",
+          "clue": "Erkek çocuk (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "BOSS",
+          "clue": "Patron (A1)"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 2,
-          "answer": "KING",
-          "clue": "Kral (A1)"
+          "col": 5,
+          "answer": "RED",
+          "clue": "Kırmızı (A1)"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 1,
-          "col": 4,
-          "answer": "WHITE",
-          "clue": "Beyaz (A1)"
+          "row": 2,
+          "col": 2,
+          "answer": "BABY",
+          "clue": "Bebek (A1)"
         },
         {
           "number": 4,
           "direction": "down",
           "row": 2,
+          "col": 4,
+          "answer": "ROOF",
+          "clue": "Çatı (A1)"
+        }
+      ]
+    },
+    {
+      "id": "ingilizce_05",
+      "level": 5,
+      "title": "Kelime Karması (A2-B1)",
+      "difficulty": "Zorlu",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 0,
+          "col": 5,
+          "answer": "BEACH",
+          "clue": "Plaj, sahil (A2)"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 1,
           "col": 0,
-          "answer": "MILK",
-          "clue": "Süt, sağmak (A1)"
+          "answer": "DINNER",
+          "clue": "Akşam yemeği (A2)"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "PERIOD",
+          "clue": "Dönem, süre (B1)"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "LOVE",
+          "clue": "Sevgi, aşk (A1)"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 5,
+          "col": 5,
+          "answer": "EARTH",
+          "clue": "Yerküre, toprak (A2)"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "THIRD",
+          "clue": "Üçüncü (A2)"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 8,
+          "col": 5,
+          "answer": "BRAND",
+          "clue": "Marka (B1)"
+        },
+        {
+          "number": 15,
+          "direction": "across",
+          "row": 9,
+          "col": 1,
+          "answer": "READ",
+          "clue": "Okumak (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "LIVE",
+          "clue": "Yaşamak (A1)"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "INSIDE",
+          "clue": "İçeride, iç kısım (B1)"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "BRIDGE",
+          "clue": "Köprü (A2)"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "ANSWER",
+          "clue": "Cevap, yanıt (B1)"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 0,
+          "col": 9,
+          "answer": "HEALTH",
+          "clue": "Sağlık (A2)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 0,
+          "answer": "PILOT",
+          "clue": "Uçağı kullanan kişi (A2)"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 2,
+          "answer": "VOICE",
+          "clue": "İnsan sesi (A2)"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 5,
+          "col": 6,
+          "answer": "ANGRY",
+          "clue": "Kızgın (A2)"
+        },
+        {
+          "number": 12,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "TREND",
+          "clue": "Eğilim, moda akımı (B1)"
         }
       ]
     },
@@ -335,360 +602,120 @@
       "level": 6,
       "title": "Günlük Kelimeler (A2)",
       "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
+      "rows": 7,
+      "cols": 7,
       "revealed": [
         [
-          2,
+          3,
           1
         ]
       ],
       "entries": [
         {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 1,
-          "answer": "TEXT",
-          "clue": "Metin (A1)"
-        },
-        {
           "number": 2,
           "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "BABY",
-          "clue": "Bebek (A1)"
+          "row": 0,
+          "col": 3,
+          "answer": "MOON",
+          "clue": "Ay (gök cismi) (A1)"
         },
         {
           "number": 4,
           "direction": "across",
-          "row": 3,
-          "col": 3,
-          "answer": "EAT",
-          "clue": "Yemek (fiil) (A1)"
+          "row": 1,
+          "col": 0,
+          "answer": "TAXI",
+          "clue": "Taksi (A1)"
         },
         {
           "number": 5,
           "direction": "across",
+          "row": 2,
+          "col": 3,
+          "answer": "LONG",
+          "clue": "Uzun (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "DESK",
+          "clue": "Çalışma masası (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 4,
+          "col": 4,
+          "answer": "HOT",
+          "clue": "Sıcak (A1)"
+        },
+        {
+          "number": 9,
+          "direction": "across",
           "row": 5,
           "col": 0,
-          "answer": "START",
-          "clue": "Başlamak (A1)"
+          "answer": "RUN",
+          "clue": "Koşmak (A1)"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 2,
+          "answer": "GRAY",
+          "clue": "Gri (A1)"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
           "col": 1,
-          "answer": "TEA",
-          "clue": "Çay (A1)"
+          "answer": "NAME",
+          "clue": "İsim, ad (A1)"
         },
         {
           "number": 2,
           "direction": "down",
-          "row": 2,
-          "col": 0,
-          "answer": "BOSS",
-          "clue": "Patron (A1)"
+          "row": 0,
+          "col": 3,
+          "answer": "MILK",
+          "clue": "Süt, sağmak (A1)"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 2,
-          "col": 3,
-          "answer": "YEAR",
-          "clue": "Yıl, sene (A1)"
+          "row": 0,
+          "col": 6,
+          "answer": "NIGHT",
+          "clue": "Gece (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 0,
+          "answer": "DARK",
+          "clue": "Karanlık, koyu (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 2,
+          "answer": "SONG",
+          "clue": "Şarkı (A1)"
         }
       ]
     },
     {
       "id": "ingilizce_07",
       "level": 7,
-      "title": "Renkli Karışım (A2)",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          2,
-          1
-        ]
-      ],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "EGG",
-          "clue": "Yumurta (A1)"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "BEAR",
-          "clue": "Ayı (A1)"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 3,
-          "col": 3,
-          "answer": "OLD",
-          "clue": "Eski, yaşlı (A1)"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 4,
-          "col": 1,
-          "answer": "NEW",
-          "clue": "Yeni (A1)"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 1,
-          "answer": "GREEN",
-          "clue": "Yeşil (A1)"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 3,
-          "answer": "BROWN",
-          "clue": "Kahverengi (A1)"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 1,
-          "col": 5,
-          "answer": "TODAY",
-          "clue": "Bugün (A1)"
-        }
-      ]
-    },
-    {
-      "id": "ingilizce_08",
-      "level": 8,
-      "title": "Karma Kelimeler (A2)",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          3,
-          0
-        ]
-      ],
-      "entries": [
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 1,
-          "col": 0,
-          "answer": "FLOWER",
-          "clue": "Çiçek (A2)"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "UNIQUE",
-          "clue": "Benzersiz, eşsiz (B1)"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "TREE",
-          "clue": "Ağaç (A1)"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 2,
-          "answer": "POLICE",
-          "clue": "Polis (A2)"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "FRIEND",
-          "clue": "Arkadaş (A1)"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 0,
-          "answer": "FRUIT",
-          "clue": "Meyve (A2)"
-        }
-      ]
-    },
-    {
-      "id": "ingilizce_09",
-      "level": 9,
-      "title": "Kelime Yolculuğu (A2)",
-      "difficulty": "Kolay",
-      "rows": 6,
-      "cols": 6,
-      "revealed": [
-        [
-          2,
-          0
-        ]
-      ],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "HOPE",
-          "clue": "Umut (A1)"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "TICKET",
-          "clue": "Bilet (A2)"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "BUTTON",
-          "clue": "Düğme, buton (A2)"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "HOT",
-          "clue": "Sıcak (A1)"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 2,
-          "answer": "POCKET",
-          "clue": "Cep (A2)"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 5,
-          "answer": "AUTUMN",
-          "clue": "Sonbahar (A2)"
-        }
-      ]
-    },
-    {
-      "id": "ingilizce_10",
-      "level": 10,
-      "title": "Geniş Sepet (A2)",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [
-        [
-          6,
-          2
-        ]
-      ],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 3,
-          "answer": "TEAM",
-          "clue": "Takım (A1)"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 1,
-          "answer": "PEPPER",
-          "clue": "Biber (A2)"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 4,
-          "col": 2,
-          "answer": "SPACE",
-          "clue": "Uzay, boşluk (A2)"
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "RING",
-          "clue": "Yüzük, zil sesi (A1)"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 6,
-          "answer": "MARKET",
-          "clue": "Pazar, çarşı (A2)"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 2,
-          "answer": "LESSON",
-          "clue": "Ders (A2)"
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 2,
-          "col": 4,
-          "answer": "PLAN",
-          "clue": "Tasarı, niyet; planlamak (A1)"
-        },
-        {
-          "number": 6,
-          "direction": "down",
-          "row": 3,
-          "col": 0,
-          "answer": "DOOR",
-          "clue": "Kapı (A1)"
-        }
-      ]
-    },
-    {
-      "id": "ingilizce_11",
-      "level": 11,
       "title": "Orta Isınma (A2)",
       "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
+      "rows": 9,
+      "cols": 9,
       "revealed": [
         [
           4,
@@ -701,78 +728,365 @@
           "direction": "across",
           "row": 0,
           "col": 0,
-          "answer": "GAME",
-          "clue": "Oyun (A1)"
+          "answer": "FIRE",
+          "clue": "Ateş (A1)"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 4,
+          "answer": "CREAM",
+          "clue": "Krema (A2)"
         },
         {
           "number": 5,
           "direction": "across",
           "row": 2,
-          "col": 2,
-          "answer": "SHIRT",
-          "clue": "Gömlek (A2)"
+          "col": 0,
+          "answer": "VIDEO",
+          "clue": "Video (A2)"
         },
         {
           "number": 6,
           "direction": "across",
-          "row": 4,
-          "col": 1,
-          "answer": "SCHEME",
-          "clue": "Plan, düzen, tasarı (B1)"
+          "row": 3,
+          "col": 4,
+          "answer": "LATER",
+          "clue": "Daha sonra (A2)"
         },
         {
           "number": 7,
           "direction": "across",
+          "row": 4,
+          "col": 1,
+          "answer": "GOOD",
+          "clue": "İyi (A1)"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 5,
+          "answer": "HEAD",
+          "clue": "Baş, kafa (A1)"
+        },
+        {
+          "number": 11,
+          "direction": "across",
           "row": 6,
           "col": 0,
-          "answer": "SUNDAY",
-          "clue": "Pazar günü (A2)"
+          "answer": "MAGIC",
+          "clue": "Sihir, büyü (A2)"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 8,
+          "col": 5,
+          "answer": "HOUR",
+          "clue": "Saat (süre) (A1)"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
           "col": 0,
-          "answer": "GRAY",
-          "clue": "Gri (A1)"
+          "answer": "FIVE",
+          "clue": "Beş (A1)"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
           "col": 2,
-          "answer": "MUSIC",
-          "clue": "Müzik (A2)"
+          "answer": "RADIO",
+          "clue": "Radyo (A2)"
         },
         {
           "number": 3,
           "direction": "down",
           "row": 0,
-          "col": 6,
-          "answer": "MOTHER",
-          "clue": "Anne (A1)"
+          "col": 7,
+          "answer": "CAMERA",
+          "clue": "Kamera, fotoğraf makinesi (A2)"
         },
         {
           "number": 4,
           "direction": "down",
           "row": 1,
           "col": 4,
-          "answer": "CINEMA",
-          "clue": "Sinema salonu (A2)"
+          "answer": "COLD",
+          "clue": "Soğuk (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 1,
+          "answer": "GOAL",
+          "clue": "Gol, hedef (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 3,
+          "answer": "OLIVE",
+          "clue": "Zeytin (A2)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "DOOR",
+          "clue": "Kapı (A1)"
         }
       ]
     },
     {
-      "id": "ingilizce_12",
-      "level": 12,
-      "title": "Hız Kazan (A2)",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
+      "id": "ingilizce_08",
+      "level": 8,
+      "title": "Zengin Kelimeler (B1)",
+      "difficulty": "Usta",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "SOUP",
+          "clue": "Çorba (A1)"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 5,
+          "answer": "SHIRT",
+          "clue": "Gömlek (A2)"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 4,
+          "answer": "SHADOW",
+          "clue": "Gölge (B1)"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "PRICE",
+          "clue": "Fiyat (A2)"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 4,
+          "col": 4,
+          "answer": "AUTUMN",
+          "clue": "Sonbahar (A2)"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "WATER",
+          "clue": "Su (A1)"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 6,
+          "col": 4,
+          "answer": "CHEESE",
+          "clue": "Peynir (A2)"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "NORTH",
+          "clue": "Kuzey (A2)"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 9,
+          "col": 0,
+          "answer": "YELLOW",
+          "clue": "Sarı (A2)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "SOAP",
+          "clue": "Sabun (A1)"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "HEART",
+          "clue": "Kalp, yürek (A2)"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 2,
+          "answer": "WINTER",
+          "clue": "Kış mevsimi (A2)"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 2,
+          "col": 4,
+          "answer": "SEARCH",
+          "clue": "Aramak, arama (A2)"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 2,
+          "col": 9,
+          "answer": "WINNER",
+          "clue": "Kazanan, galip (B1)"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 4,
+          "col": 7,
+          "answer": "USEFUL",
+          "clue": "Faydalı, kullanışlı (B1)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 0,
+          "answer": "WINDY",
+          "clue": "Rüzgarlı (A2)"
+        }
+      ]
+    },
+    {
+      "id": "ingilizce_09",
+      "level": 9,
+      "title": "Kolay Karışım (A1)",
+      "difficulty": "Başlangıç",
+      "rows": 6,
+      "cols": 6,
       "revealed": [
         [
-          3,
-          4
+          5,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 3,
+          "answer": "SUN",
+          "clue": "Güneş (A1)"
+        },
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "HERO",
+          "clue": "Kahraman (A1)"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 2,
+          "col": 3,
+          "answer": "CAR",
+          "clue": "Araba (A1)"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "PINK",
+          "clue": "Pembe (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 2,
+          "answer": "WARM",
+          "clue": "Ilık, sıcak (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "SOCK",
+          "clue": "Çorap (A1)"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 0,
+          "answer": "HAPPY",
+          "clue": "Mutlu (A1)"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 2,
+          "col": 5,
+          "answer": "ROOM",
+          "clue": "Oda (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 2,
+          "answer": "NEW",
+          "clue": "Yeni (A1)"
+        }
+      ]
+    },
+    {
+      "id": "ingilizce_10",
+      "level": 10,
+      "title": "Hız Kazan (A2)",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          4,
+          5
         ]
       ],
       "entries": [
@@ -781,72 +1095,355 @@
           "direction": "across",
           "row": 0,
           "col": 4,
-          "answer": "PEN",
-          "clue": "Tükenmez kalem (A1)"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 1,
-          "col": 0,
-          "answer": "METAL",
-          "clue": "Demir, bakır gibi madde (A2)"
+          "answer": "SMILE",
+          "clue": "Gülümseme (A2)"
         },
         {
           "number": 4,
           "direction": "across",
-          "row": 3,
+          "row": 1,
           "col": 0,
-          "answer": "MONDAY",
-          "clue": "Pazartesi (A2)"
+          "answer": "FISH",
+          "clue": "Balık (A1)"
         },
         {
           "number": 6,
           "direction": "across",
-          "row": 5,
+          "row": 2,
           "col": 3,
+          "answer": "OFFICE",
+          "clue": "Ofis, büro (A2)"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
           "answer": "MENU",
           "clue": "Yemek listesi, menü (A1)"
         },
         {
-          "number": 7,
+          "number": 9,
+          "direction": "across",
+          "row": 4,
+          "col": 3,
+          "answer": "STORY",
+          "clue": "Hikaye, öykü (A2)"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "FACE",
+          "clue": "Yüz, çehre (A1)"
+        },
+        {
+          "number": 13,
           "direction": "across",
           "row": 6,
+          "col": 5,
+          "answer": "TIME",
+          "clue": "Zaman (A1)"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 7,
           "col": 0,
-          "answer": "RUN",
-          "clue": "Koşmak (A1)"
+          "answer": "OFTEN",
+          "clue": "Sık sık (A2)"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
+          "col": 1,
+          "answer": "CINEMA",
+          "clue": "Sinema salonu (A2)"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 7,
+          "answer": "LUCKY",
+          "clue": "Şanslı (A2)"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 1,
+          "col": 3,
+          "answer": "HOUSE",
+          "clue": "Ev (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 2,
+          "col": 5,
+          "answer": "FRONT",
+          "clue": "Ön taraf (A2)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 0,
+          "answer": "FOOT",
+          "clue": "Ayak (A1)"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 5,
           "col": 2,
-          "answer": "STONE",
-          "clue": "Taş (A2)"
+          "answer": "CITY",
+          "clue": "Şehir (A1)"
+        },
+        {
+          "number": 12,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "YEAR",
+          "clue": "Yıl, sene (A1)"
+        }
+      ]
+    },
+    {
+      "id": "ingilizce_11",
+      "level": 11,
+      "title": "Renkli Karışım (A2)",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          6,
+          3
+        ]
+      ],
+      "entries": [
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "PIZZA",
+          "clue": "Pizza (A1)"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 4,
+          "answer": "KEY",
+          "clue": "Anahtar (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "KNIFE",
+          "clue": "Bıçak (A1)"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "SHOP",
+          "clue": "Mağaza, dükkan (A1)"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "GIFT",
+          "clue": "Hediye (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "LION",
+          "clue": "Aslan (A1)"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
           "col": 4,
-          "answer": "PLEASE",
-          "clue": "Lütfen (A1)"
+          "answer": "CAKE",
+          "clue": "Pasta, kek (A1)"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "DAY",
+          "clue": "Gün (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 0,
+          "answer": "KING",
+          "clue": "Kral (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 3,
+          "answer": "FAST",
+          "clue": "Hızlı (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 5,
+          "answer": "BOX",
+          "clue": "Kutu (A1)"
+        }
+      ]
+    },
+    {
+      "id": "ingilizce_12",
+      "level": 12,
+      "title": "Orta Seviye (B1)",
+      "difficulty": "Zorlu",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 5,
+          "answer": "FRESH",
+          "clue": "Taze, ferah (A2)"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "WOLF",
+          "clue": "Kurt (A1)"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 2,
+          "col": 5,
+          "answer": "SHOES",
+          "clue": "Ayakkabı (A2)"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "INVENT",
+          "clue": "İcat etmek (B1)"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "EFFECT",
+          "clue": "Etki, sonuç (B1)"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 7,
+          "col": 5,
+          "answer": "SPEED",
+          "clue": "Hız (B1)"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "FIRST",
+          "clue": "İlk, birinci (A2)"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 9,
+          "col": 5,
+          "answer": "MONEY",
+          "clue": "Para (A2)"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 8,
+          "answer": "STEAK",
+          "clue": "Biftek (A2)"
         },
         {
           "number": 3,
           "direction": "down",
           "row": 1,
           "col": 0,
-          "answer": "MEMBER",
-          "clue": "Üye (A2)"
+          "answer": "WHITE",
+          "clue": "Beyaz (A1)"
         },
         {
-          "number": 5,
+          "number": 4,
           "direction": "down",
-          "row": 4,
-          "col": 6,
-          "answer": "SUN",
-          "clue": "Güneş (A1)"
+          "row": 2,
+          "col": 5,
+          "answer": "STATUS",
+          "clue": "Durum, statü (B1)"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 3,
+          "answer": "EVENTS",
+          "clue": "Etkinlikler, olaylar (B1)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 1,
+          "answer": "FRUIT",
+          "clue": "Meyve (A2)"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "QUEEN",
+          "clue": "Kraliçe (A2)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 9,
+          "answer": "TODAY",
+          "clue": "Bugün (A1)"
         }
       ]
     },
@@ -855,12 +1452,467 @@
       "level": 13,
       "title": "Kelime Harmanı (A2)",
       "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          6,
+          3
+        ]
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 4,
+          "answer": "PAPER",
+          "clue": "Kağıt (A2)"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "LUNCH",
+          "clue": "Öğle yemeği (A2)"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "STAGE",
+          "clue": "Sahne (A2)"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 5,
+          "answer": "GOLD",
+          "clue": "Altın (A1)"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "BANANA",
+          "clue": "Muz (A2)"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 8,
+          "col": 3,
+          "answer": "SLEEP",
+          "clue": "Uyumak (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "CLASS",
+          "clue": "Sınıf, ders (A2)"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "PHONE",
+          "clue": "Telefon (A2)"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "POTATO",
+          "clue": "Patates (A2)"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "row": 0,
+          "col": 8,
+          "answer": "RING",
+          "clue": "Yüzük, zil sesi (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 1,
+          "answer": "TEAM",
+          "clue": "Takım (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 3,
+          "answer": "GRASS",
+          "clue": "Çimen, ot (A2)"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 5,
+          "answer": "GAME",
+          "clue": "Oyun (A1)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 7,
+          "answer": "LAMP",
+          "clue": "Lamba (A1)"
+        }
+      ]
+    },
+    {
+      "id": "ingilizce_14",
+      "level": 14,
+      "title": "Karma Kelimeler (A2)",
+      "difficulty": "Kolay",
       "rows": 7,
       "cols": 7,
       "revealed": [
         [
+          5,
+          3
+        ]
+      ],
+      "entries": [
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "TABLE",
+          "clue": "Masa (A2)"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 3,
+          "col": 3,
+          "answer": "WORK",
+          "clue": "İş, çalışmak (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 0,
+          "answer": "CAFE",
+          "clue": "Kafe (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 3,
+          "answer": "EASY",
+          "clue": "Kolay (A1)"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 6,
+          "col": 0,
+          "answer": "PARK",
+          "clue": "Park (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 1,
+          "answer": "PASTA",
+          "clue": "Makarna (A1)"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "ZERO",
+          "clue": "Sıfır (A1)"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "FORK",
+          "clue": "Çatal (A1)"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 3,
+          "col": 3,
+          "answer": "WEEK",
+          "clue": "Hafta (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 3,
+          "col": 5,
+          "answer": "ROSE",
+          "clue": "Gül (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "CUP",
+          "clue": "Fincan, kupa (A1)"
+        }
+      ]
+    },
+    {
+      "id": "ingilizce_15",
+      "level": 15,
+      "title": "Uzmanlığa Doğru (B1)",
+      "difficulty": "Usta",
+      "rows": 10,
+      "cols": 10,
+      "revealed": [],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "row": 0,
+          "col": 0,
+          "answer": "SPACE",
+          "clue": "Uzay, boşluk (A2)"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 5,
+          "answer": "COLOR",
+          "clue": "Renk (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 2,
+          "col": 0,
+          "answer": "ROUND",
+          "clue": "Yuvarlak (A2)"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "row": 4,
+          "col": 5,
+          "answer": "SEVEN",
+          "clue": "Yedi (A1)"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 0,
+          "answer": "STORM",
+          "clue": "Fırtına (A2)"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 6,
+          "col": 4,
+          "answer": "EARLY",
+          "clue": "Erken (A2)"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 7,
+          "col": 0,
+          "answer": "SWEET",
+          "clue": "Tatlı, şekerli (A2)"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 3,
+          "answer": "PLATE",
+          "clue": "Tabak (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "SERIES",
+          "clue": "Dizi, seri (B1)"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "CENTER",
+          "clue": "Merkez (B1)"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 6,
+          "answer": "MOVIE",
+          "clue": "Sinema filmi (A2)"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "row": 1,
+          "col": 9,
+          "answer": "RAINY",
+          "clue": "Yağmurlu (A2)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 7,
+          "answer": "VOLUME",
+          "clue": "Ses düzeyi, hacim (B1)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 1,
+          "answer": "TOWER",
+          "clue": "Kule (A2)"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 5,
+          "col": 4,
+          "answer": "METAL",
+          "clue": "Demir, bakır gibi madde (A2)"
+        }
+      ]
+    },
+    {
+      "id": "ingilizce_16",
+      "level": 16,
+      "title": "Isınma Turu (A1)",
+      "difficulty": "Başlangıç",
+      "rows": 6,
+      "cols": 6,
+      "revealed": [
+        [
           0,
-          4
+          5
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "row": 0,
+          "col": 2,
+          "answer": "RICE",
+          "clue": "Pirinç, pilav (A1)"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "TEA",
+          "clue": "Çay (A1)"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 2,
+          "col": 2,
+          "answer": "IDEA",
+          "clue": "Fikir (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "row": 3,
+          "col": 0,
+          "answer": "PEN",
+          "clue": "Tükenmez kalem (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "row": 5,
+          "col": 1,
+          "answer": "GREEN",
+          "clue": "Yeşil (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 0,
+          "answer": "STOP",
+          "clue": "Durmak (A1)"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 2,
+          "answer": "RAIN",
+          "clue": "Yağmur (A1)"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "row": 0,
+          "col": 5,
+          "answer": "EXAM",
+          "clue": "Sınav (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 3,
+          "col": 1,
+          "answer": "EGG",
+          "clue": "Yumurta (A1)"
+        }
+      ]
+    },
+    {
+      "id": "ingilizce_17",
+      "level": 17,
+      "title": "Yükselen Seviye (A2-B1)",
+      "difficulty": "Orta",
+      "rows": 9,
+      "cols": 9,
+      "revealed": [
+        [
+          0,
+          5
         ]
       ],
       "entries": [
@@ -868,523 +1920,348 @@
           "number": 1,
           "direction": "across",
           "row": 0,
-          "col": 1,
-          "answer": "SEASON",
-          "clue": "Mevsim, sezon (A2)"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "PAPER",
-          "clue": "Kağıt (A2)"
-        },
-        {
-          "number": 5,
-          "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "ISLAND",
-          "clue": "Etrafı suyla çevrili kara parçası (A2)"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 6,
-          "col": 0,
-          "answer": "EASY",
-          "clue": "Kolay (A1)"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 1,
-          "answer": "SEA",
-          "clue": "Deniz (A1)"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 4,
-          "answer": "STRONG",
-          "clue": "Güçlü (A2)"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
-          "col": 6,
-          "answer": "NAME",
-          "clue": "İsim, ad (A1)"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 0,
-          "answer": "PRICE",
-          "clue": "Fiyat (A2)"
-        }
-      ]
-    },
-    {
-      "id": "ingilizce_14",
-      "level": 14,
-      "title": "Yükselen Seviye (A2-B1)",
-      "difficulty": "Orta",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "BANK",
-          "clue": "Banka (A1)"
-        },
-        {
-          "number": 4,
-          "direction": "across",
-          "row": 2,
-          "col": 2,
+          "col": 3,
           "answer": "SALAD",
           "clue": "Salata (A1)"
         },
         {
-          "number": 5,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "EARTH",
-          "clue": "Yerküre, toprak (A2)"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 6,
-          "col": 4,
-          "answer": "TOP",
-          "clue": "Üst, zirve (A1)"
-        },
-        {
-          "number": 1,
-          "direction": "down",
-          "row": 0,
-          "col": 0,
-          "answer": "BRIDGE",
-          "clue": "Köprü (A2)"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 6,
-          "answer": "RADIO",
-          "clue": "Radyo (A2)"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 4,
-          "answer": "FLIGHT",
-          "clue": "Uçuş (A2)"
-        },
-        {
           "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 2,
-          "answer": "STORY",
-          "clue": "Hikaye, öykü (A2)"
-        }
-      ]
-    },
-    {
-      "id": "ingilizce_15",
-      "level": 15,
-      "title": "Kelime Karması (A2-B1)",
-      "difficulty": "Zorlu",
-      "rows": 7,
-      "cols": 7,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
           "direction": "across",
-          "row": 0,
-          "col": 4,
-          "answer": "CUP",
-          "clue": "Fincan, kupa (A1)"
+          "row": 1,
+          "col": 0,
+          "answer": "JUMP",
+          "clue": "Zıplamak (A1)"
         },
         {
           "number": 5,
           "direction": "across",
-          "row": 2,
-          "col": 0,
-          "answer": "CAFE",
-          "clue": "Kafe (A1)"
+          "row": 3,
+          "col": 3,
+          "answer": "AMOUNT",
+          "clue": "Miktar, tutar (B1)"
         },
         {
           "number": 6,
           "direction": "across",
           "row": 4,
-          "col": 1,
-          "answer": "AUGUST",
-          "clue": "Ağustos ayı (A2)"
+          "col": 0,
+          "answer": "WALK",
+          "clue": "Yürümek (A1)"
         },
         {
-          "number": 7,
+          "number": 11,
           "direction": "across",
           "row": 6,
-          "col": 1,
-          "answer": "ARTIST",
-          "clue": "Sanatçı (A2)"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 6,
-          "answer": "PILOT",
-          "clue": "Uçağı kullanan kişi (A2)"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 1,
-          "col": 1,
-          "answer": "BANANA",
-          "clue": "Muz (A2)"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 1,
-          "col": 3,
-          "answer": "WEIGHT",
-          "clue": "Ağırlık, kilo (A2)"
-        }
-      ]
-    },
-    {
-      "id": "ingilizce_16",
-      "level": 16,
-      "title": "Orta Seviye (B1)",
-      "difficulty": "Zorlu",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 1,
-          "answer": "OUTPUT",
-          "clue": "Çıktı, üretim (B1)"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 3,
-          "col": 2,
-          "answer": "RESCUE",
-          "clue": "Kurtarmak (B1)"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 0,
-          "answer": "PILLOW",
-          "clue": "Yastık (A2)"
-        },
-        {
-          "number": 8,
-          "direction": "across",
-          "row": 7,
-          "col": 1,
-          "answer": "FACTORY",
-          "clue": "Fabrika (B1)"
-        },
-        {
-          "number": 2,
-          "direction": "down",
-          "row": 0,
-          "col": 2,
-          "answer": "UMBRELLA",
-          "clue": "Şemsiye (B1)"
-        },
-        {
-          "number": 3,
-          "direction": "down",
-          "row": 0,
           "col": 4,
-          "answer": "PASSPORT",
-          "clue": "Pasaport (B1)"
+          "answer": "ONION",
+          "clue": "Soğan (A2)"
         },
         {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 0,
-          "answer": "SHOP",
-          "clue": "Mağaza, dükkan (A1)"
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 2,
-          "col": 7,
-          "answer": "WEEKLY",
-          "clue": "Haftalık (B1)"
-        }
-      ]
-    },
-    {
-      "id": "ingilizce_17",
-      "level": 17,
-      "title": "Kelime Hazinesi (B1)",
-      "difficulty": "Zorlu",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
-      "entries": [
-        {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 0,
-          "answer": "LIBRARY",
-          "clue": "Kütüphane (B1)"
-        },
-        {
-          "number": 6,
-          "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "MEDICINE",
-          "clue": "İlaç, tıp (B1)"
-        },
-        {
-          "number": 7,
-          "direction": "across",
-          "row": 5,
-          "col": 1,
-          "answer": "LUNCH",
-          "clue": "Öğle yemeği (A2)"
-        },
-        {
-          "number": 8,
+          "number": 12,
           "direction": "across",
           "row": 7,
           "col": 0,
-          "answer": "CHAMPION",
-          "clue": "Şampiyon (B1)"
+          "answer": "DREAM",
+          "clue": "Rüya, hayal (A2)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
+          "col": 3,
+          "answer": "SPEAK",
+          "clue": "Konuşmak (A1)"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 3,
-          "answer": "REGION",
-          "clue": "Bölge (B1)"
+          "col": 5,
+          "answer": "LEMON",
+          "clue": "Limon (A2)"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 2,
-          "col": 1,
-          "answer": "HEALTH",
-          "clue": "Sağlık (A2)"
-        },
-        {
-          "number": 4,
-          "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "FISH",
-          "clue": "Balık (A1)"
-        },
-        {
-          "number": 5,
-          "direction": "down",
-          "row": 2,
+          "row": 0,
           "col": 7,
-          "answer": "REMAIN",
-          "clue": "Kalmak, sürmek (B1)"
+          "answer": "DRINK",
+          "clue": "İçmek, içecek (A1)"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "row": 4,
+          "col": 0,
+          "answer": "WORD",
+          "clue": "Kelime, sözcük (A1)"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "row": 4,
+          "col": 2,
+          "answer": "LAKE",
+          "clue": "Göl (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 5,
+          "col": 4,
+          "answer": "HOME",
+          "clue": "Yuva, ev (A1)"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 5,
+          "col": 6,
+          "answer": "WIND",
+          "clue": "Rüzgar (A1)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "SNOW",
+          "clue": "Kar (A1)"
         }
       ]
     },
     {
       "id": "ingilizce_18",
       "level": 18,
-      "title": "Zengin Kelimeler (B1)",
-      "difficulty": "Usta",
-      "rows": 8,
-      "cols": 8,
+      "title": "Kelime Hazinesi (B1)",
+      "difficulty": "Zorlu",
+      "rows": 10,
+      "cols": 10,
       "revealed": [],
       "entries": [
         {
           "number": 2,
           "direction": "across",
+          "row": 0,
+          "col": 5,
+          "answer": "BROWN",
+          "clue": "Kahverengi (A1)"
+        },
+        {
+          "number": 4,
+          "direction": "across",
           "row": 1,
           "col": 0,
-          "answer": "CLASSIC",
-          "clue": "Klasik (B1)"
+          "answer": "PLANT",
+          "clue": "Bitki (A2)"
         },
         {
           "number": 5,
           "direction": "across",
-          "row": 3,
-          "col": 0,
-          "answer": "NURSE",
-          "clue": "Hemşire (A2)"
+          "row": 2,
+          "col": 5,
+          "answer": "MONTH",
+          "clue": "Ay (takvim) (A1)"
         },
         {
           "number": 6,
           "direction": "across",
-          "row": 5,
+          "row": 3,
           "col": 0,
-          "answer": "HOSPITAL",
-          "clue": "Hastane (B1)"
+          "answer": "ONLINE",
+          "clue": "Çevrimiçi (A2)"
         },
         {
           "number": 8,
           "direction": "across",
-          "row": 7,
-          "col": 0,
-          "answer": "BOY",
-          "clue": "Erkek çocuk (A1)"
+          "row": 4,
+          "col": 5,
+          "answer": "LIGHT",
+          "clue": "Işık, hafif (A2)"
         },
         {
-          "number": 9,
+          "number": 11,
           "direction": "across",
-          "row": 7,
-          "col": 4,
-          "answer": "LONG",
-          "clue": "Uzun (A1)"
+          "row": 5,
+          "col": 0,
+          "answer": "STUDIO",
+          "clue": "Stüdyo (B1)"
+        },
+        {
+          "number": 12,
+          "direction": "across",
+          "row": 6,
+          "col": 5,
+          "answer": "NURSE",
+          "clue": "Hemşire (A2)"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 8,
+          "col": 0,
+          "answer": "LARGE",
+          "clue": "Büyük, geniş (A2)"
+        },
+        {
+          "number": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 5,
+          "answer": "HONEY",
+          "clue": "Bal (A2)"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
           "col": 2,
-          "answer": "HAIR",
-          "clue": "Saç (A1)"
+          "answer": "WALL",
+          "clue": "Duvar (A1)"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 1,
-          "col": 4,
-          "answer": "SPECIAL",
-          "clue": "Özel (B1)"
+          "row": 0,
+          "col": 8,
+          "answer": "WATCH",
+          "clue": "Kol saati, izlemek (A2)"
         },
         {
-          "number": 4,
+          "number": 5,
           "direction": "down",
-          "row": 1,
-          "col": 6,
-          "answer": "CAPTAIN",
-          "clue": "Kaptan (B1)"
+          "row": 2,
+          "col": 5,
+          "answer": "MELON",
+          "clue": "Kavun (A2)"
         },
         {
           "number": 7,
           "direction": "down",
-          "row": 5,
-          "col": 2,
-          "answer": "SKY",
-          "clue": "Gökyüzü (A1)"
+          "row": 3,
+          "col": 1,
+          "answer": "NATURAL",
+          "clue": "Doğal (B1)"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "row": 4,
+          "col": 7,
+          "answer": "GARDEN",
+          "clue": "Bahçe (A2)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 4,
+          "col": 9,
+          "answer": "THEORY",
+          "clue": "Teori, kuram (B1)"
         }
       ]
     },
     {
       "id": "ingilizce_19",
       "level": 19,
-      "title": "Uzmanlığa Doğru (B1)",
-      "difficulty": "Usta",
-      "rows": 8,
-      "cols": 8,
-      "revealed": [],
+      "title": "Kelime Yolculuğu (A2)",
+      "difficulty": "Kolay",
+      "rows": 7,
+      "cols": 7,
+      "revealed": [
+        [
+          5,
+          2
+        ]
+      ],
       "entries": [
         {
           "number": 1,
           "direction": "across",
           "row": 0,
-          "col": 2,
-          "answer": "FRESH",
-          "clue": "Taze, ferah (A2)"
-        },
-        {
-          "number": 3,
-          "direction": "across",
-          "row": 2,
           "col": 0,
-          "answer": "ROSE",
-          "clue": "Gül (A1)"
+          "answer": "COAT",
+          "clue": "Palto, mont (A1)"
         },
         {
-          "number": 6,
+          "number": 4,
+          "direction": "across",
+          "row": 1,
+          "col": 3,
+          "answer": "ROAD",
+          "clue": "Yol (A1)"
+        },
+        {
+          "number": 5,
           "direction": "across",
           "row": 3,
-          "col": 4,
-          "answer": "HERO",
-          "clue": "Kahraman (A1)"
+          "col": 1,
+          "answer": "CHEF",
+          "clue": "Aşçı, şef (A1)"
         },
         {
-          "number": 7,
+          "number": 9,
           "direction": "across",
           "row": 5,
           "col": 0,
-          "answer": "ENERGY",
-          "clue": "Enerji (B1)"
+          "answer": "HELLO",
+          "clue": "Merhaba (A1)"
         },
         {
-          "number": 8,
+          "number": 10,
           "direction": "across",
-          "row": 7,
+          "row": 6,
+          "col": 4,
+          "answer": "DOG",
+          "clue": "Köpek (A1)"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "row": 0,
           "col": 0,
-          "answer": "LANGUAGE",
-          "clue": "Dil, lisan (B1)"
+          "answer": "CAT",
+          "clue": "Kedi (A1)"
         },
         {
           "number": 2,
           "direction": "down",
           "row": 0,
-          "col": 5,
-          "answer": "SAFETY",
-          "clue": "Güvenlik (B1)"
+          "col": 3,
+          "answer": "TREE",
+          "clue": "Ağaç (A1)"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 2,
-          "col": 0,
-          "answer": "REVEAL",
-          "clue": "Ortaya çıkarmak (B1)"
+          "row": 0,
+          "col": 5,
+          "answer": "BAG",
+          "clue": "Çanta (A1)"
         },
         {
-          "number": 4,
+          "number": 6,
           "direction": "down",
-          "row": 2,
+          "row": 3,
           "col": 2,
-          "answer": "SCREEN",
-          "clue": "Ekran (A2)"
+          "answer": "HELP",
+          "clue": "Yardım etmek (A1)"
         },
         {
-          "number": 5,
+          "number": 7,
           "direction": "down",
-          "row": 2,
-          "col": 7,
-          "answer": "COUPLE",
-          "clue": "Çift, iki kişi (A2)"
+          "row": 3,
+          "col": 4,
+          "answer": "FOOD",
+          "clue": "Yiyecek (A1)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 3,
+          "col": 6,
+          "answer": "SING",
+          "clue": "Şarkı söylemek (A1)"
         }
       ]
     },
@@ -1393,81 +2270,129 @@
       "level": 20,
       "title": "İngilizce Ustası (B1)",
       "difficulty": "Usta",
-      "rows": 8,
-      "cols": 8,
+      "rows": 10,
+      "cols": 10,
       "revealed": [],
       "entries": [
         {
-          "number": 1,
-          "direction": "across",
-          "row": 0,
-          "col": 3,
-          "answer": "SPEED",
-          "clue": "Hız (B1)"
-        },
-        {
           "number": 2,
           "direction": "across",
-          "row": 2,
-          "col": 2,
-          "answer": "HOUR",
-          "clue": "Saat (süre) (A1)"
+          "row": 0,
+          "col": 4,
+          "answer": "RESCUE",
+          "clue": "Kurtarmak (B1)"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "row": 1,
+          "col": 0,
+          "answer": "WRITE",
+          "clue": "Yazmak (A1)"
         },
         {
           "number": 6,
           "direction": "across",
-          "row": 4,
-          "col": 0,
-          "answer": "GIFT",
-          "clue": "Hediye (A1)"
+          "row": 3,
+          "col": 4,
+          "answer": "ORANGE",
+          "clue": "Portakal, turuncu (A2)"
         },
         {
           "number": 7,
           "direction": "across",
-          "row": 5,
-          "col": 3,
-          "answer": "HOUSE",
-          "clue": "Ev (A1)"
+          "row": 4,
+          "col": 0,
+          "answer": "NEVER",
+          "clue": "Asla, hiç (A2)"
         },
         {
-          "number": 8,
+          "number": 9,
+          "direction": "across",
+          "row": 5,
+          "col": 4,
+          "answer": "DESERT",
+          "clue": "Çöl (A2)"
+        },
+        {
+          "number": 12,
           "direction": "across",
           "row": 7,
-          "col": 1,
-          "answer": "THEATER",
-          "clue": "Tiyatro (B1)"
+          "col": 2,
+          "answer": "LANGUAGE",
+          "clue": "Dil, lisan (B1)"
+        },
+        {
+          "number": 13,
+          "direction": "across",
+          "row": 9,
+          "col": 4,
+          "answer": "UPDATE",
+          "clue": "Güncelleme (B1)"
         },
         {
           "number": 1,
           "direction": "down",
           "row": 0,
-          "col": 3,
-          "answer": "SMOOTH",
-          "clue": "Pürüzsüz, akıcı (B1)"
+          "col": 1,
+          "answer": "GRAPE",
+          "clue": "Üzüm (A2)"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "row": 0,
+          "col": 4,
+          "answer": "RECORD",
+          "clue": "Kayıt, rekor (B1)"
         },
         {
           "number": 3,
           "direction": "down",
-          "row": 2,
-          "col": 5,
-          "answer": "RESULT",
-          "clue": "Sonuç (B1)"
+          "row": 0,
+          "col": 7,
+          "answer": "CHANGE",
+          "clue": "Değişim, değiştirmek (B1)"
         },
         {
           "number": 4,
           "direction": "down",
-          "row": 2,
-          "col": 7,
-          "answer": "CAREER",
-          "clue": "Kariyer, meslek (B1)"
+          "row": 0,
+          "col": 9,
+          "answer": "EXPERT",
+          "clue": "Uzman (B1)"
         },
         {
-          "number": 5,
+          "number": 7,
           "direction": "down",
-          "row": 3,
-          "col": 1,
-          "answer": "LIGHT",
-          "clue": "Işık, hafif (A2)"
+          "row": 4,
+          "col": 0,
+          "answer": "NATURE",
+          "clue": "Doğa (B1)"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "row": 4,
+          "col": 2,
+          "answer": "VALLEY",
+          "clue": "Vadi (B1)"
+        },
+        {
+          "number": 10,
+          "direction": "down",
+          "row": 5,
+          "col": 6,
+          "answer": "SOUND",
+          "clue": "Ses (A2)"
+        },
+        {
+          "number": 11,
+          "direction": "down",
+          "row": 5,
+          "col": 8,
+          "answer": "RIGHT",
+          "clue": "Sağ, doğru (A2)"
         }
       ]
     }

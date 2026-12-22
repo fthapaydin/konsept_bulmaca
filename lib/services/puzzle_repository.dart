@@ -11,7 +11,7 @@ class LoadedPuzzleContent {
     required this.megaBank,
     required this.sprintBank,
     this.sundayBank,
-    this.previousEdition = const {},
+    this.previousEditions = const {},
   });
 
   final List<ConceptPack> packs;
@@ -21,7 +21,8 @@ class LoadedPuzzleContent {
 
   /// Pazar Eki havuzu (eski manifestlerde olmayabilir).
   final DailyBank? sundayBank;
-  final Map<String, CrosswordPuzzle> previousEdition;
+  /// Baskı numarası -> o baskıda kalan tahtalar (kimliğe göre).
+  final Map<int, Map<String, CrosswordPuzzle>> previousEditions;
 }
 
 class PuzzleRepository {
@@ -65,21 +66,24 @@ class PuzzleRepository {
           DailyBank.fromJson(jsonDecode(sundayRaw) as Map<String, dynamic>);
     }
 
-    final previous = <String, CrosswordPuzzle>{};
-    final previousPath = manifest['previousEdition'] as String?;
-    if (previousPath != null) {
-      final raw = await _loader(previousPath);
+    final previous = <int, Map<String, CrosswordPuzzle>>{};
+    final previousPaths =
+        manifest['previousEditions'] as Map<String, dynamic>? ?? const {};
+    for (final MapEntry(:key, :value) in previousPaths.entries) {
+      final edition = int.parse(key);
+      final raw = await _loader(value as String);
+      final boards = previous[edition] = <String, CrosswordPuzzle>{};
       for (final json in jsonDecode(raw) as List<dynamic>) {
         final board = CrosswordPuzzle.fromJson(
           json as Map<String, dynamic>,
-          edition: 1,
+          edition: edition,
         );
-        previous[board.id] = board;
+        boards[board.id] = board;
       }
     }
 
     return LoadedPuzzleContent(
-      previousEdition: previous,
+      previousEditions: previous,
       packs: packs,
       dailyBank: dailyBank,
       megaBank: megaBank,

@@ -9,6 +9,9 @@
   "daily": "assets/puzzles/daily.json",
   "mega": "assets/puzzles/mega.json",
   "sprint": "assets/puzzles/sprint.json",
-  "previousEdition": "assets/puzzles/previous.json",
+  "previousEditions": {
+    "1": "assets/puzzles/previous.json",
+    "2": "assets/puzzles/previous_v2.json"
+  },
   "sunday": "assets/puzzles/sunday.json"
 }

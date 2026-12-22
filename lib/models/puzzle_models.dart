@@ -94,6 +94,10 @@ class PuzzleEntry {
   }
 }
 
+/// Uygulamayla gelen tahtaların baskısı. Yerleşimler değişince artırılır ve
+/// eski tahtalar manifest içindeki `previousEditions` listesine eklenir.
+const int currentPuzzleEdition = 3;
+
 class CrosswordPuzzle {
   CrosswordPuzzle({
     required this.id,
@@ -104,7 +108,7 @@ class CrosswordPuzzle {
     required this.cols,
     required this.revealed,
     required this.entries,
-    this.edition = 2,
+    this.edition = currentPuzzleEdition,
     this.letterPool = '',
     this.bonusWords = const [],
   }) {
@@ -254,7 +258,7 @@ class CrosswordPuzzle {
 
   String get gridSizeLabel => '$rows×$cols';
 
-  factory CrosswordPuzzle.fromJson(Map<String, dynamic> json, {int edition = 2}) {
+  factory CrosswordPuzzle.fromJson(Map<String, dynamic> json, {int edition = currentPuzzleEdition}) {
     final revRaw = (json['revealed'] as List<dynamic>? ?? []);
     // Yerel JSON koordinat çiftleri, Firestore ise nesneler kullanır.
     final revealed = revRaw.map((cell) {
@@ -479,7 +483,7 @@ class SprintBank {
 class PuzzleSaveState {
   const PuzzleSaveState({
     required this.puzzleId,
-    this.edition = 2,
+    this.edition = currentPuzzleEdition,
     this.completedWordCount,
     this.firstSolveUsedHints,
     this.letters = const {},

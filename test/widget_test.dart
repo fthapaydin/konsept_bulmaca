@@ -284,8 +284,12 @@ void main() {
       expect(content.sundayBank!.puzzles, hasLength(12));
       for (final pack in content.packs) {
         expect(pack.levels, hasLength(20));
-        expect(pack.levels.first.rows, pack.id == 'anagram' ? 9 : 5);
-        expect(pack.levels.last.rows, pack.id == 'anagram' ? 12 : 8);
+        expect(pack.levels.first.rows, pack.id == 'anagram' ? 12 : 6);
+        expect(pack.levels.last.rows, pack.id == 'anagram' ? 12 : 10);
+        for (final level in pack.levels) {
+          expect(level.entries.length, greaterThanOrEqualTo(8),
+              reason: level.id);
+        }
       }
       final boards = [
         for (final pack in content.packs) ...pack.levels,
@@ -315,7 +319,7 @@ void main() {
         }
       }
 
-      expect(answers, hasLength(1269));
+      expect(answers, hasLength(1868));
       for (final item in content.sprintBank.items) {
         expect(item.puzzle.rows, 5);
         expect(item.puzzle.cols, 5);
@@ -365,7 +369,7 @@ void main() {
           expect(cell.col, inInclusiveRange(b.left, b.left + b.cols - 1));
         }
       }
-      expect(pack.levels[1].bonusWords, containsAll(['TOZ', 'KOZA']));
+      expect(pack.levels[2].bonusWords, contains('KAPMA'));
       final text = ShareCardFormatter.formatPuzzleResult(
         headerLabel: 'Türkçe Anagram',
         puzzle: pack.levels.last,
@@ -376,7 +380,7 @@ void main() {
         hintsUsed: 0,
       );
       expect(text, isNot(contains('Dev Bulmaca')));
-      expect(text, contains('8 harften 16 kelime'));
+      expect(text, contains('8 harften 15 kelime'));
     });
 
     test('Anagram accepts a complete pool word anywhere and pays once',
@@ -776,7 +780,8 @@ void main() {
       await app.initialize();
       addTearDown(app.dispose);
       final level = app.packs.first.levels[5];
-      expect(level.entries.map((e) => e.answer), contains('PARK'));
+      expect(level.entries.map((e) => e.answer),
+          isNot(anyOf(contains('PARK'), contains('BANK'))));
       await app.savePuzzleProgress(level.id, PuzzleSaveState.fromJson({
         'puzzleId': level.id,
         'letters': {'0,0': 'B'},
@@ -796,6 +801,23 @@ void main() {
       expect(c.isLocked(0, 0), isTrue);
       c.pauseTimer();
       expect(app.stateFor(level.id)!.toJson()['edition'], 1);
+
+      final second = app.boardForSave(level, level.id);
+      expect(second.edition, 1);
+      await app.savePuzzleProgress(
+          level.id, PuzzleSaveState(puzzleId: level.id, edition: 2));
+      final v2 = app.boardForSave(level, level.id);
+      expect(v2.edition, 2);
+      expect(v2.entries.map((e) => e.answer), contains('PARK'));
+      // 1. baskıdan sonra değişmemiş, 2. baskıdan sonra değişmiş tahta.
+      final first = app.packs.first.levels.first;
+      await app.savePuzzleProgress(
+          first.id, PuzzleSaveState(puzzleId: first.id, edition: 1));
+      expect(app.boardForSave(first, first.id).entries.map((e) => e.answer),
+          contains('SOKAK'));
+      await app.savePuzzleProgress(
+          first.id, PuzzleSaveState(puzzleId: first.id));
+      expect(app.boardForSave(first, first.id), same(first));
     });
 
     test('daily reset keeps time, hint costs and ranking restrictions',
@@ -1522,6 +1544,42 @@ void main() {
   });
 
   group('Widget Flow Smoke Tests', () {
+    testWidgets('10x10 level fits a normal phone without the zoom bar',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final app = _createSilentAppState();
+      await tester.runAsync(() => app.initialize());
+      final pack = app.packs.first;
+      final board = pack.levels.last;
+      expect(board.rows, 10);
+      for (final (size, zoom) in [
+        (const Size(412, 892), findsNothing),
+        (const Size(360, 640), findsOneWidget),
+      ]) {
+        tester.view.physicalSize = size;
+        await tester.pumpWidget(MaterialApp(home: GameScreen(
+          key: ValueKey(size),
+          puzzle: board,
+          storageKey: board.id,
+          language: 'tr',
+          packTitle: pack.name,
+          primaryColor: pack.primaryColor,
+          secondaryColor: pack.secondaryColor,
+          surfaceColor: pack.surfaceColor,
+          isDaily: false,
+          appState: app,
+          pack: pack,
+          levelIndex: 19,
+        )));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byTooltip('Yakınlaştır'), zoom);
+        expect(tester.takeException(), isNull);
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+      app.dispose();
+    });
     testWidgets('late Anagram pool fits a small phone and disables used tiles',
         (tester) async {
       tester.view.physicalSize = const Size(360, 640);
@@ -2615,17 +2673,17 @@ void main() {
       expect(appState.openUnsolvedCountForPack(yesilcam), 1);
       expect(appState.canUnlockMoreLevelsInPack(yesilcam), isTrue);
 
-      // Buy Level 2 (Başlangıç = 25 Altın) -> 2/3 open
+      // Buy Level 4 (Başlangıç = 25 Altın) -> 2/3 open
       final u1 = await tester.runAsync(
-        () => appState.unlockLevelWithCurrency(yesilcam, 1),
+        () => appState.unlockLevelWithCurrency(yesilcam, 3),
       );
       expect(u1?.success, isTrue);
       expect(appState.openUnsolvedCountForPack(yesilcam), 2);
       expect(appState.coins, 55);
 
-      // Buy Level 5 (Kolay = 35 Altın) -> 3/3 open (MAX reached!)
+      // Buy Level 2 (Kolay = 35 Altın) -> 3/3 open (MAX reached!)
       final u2 = await tester.runAsync(
-        () => appState.unlockLevelWithCurrency(yesilcam, 4),
+        () => appState.unlockLevelWithCurrency(yesilcam, 1),
       );
       expect(u2?.success, isTrue);
       expect(appState.openUnsolvedCountForPack(yesilcam), 3);
@@ -2639,7 +2697,7 @@ void main() {
       expect(blocked?.success, isFalse);
       expect(blocked?.message, contains('en fazla 3 açık bulmaca'));
 
-      // Completing Level 1 frees a slot (Level 2 already open -> 2/3 open: L2 & L5)
+      // Completing Level 1 frees a slot (Level 2 already open -> 2/3 open: L2 & L4)
       await tester.runAsync(
         () => appState.completePuzzle(
           storageKey: yesilcam.levels[0].id,

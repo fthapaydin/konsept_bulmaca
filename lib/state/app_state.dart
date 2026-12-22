@@ -124,7 +124,7 @@ class AppState extends ChangeNotifier {
   DailyBank? _sundayBank;
   MegaBank? _megaBank;
   SprintBank? _sprintBank;
-  Map<String, CrosswordPuzzle> _previousEdition = const {};
+  Map<int, Map<String, CrosswordPuzzle>> _previousEditions = const {};
   CrosswordPuzzle? _liveDailyPuzzle;
   String? _liveDailyDateKey;
 
@@ -470,7 +470,9 @@ class AppState extends ChangeNotifier {
 
   String _boardId(String date, String id, int edition) {
     // Yeni baskıda aynı dosya adındaki yerel tahtaların cevapları farklı.
-    final versionedId = edition > 1 && _previousEdition.containsKey(id)
+    final replacedBefore = _previousEditions.entries
+        .any((e) => e.key < edition && e.value.containsKey(id));
+    final versionedId = replacedBefore
         ? '${id}_v$edition'
         : id;
     return LeaderboardService.boardIdFor(date, versionedId);
@@ -565,7 +567,7 @@ class AppState extends ChangeNotifier {
       _sundayBank = content.sundayBank;
       _megaBank = content.megaBank;
       _sprintBank = content.sprintBank;
-      _previousEdition = content.previousEdition;
+      _previousEditions = content.previousEditions;
       _profile = loadedProfile;
       _syncBasket = loadedBasket;
       _liveDailyPuzzle = cachedDaily;
@@ -753,10 +755,18 @@ class AppState extends ChangeNotifier {
   /// Sürüm bilgisi taşımayan eski kayıtları kendi sorularıyla aç.
   CrosswordPuzzle boardForSave(CrosswordPuzzle current, String storageKey) {
     final saved = stateFor(storageKey);
-    if (saved?.edition == 1 && saved?.puzzleId == current.id) {
-      return _previousEdition[current.id] ?? current;
+    if (saved == null || saved.puzzleId != current.id) return current;
+    return _previousBoard(current.id, saved.edition) ?? current;
+  }
+
+  /// [edition] baskısında oynanan tahta. O baskıdan sonra ilk değiştiği
+  /// yerde saklanan sürümdür; hiç değişmediyse null döner.
+  CrosswordPuzzle? _previousBoard(String id, int edition) {
+    for (var e = edition; e < currentPuzzleEdition; e++) {
+      final board = _previousEditions[e]?[id];
+      if (board != null) return board;
     }
-    return current;
+    return null;
   }
 
   bool isLevelCompleted(CrosswordPuzzle puzzle) =>
@@ -921,7 +931,7 @@ class AppState extends ChangeNotifier {
     var count = 0;
     for (final state in _profile.puzzleStates.values) {
       if (!state.completed) continue;
-      final old = state.edition == 1 ? _previousEdition[state.puzzleId] : null;
+      final old = _previousBoard(state.puzzleId, state.edition);
       count += state.completedWordCount ??
           old?.entries.length ??
           counts[state.puzzleId] ??

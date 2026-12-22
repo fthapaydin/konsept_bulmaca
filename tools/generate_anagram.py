@@ -4,7 +4,7 @@ import json
 import random
 from pathlib import Path
 
-from generate_puzzles import build_single_puzzle, assign_numbers_and_format
+from generate_puzzles import build_dense, assign_numbers_and_format
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "assets/puzzles/anagram.json"
@@ -83,21 +83,19 @@ SELA REY KELEK KEM ISKA TABA KİLE TAKİ ARİ MUT KAMA KAŞIMA KAPMA ŞER ERK MA
 AVANS LAKE ARMA KAM NAM
 """.split())
 
-# Seviye başına (harf havuzu, tahta sınırı, kelime sayısı, zorluk).
-# Hiçbir seviye 7 kelimenin altına inmez; sayı düzenli olarak artar.
+# Harf havuzu ve zorluk. Zorluk düz artmaz, kolay ve zor seviyeler karışık gelir.
+# Kelime sayısı sabit değildir: her havuzdan tahtaya sığan en çok kelime konur.
 LEVEL_PLAN = [
-    ("BİLET", 9, 7, "Başlangıç"), ("TAKOZ", 9, 7, "Başlangıç"),
-    ("ÇIRAK", 9, 8, "Kolay"), ("GAYRET", 9, 8, "Kolay"),
-    ("KALİTE", 10, 9, "Kolay"), ("TERMOS", 10, 9, "Kolay"),
-    ("SAĞLIK", 10, 9, "Orta"), ("PARMAK", 10, 9, "Orta"),
-    ("MAKİNE", 10, 10, "Orta"),
-    ("FOKURTU", 11, 10, "Orta"), ("MERDANE", 11, 10, "Orta"),
-    ("SAVUNMA", 11, 11, "Zorlu"), ("KAPIŞMA", 11, 11, "Zorlu"),
-    ("KUTLAMA", 11, 12, "Zorlu"),
-    ("DEMİRBAŞ", 12, 12, "Zorlu"), ("SANDALYE", 12, 13, "Usta"),
-    ("PEHLİVAN", 12, 13, "Usta"), ("MERDİVEN", 12, 14, "Usta"),
-    ("KARANFİL", 12, 15, "Usta"), ("SALINCAK", 12, 16, "Usta"),
+    ("BİLET", "Başlangıç"), ("ÇIRAK", "Kolay"), ("PARMAK", "Orta"),
+    ("KALİTE", "Kolay"), ("KAPIŞMA", "Zorlu"), ("TERMOS", "Kolay"),
+    ("MERDANE", "Orta"), ("SALINCAK", "Usta"), ("LACİVERT", "Orta"),
+    ("FOKURTU", "Kolay"), ("KARANFİL", "Usta"), ("MAKİNE", "Orta"),
+    ("SAVUNMA", "Zorlu"), ("YAMALIK", "Orta"), ("SANDALYE", "Usta"),
+    ("SAĞLIK", "Kolay"), ("KUTLAMA", "Zorlu"), ("DEMİRBAŞ", "Orta"),
+    ("PEHLİVAN", "Usta"), ("MERDİVEN", "Usta"),
 ]
+MIN_WORDS = 7
+SIZE = 12
 
 
 def reserved_answers():
@@ -124,7 +122,6 @@ def fits(word, letters):
 def assign_words(lexicon, reserved):
     """Her sözcüğü en fazla bir seviyeye verir: 149 bulmacada cevap tekrarı olmaz."""
     pools = {name: [] for name, *_ in LEVEL_PLAN}
-    target = {name: count for name, _, count, _ in LEVEL_PLAN}
     options = []
     for word in lexicon:
         if word in reserved or word in BONUS_ONLY:
@@ -134,25 +131,9 @@ def assign_words(lexicon, reserved):
             options.append((len(homes), word, homes))
     # Önce tek yere uyanlar, sonra paylaşılanlar en çok ihtiyacı olan seviyeye.
     for _, word, homes in sorted(options):
-        home = min(homes, key=lambda name: len(pools[name]) / target[name])
+        home = min(homes, key=lambda name: len(pools[name]))
         pools[home].append(word)
     return pools
-
-
-def build_level(name, size, count, words, rng):
-    candidates = [(word, "") for word in words]
-    for _ in range(12):
-        try:
-            _, placements = build_single_puzzle(
-                size, size, count, count, candidates, candidates, rng,
-                trials=250, enforce_topic_uniqueness=False,
-            )
-        except RuntimeError:
-            continue
-        # Bütün harfleri kullanan sözcük her tahtada bulunmalı.
-        if any(placement[0] == name for placement in placements):
-            return placements
-    raise RuntimeError(f"{name}: {len(words)} adayla {count} kelime yerleşmedi")
 
 
 def main():
@@ -162,13 +143,19 @@ def main():
     lexicon = [w for w in lexicon if len(w) >= 3 and set(w) <= ALPHABET]
     pools = assign_words(lexicon, reserved_answers())
     levels = []
-    for level, (name, size, count, difficulty) in enumerate(LEVEL_PLAN, 1):
-        placements = build_level(name, size, count, pools[name], rng)
+    for level, (name, difficulty) in enumerate(LEVEL_PLAN, 1):
+        words = [(word, "") for word in pools[name]]
+        # Bütün harfleri kullanan sözcük her tahtada bulunmalı.
+        placements = build_dense(
+            SIZE, SIZE, MIN_WORDS, len(words), [words], rng,
+            must_have=name, use_topics=False,
+        )
+        count = len(placements)
         puzzle = assign_numbers_and_format(
             # Tahtalar değişince kimlik de değişir; eski kayıtlı harfler
             # yeni tahtaya yanlış yerleşmez.
-            f"anagram_v2_{level:02d}", level, f"{count} kelime", difficulty,
-            size, size, placements, 0, rng,
+            f"anagram_v3_{level:02d}", level, f"{count} kelime", difficulty,
+            SIZE, SIZE, placements, 0, rng,
         )
         answers = {e["answer"] for e in puzzle["entries"]}
         letters = list(name)
@@ -179,7 +166,7 @@ def main():
         puzzle["bonusWords"] = [w for w in lexicon
                                 if fits(w, name) and w not in answers]
         levels.append(puzzle)
-        print(level, size, name, len(pools[name]), sorted(answers), flush=True)
+        print(level, name, count, "/", len(pools[name]), sorted(answers), flush=True)
     data = {
         "id": "anagram", "name": "Türkçe Anagram", "module": "anagram",
         "subtitle": "Tek harf havuzundan kelimeler türet",

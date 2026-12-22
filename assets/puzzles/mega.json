@@ -20,150 +20,182 @@
         "cols": 12,
         "revealed": [
           [
-            1,
+            11,
             3
           ],
           [
-            3,
-            3
+            7,
+            9
           ]
         ],
         "entries": [
           {
-            "number": 4,
+            "number": 2,
             "direction": "across",
-            "row": 1,
-            "col": 2,
-            "answer": "FİGÜRAN",
-            "clue": "Kalabalık sahnelerde arka planda yer alan yardımcı oyuncu"
+            "row": 0,
+            "col": 5,
+            "answer": "TENİS",
+            "clue": "[Genel Kültür] Raket ve file ile kortta oynanan spor"
           },
           {
-            "number": 7,
+            "number": 6,
             "direction": "across",
             "row": 2,
-            "col": 9,
-            "answer": "YAZ",
-            "clue": "Açık hava bahçe sinemalarının açıldığı sıcak mevsim"
+            "col": 0,
+            "answer": "BESTE",
+            "clue": "[Genel Kültür] Bir müzik eserinin ezgisi"
           },
           {
             "number": 8,
             "direction": "across",
-            "row": 3,
-            "col": 0,
-            "answer": "MODA",
-            "clue": "Kadıköy'ün çay bahçeleriyle ünlü nostaljik sahil semti"
+            "row": 2,
+            "col": 7,
+            "answer": "FORMA",
+            "clue": "[Genel Kültür] Sporcunun numaralı üst giysisi"
           },
           {
             "number": 9,
             "direction": "across",
             "row": 4,
-            "col": 4,
-            "answer": "YAPIMCI",
-            "clue": "Filmin bütçesini ve üretim sürecini üstlenen kişi"
+            "col": 2,
+            "answer": "HULUSİ",
+            "clue": "[Yeşilçam] Babacan zengin rolleriyle bilinen oyuncu ... Kentmen"
           },
           {
-            "number": 12,
+            "number": 10,
             "direction": "across",
-            "row": 6,
-            "col": 4,
-            "answer": "MERAL",
-            "clue": "Kemal Sunal komedilerinin kadın oyuncularından ... Zeren"
+            "row": 5,
+            "col": 7,
+            "answer": "GİTAR",
+            "clue": "[Yeşilçam] Gençlik filmlerinde sahil ateşinde çalınan telli çalgı"
           },
           {
-            "number": 14,
+            "number": 13,
             "direction": "across",
             "row": 7,
-            "col": 8,
-            "answer": "KALE",
-            "clue": "Tarihi macera filmlerinde fethedilen yüksek taş burç"
-          },
-          {
-            "number": 15,
-            "direction": "across",
-            "row": 8,
-            "col": 4,
-            "answer": "RADYO",
-            "clue": "Akşamları ailece etrafında toplanılan sesli yayın cihazı"
+            "col": 5,
+            "answer": "STADYUM",
+            "clue": "[Genel Kültür] Binlerce seyircinin maç izlediği büyük spor arenası"
           },
           {
             "number": 16,
             "direction": "across",
-            "row": 11,
+            "row": 8,
             "col": 0,
-            "answer": "İSTİKLAL",
-            "clue": "Tarihi pasajları ve sinemalarıyla ünlü Beyoğlu caddesi"
+            "answer": "DİNAMO",
+            "clue": "[Genel Kültür] Mekanik hareketi elektrik enerjisine dönüştüren araç"
+          },
+          {
+            "number": 17,
+            "direction": "across",
+            "row": 9,
+            "col": 5,
+            "answer": "KAYAK",
+            "clue": "[Genel Kültür] Karlı yamaçlarda iki uzun tahta ve batonla yapılan kış sporu"
+          },
+          {
+            "number": 18,
+            "direction": "across",
+            "row": 11,
+            "col": 1,
+            "answer": "DEMET",
+            "clue": "[Yeşilçam] Vizontele'nin unutulmaz oyuncusu ... Akbağ"
+          },
+          {
+            "number": 19,
+            "direction": "across",
+            "row": 11,
+            "col": 7,
+            "answer": "VİTES",
+            "clue": "[Genel Kültür] Arabada hız kademesini değiştiren düzenek"
           },
           {
             "number": 1,
             "direction": "down",
             "row": 0,
-            "col": 3,
-            "answer": "ZİYA",
-            "clue": "Neşeli Günler’de abartılı av hikâyeleriyle tanınan ... Dayı"
-          },
-          {
-            "number": 2,
-            "direction": "down",
-            "row": 0,
-            "col": 5,
-            "answer": "HÜLYA",
-            "clue": "Susuz Yaz ve Gelin filmlerinin ödüllü yıldızı ... Koçyiğit"
+            "col": 0,
+            "answer": "KİBAR",
+            "clue": "[Yeşilçam] ... Feyzo: başlık parasını hicveden film"
           },
           {
             "number": 3,
             "direction": "down",
             "row": 0,
-            "col": 7,
-            "answer": "ÇAYCI",
-            "clue": "Set aralarında ekibe ince belli bardak yetiştiren emektar"
+            "col": 9,
+            "answer": "SERVET",
+            "clue": "[Yeşilçam] Komedilerde mirasa konan ailenin mal varlığı"
+          },
+          {
+            "number": 4,
+            "direction": "down",
+            "row": 1,
+            "col": 4,
+            "answer": "DEMLİK",
+            "clue": "[Türkiye] Çaydanlığın üstte duran küçük bölümü"
           },
           {
             "number": 5,
             "direction": "down",
             "row": 1,
-            "col": 10,
-            "answer": "KAZIM",
-            "clue": "Kötü adam rolleriyle tanınan karakter oyuncusu ... Kartal"
+            "col": 11,
+            "answer": "ÇADIR",
+            "clue": "[Genel Kültür] Kampta kurulan bez barınak"
           },
           {
-            "number": 6,
+            "number": 7,
             "direction": "down",
             "row": 2,
-            "col": 0,
-            "answer": "EMİRGAN",
-            "clue": "Çınaraltı çay bahçesiyle anılan Boğaz semti"
+            "col": 2,
+            "answer": "SAHRA",
+            "clue": "[Genel Kültür] Kuzey Afrika’yı boydan boya kaplayan büyük çöl"
           },
           {
-            "number": 9,
+            "number": 8,
             "direction": "down",
-            "row": 4,
-            "col": 4,
-            "answer": "YUMURCAK",
-            "clue": "İlker İnanoğlu'nun çocuk yaşta ünlendiği macera film serisi"
-          },
-          {
-            "number": 10,
-            "direction": "down",
-            "row": 4,
-            "col": 8,
-            "answer": "MALKOÇ",
-            "clue": "Tarihi kahramanlık serisinin öncüsü: ...oğlu"
+            "row": 2,
+            "col": 7,
+            "answer": "FRİGYA",
+            "clue": "[Türkiye] Kral Midas'ın ülkesi olan Anadolu uygarlığı"
           },
           {
             "number": 11,
             "direction": "down",
             "row": 6,
-            "col": 2,
-            "answer": "GURBET",
-            "clue": "Halit Refiğ'in İstanbul'a göçü anlatan klasiği: ... Kuşları"
+            "col": 0,
+            "answer": "BİDON",
+            "clue": "[Genel Kültür] Su taşınan kapaklı plastik kap"
+          },
+          {
+            "number": 12,
+            "direction": "down",
+            "row": 7,
+            "col": 3,
+            "answer": "SALAM",
+            "clue": "[Genel Kültür] Dilimlenerek yenen işlenmiş et"
           },
           {
             "number": 13,
             "direction": "down",
-            "row": 6,
+            "row": 7,
+            "col": 5,
+            "answer": "SOKET",
+            "clue": "[Genel Kültür] Ayak bileğinde biten kısa çorap"
+          },
+          {
+            "number": 14,
+            "direction": "down",
+            "row": 7,
+            "col": 9,
+            "answer": "YAKIT",
+            "clue": "[Genel Kültür] Yanarak enerji veren madde"
+          },
+          {
+            "number": 15,
+            "direction": "down",
+            "row": 7,
             "col": 11,
-            "answer": "GELİN",
-            "clue": "Lütfi Akad'ın göç üçlemesinin ilk klasik filmi"
+            "answer": "MAYIS",
+            "clue": "[Genel Kültür] 19'unda Gençlik Bayramı kutlanan ay"
           }
         ]
       }
@@ -186,150 +218,174 @@
         "cols": 12,
         "revealed": [
           [
-            4,
-            5
+            11,
+            10
           ],
           [
-            11,
-            3
+            1,
+            1
           ]
         ],
         "entries": [
           {
-            "number": 4,
+            "number": 2,
             "direction": "across",
-            "row": 1,
-            "col": 0,
-            "answer": "SEMAZEN",
-            "clue": "Mevlevi töreninde beyaz tennuresiyle dönen kişi"
+            "row": 0,
+            "col": 5,
+            "answer": "ANTALYA",
+            "clue": "[Türkiye] Düden Şelalesi ve antik kentleriyle turizm başkenti"
           },
           {
             "number": 5,
             "direction": "across",
             "row": 1,
-            "col": 9,
-            "answer": "GÖL",
-            "clue": "Van, Tuz ve Beyşehir gibi iç su kütlesi"
+            "col": 0,
+            "answer": "KARBON",
+            "clue": "[Genel Kültür] Organik yaşamın ve elmasın temel elementi"
           },
           {
-            "number": 8,
+            "number": 7,
+            "direction": "across",
+            "row": 2,
+            "col": 7,
+            "answer": "FOKUS",
+            "clue": "[Yeşilçam] Kamera merceğinde görüntünün netleştirilmesi ayarı"
+          },
+          {
+            "number": 9,
             "direction": "across",
             "row": 3,
-            "col": 7,
-            "answer": "EKMEK",
-            "clue": "Vakfıkebir'in ünlü taş fırın ürünü"
+            "col": 1,
+            "answer": "SELAM",
+            "clue": "[Yeşilçam] Karşılaşınca verilir: 'Aleyküm ...'"
           },
           {
             "number": 10,
             "direction": "across",
-            "row": 4,
-            "col": 1,
-            "answer": "AKSARAY",
-            "clue": "Ihlara Vadisi ve Hasan Dağı'nın bulunduğu il"
+            "row": 5,
+            "col": 3,
+            "answer": "KÜREK",
+            "clue": "[Genel Kültür] Sandalı palalarla çekerek ilerletmeye dayanan olimpik su sporu"
           },
           {
             "number": 12,
             "direction": "across",
-            "row": 5,
-            "col": 7,
-            "answer": "TÜRLÜ",
-            "clue": "Yaz sebzelerinin bir arada piştiği ev yemeği"
+            "row": 7,
+            "col": 2,
+            "answer": "DİŞLİ",
+            "clue": "[Genel Kültür] Çarkları birbirine geçiren makine parçası"
           },
           {
-            "number": 14,
-            "direction": "across",
-            "row": 6,
-            "col": 1,
-            "answer": "TELKARİ",
-            "clue": "Gümüş tellerin incecik işlenmesiyle yapılan Mardin sanatı"
-          },
-          {
-            "number": 15,
+            "number": 16,
             "direction": "across",
             "row": 9,
-            "col": 3,
-            "answer": "İZNİK",
-            "clue": "Gölü ve dünyaca ünlü çinileriyle tarihi Bursa ilçesi"
+            "col": 6,
+            "answer": "DUDAK",
+            "clue": "[Genel Kültür] Ağzın çevresindeki yumuşak, kırmızı bölüm"
           },
           {
             "number": 17,
             "direction": "across",
+            "row": 10,
+            "col": 1,
+            "answer": "MEMELİ",
+            "clue": "[Genel Kültür] Yavrularını sütle besleyen sıcakkanlı hayvan sınıfı"
+          },
+          {
+            "number": 18,
+            "direction": "across",
             "row": 11,
-            "col": 0,
-            "answer": "KÜNEFE",
-            "clue": "Sıcak şerbetli, uzayan peynirli Hatay tatlısı"
+            "col": 6,
+            "answer": "REKOR",
+            "clue": "[Genel Kültür] Bir spor dalında şimdiye kadar ulaşılmış en iyi derece"
           },
           {
             "number": 1,
             "direction": "down",
             "row": 0,
-            "col": 3,
-            "answer": "DAĞ",
-            "clue": "Ağrı, Erciyes ve Uludağ gibi yüksek yeryüzü şekli"
+            "col": 1,
+            "answer": "DANSÖZ",
+            "clue": "[Yeşilçam] Gazino sahnelerinde göbek dansı yapan sanatçı"
           },
           {
             "number": 2,
             "direction": "down",
             "row": 0,
             "col": 5,
-            "answer": "TEKİRDAĞ",
-            "clue": "Köftesi ve kiraz festivaliyle meşhur Trakya ili"
+            "answer": "ANAMUR",
+            "clue": "[Türkiye] Mersin'in muzuyla bilinen ilçesi"
           },
           {
             "number": 3,
             "direction": "down",
             "row": 0,
-            "col": 10,
-            "answer": "KÖME",
-            "clue": "Cevizli sucuk olarak da bilinen Gümüşhane lezzeti"
+            "col": 7,
+            "answer": "TİFTİK",
+            "clue": "[Türkiye] Ankara keçisinin parlak, ince tüyü"
+          },
+          {
+            "number": 4,
+            "direction": "down",
+            "row": 0,
+            "col": 11,
+            "answer": "AKSARAY",
+            "clue": "[Türkiye] Ihlara Vadisi ve Hasan Dağı'nın bulunduğu il"
           },
           {
             "number": 6,
             "direction": "down",
+            "row": 1,
+            "col": 3,
+            "answer": "BİLEK",
+            "clue": "[Genel Kültür] Saatin takıldığı eklem yeri"
+          },
+          {
+            "number": 8,
+            "direction": "down",
             "row": 2,
-            "col": 7,
-            "answer": "BEYTİ",
-            "clue": "Lavaşa sarılıp yoğurt ve sosla sunulan kebap"
-          },
-          {
-            "number": 7,
-            "direction": "down",
-            "row": 3,
-            "col": 1,
-            "answer": "HATTUŞA",
-            "clue": "Çorum Boğazkale'deki Hitit başkenti"
-          },
-          {
-            "number": 9,
-            "direction": "down",
-            "row": 3,
             "col": 9,
-            "answer": "MERCİMEK",
-            "clue": "Kırmızı çorbası ve köftesiyle sofraların klasiği"
+            "answer": "KILIÇ",
+            "clue": "[Yeşilçam] Akıncı ve kahramanlık filmlerinin keskin silahı"
           },
           {
             "number": 11,
             "direction": "down",
-            "row": 4,
-            "col": 3,
-            "answer": "SELİMİYE",
-            "clue": "Mimar Sinan'ın Edirne'deki ustalık eseri cami"
+            "row": 5,
+            "col": 6,
+            "answer": "EĞİRDİR",
+            "clue": "[Türkiye] Yedi renkli sularıyla Isparta'nın büyük gölü"
+          },
+          {
+            "number": 12,
+            "direction": "down",
+            "row": 7,
+            "col": 2,
+            "answer": "DİYET",
+            "clue": "[Yeşilçam] Lütfi Akad'ın Gelin ve Düğün'den sonra gelen göç filmi"
           },
           {
             "number": 13,
             "direction": "down",
-            "row": 5,
-            "col": 11,
-            "answer": "ÜRGÜP",
-            "clue": "Taş konakları ve Üç Güzeller'iyle bilinen Nevşehir ilçesi"
+            "row": 7,
+            "col": 4,
+            "answer": "ŞEREF",
+            "clue": "[Yeşilçam] Aile ...i: Münir Özkul'un başrolde olduğu 1976 filmi"
           },
           {
-            "number": 16,
+            "number": 14,
             "direction": "down",
-            "row": 9,
-            "col": 7,
-            "answer": "KÖY",
-            "clue": "Kentten küçük kırsal yerleşim yeri"
+            "row": 7,
+            "col": 8,
+            "answer": "DÜDÜK",
+            "clue": "[Yeşilçam] Mahalle bekçisinin gece çaldığı küçük araç"
+          },
+          {
+            "number": 15,
+            "direction": "down",
+            "row": 7,
+            "col": 10,
+            "answer": "ŞAKİR",
+            "clue": "[Yeşilçam] Kemal Sunal'ın sakarlığıyla ünlü film karakteri"
           }
         ]
       }
@@ -352,218 +408,242 @@
         "cols": 15,
         "revealed": [
           [
-            5,
-            3
+            0,
+            14
           ],
           [
-            1,
-            2
+            14,
+            7
           ],
           [
-            6,
-            9
+            13,
+            13
           ]
         ],
         "entries": [
           {
-            "number": 2,
+            "number": 1,
             "direction": "across",
-            "row": 1,
-            "col": 0,
-            "answer": "SHOES",
-            "clue": "Ayakkabı (A2)"
+            "row": 0,
+            "col": 1,
+            "answer": "BELIEF",
+            "clue": "İnanç (B1)"
           },
           {
-            "number": 4,
+            "number": 3,
+            "direction": "across",
+            "row": 0,
+            "col": 10,
+            "answer": "SHARP",
+            "clue": "Keskin (A2)"
+          },
+          {
+            "number": 5,
             "direction": "across",
             "row": 2,
-            "col": 6,
-            "answer": "STUDENT",
-            "clue": "Öğrenci (A1)"
+            "col": 1,
+            "answer": "PERMIT",
+            "clue": "İzin vermek (B1)"
           },
           {
             "number": 8,
             "direction": "across",
-            "row": 5,
+            "row": 3,
+            "col": 9,
+            "answer": "UNIQUE",
+            "clue": "Benzersiz, eşsiz (B1)"
+          },
+          {
+            "number": 10,
+            "direction": "across",
+            "row": 4,
             "col": 1,
-            "answer": "JACKET",
-            "clue": "Ceket (A2)"
+            "answer": "ADVICE",
+            "clue": "Tavsiye, öğüt (B1)"
           },
           {
             "number": 11,
             "direction": "across",
-            "row": 6,
+            "row": 5,
             "col": 9,
-            "answer": "THREAD",
-            "clue": "İplik, mesaj dizisi (B2)"
+            "answer": "TRAIN",
+            "clue": "Tren (A2)"
           },
           {
             "number": 12,
             "direction": "across",
-            "row": 7,
-            "col": 0,
-            "answer": "CALENDAR",
-            "clue": "Takvim (B1)"
+            "row": 6,
+            "col": 1,
+            "answer": "HORSE",
+            "clue": "At (A2)"
           },
           {
-            "number": 13,
+            "number": 15,
+            "direction": "across",
+            "row": 7,
+            "col": 8,
+            "answer": "CRYSTAL",
+            "clue": "Kristal (B1)"
+          },
+          {
+            "number": 18,
             "direction": "across",
             "row": 9,
-            "col": 2,
-            "answer": "SINGER",
-            "clue": "Şarkıcı (A2)"
+            "col": 0,
+            "answer": "TIGER",
+            "clue": "Kaplan (A2)"
           },
           {
-            "number": 17,
+            "number": 20,
             "direction": "across",
-            "row": 10,
+            "row": 9,
             "col": 9,
-            "answer": "FINISH",
-            "clue": "Bitirmek, son (A2)"
-          },
-          {
-            "number": 21,
-            "direction": "across",
-            "row": 12,
-            "col": 4,
-            "answer": "BALANCE",
-            "clue": "Denge (B1)"
+            "answer": "WEALTH",
+            "clue": "Zenginlik, refah (B1)"
           },
           {
             "number": 22,
             "direction": "across",
-            "row": 14,
-            "col": 1,
-            "answer": "BLACK",
-            "clue": "Siyah (A1)"
+            "row": 10,
+            "col": 4,
+            "answer": "TOMATO",
+            "clue": "Domates (A2)"
           },
           {
             "number": 23,
             "direction": "across",
-            "row": 14,
-            "col": 7,
-            "answer": "DOCTOR",
-            "clue": "Doktor (A2)"
+            "row": 11,
+            "col": 9,
+            "answer": "RETURN",
+            "clue": "Geri dönmek, iade (B1)"
           },
           {
-            "number": 1,
-            "direction": "down",
-            "row": 0,
-            "col": 2,
-            "answer": "BOOK",
-            "clue": "Kitap (A1)"
+            "number": 24,
+            "direction": "across",
+            "row": 12,
+            "col": 4,
+            "answer": "SOCIAL",
+            "clue": "Sosyal, toplumsal (B1)"
+          },
+          {
+            "number": 25,
+            "direction": "across",
+            "row": 13,
+            "col": 9,
+            "answer": "DECIDE",
+            "clue": "Karar vermek (B1)"
+          },
+          {
+            "number": 26,
+            "direction": "across",
+            "row": 14,
+            "col": 3,
+            "answer": "STYLE",
+            "clue": "Stil, tarz (B1)"
           },
           {
             "number": 2,
             "direction": "down",
-            "row": 1,
-            "col": 0,
-            "answer": "SALT",
-            "clue": "Tuz (A1)"
-          },
-          {
-            "number": 3,
-            "direction": "down",
-            "row": 1,
-            "col": 4,
-            "answer": "SHARK",
-            "clue": "Köpekbalığı (A2)"
+            "row": 0,
+            "col": 6,
+            "answer": "FATHER",
+            "clue": "Baba (A1)"
           },
           {
             "number": 4,
             "direction": "down",
-            "row": 2,
-            "col": 6,
-            "answer": "SUITCASE",
-            "clue": "Valiz, bavul (B1)"
+            "row": 0,
+            "col": 14,
+            "answer": "POWER",
+            "clue": "Güç (B1)"
           },
           {
             "number": 5,
             "direction": "down",
             "row": 2,
-            "col": 9,
-            "answer": "DIGITAL",
-            "clue": "Dijital, sayısal (B1)"
+            "col": 1,
+            "answer": "PEACH",
+            "clue": "Şeftali (A2)"
           },
           {
             "number": 6,
             "direction": "down",
             "row": 2,
-            "col": 12,
-            "answer": "TARGET",
-            "clue": "Hedef (B1)"
+            "col": 3,
+            "answer": "RIVER",
+            "clue": "Nehir, ırmak (A2)"
           },
           {
             "number": 7,
             "direction": "down",
-            "row": 3,
-            "col": 14,
-            "answer": "GARDEN",
-            "clue": "Bahçe (A2)"
+            "row": 2,
+            "col": 9,
+            "answer": "BUTTER",
+            "clue": "Tereyağı (A2)"
           },
           {
             "number": 9,
             "direction": "down",
-            "row": 5,
-            "col": 3,
-            "answer": "CREDIT",
-            "clue": "Kredi (B1)"
+            "row": 3,
+            "col": 12,
+            "answer": "QUIET",
+            "clue": "Sessiz, sakin (A2)"
           },
           {
-            "number": 10,
+            "number": 13,
             "direction": "down",
             "row": 6,
-            "col": 0,
-            "answer": "SCIENCE",
-            "clue": "Bilim (B1)"
+            "col": 2,
+            "answer": "ORIGIN",
+            "clue": "Köken, kaynak (B1)"
           },
           {
             "number": 14,
             "direction": "down",
-            "row": 9,
-            "col": 7,
-            "answer": "REWARD",
-            "clue": "Ödül (B1)"
-          },
-          {
-            "number": 15,
-            "direction": "down",
-            "row": 9,
-            "col": 10,
-            "answer": "DIRECT",
-            "clue": "Doğrudan, yönlendirmek (B1)"
+            "row": 6,
+            "col": 4,
+            "answer": "SPORT",
+            "clue": "Spor (A1)"
           },
           {
             "number": 16,
             "direction": "down",
-            "row": 9,
-            "col": 12,
-            "answer": "MIRROR",
-            "clue": "Ayna (A2)"
+            "row": 7,
+            "col": 11,
+            "answer": "SMART",
+            "clue": "Akıllı, zeki (A2)"
           },
           {
-            "number": 18,
+            "number": 17,
             "direction": "down",
-            "row": 10,
-            "col": 14,
-            "answer": "HAPPY",
-            "clue": "Mutlu (A1)"
+            "row": 8,
+            "col": 0,
+            "answer": "STONE",
+            "clue": "Taş (A2)"
           },
           {
             "number": 19,
             "direction": "down",
-            "row": 11,
-            "col": 2,
-            "answer": "GOAL",
-            "clue": "Gol, hedef (A1)"
+            "row": 9,
+            "col": 7,
+            "answer": "NATIVE",
+            "clue": "Yerli; anadile ait (B1)"
           },
           {
             "number": 20,
             "direction": "down",
-            "row": 11,
-            "col": 5,
-            "answer": "DARK",
-            "clue": "Karanlık, koyu (A1)"
+            "row": 9,
+            "col": 9,
+            "answer": "WORLD",
+            "clue": "Dünya, âlem (A1)"
+          },
+          {
+            "number": 21,
+            "direction": "down",
+            "row": 9,
+            "col": 13,
+            "answer": "TIRED",
+            "clue": "Yorgun (A2)"
           }
         ]
       }
@@ -586,16 +666,16 @@
         "cols": 15,
         "revealed": [
           [
+            2,
+            5
+          ],
+          [
+            8,
+            2
+          ],
+          [
             4,
             9
-          ],
-          [
-            12,
-            6
-          ],
-          [
-            10,
-            4
           ]
         ],
         "entries": [
@@ -603,201 +683,249 @@
             "number": 1,
             "direction": "across",
             "row": 0,
-            "col": 9,
-            "answer": "DEPREM",
-            "clue": "Yer kabuğundaki fay kırılmasıyla oluşan sarsıntı"
+            "col": 1,
+            "answer": "BALAT",
+            "clue": "[Yeşilçam] Cumba ve taş sokaklarıyla film seti olan Haliç semti"
           },
           {
-            "number": 5,
+            "number": 4,
             "direction": "across",
-            "row": 1,
-            "col": 6,
-            "answer": "SOLO",
-            "clue": "Tek bir sanatçı tarafından icra edilen bölüm"
-          },
-          {
-            "number": 6,
-            "direction": "across",
-            "row": 2,
+            "row": 0,
             "col": 9,
-            "answer": "NEPTÜN",
-            "clue": "Güneş'e en uzak, fırtınalı mavi gezegen"
+            "answer": "CEVİZ",
+            "clue": "[Türkiye] Baklava ve güllaç içine konulan besleyici kuruyemiş"
           },
           {
             "number": 7,
             "direction": "across",
-            "row": 3,
-            "col": 0,
-            "answer": "LAGÜN",
-            "clue": "Denizden kum setiyle ayrılan sığ kıyı gölü"
+            "row": 2,
+            "col": 3,
+            "answer": "SANAL",
+            "clue": "[Genel Kültür] Gerçekte fiziksel olmayıp dijital ortamda üretilen"
           },
           {
             "number": 8,
             "direction": "across",
+            "row": 2,
+            "col": 9,
+            "answer": "ÇELİK",
+            "clue": "[Genel Kültür] Demir ve karbondan üretilen çok sağlam alaşım"
+          },
+          {
+            "number": 10,
+            "direction": "across",
             "row": 4,
-            "col": 4,
-            "answer": "ASTRONOM",
-            "clue": "Gök cisimlerini ve evreni inceleyen bilim insanı"
+            "col": 0,
+            "answer": "BİTLİS",
+            "clue": "[Türkiye] Nemrut Krater Gölü ve büryanıyla ünlü il"
           },
           {
             "number": 11,
             "direction": "across",
-            "row": 5,
-            "col": 0,
-            "answer": "BUZUL",
-            "clue": "Kutuplarda ve yüksek dağlarda yavaşça akan buz kütlesi"
+            "row": 4,
+            "col": 9,
+            "answer": "KLAVYE",
+            "clue": "[Genel Kültür] Bilgisayara harf ve komut girmeye yarayan donanım"
           },
           {
             "number": 12,
             "direction": "across",
             "row": 6,
-            "col": 9,
-            "answer": "METEOR",
-            "clue": "Atmosfere girip yanarak iz bırakan uzay taşı"
+            "col": 0,
+            "answer": "KEMAN",
+            "clue": "[Yeşilçam] Hüzünlü ayrılık sahnelerinde inleyen yaylı çalgı"
           },
           {
             "number": 15,
             "direction": "across",
-            "row": 8,
-            "col": 1,
-            "answer": "JÜPİTER",
-            "clue": "Güneş sisteminin en büyük gaz devi gezegeni"
-          },
-          {
-            "number": 16,
-            "direction": "across",
-            "row": 9,
+            "row": 6,
             "col": 9,
-            "answer": "KLAVYE",
-            "clue": "Bilgisayara harf ve komut girmeye yarayan donanım"
+            "answer": "ÇÖPÇÜ",
+            "clue": "[Yeşilçam] Bir Kemal Sunal filminin kralı olan temizlik işçisi"
           },
           {
             "number": 18,
             "direction": "across",
-            "row": 10,
-            "col": 1,
-            "answer": "FARE",
-            "clue": "Ekrandaki imleci yönlendiren giriş aygıtı"
+            "row": 8,
+            "col": 0,
+            "answer": "MÜZİK",
+            "clue": "[Yeşilçam] Film sahnelerine eşlik eden besteler"
           },
           {
             "number": 20,
             "direction": "across",
-            "row": 12,
-            "col": 1,
-            "answer": "PERİSKOP",
-            "clue": "Denizaltılarda su yüzeyini gözlemleyen aynalı optik tüp"
+            "row": 8,
+            "col": 6,
+            "answer": "SÜRAT",
+            "clue": "[Genel Kültür] Birim zamanda alınan yol miktarı"
           },
           {
             "number": 21,
             "direction": "across",
-            "row": 12,
-            "col": 10,
-            "answer": "GRAM",
-            "clue": "Bin tanesi bir kiloyu eden kütle birimi"
+            "row": 10,
+            "col": 4,
+            "answer": "SINIF",
+            "clue": "[Genel Kültür] Okulda ders yapılan oda"
           },
           {
-            "number": 22,
+            "number": 23,
+            "direction": "across",
+            "row": 10,
+            "col": 10,
+            "answer": "DEMİR",
+            "clue": "[Genel Kültür] Simgesi Fe olan, hemoglobinde bulunan metal"
+          },
+          {
+            "number": 24,
+            "direction": "across",
+            "row": 11,
+            "col": 0,
+            "answer": "POMPA",
+            "clue": "[Genel Kültür] Lastiğe hava basmaya yarayan araç"
+          },
+          {
+            "number": 25,
+            "direction": "across",
+            "row": 12,
+            "col": 6,
+            "answer": "BİLİM",
+            "clue": "[Genel Kültür] Deney ve gözleme dayalı sistemli bilgi bütünü"
+          },
+          {
+            "number": 26,
+            "direction": "across",
+            "row": 13,
+            "col": 10,
+            "answer": "AYŞEN",
+            "clue": "[Yeşilçam] Tiyatroda ve Yeşilçam komedilerinde parlayan ... Gruda"
+          },
+          {
+            "number": 27,
             "direction": "across",
             "row": 14,
-            "col": 8,
-            "answer": "BAYRAK",
-            "clue": "Dört koşucunun sırayla değnek devrettiği yarış türü"
-          },
-          {
-            "number": 1,
-            "direction": "down",
-            "row": 0,
-            "col": 9,
-            "answer": "DONANIM",
-            "clue": "Bilgisayarın elle tutulabilir fiziksel bileşenleri"
+            "col": 3,
+            "answer": "KUMPİR",
+            "clue": "[Türkiye] Ortaköy'de içi bol malzemeyle doldurulan fırın patates"
           },
           {
             "number": 2,
             "direction": "down",
             "row": 0,
-            "col": 12,
-            "answer": "ROTA",
-            "clue": "Navigasyonun başlangıçtan hedefe çizdiği yol"
+            "col": 5,
+            "answer": "TUNUS",
+            "clue": "[Genel Kültür] Kartaca kalıntılarının bulunduğu ülke"
           },
           {
             "number": 3,
             "direction": "down",
-            "row": 1,
-            "col": 0,
-            "answer": "KELEBEK",
-            "clue": "Tırtıldan başkalaşım geçirerek doğan renkli kanatlı canlı"
-          },
-          {
-            "number": 4,
-            "direction": "down",
-            "row": 1,
-            "col": 4,
-            "answer": "FİNAL",
-            "clue": "Bir turnuvada şampiyonu belirleyen son karşılaşma"
+            "row": 0,
+            "col": 7,
+            "answer": "HALUK",
+            "clue": "[Yeşilçam] Masumiyet ve Kış Uykusu'nun oyuncusu ... Bilginer"
           },
           {
             "number": 5,
             "direction": "down",
-            "row": 1,
-            "col": 6,
-            "answer": "SÜRTÜNME",
-            "clue": "Temas eden yüzeyler arasında hareketi zorlaştıran kuvvet"
+            "row": 0,
+            "col": 11,
+            "answer": "VOLGA",
+            "clue": "[Genel Kültür] Avrupa'nın en uzun nehri"
+          },
+          {
+            "number": 6,
+            "direction": "down",
+            "row": 2,
+            "col": 1,
+            "answer": "DAİRE",
+            "clue": "[Genel Kültür] Çemberle sınırlanan düzlem parçası"
+          },
+          {
+            "number": 7,
+            "direction": "down",
+            "row": 2,
+            "col": 3,
+            "answer": "SELDA",
+            "clue": "[Yeşilçam] Yeşilçam'ın sarışın yıldızlarından ... Alkor"
           },
           {
             "number": 9,
             "direction": "down",
-            "row": 4,
-            "col": 11,
-            "answer": "MATBAA",
-            "clue": "Kitapların hızlıca çoğaltılmasını sağlayan baskı makinesi"
+            "row": 2,
+            "col": 13,
+            "answer": "KÖYLÜ",
+            "clue": "[Yeşilçam] Şehre göç filmlerinin saf ve temiz kalpli karakteri"
           },
           {
-            "number": 10,
+            "number": 11,
             "direction": "down",
             "row": 4,
-            "col": 14,
-            "answer": "KÜRESEL",
-            "clue": "Tüm dünyayı kapsayan, gezegen ölçeğindeki"
+            "col": 9,
+            "answer": "KAÇKAR",
+            "clue": "[Türkiye] Rize ile Artvin arasında uzanan yüksek dağlar"
+          },
+          {
+            "number": 12,
+            "direction": "down",
+            "row": 6,
+            "col": 0,
+            "answer": "KUMKAPI",
+            "clue": "[Yeşilçam] Fasıl ve meyhane sahneleriyle bilinen tarihi semt"
           },
           {
             "number": 13,
             "direction": "down",
-            "row": 7,
+            "row": 6,
             "col": 2,
-            "answer": "MÜZAYEDE",
-            "clue": "Sanat eserlerinin açık artırmayla satıldığı etkinlik"
+            "answer": "MAZLUM",
+            "clue": "[Yeşilçam] Haksızlığa uğramış, ezilmiş kimse"
           },
           {
             "number": 14,
             "direction": "down",
-            "row": 7,
-            "col": 4,
-            "answer": "BİLEŞİK",
-            "clue": "Farklı elementlerin kimyasal bağla oluşturduğu madde"
+            "row": 6,
+            "col": 6,
+            "answer": "MUSON",
+            "clue": "[Genel Kültür] Güney Asya'da mevsimlik bol yağış getiren rüzgar"
           },
           {
             "number": 16,
             "direction": "down",
-            "row": 9,
-            "col": 9,
-            "answer": "KAN",
-            "clue": "Vücutta oksijen ve besin taşıyan hayati sıvı"
+            "row": 6,
+            "col": 12,
+            "answer": "ÇİZİM",
+            "clue": "[Genel Kültür] Kalem veya kömürle oluşturulan görsel tasarım"
           },
           {
             "number": 17,
             "direction": "down",
-            "row": 9,
-            "col": 12,
-            "answer": "VİYANA",
-            "clue": "Klasik müziğin başkenti sayılan Avusturya şehri"
+            "row": 7,
+            "col": 14,
+            "answer": "HÜCRE",
+            "clue": "[Genel Kültür] Tüm canlı organizmaların en küçük yapısal birimi"
           },
           {
             "number": 19,
             "direction": "down",
+            "row": 8,
+            "col": 4,
+            "answer": "KASAP",
+            "clue": "[Genel Kültür] Et satan esnaf"
+          },
+          {
+            "number": 22,
+            "direction": "down",
             "row": 10,
-            "col": 6,
-            "answer": "REKOR",
-            "clue": "Bir spor dalında şimdiye kadar ulaşılmış en iyi derece"
+            "col": 8,
+            "answer": "FULAR",
+            "clue": "[Yeşilçam] Jönlerin boynuna bağladığı ince eşarp"
+          },
+          {
+            "number": 23,
+            "direction": "down",
+            "row": 10,
+            "col": 10,
+            "answer": "DUMAN",
+            "clue": "[Genel Kültür] Yanan şeyden yükselen gri bulut"
           }
         ]
       }
@@ -820,226 +948,242 @@
         "cols": 15,
         "revealed": [
           [
-            9,
-            0
+            0,
+            9
           ],
           [
-            5,
-            14
+            7,
+            4
           ],
           [
-            11,
-            0
+            12,
+            9
           ]
         ],
         "entries": [
           {
-            "number": 2,
+            "number": 1,
             "direction": "across",
-            "row": 1,
-            "col": 2,
-            "answer": "KÜLLİYE",
-            "clue": "[Türkiye] Cami etrafında medrese ve şifahaneyi toplayan yapı topluluğu"
+            "row": 0,
+            "col": 9,
+            "answer": "SEKİZ",
+            "clue": "[Genel Kültür] Ahtapotun kol sayısı"
           },
           {
-            "number": 6,
+            "number": 4,
+            "direction": "across",
+            "row": 1,
+            "col": 4,
+            "answer": "PAROLA",
+            "clue": "[Genel Kültür] Kimlik doğrulama için kullanılan gizli sözcük"
+          },
+          {
+            "number": 5,
             "direction": "across",
             "row": 3,
             "col": 0,
-            "answer": "AKAD",
-            "clue": "[Yeşilçam] Türk sinemasına modern dili kazandıran yönetmen Ömer Lütfi ..."
+            "answer": "TOHUM",
+            "clue": "[Genel Kültür] Ekilince yeni bitki veren tane"
           },
           {
             "number": 7,
             "direction": "across",
             "row": 3,
-            "col": 5,
-            "answer": "RÖNESANS",
-            "clue": "[Genel Kültür] Avrupa'da sanat ve bilimin yeniden doğuş çağı"
+            "col": 6,
+            "answer": "KOKOREÇ",
+            "clue": "[Türkiye] Kuzu bağırsağından yapılan baharatlı sokak yemeği"
+          },
+          {
+            "number": 9,
+            "direction": "across",
+            "row": 5,
+            "col": 2,
+            "answer": "GARİP",
+            "clue": "[Yeşilçam] Kimsesiz, yurdundan uzak düşmüş kişi"
           },
           {
             "number": 10,
             "direction": "across",
             "row": 5,
-            "col": 2,
-            "answer": "ÖMERCİK",
-            "clue": "[Yeşilçam] Çocuk oyuncu Ömer Dönmez’in Yeşilçam’da tanındığı ad"
+            "col": 10,
+            "answer": "HİCİV",
+            "clue": "[Genel Kültür] Toplumsal aksaklıkları iğneleyici dille eleştiren sanat"
           },
           {
             "number": 11,
             "direction": "across",
-            "row": 5,
-            "col": 10,
-            "answer": "KANAL",
-            "clue": "[Genel Kültür] Süveyş ve Panama gibi insan yapımı su geçidi"
+            "row": 7,
+            "col": 0,
+            "answer": "BİLAL",
+            "clue": "[Yeşilçam] Sert ve unutulmaz kötü adam rollerinin aktörü ... İnci"
           },
           {
-            "number": 13,
+            "number": 12,
             "direction": "across",
-            "row": 6,
-            "col": 8,
-            "answer": "ISI",
-            "clue": "[Genel Kültür] Sıcaklık farkı nedeniyle aktarılan enerji"
+            "row": 7,
+            "col": 6,
+            "answer": "KİRAZ",
+            "clue": "[Türkiye] Afyon ve Kemalpaşa ile anılan kırmızı yaz meyvesi"
           },
           {
-            "number": 15,
-            "direction": "across",
-            "row": 8,
-            "col": 4,
-            "answer": "ALAÇATI",
-            "clue": "[Türkiye] Rüzgar sörfü ve taş değirmenleriyle ünlü Çeşme beldesi"
-          },
-          {
-            "number": 18,
+            "number": 14,
             "direction": "across",
             "row": 9,
-            "col": 0,
-            "answer": "HORON",
-            "clue": "[Türkiye] Karadeniz'in kemençe eşliğinde oynanan hızlı halk oyunu"
+            "col": 2,
+            "answer": "NEMRUT",
+            "clue": "[Türkiye] Adıyaman'da dev heykelleriyle gün doğumu izlenen dağ"
+          },
+          {
+            "number": 17,
+            "direction": "across",
+            "row": 9,
+            "col": 9,
+            "answer": "PLATİN",
+            "clue": "[Genel Kültür] Altından pahalı olabilen beyaz soy metal"
+          },
+          {
+            "number": 19,
+            "direction": "across",
+            "row": 11,
+            "col": 5,
+            "answer": "DORUK",
+            "clue": "[Yeşilçam] Küçük Hanımefendi filmlerinin yıldızı Belgin ..."
           },
           {
             "number": 20,
             "direction": "across",
-            "row": 10,
-            "col": 8,
-            "answer": "BODRUM",
-            "clue": "[Türkiye] Beyaz evleri ve kalesiyle ünlü tatil beldesi"
+            "row": 12,
+            "col": 9,
+            "answer": "MEKİN",
+            "clue": "[Yeşilçam] Al Yazmalım'da Cemşit'i oynayan aktör Ahmet ..."
           },
           {
             "number": 21,
             "direction": "across",
-            "row": 11,
-            "col": 0,
-            "answer": "NEVŞEHİR",
-            "clue": "[Türkiye] Kapadokya'nın kalbi olan peri bacalı ilimiz"
-          },
-          {
-            "number": 23,
-            "direction": "across",
-            "row": 12,
-            "col": 11,
-            "answer": "İVME",
-            "clue": "[Genel Kültür] Hızın birim zamandaki değişim oranı"
-          },
-          {
-            "number": 24,
-            "direction": "across",
             "row": 13,
-            "col": 5,
-            "answer": "BELLEK",
-            "clue": "[Genel Kültür] Bilgisayarın aktif verileri hızlıca tuttuğu RAM alanı"
+            "col": 1,
+            "answer": "BALİNA",
+            "clue": "[Genel Kültür] Yeryüzünde yaşamış en büyük memeli deniz canlısı"
           },
           {
-            "number": 25,
+            "number": 22,
             "direction": "across",
             "row": 14,
-            "col": 1,
-            "answer": "SEUL",
-            "clue": "[Genel Kültür] Güney Kore'nin başkenti"
+            "col": 7,
+            "answer": "GAZETE",
+            "clue": "[Genel Kültür] Günlük haber veren süreli yayın"
           },
           {
             "number": 1,
             "direction": "down",
             "row": 0,
-            "col": 0,
-            "answer": "AYDAN",
-            "clue": "[Yeşilçam] Çalıkuşu uyarlamasıyla hafızalara kazınan oyuncu ... Şener"
+            "col": 9,
+            "answer": "SALON",
+            "clue": "[Yeşilçam] Sinemada koltukların ve perdenin bulunduğu geniş yer"
           },
           {
             "number": 2,
             "direction": "down",
-            "row": 1,
-            "col": 2,
-            "answer": "KLASÖR",
-            "clue": "[Genel Kültür] Dosyaları düzenli gruplamak için kullanılan dijital dizin"
+            "row": 0,
+            "col": 11,
+            "answer": "KOMEDİ",
+            "clue": "[Yeşilçam] Seyirciyi kahkahaya boğan neşeli sinema türü"
           },
           {
             "number": 3,
             "direction": "down",
             "row": 1,
-            "col": 12,
-            "answer": "BASINÇ",
-            "clue": "[Genel Kültür] Birim yüzeye dik etki eden kuvvet"
+            "col": 0,
+            "answer": "KETEN",
+            "clue": "[Genel Kültür] Yazlık giysi yapılan bitkisel kumaş"
           },
           {
-            "number": 4,
+            "number": 6,
             "direction": "down",
-            "row": 1,
-            "col": 14,
-            "answer": "ANTALYA",
-            "clue": "[Türkiye] Düden Şelalesi ve antik kentleriyle turizm başkenti"
+            "row": 3,
+            "col": 4,
+            "answer": "MERAL",
+            "clue": "[Yeşilçam] Kemal Sunal komedilerinin kadın oyuncularından ... Zeren"
           },
           {
-            "number": 5,
+            "number": 7,
             "direction": "down",
-            "row": 2,
-            "col": 10,
-            "answer": "ÇANKIRI",
-            "clue": "[Türkiye] Dev tuz mağarasıyla tanınan İç Anadolu ili"
+            "row": 3,
+            "col": 6,
+            "answer": "KAPAK",
+            "clue": "[Genel Kültür] Tencerenin üstünü örten parça"
           },
           {
             "number": 8,
             "direction": "down",
-            "row": 3,
-            "col": 8,
-            "answer": "EŞKIYA",
-            "clue": "[Yeşilçam] 90'larda salonları yeniden dolduran Türk sineması başyapıtı"
+            "row": 4,
+            "col": 13,
+            "answer": "VİTAMİN",
+            "clue": "[Genel Kültür] Vücudun sağlıklı çalışması için gerekli organik bileşik"
           },
           {
             "number": 9,
             "direction": "down",
-            "row": 4,
-            "col": 4,
-            "answer": "PERRAN",
-            "clue": "[Yeşilçam] Gırgıriye ve Hayat Bilgisi'nin enerjik yıldızı ... Kutman"
-          },
-          {
-            "number": 12,
-            "direction": "down",
-            "row": 6,
-            "col": 0,
-            "answer": "TARHANA",
-            "clue": "[Türkiye] Yazdan kurutulup kışın pişirilen çorba"
-          },
-          {
-            "number": 14,
-            "direction": "down",
-            "row": 8,
+            "row": 5,
             "col": 2,
-            "answer": "GRAVİTE",
-            "clue": "[Genel Kültür] Kütlelerin birbirini çekme kuvveti, yerçekimi"
+            "answer": "GELİN",
+            "clue": "[Yeşilçam] Lütfi Akad'ın göç üçlemesinin ilk klasik filmi"
+          },
+          {
+            "number": 10,
+            "direction": "down",
+            "row": 5,
+            "col": 10,
+            "answer": "HAZAL",
+            "clue": "[Yeşilçam] Ali Özgentürk'ün Türkan Şoray'lı 1979 filmi"
+          },
+          {
+            "number": 11,
+            "direction": "down",
+            "row": 7,
+            "col": 0,
+            "answer": "BEYAZ",
+            "clue": "[Genel Kültür] Görünen tüm ışık renklerinin birleşimi"
+          },
+          {
+            "number": 13,
+            "direction": "down",
+            "row": 7,
+            "col": 7,
+            "answer": "İFTİRA",
+            "clue": "[Yeşilçam] Kötü adamın kahramana attığı asılsız suç"
+          },
+          {
+            "number": 15,
+            "direction": "down",
+            "row": 9,
+            "col": 3,
+            "answer": "ERBİL",
+            "clue": "[Yeşilçam] Eski filmlerin usta dublaj sanatçısı Sadettin ..."
           },
           {
             "number": 16,
             "direction": "down",
-            "row": 8,
-            "col": 6,
-            "answer": "AKCİĞER",
-            "clue": "[Genel Kültür] Solunum sistemimizin oksijen alışverişi yapan organı"
+            "row": 9,
+            "col": 5,
+            "answer": "RADON",
+            "clue": "[Genel Kültür] Topraktan sızan radyoaktif soy gaz"
           },
           {
             "number": 17,
             "direction": "down",
-            "row": 8,
+            "row": 9,
             "col": 9,
-            "answer": "TROMPET",
-            "clue": "[Genel Kültür] Parlak sesli caz ve orkestra üflemeli çalgısı"
+            "answer": "PEKMEZ",
+            "clue": "[Türkiye] Üzüm veya dut şırasının kaynatılmasıyla elde edilen koyu tatlı"
           },
           {
-            "number": 19,
+            "number": 18,
             "direction": "down",
             "row": 9,
-            "col": 12,
-            "answer": "KUVVET",
-            "clue": "[Genel Kültür] Cisimlerin hareketini değiştiren itme veya çekme etkisi"
-          },
-          {
-            "number": 22,
-            "direction": "down",
-            "row": 11,
-            "col": 14,
-            "answer": "VERİ",
-            "clue": "[Genel Kültür] İşlenerek bilgiye dönüştürülen ham kayıt veya sayı"
+            "col": 11,
+            "answer": "AVUKAT",
+            "clue": "[Yeşilçam] Mahkeme sahnelerinde gerçeği savunan hukukçu karakter"
           }
         ]
       }
@@ -1062,20 +1206,20 @@
         "cols": 20,
         "revealed": [
           [
-            16,
-            4
+            6,
+            3
           ],
           [
-            14,
-            15
+            17,
+            12
+          ],
+          [
+            10,
+            3
           ],
           [
             18,
-            17
-          ],
-          [
-            2,
-            14
+            6
           ]
         ],
         "entries": [
@@ -1084,336 +1228,376 @@
             "direction": "across",
             "row": 0,
             "col": 0,
-            "answer": "KARBON",
-            "clue": "[Genel Kültür] Organik yaşamın ve elmasın temel elementi"
+            "answer": "SAHİL",
+            "clue": "[Yeşilçam] Âşıkların gün batımında yürüdüğü deniz kıyısı"
           },
           {
-            "number": 2,
+            "number": 4,
             "direction": "across",
             "row": 0,
-            "col": 12,
-            "answer": "ŞEHRİYE",
-            "clue": "[Türkiye] Pilav ve çorbaya katılan ince hamur tanesi"
-          },
-          {
-            "number": 5,
-            "direction": "across",
-            "row": 2,
-            "col": 10,
-            "answer": "OKÇULUK",
-            "clue": "[Genel Kültür] Yay ve okla hedefi on ikiden vurma sporu"
+            "col": 14,
+            "answer": "KADİFE",
+            "clue": "[Genel Kültür] Yüzeyi kısa tüylü yumuşak kumaş"
           },
           {
             "number": 6,
             "direction": "across",
-            "row": 3,
-            "col": 0,
-            "answer": "ŞEVKET",
-            "clue": "[Yeşilçam] Perihan Abla ve Süper Baba'nın sevilen ustası ... Altuğ"
+            "row": 1,
+            "col": 8,
+            "answer": "MOZAİK",
+            "clue": "[Genel Kültür] Küçük renkli taşlarla oluşturulan kadim süsleme sanatı"
+          },
+          {
+            "number": 7,
+            "direction": "across",
+            "row": 2,
+            "col": 2,
+            "answer": "FISTIK",
+            "clue": "[Türkiye] Baklavanın vazgeçilmez yeşil malzemesi"
           },
           {
             "number": 10,
             "direction": "across",
-            "row": 4,
-            "col": 11,
-            "answer": "HAKKARİ",
-            "clue": "[Türkiye] Cilo Buzulları ve ters laleleriyle ünlü il"
+            "row": 2,
+            "col": 14,
+            "answer": "BASINÇ",
+            "clue": "[Genel Kültür] Birim yüzeye dik etki eden kuvvet"
           },
           {
             "number": 12,
             "direction": "across",
-            "row": 5,
-            "col": 3,
-            "answer": "AYVALIK",
-            "clue": "[Türkiye] Tostu ve zeytinyağıyla meşhur Balıkesir ilçesi"
+            "row": 3,
+            "col": 7,
+            "answer": "UÇURTMA",
+            "clue": "[Genel Kültür] Rüzgârda iple uçurulan oyuncak"
           },
           {
-            "number": 15,
+            "number": 13,
+            "direction": "across",
+            "row": 4,
+            "col": 14,
+            "answer": "KEFAL",
+            "clue": "[Genel Kültür] Limanlarda sık görülen gümüş renkli balık"
+          },
+          {
+            "number": 14,
+            "direction": "across",
+            "row": 5,
+            "col": 9,
+            "answer": "YILAN",
+            "clue": "[Yeşilçam] Fakir Baykurt'un eserinden uyarlanan '...ların Öcü' filmi"
+          },
+          {
+            "number": 16,
             "direction": "across",
             "row": 6,
-            "col": 11,
-            "answer": "MÜHENDİS",
-            "clue": "[Genel Kültür] Bilimi kullanarak pratik sistem ve yapılar tasarlayan uzman"
-          },
-          {
-            "number": 17,
-            "direction": "across",
-            "row": 8,
-            "col": 1,
+            "col": 3,
             "answer": "TUTULMA",
             "clue": "[Genel Kültür] Güneş, Dünya ve Ay'ın aynı hizaya gelmesi olayı"
           },
           {
-            "number": 19,
+            "number": 18,
             "direction": "across",
-            "row": 8,
-            "col": 9,
-            "answer": "TARKAN",
-            "clue": "[Yeşilçam] Sezgin Burak'ın çizgi romanından uyarlanan Hun savaşçısı"
-          },
-          {
-            "number": 20,
-            "direction": "across",
-            "row": 10,
-            "col": 1,
-            "answer": "TUNA",
-            "clue": "[Genel Kültür] Avrupa'da en çok ülkeden geçen büyük nehir"
+            "row": 6,
+            "col": 13,
+            "answer": "ÖMERCİK",
+            "clue": "[Yeşilçam] Çocuk oyuncu Ömer Dönmez’in Yeşilçam’da tanındığı ad"
           },
           {
             "number": 21,
             "direction": "across",
-            "row": 10,
-            "col": 9,
-            "answer": "SATRANÇ",
-            "clue": "[Genel Kültür] 64 karede şah mat etmek için oynanan zeka oyunu"
+            "row": 8,
+            "col": 0,
+            "answer": "ŞALVAR",
+            "clue": "[Türkiye] Bol kesimli geleneksel pantolon"
+          },
+          {
+            "number": 22,
+            "direction": "across",
+            "row": 8,
+            "col": 12,
+            "answer": "BRONZ",
+            "clue": "[Genel Kültür] Bakır ve kalay alaşımı"
           },
           {
             "number": 23,
             "direction": "across",
-            "row": 11,
-            "col": 16,
-            "answer": "OZON",
-            "clue": "[Genel Kültür] Güneş'in zararlı UV ışınlarını süzen üst atmosfer gazı"
+            "row": 9,
+            "col": 5,
+            "answer": "KEMENÇE",
+            "clue": "[Türkiye] Karadeniz türkülerine eşlik eden yaylı çalgı"
           },
           {
-            "number": 24,
+            "number": 26,
             "direction": "across",
-            "row": 12,
-            "col": 4,
-            "answer": "SÜRÜNGEN",
-            "clue": "[Genel Kültür] Kaplumbağa ve kertenkelenin dahil olduğu hayvan grubu"
+            "row": 10,
+            "col": 0,
+            "answer": "CIVATA",
+            "clue": "[Genel Kültür] Somunla sıkılan yivli metal çubuk"
+          },
+          {
+            "number": 27,
+            "direction": "across",
+            "row": 10,
+            "col": 15,
+            "answer": "KADİR",
+            "clue": "[Yeşilçam] Tatar Ramazan'ın ve Al Yazmalım'daki İlyas'ın oyuncusu ... İnanır"
           },
           {
             "number": 29,
             "direction": "across",
-            "row": 14,
-            "col": 0,
-            "answer": "GALAKSİ",
-            "clue": "[Genel Kültür] Milyarlarca yıldızdan oluşan sistem, gökada"
-          },
-          {
-            "number": 32,
-            "direction": "across",
-            "row": 14,
+            "row": 12,
             "col": 9,
-            "answer": "EVEREST",
-            "clue": "[Genel Kültür] 8848 metre ile dünyanın en yüksek dağı"
+            "answer": "SİCİM",
+            "clue": "[Genel Kültür] İnce, bükülmüş ip"
           },
           {
-            "number": 35,
+            "number": 31,
             "direction": "across",
-            "row": 15,
-            "col": 16,
-            "answer": "KOZA",
-            "clue": "[Yeşilçam] Adana'da düzenlenen köklü film festivali: Altın ..."
-          },
-          {
-            "number": 36,
-            "direction": "across",
-            "row": 16,
-            "col": 0,
-            "answer": "SATÜRN",
-            "clue": "[Genel Kültür] Belirgin halkalarıyla ünlü gezegen"
-          },
-          {
-            "number": 37,
-            "direction": "across",
-            "row": 16,
-            "col": 10,
-            "answer": "TAKSİM",
-            "clue": "[Yeşilçam] Beyoğlu sinemalarına açılan ünlü İstanbul meydanı"
+            "row": 12,
+            "col": 15,
+            "answer": "ÇAMUR",
+            "clue": "[Genel Kültür] Su ile toprağın karışımı"
           },
           {
             "number": 38,
             "direction": "across",
-            "row": 18,
-            "col": 4,
-            "answer": "EĞİRDİR",
-            "clue": "[Türkiye] Yedi renkli sularıyla Isparta'nın büyük gölü"
+            "row": 15,
+            "col": 14,
+            "answer": "SAMSUN",
+            "clue": "[Türkiye] Kurtuluş Mücadelesi'nin başladığı Karadeniz şehri"
           },
           {
             "number": 39,
             "direction": "across",
-            "row": 18,
-            "col": 13,
-            "answer": "MEMELİ",
-            "clue": "[Genel Kültür] Yavrularını sütle besleyen sıcakkanlı hayvan sınıfı"
+            "row": 16,
+            "col": 2,
+            "answer": "KOLYE",
+            "clue": "[Genel Kültür] Boyna takılan süs"
           },
           {
             "number": 40,
             "direction": "across",
-            "row": 19,
+            "row": 16,
+            "col": 8,
+            "answer": "CANIM",
+            "clue": "[Yeşilçam] Hasta kardeşine televizyon bulmaya çalışan çocukların filmi: ... Kardeşim"
+          },
+          {
+            "number": 41,
+            "direction": "across",
+            "row": 17,
+            "col": 12,
+            "answer": "CEYHAN",
+            "clue": "[Türkiye] Çukurova'yı sulayan iki büyük nehirden biri"
+          },
+          {
+            "number": 42,
+            "direction": "across",
+            "row": 18,
             "col": 0,
-            "answer": "YAVUZ",
-            "clue": "[Yeşilçam] Züğürt Ağa'nın senaristi, Eşkıya'nın yönetmeni ... Turgul"
+            "answer": "KÖROĞLU",
+            "clue": "[Yeşilçam] Bolu Beyi'ne başkaldıran halk kahramanının sinema uyarlaması"
+          },
+          {
+            "number": 43,
+            "direction": "across",
+            "row": 19,
+            "col": 6,
+            "answer": "KURŞUN",
+            "clue": "[Genel Kültür] Simgesi Pb olan ağır, yumuşak metal"
           },
           {
             "number": 1,
             "direction": "down",
             "row": 0,
             "col": 0,
-            "answer": "KIRŞEHİR",
-            "clue": "[Türkiye] Neşet Ertaş ve Ahi Evran'ın memleketi"
+            "answer": "SATÜRN",
+            "clue": "[Genel Kültür] Belirgin halkalarıyla ünlü gezegen"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "row": 0,
+            "col": 2,
+            "answer": "HAFİZE",
+            "clue": "[Yeşilçam] Hababam Sınıfı'nın şefkatli hademesi ... Ana"
           },
           {
             "number": 3,
             "direction": "down",
             "row": 0,
-            "col": 14,
-            "answer": "HALUK",
-            "clue": "[Yeşilçam] Masumiyet ve Kış Uykusu'nun oyuncusu ... Bilginer"
+            "col": 11,
+            "answer": "DANTEL",
+            "clue": "[Genel Kültür] İnce iplikle örülen delikli süs"
           },
           {
-            "number": 4,
+            "number": 5,
             "direction": "down",
             "row": 0,
             "col": 18,
-            "answer": "ERİK",
-            "clue": "[Türkiye] Baharın müjdecisi kütür kütür yeşil meyve"
-          },
-          {
-            "number": 7,
-            "direction": "down",
-            "row": 3,
-            "col": 3,
-            "answer": "KLAKET",
-            "clue": "[Yeşilçam] Çekim başında sahne numarasıyla şaklatılan tahta levha"
+            "answer": "FİNAL",
+            "clue": "[Genel Kültür] Bir turnuvada şampiyonu belirleyen son karşılaşma"
           },
           {
             "number": 8,
             "direction": "down",
-            "row": 3,
-            "col": 7,
-            "answer": "MALABADİ",
-            "clue": "[Türkiye] Diyarbakır Silvan'daki Artuklu taş köprüsü"
+            "row": 2,
+            "col": 4,
+            "answer": "SUÇLU",
+            "clue": "[Yeşilçam] Filmin sonunda polisin yakaladığı kişi"
           },
           {
             "number": 9,
             "direction": "down",
-            "row": 3,
-            "col": 9,
-            "answer": "MIKNATIS",
-            "clue": "[Genel Kültür] Demir ve nikeli çeken manyetik cisim"
+            "row": 2,
+            "col": 7,
+            "answer": "KURAL",
+            "clue": "[Genel Kültür] Oyunda herkesin uyması gereken ilke"
           },
           {
             "number": 11,
             "direction": "down",
-            "row": 4,
-            "col": 13,
-            "answer": "KAHRAMAN",
-            "clue": "[Türkiye] İstiklal madalyalı ...maraş şehrimizin unvanı"
-          },
-          {
-            "number": 13,
-            "direction": "down",
-            "row": 5,
-            "col": 5,
-            "answer": "VİLLA",
-            "clue": "[Yeşilçam] Zengin aile filmlerinin bahçeli büyük evi"
+            "row": 2,
+            "col": 16,
+            "answer": "SAFİR",
+            "clue": "[Genel Kültür] Mavi renkli değerli taş"
           },
           {
             "number": 14,
             "direction": "down",
             "row": 5,
-            "col": 18,
-            "answer": "ASPENDOS",
-            "clue": "[Türkiye] Mükemmel akustiğiyle ünlü Antalya antik tiyatrosu"
+            "col": 9,
+            "answer": "YARIN",
+            "clue": "[Genel Kültür] Bugünden sonraki gün"
           },
           {
             "number": 15,
             "direction": "down",
-            "row": 6,
-            "col": 11,
-            "answer": "MARATON",
-            "clue": "[Genel Kültür] 42 kilometre 195 metrelik dayanıklılık koşusu"
+            "row": 5,
+            "col": 13,
+            "answer": "NÖTRON",
+            "clue": "[Genel Kültür] Atom çekirdeğindeki elektriksel yükü sıfır olan parçacık"
           },
           {
             "number": 16,
             "direction": "down",
             "row": 6,
-            "col": 16,
-            "answer": "DRAM",
-            "clue": "[Yeşilçam] Gözyaşlarıyla izlenen duygusal sinema türü"
+            "col": 3,
+            "answer": "TAVŞAN",
+            "clue": "[Genel Kültür] Uzun kulaklı, zıplayan kemirgen benzeri hayvan"
           },
           {
-            "number": 18,
+            "number": 17,
             "direction": "down",
-            "row": 8,
-            "col": 2,
-            "answer": "UZUNGÖL",
-            "clue": "[Türkiye] Trabzon Çaykara'da çam ormanlarıyla çevrili göl"
+            "row": 6,
+            "col": 5,
+            "answer": "TÜRKAN",
+            "clue": "[Yeşilçam] Dört yapraklı yoncanın 'Sultan'ı ... Şoray"
           },
           {
-            "number": 22,
+            "number": 19,
             "direction": "down",
-            "row": 11,
-            "col": 6,
-            "answer": "ERBİL",
-            "clue": "[Yeşilçam] Eski filmlerin usta dublaj sanatçısı Sadettin ..."
+            "row": 6,
+            "col": 19,
+            "answer": "KADER",
+            "clue": "[Yeşilçam] Âşıkları ayıran alın yazısı"
+          },
+          {
+            "number": 20,
+            "direction": "down",
+            "row": 7,
+            "col": 1,
+            "answer": "SAYIN",
+            "clue": "[Yeşilçam] Mavi Boncuk filminde kaçırılan şarkıcı Emel ..."
+          },
+          {
+            "number": 24,
+            "direction": "down",
+            "row": 9,
+            "col": 7,
+            "answer": "MİKROP",
+            "clue": "[Genel Kültür] Hastalık yapan, çıplak gözle görülmeyen canlı"
           },
           {
             "number": 25,
             "direction": "down",
-            "row": 12,
+            "row": 9,
             "col": 10,
-            "answer": "EKVATOR",
-            "clue": "[Genel Kültür] Dünya'yı kuzey ve güney yarım küreye bölen hayali çizgi"
-          },
-          {
-            "number": 26,
-            "direction": "down",
-            "row": 12,
-            "col": 15,
-            "answer": "ŞUT",
-            "clue": "[Genel Kültür] Futbolda kaleye doğru yapılan sert vuruş"
-          },
-          {
-            "number": 27,
-            "direction": "down",
-            "row": 13,
-            "col": 13,
-            "answer": "MEVSİM",
-            "clue": "[Genel Kültür] Dünya'nın eksen eğikliğiyle oluşan dört dönem"
+            "answer": "ÇEÇİL",
+            "clue": "[Türkiye] Erzurum'un tel tel ayrılan peyniri"
           },
           {
             "number": 28,
             "direction": "down",
-            "row": 13,
-            "col": 19,
-            "answer": "PRAG",
-            "clue": "[Genel Kültür] Karlov Köprüsü'yle ünlü Çekya başkenti"
+            "row": 12,
+            "col": 4,
+            "answer": "GÖNÜL",
+            "clue": "[Yeşilçam] 60'larda hem şarkıcı hem oyuncu olarak parlayan ... Yazar"
           },
           {
             "number": 30,
             "direction": "down",
-            "row": 14,
-            "col": 1,
-            "answer": "AMASRA",
-            "clue": "[Türkiye] Fatih Sultan Mehmet'in 'Çeşm-i Cihan' dediği sahil beldesi"
+            "row": 12,
+            "col": 12,
+            "answer": "İŞLEMCİ",
+            "clue": "[Genel Kültür] Bilgisayarın beyni sayılan çip, CPU"
           },
           {
-            "number": 31,
+            "number": 32,
             "direction": "down",
-            "row": 14,
-            "col": 4,
-            "answer": "KÖRFEZ",
-            "clue": "[Genel Kültür] Denizin karanın içine derinlemesine sokulduğu kısım"
+            "row": 12,
+            "col": 17,
+            "answer": "MERSİN",
+            "clue": "[Türkiye] Tantunisi ve limanıyla Akdeniz'in canlı şehri"
           },
           {
             "number": 33,
             "direction": "down",
-            "row": 14,
-            "col": 17,
-            "answer": "NOBEL",
-            "clue": "[Genel Kültür] Dinamitin mucidinin vasiyetiyle verilen uluslararası ödül"
+            "row": 13,
+            "col": 0,
+            "answer": "KAYMAK",
+            "clue": "[Türkiye] Afyon'un ekmek kadayıfına eşlik eden süt ürünü"
           },
           {
             "number": 34,
             "direction": "down",
+            "row": 13,
+            "col": 2,
+            "answer": "BANKER",
+            "clue": "[Yeşilçam] ... Bilo: İlyas Salman'ın dolandırılan köylüyü oynadığı film"
+          },
+          {
+            "number": 35,
+            "direction": "down",
+            "row": 14,
+            "col": 19,
+            "answer": "KNİDOS",
+            "clue": "[Türkiye] Datça Yarımadası'nın ucundaki antik kent"
+          },
+          {
+            "number": 36,
+            "direction": "down",
             "row": 15,
-            "col": 8,
-            "answer": "CUNDA",
-            "clue": "[Türkiye] Ayvalık'ta taş sokaklarıyla ünlü huzurlu ada"
+            "col": 6,
+            "answer": "PERUK",
+            "clue": "[Yeşilçam] Oyuncunun rol için taktığı takma saç"
+          },
+          {
+            "number": 37,
+            "direction": "down",
+            "row": 15,
+            "col": 9,
+            "answer": "BARIŞ",
+            "clue": "[Genel Kültür] Savaşın karşıtı"
+          },
+          {
+            "number": 38,
+            "direction": "down",
+            "row": 15,
+            "col": 14,
+            "answer": "SİYEZ",
+            "clue": "[Türkiye] Kastamonu'da yetişen atalık buğday"
           }
         ]
       }
