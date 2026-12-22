@@ -1,115 +1,52 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_theme.dart';
-import '../models/game_module.dart';
 import '../state/app_state.dart';
-import '../widgets/info_rows_card.dart';
+import '../widgets/intro_stages.dart';
 
-/// İlk kurulumda bir kez gösterilen tanıtım turu (URUN_SPEC T-1).
+/// İlk kurulumda bir kez gösterilen tanıtım turu (URUN_SPEC T-1, T-5).
 ///
-/// Bir kez gösterme kararı burada değil [AppState.shouldShowIntro] içindedir.
-/// Sayfa eklemek için [_pages] listesine yeni bir [_IntroPage] yeterlidir.
+/// Üstte dokunulabilen bir sahne, altta kısa anlatım durur. Sahneler
+/// `widgets/intro_stages.dart` içindedir. Bir kez gösterme kararı burada
+/// değil [AppState.shouldShowIntro] içinde verilir.
 class IntroTourScreen extends StatefulWidget {
-  const IntroTourScreen({super.key, required this.onDone});
+  const IntroTourScreen({
+    super.key,
+    required this.appState,
+    required this.onDone,
+    required this.onStartFirstPuzzle,
+  });
 
-  /// Tur bitince veya geçilince bir kez çağrılır.
+  final AppState appState;
+
+  /// Tur geçildi: ana ekrana dönülür.
   final VoidCallback onDone;
+
+  /// Son sayfadaki buton: tur biter ve ilk bulmaca açılır.
+  final VoidCallback onStartFirstPuzzle;
 
   @override
   State<IntroTourScreen> createState() => _IntroTourScreenState();
 }
 
-class _IntroPage {
-  const _IntroPage({
-    required this.title,
-    required this.body,
-    this.rows = const [],
-    this.showSampleGrid = false,
-  });
-
-  final String title;
-  final String body;
-  final List<InfoRow> rows;
-  final bool showSampleGrid;
-}
-
-final List<_IntroPage> _pages = [
-  const _IntroPage(
-    title: 'Kareli’ye hoş geldin',
-    body: 'Bir kareye dokun, sorusu üstte görünsün, cevabı alttaki klavyeyle '
-        'yaz. Kelimelerin kesiştiği kareye bir daha dokunursan yatay ile '
-        'dikey arasında geçersin.',
-    showSampleGrid: true,
-  ),
-  _IntroPage(
-    title: 'Takılırsan ipucu al',
-    body: 'İpuçları altınla alınır, aynı bulmacada kullandıkça pahalanır. '
-        'Altını kelime çözdükçe kazanırsın. Hiç ipucu kullanmazsan üç yıldız '
-        'alabilirsin.',
-    rows: [
-      const InfoRow(
-        'Harf',
-        'Seçtiğin karenin harfini açar.',
-        label: '${AppState.letterHintCost} Altın',
-      ),
-      const InfoRow(
-        'Kelime',
-        'Seçtiğin sorunun cevabını açar.',
-        label: '${AppState.wordHintCost} Altın',
-      ),
-      const InfoRow(
-        'Kontrol',
-        'Yanlış harflerini gösterir.',
-        label: '${AppState.checkMistakesCost} Altın',
-      ),
-    ],
-  ),
-  _IntroPage(
-    title: 'Neler oynayabilirsin?',
-    body: 'Hepsi ana ekranda, istediğinden başla.',
-    rows: [
-      for (final module in GameModule.all)
-        if (!module.comingSoon) InfoRow(module.title, module.subtitle),
-      const InfoRow('Mini Sprint', '90 saniyede çözebildiğin kadar tahta'),
-      const InfoRow('Dev Bulmacalar', '12×12’den 20×20’ye büyük tahtalar'),
-    ],
-  ),
-  const _IntroPage(
-    title: 'Her gün yeni bir bulmaca',
-    body: 'Bunları açmak için internet bağlantısı gerekir.',
-    rows: [
-      InfoRow(
-        'Günün Bulmacası',
-        'Her gün çöz, günlük serini büyüt. Kaçırdığın günler Arşiv’de bekler.',
-      ),
-      InfoRow(
-        'Pazar Eki',
-        'Her pazar 10×10 büyük bulmaca, dört kat bitirme ödülü.',
-      ),
-    ],
-  ),
-  const _IntroPage(
-    title: 'Kendine göre ayarla',
-    body: 'Hepsi sağ üstteki Profil ve Ayarlar’da. İstediğin zaman '
-        'değiştirebilirsin.',
-    rows: [
-      InfoRow('Görünüm', 'Koyu tema ve daha büyük yazı'),
-      InfoRow('Günlük hatırlatma', 'Seçtiğin saatte bildirim'),
-      InfoRow(
-        'Google ile yedekleme',
-        'İstersen bağlan, telefon değişince ilerlemen kaybolmasın.',
-      ),
-    ],
-  ),
-];
+typedef _Copy = ({String title, String body});
 
 class _IntroTourScreenState extends State<IntroTourScreen> {
+  static const int _pageCount = 5;
+
   final PageController _controller = PageController();
   int _page = 0;
   bool _finished = false;
 
-  bool get _isLast => _page == _pages.length - 1;
+  // Denemeler sayfalar arasında gidip gelince kaybolmaz.
+  String? _typed;
+  int _openedLetters = 0;
+  bool _checked = false;
+
+  bool get _isLast => _page == _pageCount - 1;
 
   @override
   void dispose() {
@@ -117,19 +54,105 @@ class _IntroTourScreenState extends State<IntroTourScreen> {
     super.dispose();
   }
 
-  void _finish() {
+  void _finish(VoidCallback then) {
     if (_finished) return;
     _finished = true;
-    widget.onDone();
+    then();
   }
 
   void _goTo(int page) => _controller.animateToPage(
-        page,
-        duration: const Duration(milliseconds: 260),
-        curve: Curves.easeOutCubic,
-      );
+    page,
+    duration: const Duration(milliseconds: 280),
+    curve: Curves.easeOutCubic,
+  );
 
-  void _next() => _isLast ? _finish() : _goTo(_page + 1);
+  void _type(String letter) {
+    final feedback = widget.appState.feedback;
+    letter == IntroWriteStage.answer
+        ? feedback.wordSolved()
+        : feedback.errorPulse();
+    setState(() => _typed = letter);
+  }
+
+  void _openLetters(int count) {
+    final feedback = widget.appState.feedback;
+    final opened = math.min(2, _openedLetters + count);
+    opened == 2 ? feedback.wordSolved() : feedback.hintUsed();
+    setState(() => _openedLetters = opened);
+  }
+
+  void _check() {
+    widget.appState.feedback.hintUsed();
+    setState(() => _checked = true);
+  }
+
+  _Copy _copyFor(int page) => switch (page) {
+    0 when _typed == IntroWriteStage.answer => (
+      title: 'İşte bu kadar',
+      body:
+          'Tek harfle iki kelime çözdün: KARE ve ELMA. Kesişen kareye '
+          'bir daha dokununca yatay ile dikey arasında geçersin.',
+    ),
+    0 when _typed != null => (
+      title: 'Kareli’ye hoş geldin',
+      body: 'Bu harf olmadı. KAR ile başlıyor, hangi şekil olabilir?',
+    ),
+    0 => (
+      title: 'Kareli’ye hoş geldin',
+      body: 'Soruyu oku, eksik harfi aşağıdan seç.',
+    ),
+    1 when _openedLetters == 2 => (
+      title: 'Takılırsan ipucu al',
+      body:
+          'Kelime açıldı. İpucu almadan bitirdiğin bulmacalarda '
+          'üç yıldız kazanabilirsin.',
+    ),
+    1 when _openedLetters == 1 => (
+      title: 'Takılırsan ipucu al',
+      body:
+          'Harf açıldı. Yeni ipuçlarını, kelime çözdükçe kazandığın '
+          'altınla alırsın.',
+    ),
+    1 when _checked => (
+      title: 'Takılırsan ipucu al',
+      body:
+          'Kontrol yanlış harflerini kırmızı gösterir. Burada yanlış '
+          'yok.',
+    ),
+    1 => (
+      title: 'Takılırsan ipucu al',
+      body:
+          'Harf’e dokun, seçili kare açılsın. İlk Harf ve ilk Kontrol '
+          'bizden.',
+    ),
+    2 => (
+      title: 'Canın hangisini isterse',
+      body: 'Beşi de ana ekranda, internet olmadan da oynanır.',
+    ),
+    3 => (
+      title: 'Her gün yeni bulmaca',
+      body:
+          'Her gün çöz, serin uzasın. Pazar günleri büyük Pazar Eki '
+          'çıkar. Bunlar için internet gerekir.',
+    ),
+    _ => (
+      title: 'Gözüne göre ayarla',
+      body: 'Sonradan Profil ve Ayarlar’dan değiştirebilirsin.',
+    ),
+  };
+
+  Widget _stageFor(int page) => switch (page) {
+    0 => IntroWriteStage(typed: _typed, onType: _type),
+    1 => IntroHintStage(
+      openedLetters: _openedLetters,
+      onLetter: () => _openLetters(1),
+      onWord: () => _openLetters(2),
+      onCheck: _check,
+    ),
+    2 => const IntroModesStage(),
+    3 => IntroDailyStage(dateLabel: widget.appState.todayDateLabel),
+    _ => IntroLookStage(appState: widget.appState),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -141,68 +164,55 @@ class _IntroTourScreenState extends State<IntroTourScreen> {
         canPop: false,
         onPopInvokedWithResult: (didPop, _) {
           if (didPop) return;
-          _page > 0 ? _goTo(_page - 1) : _finish();
+          _page > 0 ? _goTo(_page - 1) : _finish(widget.onDone);
         },
         child: Scaffold(
           backgroundColor: AppPalette.paper,
-          body: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: Column(
+          body: CustomPaint(
+            painter: IntroPaperPainter(
+              AppPalette.hairline.withValues(alpha: 0.55),
+            ),
+            child: SafeArea(
+              bottom: false,
+              child: LayoutBuilder(
+                builder: (context, constraints) => Column(
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 8, 12, 0),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              '${_page + 1} / ${_pages.length}',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w800,
-                                color: AppPalette.inkMuted,
-                              ),
-                            ),
-                          ),
-                          // Son sayfada yer tutar ki başlık zıplamasın.
-                          Visibility.maintain(
-                            visible: !_isLast,
-                            child: TextButton(
-                              onPressed: _isLast ? null : _finish,
-                              child: const Text('Geç'),
-                            ),
-                          ),
-                        ],
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+                        child: TextButton(
+                          onPressed: () => _finish(widget.onDone),
+                          child: Text(_isLast ? 'Ana ekrana geç' : 'Geç'),
+                        ),
                       ),
                     ),
                     Expanded(
                       child: PageView.builder(
                         controller: _controller,
-                        itemCount: _pages.length,
+                        itemCount: _pageCount,
                         onPageChanged: (page) => setState(() => _page = page),
-                        itemBuilder: (_, i) => _IntroPageView(page: _pages[i]),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 10, 24, 16),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          onPressed: _next,
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(50),
-                          ),
-                          child: Text(
-                            _isLast ? 'Oynamaya başla' : 'Devam et',
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w900,
+                        itemBuilder: (_, page) => Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 0, 24, 14),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 520),
+                              child: SizedBox.expand(
+                                child: FittedBox(
+                                  child: SizedBox.fromSize(
+                                    size: introStageSize,
+                                    child: MediaQuery.withNoTextScaling(
+                                      child: _stageFor(page),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
+                    _buildPanel(constraints.maxHeight * 0.52),
                   ],
                 ),
               ),
@@ -212,178 +222,166 @@ class _IntroTourScreenState extends State<IntroTourScreen> {
       ),
     );
   }
-}
 
-class _IntroPageView extends StatelessWidget {
-  const _IntroPageView({required this.page});
-
-  final _IntroPage page;
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            page.title,
-            style: TextStyle(
-              fontSize: 26,
-              height: 1.15,
-              fontWeight: FontWeight.w900,
-              letterSpacing: -0.6,
-              color: AppPalette.ink,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            page.body,
-            style: TextStyle(
-              fontSize: 15,
-              height: 1.45,
-              fontWeight: FontWeight.w500,
-              color: AppPalette.inkSoft,
-            ),
-          ),
-          const SizedBox(height: 22),
-          if (page.showSampleGrid) const _SampleGrid(),
-          if (page.rows.isNotEmpty) InfoRowsCard(rows: page.rows),
-        ],
+  Widget _buildPanel(double maxHeight) {
+    return Container(
+      width: double.infinity,
+      constraints: BoxConstraints(maxHeight: maxHeight),
+      decoration: BoxDecoration(
+        color: AppPalette.card,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        border: Border.all(color: AppPalette.hairline),
       ),
-    );
-  }
-}
-
-/// Oyun ekranının küçük bir örneği: seçili soru ve ızgaradaki karşılığı.
-class _SampleGrid extends StatelessWidget {
-  const _SampleGrid();
-
-  // KARE (yatay) ile KAPI (dikey) A harfinde kesişir; boşluk siyah karedir.
-  static const _rows = [' K  ', 'KAR ', ' P  ', ' I  '];
-  static const _activeRow = 1;
-  static const _selectedCol = 3;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: 'Örnek bulmaca: yatayda KARE, dikeyde KAPI kelimesi',
-      child: ExcludeSemantics(
-        child: Column(
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: AppPalette.brassSoft,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppPalette.brassBorder),
-              ),
+      child: SafeArea(
+        top: false,
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 18, 24, 16),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '2 YATAY',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w900,
-                      color: AppPalette.brass,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    'Dört kenarı da eşit olan şekil',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      color: AppPalette.ink,
+                  _buildProgress(),
+                  const SizedBox(height: 14),
+                  Flexible(child: SingleChildScrollView(child: _buildCopy())),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: () => _isLast
+                          ? _finish(widget.onStartFirstPuzzle)
+                          : _goTo(_page + 1),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(52),
+                      ),
+                      child: Text(
+                        _isLast ? 'İlk bulmacanı çöz' : 'Devam et',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-            MediaQuery.withNoTextScaling(
-              child: Container(
-                padding: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF14110F),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var r = 0; r < _rows.length; r++)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          for (var c = 0; c < _rows[r].length; c++)
-                            _cell(r, c),
-                        ],
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _cell(int r, int c) {
-    final letter = _rows[r][c].trim();
-    final inActiveWord = r == _activeRow;
-    final selected = inActiveWord && c == _selectedCol;
-    final number = switch ((r, c)) { (0, 1) => '1', (1, 0) => '2', _ => null };
-
-    final Color fill;
-    if (selected) {
-      fill = AppPalette.gridAccent;
-    } else if (inActiveWord) {
-      fill = Color.alphaBlend(
-        AppPalette.gridAccent.withValues(alpha: 0.17),
-        Colors.white,
-      );
-    } else {
-      fill = letter.isEmpty ? const Color(0xFF282320) : Colors.white;
-    }
-
-    return Container(
-      width: 50,
-      height: 50,
-      margin: const EdgeInsets.all(1.5),
-      decoration: BoxDecoration(
-        color: fill,
-        borderRadius: BorderRadius.circular(5),
-      ),
-      child: Stack(
+  /// Dolan bulmaca kareleri biçiminde ilerleme.
+  Widget _buildProgress() {
+    return Semantics(
+      label: '${_page + 1}. sayfa, toplam $_pageCount',
+      child: Row(
         children: [
-          if (number != null)
-            Positioned(
-              top: 3,
-              left: 5,
-              child: Text(
-                number,
-                style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  color: AppPalette.gridInk,
+          for (var i = 0; i < _pageCount; i++)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              width: 14,
+              height: 14,
+              margin: const EdgeInsets.only(right: 5),
+              decoration: BoxDecoration(
+                color: i < _page
+                    ? AppPalette.ink
+                    : i == _page
+                    ? AppPalette.brass
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(3.5),
+                border: Border.all(
+                  color: i < _page
+                      ? AppPalette.ink
+                      : i == _page
+                      ? AppPalette.brass
+                      : AppPalette.hairlineStrong,
+                  width: 1.4,
                 ),
               ),
             ),
-          Center(
-            child: Text(
-              letter,
-              style: const TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.w900,
-                color: AppPalette.gridInk,
-              ),
-            ),
-          ),
         ],
       ),
+    );
+  }
+
+  /// En uzun sayfanın metni her zaman yer tutar, böylece alt panel sayfa
+  /// değişince veya deneme yapınca boy değiştirmez.
+  Widget _buildCopy() {
+    return Stack(
+      children: [
+        for (var page = 0; page < _pageCount; page++)
+          if (page != _page) _hidden(_CopyText(_copyFor(page))),
+        _hidden(
+          const _CopyText((
+            title: ' ',
+            body:
+                'Tek harfle iki kelime çözdün: KARE ve ELMA. Kesişen kareye '
+                'bir daha dokununca yatay ile dikey arasında geçersin.',
+          )),
+        ),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          layoutBuilder: (current, previous) =>
+              Stack(children: [...previous, ?current]),
+          child: Semantics(
+            key: ValueKey(_copyFor(_page)),
+            liveRegion: true,
+            child: _CopyText(_copyFor(_page)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _hidden(Widget child) => Visibility(
+    visible: false,
+    maintainSize: true,
+    maintainAnimation: true,
+    maintainState: true,
+    child: child,
+  );
+}
+
+class _CopyText extends StatelessWidget {
+  const _CopyText(this.copy);
+
+  final _Copy copy;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          copy.title,
+          // Zaten büyük olan başlık, büyük yazı ayarında anlatıma yer bıraksın.
+          textScaler: MediaQuery.textScalerOf(context)
+              .clamp(maxScaleFactor: 1.2),
+          style: TextStyle(
+            fontSize: 25,
+            height: 1.15,
+            fontWeight: FontWeight.w900,
+            letterSpacing: -0.6,
+            color: AppPalette.ink,
+          ),
+        ),
+        const SizedBox(height: 7),
+        Text(
+          copy.body,
+          style: TextStyle(
+            fontSize: 15.5,
+            height: 1.4,
+            fontWeight: FontWeight.w500,
+            color: AppPalette.inkSoft,
+          ),
+        ),
+      ],
     );
   }
 }

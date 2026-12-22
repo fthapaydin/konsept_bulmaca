@@ -76,6 +76,7 @@ Görüldü bilgisi yalnızca telefonda tutulur, oyun ilerlemesine ve bulut yede�
 | T-2 | Güncelleyen oyuncu nelerin değiştiğini görmüyor. | Yenilikler ekranı güncellemeden sonraki ilk açılışta bir kez çıkar. Atlanan sürümlerin notları birlikte, en yeni üstte gösterilir. Notu olmayan sürümde ekran çıkmaz. | ✅ |
 | T-3 | İki ekran üst üste gelmemeli, eski oyuncu tanıtımla uğraşmamalı. | Yeni kurulumda yalnızca tur, güncellemede yalnızca Yenilikler çıkar. İlerlemeyi sıfırlamak veya hesabı silmek ikisini de geri getirmez. | ✅ |
 | T-4 | Sürüm numarası iki yerde duruyor. Biri unutulursa Yenilikler hiç çıkmaz. | `pubspec.yaml` ile `BrandConfig` aynı değilse test hata verir. | ✅ |
+| T-5 | Yazıyla anlatılan tur okunmadan geçiliyordu, soru kartının yeri de yanlış anlatılıyordu. | Oyuncu turda harf yazar, ipucu dener, tema ve yazı boyutunu seçer; denemeler altın veya ipucu harcamaz. Turda anlatılan her şey uygulamadakiyle aynıdır. Son buton ilk bulmacayı açar. | ✅ |
 
 ---
 

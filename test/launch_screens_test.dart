@@ -9,6 +9,7 @@ import 'package:konsept_bulmaca/core/brand/brand_config.dart';
 import 'package:konsept_bulmaca/core/releases/release_notes.dart';
 import 'package:konsept_bulmaca/main.dart';
 import 'package:konsept_bulmaca/models/puzzle_models.dart';
+import 'package:konsept_bulmaca/screens/game_screen.dart';
 import 'package:konsept_bulmaca/screens/home_screen.dart';
 import 'package:konsept_bulmaca/screens/intro_tour_screen.dart';
 import 'package:konsept_bulmaca/screens/whats_new_screen.dart';
@@ -95,7 +96,12 @@ void main() {
       pages++;
     }
     expect(pages, 5);
-    await tester.tap(find.text('Oynamaya başla'));
+    // Son buton ilk bulmacayı açar, geri tuşu ana ekrana döner.
+    await tester.tap(find.text('İlk bulmacanı çöz'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GameScreen), findsOneWidget);
+    expect(find.byType(IntroTourScreen, skipOffstage: false), findsNothing);
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
     await _close(tester, app);
@@ -131,13 +137,71 @@ void main() {
     final app = await _launch(tester);
     await tester.tap(find.text('Devam et'));
     await tester.pumpAndSettle();
-    expect(find.text('2 / 5'), findsOneWidget);
+    expect(find.text('Harf'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('1 / 5'), findsOneWidget);
+    expect(find.text('Soruyu oku, eksik harfi aşağıdan seç.'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
+    await _close(tester, app);
+  });
+
+  testWidgets('T-5: denemeler çalışır ve hiçbir şey harcamaz', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final app = await _launch(tester);
+
+    await tester.tap(find.text('S'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Bu harf olmadı'), findsOneWidget);
+    await tester.tap(find.text('E').last);
+    await tester.pumpAndSettle();
+    expect(find.text('İşte bu kadar'), findsOneWidget);
+
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kontrol'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Burada yanlış yok'), findsOneWidget);
+    await tester.tap(find.text('Harf'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Harf açıldı'), findsOneWidget);
+    await tester.tap(find.text('Kelime'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Kelime açıldı'), findsOneWidget);
+
+    const fresh = PlayerProfile();
+    expect(app.coins, fresh.coins);
+    expect(app.letterHintTickets, fresh.letterHintTickets);
+    expect(app.checkHintTickets, fresh.checkHintTickets);
+    // Turda söylenen haklar gerçekten var.
+    expect(fresh.letterHintTickets, 1);
+    expect(fresh.checkHintTickets, 1);
+    await _close(tester, app);
+  });
+
+  testWidgets('T-5: turda seçilen tema kalır, yeni oyuncu eski sayılmaz',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    var app = await _launch(tester);
+    while (find.text('Devam et').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Devam et'));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text('Koyu'));
+    await tester.tap(find.text('Büyük'));
+    await tester.pumpAndSettle();
+    expect(app.isDarkTheme, isTrue);
+    expect(app.textSizeSetting, 'large');
+    await _close(tester, app); // tur bitmeden kapandı
+
+    app = await _launch(tester);
+    expect(find.byType(IntroTourScreen), findsOneWidget);
+    expect(app.isDarkTheme, isTrue);
+    await tester.tap(find.text('Geç'));
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+    await tester.runAsync(() => app.setThemeMode('light'));
     await _close(tester, app);
   });
 
@@ -206,7 +270,7 @@ void main() {
       await tester.tap(find.text('Devam et'));
       await tester.pumpAndSettle();
     }
-    expect(find.text('Oynamaya başla').hitTestable(), findsOneWidget);
+    expect(find.text('İlk bulmacanı çöz').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
     await _close(tester, app);
 

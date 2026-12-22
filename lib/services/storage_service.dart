@@ -74,13 +74,15 @@ class StorageService {
   }
 
   /// Kaydı olmayan ama oyun profili bulunan oyuncu eski bir sürümden
-  /// güncelliyordur: tanıtımı görmüş sayılır, yenilikleri görür.
+  /// güncelliyordur: tanıtımı görmüş sayılır, yenilikleri görür. Karar ilk
+  /// açılışta yazılır; turda tema seçmek profil oluşturur ama yeni oyuncuyu
+  /// eski oyuncuya çevirmez.
   Future<LaunchRecord> loadLaunchRecord() async {
     final prefs = await SharedPreferences.getInstance();
-    var introSeen = prefs.getBool(introSeenKey) ?? false;
-    if (!introSeen && prefs.containsKey(_profileKey)) {
-      introSeen = true;
-      await prefs.setBool(introSeenKey, true);
+    var introSeen = prefs.getBool(introSeenKey);
+    if (introSeen == null) {
+      introSeen = prefs.containsKey(_profileKey);
+      await prefs.setBool(introSeenKey, introSeen);
     }
     return LaunchRecord(
       introSeen: introSeen,

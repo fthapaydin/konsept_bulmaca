@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'core/brand/brand_config.dart';
 import 'core/theme/app_theme.dart';
+import 'screens/game_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/intro_tour_screen.dart';
 import 'screens/whats_new_screen.dart';
@@ -118,6 +119,30 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
     super.dispose();
   }
 
+  /// Turun son butonu: ilk paketin 1. bölümü. Geri tuşu ana ekrana döner.
+  void _openFirstPuzzle(BuildContext context) {
+    final pack = _appState.packs.firstOrNull;
+    final puzzle = pack?.levels.firstOrNull;
+    if (pack == null || puzzle == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => GameScreen(
+          puzzle: puzzle,
+          storageKey: puzzle.id,
+          language: pack.language,
+          packTitle: pack.name,
+          primaryColor: AppPalette.brass,
+          secondaryColor: AppPalette.ink,
+          surfaceColor: AppPalette.paper,
+          isDaily: false,
+          appState: _appState,
+          pack: pack,
+          levelIndex: 0,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -168,7 +193,12 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
           } else if (_appState.shouldShowIntro) {
             view = IntroTourScreen(
               key: const ValueKey('intro_view'),
+              appState: _appState,
               onDone: _appState.markLaunchScreensSeen,
+              onStartFirstPuzzle: () {
+                _appState.markLaunchScreensSeen();
+                _openFirstPuzzle(context);
+              },
             );
           } else if (_appState.pendingReleaseNotes case final notes
               when notes.isNotEmpty) {

@@ -65,7 +65,7 @@ Uygulama logosu **yalnızca şu 3 yerde** kullanılabilir:
 4. **Ödül & Mağaza (`RewardsCenterSheet`):** Tamamen `AppPalette` üzerinde çalışan, ikonsuz sekme ve görev/paket satırları.
 5. **Arka Plan Galerisi (`BackgroundGalleryScreen`) & Dev Bulmacalar (`MegaPuzzlesScreen`):** Gökkuşağı renklerden arındırılmış, tutarlı `ink`/`brass` kart ve buton dili.
 6. **Kutlama Diyaloğu (`CompletionDialog`):** Sakin `card` zemin, `brassBright` yıldızlar, ikonsuz 3'lü metrik satırı ve tek `ink` birincil buton.
-7. **Tanıtım Turu (`IntroTourScreen`) & Yenilikler (`WhatsNewScreen`):** `paper` zemin, logosuz ve süs ikonsuz; anlatım tipografi ve küçük bir örnek ızgarayla yapılır. Ekranda tek `ink` birincil buton vardır, buton kaydırma alanının dışında sabit durur.
+7. **Tanıtım Turu (`IntroTourScreen`) & Yenilikler (`WhatsNewScreen`):** Logosuz ve süs ikonsuz. Turda üstte kareli `paper` zemin üzerinde dokunulabilen bir sahne, altta sabit boylu `card` panelde kısa anlatım durur. Ekranda tek `ink` birincil buton vardır, buton kaydırma alanının dışında sabit durur.
 
 ---
 

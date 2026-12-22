@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/theme/app_theme.dart';
 
 /// Kısa başlık + açıklama satırlarını ince çizgilerle ayıran sade kart.
-/// Tanıtım turu ve Yenilikler ekranı ortak kullanır.
+/// Yenilikler ekranında kullanılır.
 class InfoRowsCard extends StatelessWidget {
   const InfoRowsCard({super.key, required this.rows});
 
@@ -25,46 +25,27 @@ class InfoRowsCard extends StatelessWidget {
             if (i > 0) Divider(height: 1, color: AppPalette.hairline),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Row(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          row.title,
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w900,
-                            color: AppPalette.ink,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          row.body,
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            height: 1.4,
-                            fontWeight: FontWeight.w500,
-                            color: AppPalette.inkSoft,
-                          ),
-                        ),
-                      ],
+                  Text(
+                    row.title,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w900,
+                      color: AppPalette.ink,
                     ),
                   ),
-                  if (row.label != null) ...[
-                    const SizedBox(width: 12),
-                    Text(
-                      row.label!,
-                      style: TextStyle(
-                        fontSize: 13,
-                        height: 1.4,
-                        fontWeight: FontWeight.w800,
-                        color: AppPalette.brass,
-                      ),
+                  const SizedBox(height: 3),
+                  Text(
+                    row.body,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      height: 1.4,
+                      fontWeight: FontWeight.w500,
+                      color: AppPalette.inkSoft,
                     ),
-                  ],
+                  ),
                 ],
               ),
             ),
@@ -76,11 +57,8 @@ class InfoRowsCard extends StatelessWidget {
 }
 
 class InfoRow {
-  const InfoRow(this.title, this.body, {this.label});
+  const InfoRow(this.title, this.body);
 
   final String title;
   final String body;
-
-  /// Sağda duran kısa vurgu (ör. `10 Altın`).
-  final String? label;
 }
