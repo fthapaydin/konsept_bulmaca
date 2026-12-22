@@ -18,6 +18,8 @@
 | G-4 | Kurallar geçmiş veya gelecek tarihe skor yazılmasına ve bütün oyuncuların kayıtlarının topluca okunmasına izin veriyordu. | Skor yalnızca tahtanın gününde yazılır (saat dilimi payıyla). Tahtalar arası sorgu yalnızca kişinin kendi kayıtlarını döndürür. Profil belgesine yalnızca bilinen alanlar yazılır. | 🟡 |
 | G-5 | Bulut profili her harf için dizin kaydı üretiyor. Firestore sınırı belge başına 40.000. Bütün tahtalar yaklaşık 21.000, her günlük yaklaşık 100 kayıt ekliyor. Her gün oynayan biri 6 ay kadar sonra sınırı aşar ve yedekleme sessizce durur. | Biten bulmacanın harfleri saklanmaz. `users.profile` dizinden çıkarılır. | 🟡 |
 | G-6 | Uygulama her türlü bağlantıyı açabiliyordu. | Yalnızca `https` adresleri açılır. | ✅ |
+| G-7 | Sıralamaya katılmış oyuncu "Tüm İlerlemeyi Sıfırla" deyince katılım kapalı görünüyor, herkese açık kayıtları ise listede kalıyordu. | Sıfırlama katılım ayarını değiştirmez. Katılım yalnızca oyuncu kapatınca kapanır ve kayıtlar o zaman silinir. | ✅ |
+| G-8 | Gizlilik metni "misafirken cihaz dışına veri çıkmaz" diyordu, oysa günlük bulmaca Firebase'den iniyor. Profil fotoğrafı bağlantısı, Android yedeği, saklama süresi, yurt dışı işleme ve KVKK hakları yazmıyordu. | [Gizlilik politikası](docs/privacy-policy.html) ve [silme sayfası](docs/delete-account.html) kodun gerçekten yaptığını anlatır. Yeni veri türü eklenince aynı commit'te güncellenir. | ✅ |
 
 **🟡 maddeler:** Kural ve dizin değişiklikleri `firebase deploy --only firestore:rules,firestore:indexes` ile yüklenince geçerli olur. Kurallar Firestore öykünücüsünde denenmedi. Yüklemeden sonra bir test hesabıyla sıralamaya kayıt, listeleme ve katılımı kapatma akışları denenmeli.
 

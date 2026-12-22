@@ -111,9 +111,9 @@
 
       <div class="box">
         <strong>Yöntem 1 — Uygulama İçinden Anında Silme (Önerilen):</strong><br />
-        Kareli → Sağ üst <strong>İstatistikler ve Ayarlar</strong> simgesi →
-        <strong>Hesap &amp; Bulut Yedekleme</strong> → <strong>Hesabı ve Bulut Verilerini Sil</strong>
-        butonuna dokunup onaylayın. Hesabınız ve tüm bulut kayıtlarınız saniyeler içinde kalıcı olarak silinir.
+        Kareli → sağ üstteki kişi simgesi (<strong>Profil ve Ayarlar</strong>) →
+        <strong>Hesabı ve Bulut Verilerini Sil</strong> seçeneğine dokunup onaylayın. İnternet bağlantısı
+        gerekir; Google sizden yeniden giriş yapmanızı isteyebilir. Hesabınız ve bulut kayıtlarınız hemen silinir.
       </div>
 
       <h2>Yöntem 2 — Uygulamayı Sildiyseniz (E-posta ile Talep)</h2>
@@ -122,17 +122,26 @@
         silinmesi için giriş yaptığınız e-posta adresinden
         <a class="mail" href="mailto:fatalsoft.inc@gmail.com?subject=Kareli%20-%20Hesap%20Silme%20Talebi">fatalsoft.inc@gmail.com</a>
         adresine <em>"Kareli - Hesap Silme Talebi"</em> konusuyla e-posta gönderebilirsiniz.
-        Talebiniz en geç <strong>7 iş günü</strong> içinde işleme alınarak doğrulanır.
+        Talebin sizden geldiğini doğruladıktan sonra verilerinizi en geç <strong>7 iş günü</strong> içinde sileriz.
       </p>
 
       <h2>Hangi Veriler Silinir?</h2>
       <ul>
-        <li>Firebase Authentication hesap kaydı (UID, ad, e-posta bağlantısı)</li>
-        <li>Cloud Firestore'da tutulan bulut oyun yedeği (çözülen bulmacalar, yıldızlar, puan, altın, Kelime Defteri ve Mini Sprint rekoru)</li>
-        <li>Liderlik tablosuna katıldıysanız tüm sıralama kayıtlarınız (oyuncu adı, süre, yıldız)</li>
-        <li>Uygulama içinden silme yapıldığında cihaz içi yerel oyun verileri de temizlenir</li>
+        <li>Firebase Authentication hesap kaydı (UID, ad, e-posta, profil fotoğrafı bağlantısı)</li>
+        <li>Cloud Firestore'da tutulan bulut oyun yedeği (çözülen bulmacalar, yıldızlar, puan, altın, Kelime Defteri, oyuncu adı, rekorlar ve ayarlar)</li>
+        <li>Liderlik tablosuna katıldıysanız tüm sıralama kayıtlarınız (oyuncu adı, süre, yıldız, UID)</li>
+        <li>Uygulama içinden silme yapıldığında telefondaki oyun verileri de temizlenir</li>
       </ul>
-      <p><strong>Saklanan Veri:</strong> Hesap silme işlemi sonrasında hiçbir kişisel veri saklanmaz.</p>
+      <p>
+        <strong>Saklanan Veri:</strong> Silme sonrasında hesabınıza ait hiçbir veri tutmayız. Google,
+        silinen hesap bilgilerini kendi yedek sistemlerinden en geç 180 gün içinde kaldırdığını belirtir.
+      </p>
+
+      <h2>Hesabı Silmeden Yalnızca Bazı Verileri Silmek</h2>
+      <ul>
+        <li><strong>Sıralama kayıtları:</strong> <em>Profil ve Ayarlar → Sıralamaya Katıl</em> seçeneğini kapatın.</li>
+        <li><strong>Oyun ilerlemesi:</strong> <em>Profil ve Ayarlar → Tüm İlerlemeyi Sıfırla</em>. Google ile bağlıysanız buluttaki ilerlemeniz de sıfırlanır.</li>
+      </ul>
     </section>
 
     <hr />
@@ -147,9 +156,9 @@
 
       <div class="box">
         <strong>Option 1 — Instant In-App Deletion (Recommended):</strong><br />
-        Open Kareli → Top-right <strong>Stats &amp; Settings</strong> →
-        <strong>Account &amp; Cloud Backup</strong> → tap <strong>Delete Account &amp; Cloud Data</strong>
-        and confirm. Your Firebase Auth account and Firestore cloud backup are permanently removed immediately.
+        Open Kareli → person icon at the top right (<strong>Profil ve Ayarlar</strong>) → tap
+        <strong>Hesabı ve Bulut Verilerini Sil</strong> (Delete Account &amp; Cloud Data) and confirm. You need an
+        internet connection, and Google may ask you to sign in again. Your account and cloud data are deleted right away.
       </div>
 
       <h2>Option 2 — Request Deletion by Email</h2>
@@ -157,15 +166,25 @@
         If you have already uninstalled the app, email
         <a class="mail" href="mailto:fatalsoft.inc@gmail.com?subject=Kareli%20-%20Account%20Deletion%20Request">fatalsoft.inc@gmail.com</a>
         from the Google account email you signed in with (subject: <em>"Kareli - Account Deletion Request"</em>).
-        All associated cloud records will be permanently deleted within <strong>7 business days</strong>.
+        Once we confirm the request is yours, we delete your data within <strong>7 business days</strong>.
       </p>
 
       <h2>Data Deleted &amp; Retention</h2>
       <ul>
-        <li>Firebase Authentication user record (UID, display name, email link)</li>
-        <li>Cloud Firestore game backup (solved levels, stars, score, coins, Word Notebook, Sprint records)</li>
-        <li>All of your leaderboard entries (player name, solve time, stars), if you joined the leaderboard</li>
-        <li>No personal or gameplay data is retained after deletion.</li>
+        <li>Firebase Authentication user record (UID, name, email, profile photo link)</li>
+        <li>Cloud Firestore game backup (solved levels, stars, score, coins, Word Notebook, player name, records and settings)</li>
+        <li>All of your leaderboard entries (player name, solve time, stars, UID), if you joined the leaderboard</li>
+        <li>Game data on the phone, when you delete from inside the app</li>
+      </ul>
+      <p>
+        <strong>Data kept:</strong> We keep none of your account data after deletion. Google states that deleted
+        account details are removed from its backup systems within 180 days.
+      </p>
+
+      <h2>Deleting Some Data Without Deleting Your Account</h2>
+      <ul>
+        <li><strong>Leaderboard entries:</strong> turn off <em>Profil ve Ayarlar → Sıralamaya Katıl</em> (Join Leaderboard).</li>
+        <li><strong>Game progress:</strong> <em>Profil ve Ayarlar → Tüm İlerlemeyi Sıfırla</em> (Reset All Progress). If you are connected with Google, your cloud progress is reset too.</li>
       </ul>
     </section>
 

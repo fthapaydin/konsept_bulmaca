@@ -186,7 +186,7 @@
       </div>
       <div>
         <span class="meta-label">Son Güncelleme / Updated</span>
-        <span class="meta-value">11 Aralık 2026</span>
+        <span class="meta-value">22 Aralık 2026</span>
       </div>
     </section>
 
@@ -194,92 +194,134 @@
     <section id="tr">
       <h1>Gizlilik Politikası (Türkçe)</h1>
       <p>
-        <strong>FatalSoft Inc.</strong> tarafından geliştirilen <strong>Kareli</strong>
-        (paket adı: <code>fatalsoft.kbulmaca</code>) mobil uygulamasının kullanıcı gizliliğine
-        verdiği önem bu Gizlilik Politikası ile açıklanmaktadır.
+        Bu politika, <strong>FatalSoft Inc.</strong> tarafından geliştirilen
+        <strong>Kareli</strong> (paket adı: <code>fatalsoft.kbulmaca</code>) Android
+        uygulamasının hangi verileri, neden işlediğini ve bunları nasıl silebileceğinizi
+        anlatır. Verilerinizden sorumlu taraf FatalSoft Inc.'dir.
       </p>
 
       <div class="callout">
-        <strong>Özet:</strong> Kareli misafir olarak tamamen çevrimdışı oynanır
-        ve giriş zorunlu değildir. Yalnızca kullanıcı kendi isteğiyle
-        <strong>Google ile Bağla</strong> seçeneğini kullanırsa, oyun ilerlemesini buluta
-        yedeklemek amacıyla Firebase Authentication ve Cloud Firestore kullanılır.
+        <strong>Özet:</strong> Kareli'yi hesap açmadan oynayabilirsiniz; bu durumda oyun
+        ilerlemeniz bize gönderilmez. Google ile bağlanırsanız ilerlemeniz buluta
+        yedeklenir. Sıralamaya katılmak ayrıca sizin seçiminizdir ve başta kapalıdır.
+        Uygulamada reklam veya takip aracı yoktur, verileriniz satılmaz.
       </div>
 
-      <h2>1. Toplanan Veriler</h2>
+      <h2>1. İşlenen Veriler</h2>
       <p>
-        <strong>Misafir Modu:</strong> Uygulamayı giriş yapmadan kullandığınızda hiçbir
-        kişisel veri toplanmaz ve cihaz dışına veri aktarılmaz.
+        <strong>Hesap açmadan oynarken:</strong> Sizden ad, e-posta gibi bir bilgi istemeyiz
+        ve ilerlemenizi sunucuya göndermeyiz. İnternet varsa uygulama Günün Bulmacası'nı,
+        Günlük Arşiv'i ve açtığınızda Günün Sıralaması'nı Google Firebase sunucularından
+        indirir. Her internet bağlantısında olduğu gibi bu sırada IP adresiniz ve temel
+        bağlantı bilgileriniz Google'a ulaşır. Bu bilgileri sizi tanımak için kullanmayız.
+      </p>
+      <p><strong>Google ile bağlanırsanız (isteğe bağlı):</strong></p>
+      <ul>
+        <li><strong>Hesap bilgileri:</strong> kullanıcı kimliği (UID), Google hesabınızdaki ad, e-posta adresi ve profil fotoğrafı bağlantısı</li>
+        <li><strong>Oyun yedeği:</strong> çözülen ve yarım kalan bulmacalar, yıldızlar, süreler, puan, altın, ipucu hakları, günlük seri, rekorlar, Kelime Defteri, belirlediyseniz oyuncu adınız ve uygulama ayarlarınız</li>
+        <li><strong>Güvenlik kayıtları:</strong> Google, giriş hizmetini korumak için IP adresinizi ve cihazınızın yazılım bilgisini (user agent) kaydeder</li>
+      </ul>
+      <p>
+        <strong>Sıralamaya katılırsanız (isteğe bağlı, başta kapalı):</strong> Google ile
+        giriş yapıp <em>Profil ve Ayarlar → Sıralamaya Katıl</em> seçeneğini açarsanız,
+        ipucusuz çözdüğünüz Günün Bulmacası için oyuncu adınız (belirlemediyseniz
+        "Oyuncu XXXX" biçiminde bir takma ad), çözüm süreniz, yıldız sayınız, kullanıcı
+        kimliğiniz ve kayıt zamanı saklanır. Bu kayıtları <strong>herkes görebilir</strong>.
+        Google hesabınızdaki ad ve e-posta sıralamada gösterilmez. Oyuncu adı olarak gerçek
+        adınızı yazmamanızı öneririz.
       </p>
       <p>
-        <strong>İsteğe Bağlı Google ile Giriş:</strong> İlerlemenizi cihazlar arasında
-        yedeklemek için Google hesabınızı bağlarsanız yalnızca kullanıcı kimliği (UID),
-        görünen ad, e-posta adresi ve oyun ilerleme yedeğiniz Firebase üzerinde saklanır.
-        Konum, kamera, mikrofon veya rehber gibi hassas veriler asla toplanmaz; verileriniz
-        üçüncü taraflara satılmaz.
+        <strong>Bize e-posta yazarsanız:</strong> E-posta adresinizi ve mesajınızı yalnızca
+        size yanıt vermek için kullanırız.
       </p>
       <p>
-        <strong>Liderlik Tablosu (isteğe bağlı, varsayılan kapalı):</strong> Google ile giriş
-        yapıp <em>Profil ve Ayarlar → Sıralamaya Katıl</em> seçeneğini açarsanız, ipucusuz
-        çözdüğünüz Günün Bulmacası için seçtiğiniz oyuncu adı (belirlemediyseniz
-        "Oyuncu XXXX" biçiminde bir takma ad), çözüm süreniz, yıldız sayınız ve kullanıcı
-        kimliğiniz (UID) Cloud Firestore'a kaydedilir ve <strong>diğer oyuncular tarafından
-        görülebilir</strong>. Google hesabınızdaki ad ve e-posta sıralamada gösterilmez.
-        Katılımı kapattığınızda veya hesabınızı sildiğinizde tüm sıralama kayıtlarınız silinir.
+        Konum, kamera, mikrofon, rehber veya reklam kimliği bilgilerinize erişmeyiz.
       </p>
 
-      <h2>2. Cihaz İçi Yerel Depolama</h2>
+      <h2>2. Cihazınızda Saklanan Veriler</h2>
       <p>
-        Oyun deneyiminizi sürdürebilmek amacıyla aşağıdaki oyun içi veriler
-        <strong>yalnızca kendi cihazınızda yerel olarak</strong> (Android yerel depolama /
-        SharedPreferences) saklanır ve cihaz dışına aktarılmaz:
+        İlerlemeniz, Kelime Defteriniz ve ses, tema, yazı boyutu, hatırlatma gibi
+        ayarlarınız telefonunuzda, uygulamanın kendi alanında saklanır. Telefonunuzda
+        Android'in yedekleme özelliği açıksa, Google bu verileri sizin Google hesabınıza
+        yedekleyebilir. Bu yedeğe biz erişemeyiz; telefon ayarlarından kapatabilirsiniz.
       </p>
+      <p>
+        <strong>Bildirimler:</strong> Günlük Hatırlatma'yı açarsanız uygulama bildirim izni
+        ister. Hatırlatma telefonunuzda planlanır, bunun için sunucuya veri gönderilmez.
+      </p>
+
+      <h2>3. Verileri Neden Kullanıyoruz?</h2>
       <ul>
-        <li>Tamamlanan ve devam eden bulmaca ilerlemeleri, yıldızlar ve en iyi süreler</li>
-        <li>Oyun içi puan, altın bakiyesi, kombo ve 90sn Mini Sprint rekorları</li>
-        <li>İngilizce Kelime Defteri'ne otomatik kaydedilen kelimeler ve favorileriniz</li>
-        <li>Seçili arka plan teması, ses efektleri ve titreşim (haptik) ayarları</li>
+        <li>Giriş yapmanızı ve ilerlemenizin cihazlar arasında taşınmasını sağlamak</li>
+        <li>Katılmayı seçtiyseniz Günün Sıralaması'nı göstermek</li>
+        <li>Hizmeti kötüye kullanıma karşı korumak ve sorularınızı yanıtlamak</li>
+      </ul>
+      <p>
+        Hesap ve sıralama verilerini yalnızca siz bu özellikleri açtığınızda, istediğiniz
+        hizmeti verebilmek için işleriz. Verilerinizi reklam veya profil çıkarma amacıyla
+        kullanmayız.
+      </p>
+
+      <h2>4. Kimlerle Paylaşılır, Nerede Tutulur?</h2>
+      <p>
+        Verilerinizi satmayız. Giriş, yedekleme, günlük bulmaca ve sıralama için Google'ın
+        <strong>Firebase Authentication</strong> ve <strong>Cloud Firestore</strong>
+        hizmetlerini kullanırız; Google bu verileri bizim adımıza işler. Veriler Türkiye
+        dışındaki sunucularda tutulabilir; Firebase Authentication verileri Amerika Birleşik
+        Devletleri'nde işlenir. Uygulama ile sunucular arasındaki bağlantı şifrelidir.
+        Ayrıntılar:
+        <a class="mail" href="https://firebase.google.com/support/privacy">Firebase gizlilik ve güvenlik bilgileri</a>.
+      </p>
+      <p>
+        Bunun dışında verileri yalnızca yasal olarak zorunlu olduğumuzda yetkili kurumlarla
+        paylaşırız. İleride reklam eklenirse bu politika ve Google Play Veri Güvenliği beyanı
+        güncellemeden önce yenilenir.
+      </p>
+
+      <h2>5. Ne Kadar Süre Saklanır?</h2>
+      <ul>
+        <li><strong>Hesap ve oyun yedeği:</strong> Siz silene kadar. Hesaptan çıkış yapmak yedeği silmez.</li>
+        <li><strong>Sıralama kayıtları:</strong> Katılımı kapatana veya hesabınızı silene kadar. Yalnızca çıkış yapmak bu kayıtları silmez.</li>
+        <li><strong>Google'ın yedek sistemleri:</strong> Google, silinen Firebase Authentication hesap bilgilerini kendi yedeklerinden en geç 180 gün içinde kaldırdığını belirtir.</li>
       </ul>
 
-      <h2>3. Veri ve Hesap Silme Hakkı</h2>
+      <h2>6. Verilerinizi Silme</h2>
+      <ul>
+        <li><strong>Hesap, bulut yedeği ve sıralama kayıtları:</strong> <em>Profil ve Ayarlar → Hesabı ve Bulut Verilerini Sil</em>. İnternet bağlantısı gerekir.</li>
+        <li><strong>Yalnızca sıralama kayıtları:</strong> <em>Profil ve Ayarlar → Sıralamaya Katıl</em> seçeneğini kapatın. İnternet yoksa kayıtlar bağlantı gelip uygulamayı açtığınızda silinir.</li>
+        <li><strong>Oyun ilerlemesi:</strong> <em>Profil ve Ayarlar → Tüm İlerlemeyi Sıfırla</em>. Oyuncu adınız ve ayarlarınız kalır. Google ile bağlıysanız buluttaki ilerlemeniz de sıfırlanır.</li>
+        <li><strong>Telefondaki bütün veriler:</strong> Uygulamayı kaldırın veya Android ayarlarından uygulama verilerini temizleyin.</li>
+      </ul>
       <p>
-        Cihazınızdaki yerel verileri <em>Profil ve Ayarlar → Tüm İlerlemeyi Sıfırla</em>
-        ile, Google hesabınızla eşleşen bulut hesabınızı ve tüm bulut kayıtlarınızı ise
-        <em>Profil ve Ayarlar → Hesabı ve Bulut Verilerini Sil</em> seçeneğiyle
-        anında kalıcı olarak silebilirsiniz. Ayrıntılar ve e-posta ile silme talebi için
-        <a class="mail" href="delete-account.html">Hesap ve Veri Silme Sayfasını</a> ziyaret edin.
+        Uygulamayı sildiyseniz e-posta ile de talepte bulunabilirsiniz:
+        <a class="mail" href="delete-account.html">Hesap ve Veri Silme sayfası</a>.
       </p>
 
-      <h2>4. Üçüncü Taraf Hizmetler ve Reklamlar</h2>
+      <h2>7. Haklarınız</h2>
       <p>
-        Uygulama içerisinde hiçbir üçüncü taraf reklam veya takip (tracking) SDK'sı
-        yer almamaktadır. Yalnızca kullanıcı kendi isteğiyle Google ile giriş yaptığında
-        Google Firebase Authentication ve Cloud Firestore bulut yedekleme amacıyla
-        kullanılır. Gelecek sürümlerde isteğe bağlı ödüllü reklam eklenmesi durumunda,
-        bu gizlilik politikası ve Google Play Veri Güvenliği beyanı güncelleme öncesinde
-        şeffaf biçimde güncellenecektir.
+        6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 11. maddesi ve bulunduğunuz
+        ülkede geçerliyse GDPR kapsamında verilerinize erişmeyi, bunların düzeltilmesini veya
+        silinmesini istemeyi ve işlenmesine itiraz etmeyi talep edebilirsiniz. Bunun için
+        <a class="mail" href="mailto:fatalsoft.inc@gmail.com">fatalsoft.inc@gmail.com</a> adresine yazın; en geç 30 gün içinde yanıtlarız. Yanıtımızı yeterli
+        bulmazsanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.
       </p>
 
-      <h2>5. Çocukların Gizliliği</h2>
+      <h2>8. Çocukların Gizliliği</h2>
       <p>
-        Kareli tüm yaş gruplarına uygun, güvenli bir kelime ve bulmaca oyunudur.
-        13 yaş altı çocuklar dahil olmak üzere hiçbir kullanıcıdan bilerek kişisel veri
-        toplanmamaktadır.
+        Kareli hesap açmadan oynanabilir ve çocuklardan bilerek kişisel bilgi toplamayız.
+        Google ile bağlanma ve sıralama 13 yaşından küçükler için değildir. Çocuğunuzun
+        bu özellikleri kullandığını düşünüyorsanız bize yazın, verilerini silelim.
       </p>
 
-      <h2>6. Politika Değişiklikleri</h2>
+      <h2>9. Politika Değişiklikleri</h2>
       <p>
-        Bu Gizlilik Politikası zaman zaman güncellenebilir. Yapılan değişiklikler bu
-        sayfada yayımlandığı tarihten itibaren geçerli olur.
+        Bu politikayı güncellersek yeni metni ve tarihini bu sayfada yayımlarız.
       </p>
 
-      <h2>7. İletişim</h2>
+      <h2>10. İletişim</h2>
       <p>
-        Gizlilik politikamız veya uygulama ile ilgili her türlü soru ve talebiniz için
-        bize ulaşabilirsiniz:<br />
         <strong>Geliştirici:</strong> FatalSoft Inc.<br />
-        <strong>E-posta:</strong>
-        <a class="mail" href="mailto:fatalsoft.inc@gmail.com">fatalsoft.inc@gmail.com</a>
+        <strong>E-posta:</strong> <a class="mail" href="mailto:fatalsoft.inc@gmail.com">fatalsoft.inc@gmail.com</a>
       </p>
     </section>
 
@@ -289,79 +331,127 @@
     <section id="en" lang="en">
       <h1>Privacy Policy (English)</h1>
       <p>
-        This Privacy Policy describes how <strong>FatalSoft Inc.</strong> handles
-        information in the <strong>Kareli</strong> mobile application
-        (Android package ID: <code>fatalsoft.kbulmaca</code>).
+        This policy explains what data the <strong>Kareli</strong> Android app (package ID:
+        <code>fatalsoft.kbulmaca</code>), developed by <strong>FatalSoft Inc.</strong>,
+        processes, why, and how you can delete it. FatalSoft Inc. is responsible for your data.
       </p>
 
       <div class="callout">
-        <strong>Summary:</strong> Kareli is playable fully offline as a guest
-        with no login required. Only if you optionally choose <strong>Sign in with Google</strong>
-        to back up progress across devices, Firebase Authentication and Cloud Firestore store
-        your account identifier and game progress backup.
+        <strong>Summary:</strong> You can play Kareli without an account, and then your game
+        progress is not sent to us. If you connect with Google, your progress is backed up to
+        the cloud. Joining the leaderboard is a separate choice and is off by default. The app
+        has no ads or tracking tools, and we do not sell your data.
       </div>
 
-      <h2>1. Information We Collect</h2>
+      <h2>1. Data We Process</h2>
       <p>
-        <strong>Guest Mode:</strong> Zero personal information is collected or transmitted.
+        <strong>Playing without an account:</strong> We do not ask for your name or email, and
+        we do not send your progress to a server. When you are online, the app downloads the
+        Daily Puzzle, the Daily Archive and, when you open it, the Daily Leaderboard from Google
+        Firebase servers. As with any internet connection, your IP address and basic connection
+        details reach Google. We do not use them to identify you.
+      </p>
+      <p><strong>If you connect with Google (optional):</strong></p>
+      <ul>
+        <li><strong>Account details:</strong> user ID (UID), and the name, email address and profile photo link from your Google account</li>
+        <li><strong>Game backup:</strong> solved and unfinished puzzles, stars, times, score, coins, hints, daily streak, records, Word Notebook, your player name if you set one, and app settings</li>
+        <li><strong>Security logs:</strong> Google records your IP address and device software details (user agent) to protect the sign-in service</li>
+      </ul>
+      <p>
+        <strong>If you join the leaderboard (optional, off by default):</strong> If you sign in
+        and turn on <em>Profil ve Ayarlar → Sıralamaya Katıl</em> (Profile &amp; Settings → Join
+        Leaderboard), we store your player name (or an alias such as "Oyuncu XXXX"), solve time,
+        stars, user ID and submission time for each Daily Puzzle you solve without hints. These
+        entries are <strong>visible to everyone</strong>. Your Google account name and email are
+        not shown. We recommend not using your real name as your player name.
       </p>
       <p>
-        <strong>Optional Google Sign-In:</strong> If you link a Google account, only your
-        Firebase UID, display name, email address, and gameplay progress backup are stored
-        solely for cross-device cloud sync. We never sell personal data or collect location,
-        contacts, camera, or microphone data.
+        <strong>If you email us:</strong> We use your email address and message only to reply.
       </p>
       <p>
-        <strong>Leaderboard (optional, off by default):</strong> If you are signed in and turn on
-        <em>Profile &amp; Settings → Join Leaderboard</em>, for each Daily Puzzle you solve without
-        hints your chosen player name (or a generated alias such as "Oyuncu XXXX"), solve time,
-        star count and Firebase UID are stored in Cloud Firestore and are <strong>visible to other
-        players</strong>. Your Google account name and email are never shown. Turning the option
-        off or deleting your account removes all of your leaderboard entries.
+        We do not access your location, camera, microphone, contacts or advertising ID.
       </p>
 
-      <h2>2. Local On-Device Storage</h2>
+      <h2>2. Data Stored on Your Device</h2>
       <p>
-        To preserve your progress, the app stores non-personal gameplay state
-        <strong>strictly locally on your device</strong> (via Android SharedPreferences):
+        Your progress, Word Notebook and settings such as sound, theme, text size and reminder
+        are stored on your phone in the app's own storage. If Android backup is turned on, Google
+        may back this data up to your own Google account. We cannot access that backup, and you
+        can turn it off in your phone's settings.
       </p>
+      <p>
+        <strong>Notifications:</strong> If you turn on the Daily Reminder, the app asks for
+        notification permission. The reminder is scheduled on your phone; no data is sent to a
+        server for it.
+      </p>
+
+      <h2>3. Why We Use Data</h2>
       <ul>
-        <li>Completed and in-progress puzzle boards, stars, and best solve times</li>
-        <li>In-game score, coins, combo streaks, and Mini Sprint personal records</li>
-        <li>Learned English vocabulary entries and favorites in your Word Notebook</li>
-        <li>Selected background theme, sound effects, and haptics preferences</li>
+        <li>To sign you in and carry your progress across devices</li>
+        <li>To show the Daily Leaderboard, if you choose to join</li>
+        <li>To protect the service from abuse and answer your questions</li>
+      </ul>
+      <p>
+        We process account and leaderboard data only when you turn these features on, in order to
+        provide what you asked for. We do not use your data for advertising or profiling.
+      </p>
+
+      <h2>4. Sharing and Storage Location</h2>
+      <p>
+        We do not sell your data. We use Google's <strong>Firebase Authentication</strong> and
+        <strong>Cloud Firestore</strong> for sign-in, backup, daily puzzles and the leaderboard;
+        Google processes this data on our behalf. Data may be stored outside your country;
+        Firebase Authentication data is processed in the United States. The connection between
+        the app and the servers is encrypted. Details:
+        <a class="mail" href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.
+      </p>
+      <p>
+        Otherwise we share data only with authorities when the law requires it. If ads are added
+        in the future, this policy and the Google Play Data Safety form will be updated first.
+      </p>
+
+      <h2>5. How Long We Keep Data</h2>
+      <ul>
+        <li><strong>Account and game backup:</strong> Until you delete them. Signing out does not delete the backup.</li>
+        <li><strong>Leaderboard entries:</strong> Until you leave the leaderboard or delete your account. Signing out alone does not delete them.</li>
+        <li><strong>Google's backup systems:</strong> Google states that deleted Firebase Authentication data is removed from its backups within 180 days.</li>
       </ul>
 
-      <h2>3. Account &amp; Data Deletion</h2>
+      <h2>6. Deleting Your Data</h2>
+      <ul>
+        <li><strong>Account, cloud backup and leaderboard entries:</strong> <em>Profil ve Ayarlar → Hesabı ve Bulut Verilerini Sil</em> (Delete Account &amp; Cloud Data). Requires an internet connection.</li>
+        <li><strong>Leaderboard entries only:</strong> Turn off <em>Profil ve Ayarlar → Sıralamaya Katıl</em>. If you are offline, entries are deleted when you next open the app with a connection.</li>
+        <li><strong>Game progress:</strong> <em>Profil ve Ayarlar → Tüm İlerlemeyi Sıfırla</em> (Reset All Progress). Your player name and settings are kept. If you are connected with Google, your cloud progress is reset too.</li>
+        <li><strong>All data on the phone:</strong> Uninstall the app or clear its data in Android settings.</li>
+      </ul>
       <p>
-        You can delete local progress via <em>Profile &amp; Settings → Reset All Progress</em>, or
-        permanently delete your Google-linked Firebase account and cloud backup via
-        <em>Profile &amp; Settings → Delete Account &amp; Cloud Data</em> inside the app. See our
-        <a class="mail" href="delete-account.html">Account &amp; Data Deletion page</a>
-        for full instructions and email requests.
+        If you have uninstalled the app, you can also request deletion by email:
+        <a class="mail" href="delete-account.html">Account &amp; Data Deletion page</a>.
       </p>
 
-      <h2>4. Third-Party Services &amp; Advertising</h2>
+      <h2>7. Your Rights</h2>
       <p>
-        The app does not include third-party advertising or tracking SDKs. Google
-        Firebase Authentication and Cloud Firestore are used strictly when a user opts
-        into cross-device cloud backup. Should optional rewarded ads be introduced in a
-        future update, this policy and our Google Play Data Safety declaration will be
-        updated accordingly beforehand.
+        Under Turkey's Personal Data Protection Law (KVKK, Article 11) and, where it applies to
+        you, the GDPR, you can ask to access, correct or delete your data, or object to its
+        processing. Write to <a class="mail" href="mailto:fatalsoft.inc@gmail.com">fatalsoft.inc@gmail.com</a> and we will reply within 30 days. You can also complain to
+        your data protection authority.
       </p>
 
-      <h2>5. Children's Privacy</h2>
+      <h2>8. Children's Privacy</h2>
       <p>
-        Kareli is safe for general audiences and does not knowingly collect
-        personal information from children under 13 or any other users.
+        Kareli can be played without an account, and we do not knowingly collect personal
+        information from children. Connecting with Google and the leaderboard are not intended for
+        children under 13. If you think your child has used them, contact us and we will delete
+        the data.
       </p>
 
-      <h2>6. Contact Us</h2>
+      <h2>9. Changes</h2>
+      <p>If we update this policy, we will publish the new text and its date on this page.</p>
+
+      <h2>10. Contact</h2>
       <p>
-        If you have any questions about this Privacy Policy, please contact:<br />
         <strong>Developer:</strong> FatalSoft Inc.<br />
-        <strong>Email:</strong>
-        <a class="mail" href="mailto:fatalsoft.inc@gmail.com">fatalsoft.inc@gmail.com</a>
+        <strong>Email:</strong> <a class="mail" href="mailto:fatalsoft.inc@gmail.com">fatalsoft.inc@gmail.com</a>
       </p>
     </section>
 

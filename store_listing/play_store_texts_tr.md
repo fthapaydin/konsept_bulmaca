@@ -73,7 +73,7 @@ FatalSoft Inc.
 - **Veri Güvenliği (Data Safety):** Misafir modunda veri toplanmaz, ama Google ile
   bağlanma seçeneği olduğu için formda **"Veri topluyor: Evet"** işaretlenmeli.
   Gizlilik politikasıyla aynı bilgiler:
-  - **Kişisel bilgiler:** Ad, e-posta adresi, kullanıcı kimliği (UID). Amaç:
+  - **Kişisel bilgiler:** Ad (oyuncu adı dahil), e-posta adresi, kullanıcı kimliği (UID). Amaç:
     *Uygulama işlevselliği* ve *Hesap yönetimi*. **İsteğe bağlı** (yalnızca Google ile bağlanınca).
   - **Uygulama etkinliği → Diğer işlemler:** Oyun ilerlemesi yedeği (bulmaca durumları,
     altın, yıldızlar). Amaç: *Uygulama işlevselliği*. **İsteğe bağlı.**
