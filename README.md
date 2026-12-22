@@ -4,26 +4,27 @@ Türkçe arayüzlü, Flutter ile geliştirilmiş Android kare bulmaca oyunu. Tem
 
 ## İçerik
 
-Uygulamayla gelen **149 güncel bulmacada 1.269 farklı cevap** var. Testler, içerik dosyaları arasında aynı yazılıştaki cevapların ve klasik bulmacalardaki soru metinlerinin tekrarlanmasını denetler.
+Uygulamayla gelen **149 güncel bulmacada 1.868 farklı cevap** var. Testler, içerik dosyaları arasında aynı yazılıştaki cevapların ve klasik bulmacalardaki soru metinlerinin tekrarlanmasını denetler.
 
 | İçerik | Bulmaca | Cevap | Boyut |
 | --- | ---: | ---: | --- |
-| Yeşilçam Klasikleri | 20 | 137 | 5×5 – 8×8 |
-| Türkiye & Mutfak | 20 | 139 | 5×5 – 8×8 |
-| Genel Kültür & Bilim | 20 | 142 | 5×5 – 8×8 |
-| İngilizce Kelime Avı | 20 | 145 | 5×5 – 8×8 |
-| Günlük yedek havuz | 15 | 106 | 6×6 ve 7×7 |
-| Pazar Eki | 12 | 155 | 10×10 |
+| Yeşilçam Klasikleri | 20 | 240 | 6×6 – 10×10 |
+| Türkiye & Mutfak | 20 | 228 | 6×6 – 10×10 |
+| Genel Kültür & Bilim | 20 | 240 | 6×6 – 10×10 |
+| İngilizce Kelime Avı | 20 | 260 | 6×6 – 10×10 |
+| Günlük yedek havuz | 15 | 164 | 7×7 ve 8×8 |
+| Pazar Eki | 12 | 204 | 10×10 |
 | Mini Sprint | 16 | 80 | 5×5 |
-| Dev Bulmacalar | 6 | 152 | 12×12, 15×15 ve 20×20 |
-| Türkçe Anagram | 20 | 213 | 9×9 – 12×12 |
-| **Toplam** | **149** | **1.269** | |
+| Dev Bulmacalar | 6 | 175 | 12×12, 15×15 ve 20×20 |
+| Türkçe Anagram | 20 | 277 | 12×12 |
+| **Toplam** | **149** | **1.868** | |
 
+- Seviyelerde zorluk düz artmaz: kolay ve zor bölümler karışık gelir.
 - Türkçe Anagramda bir seviyedeki tüm kelimeler tek bir 5–8 harfli havuzdan türetilir. Kelime anlamları gösterilmez. Gönderilen hedef kelime tahtadaki yerine otomatik yerleşir. Bilinen ek kelimeler tahtayı veya cüzdanı değiştirmez.
 - Mini Sprint 90 saniye sürer. Her kelime 5 saniye, tamamlanan her tahta 15 saniye kazandırır. Pas geçmek 5 saniye götürür. Daha önce çözülen 5×5 paket bulmacaları da Sprint destesine katılabilir.
 - İngilizce Kelime Defteri A1, A2, B1 ve B2 düzeyindeki kelimeleri Türkçe anlamlarıyla kaydeder. Arama, favori ve seviye filtreleri kart tekrarında da geçerlidir.
 - Günün Bulmacası ilk bitirmede 2 kat, pazar günleri açılan Pazar Eki 4 kat bitirme ödülü verir. Günlük arşiv son 31 günün çevrimiçi içeriğini, eksik günlerde ise son 15 gün için yerel havuzu kullanır. Döngü tamamlanınca yerel bulmacalar yeniden gelebilir.
-- Eski kayıtları açmak için saklanan `assets/puzzles/previous.json`, tarihli çevrimiçi takvimler bu sayılara dahil değildir.
+- Eski kayıtları açmak için saklanan `assets/puzzles/previous.json` (1. baskı) ve `previous_v2.json` (2. baskı) ile tarihli çevrimiçi takvimler bu sayılara dahil değildir.
 
 ## Ödüller ve ipuçları
 
@@ -57,9 +58,10 @@ lib/
 ## Komutlar
 
 ```bash
-# Güncel yerel bulmacaları üret ve cevap tekrarlarını denetle
-python tools/generate_puzzles.py
-python tools/generate_anagram.py
+# Yerel bulmacaları yeni baskı olarak baştan üret (Mini Sprint değişmez).
+# Önce yayımdaki tahtaları previous_vN.json olarak sakla, manifest'e ekle
+# ve currentPuzzleEdition değerini artır.
+python tools/generate_puzzles.py --relayout
 
 # Eski takvimi koruyarak sonraki 45 günü ayrı bir dosyada üret
 python tools/generate_firebase_dailies.py --start 2026-12-31 --days 45 --history tools/firebase_daily_puzzles.json --output tools/next_daily_puzzles.json
