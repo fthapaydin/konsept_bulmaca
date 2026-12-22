@@ -66,7 +66,20 @@
 
 ---
 
-## 6. Yeni mod adayları (M)
+## 6. Karşılama ve yenilikler (T)
+
+Görüldü bilgisi yalnızca telefonda tutulur, oyun ilerlemesine ve bulut yedeğine girmez. Yeni sürüm hazırlama adımları [release_notes.dart](lib/core/releases/release_notes.dart) dosyasının başındadır.
+
+| Kod | İhtiyaç | Kabul kriteri | Durum |
+|---|---|---|---|
+| T-1 | Yeni oyuncu oyunun nasıl oynandığını ve neler sunduğunu bilmiyor. | İlk açılışta 5 sayfalık tanıtım turu çıkar. Bitirilince, "Geç" denince veya ilk sayfada geri tuşuna basılınca bir daha çıkmaz. Yarıda uygulama kapatılırsa görülmüş sayılmaz. | ✅ |
+| T-2 | Güncelleyen oyuncu nelerin değiştiğini görmüyor. | Yenilikler ekranı güncellemeden sonraki ilk açılışta bir kez çıkar. Atlanan sürümlerin notları birlikte, en yeni üstte gösterilir. Notu olmayan sürümde ekran çıkmaz. | ✅ |
+| T-3 | İki ekran üst üste gelmemeli, eski oyuncu tanıtımla uğraşmamalı. | Yeni kurulumda yalnızca tur, güncellemede yalnızca Yenilikler çıkar. İlerlemeyi sıfırlamak veya hesabı silmek ikisini de geri getirmez. | ✅ |
+| T-4 | Sürüm numarası iki yerde duruyor. Biri unutulursa Yenilikler hiç çıkmaz. | `pubspec.yaml` ile `BrandConfig` aynı değilse test hata verir. | ✅ |
+
+---
+
+## 7. Yeni mod adayları (M)
 
 Sıralama üç soruya göre: Yeni içerik gerekiyor mu? Rakiplerde karşılığı kanıtlanmış mı? Kareli'nin sakin, gazete tarzına uyuyor mu?
 

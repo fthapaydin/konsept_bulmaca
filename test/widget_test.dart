@@ -38,6 +38,13 @@ import 'package:konsept_bulmaca/widgets/completion_dialog.dart';
 import 'package:konsept_bulmaca/widgets/crossword_grid.dart';
 import 'package:konsept_bulmaca/widgets/game_keyboard.dart';
 
+/// Tanıtım turu ve Yenilikler görülmüş: testler doğrudan ana ekrandan başlar.
+/// İki ekranın kendi testleri `launch_screens_test.dart` içindedir.
+const _launchScreensSeen = <String, Object>{
+  StorageService.introSeenKey: true,
+  StorageService.lastSeenBuildKey: BrandConfig.buildNumber,
+};
+
 AppState _createSilentAppState({
   AuthService? authService,
   CloudSyncService? cloudSyncService,
@@ -227,7 +234,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues(_launchScreensSeen);
   });
 
   group('TurkishText, ComboEconomy & HintPricingCurve', () {
@@ -1023,7 +1030,7 @@ void main() {
       // Yeni gün / yeni oyuncu: ipucusuz çözüm gönderilir, ipuçlu gönderilmez.
       Future<AppState> signedIn({required bool optIn}) async {
         // Her oyuncu kendi temiz cihazında.
-        SharedPreferences.setMockInitialValues({});
+        SharedPreferences.setMockInitialValues(_launchScreensSeen);
         final s = _createSilentAppState(
           authService: _FakeAuthService(),
           cloudSyncService: _FakeCloudSyncService(),
@@ -3005,7 +3012,7 @@ void main() {
           tester.view.resetDevicePixelRatio();
         });
 
-        SharedPreferences.setMockInitialValues({});
+        SharedPreferences.setMockInitialValues(_launchScreensSeen);
         final appState = _createSilentAppState();
         await tester.runAsync(() => appState.initialize());
 
@@ -3219,7 +3226,7 @@ void main() {
           tester.view.resetDevicePixelRatio();
         });
 
-        SharedPreferences.setMockInitialValues({});
+        SharedPreferences.setMockInitialValues(_launchScreensSeen);
         final appState = _createSilentAppState();
         await tester.runAsync(() => appState.initialize());
 
@@ -3260,7 +3267,7 @@ void main() {
     testWidgets(
       'GameRulesSheet opens from Profile and CompletionDialog explains star rule under 3 stars',
       (tester) async {
-        SharedPreferences.setMockInitialValues({});
+        SharedPreferences.setMockInitialValues(_launchScreensSeen);
         final appState = _createSilentAppState();
         await tester.runAsync(() => appState.initialize());
 

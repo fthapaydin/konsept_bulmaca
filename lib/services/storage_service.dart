@@ -3,6 +3,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/models/sync_basket.dart';
 import '../models/puzzle_models.dart';
 
+/// Bu telefonda hangi tek seferlik ekranların gösterildiği.
+class LaunchRecord {
+  const LaunchRecord({
+    required this.introSeen,
+    required this.lastSeenBuild,
+  });
+
+  final bool introSeen;
+
+  /// Yeniliklerini gördüğü son sürüm. Bu kaydı tutmayan eski bir sürümden
+  /// güncelleyen oyuncuda 0'dır.
+  final int lastSeenBuild;
+}
+
 class StorageService {
   static const String _profileKey = 'konsept_bulmaca_profile_v1';
   static const String _syncBasketKey = 'konsept_bulmaca_sync_basket_v1';
@@ -12,6 +26,11 @@ class StorageService {
 
   static const String _pendingLeaderboardDeleteKey =
       'konsept_bulmaca_pending_leaderboard_delete_v1';
+
+  /// Tek seferlik ekranların kaydı. İlerlemeden ayrı durur: sıfırlama, hesap
+  /// silme ve bulut yedeği bunlara dokunmaz.
+  static const String introSeenKey = 'konsept_bulmaca_intro_seen_v1';
+  static const String lastSeenBuildKey = 'konsept_bulmaca_last_seen_build_v1';
 
   PlayerProfile? _queuedProfile;
   Future<void>? _profileWriter;
@@ -52,6 +71,27 @@ class StorageService {
     } finally {
       _profileWriter = null;
     }
+  }
+
+  /// Kaydı olmayan ama oyun profili bulunan oyuncu eski bir sürümden
+  /// güncelliyordur: tanıtımı görmüş sayılır, yenilikleri görür.
+  Future<LaunchRecord> loadLaunchRecord() async {
+    final prefs = await SharedPreferences.getInstance();
+    var introSeen = prefs.getBool(introSeenKey) ?? false;
+    if (!introSeen && prefs.containsKey(_profileKey)) {
+      introSeen = true;
+      await prefs.setBool(introSeenKey, true);
+    }
+    return LaunchRecord(
+      introSeen: introSeen,
+      lastSeenBuild: prefs.getInt(lastSeenBuildKey) ?? 0,
+    );
+  }
+
+  Future<void> saveLaunchRecord(LaunchRecord record) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(introSeenKey, record.introSeen);
+    await prefs.setInt(lastSeenBuildKey, record.lastSeenBuild);
   }
 
   /// Sıralama kayıtları silinmeyi bekleyen hesap (yoksa null).

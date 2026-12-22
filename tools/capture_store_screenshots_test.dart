@@ -27,6 +27,7 @@ import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
 import 'package:konsept_bulmaca/services/feedback_service.dart';
 import 'package:konsept_bulmaca/services/reminder_service.dart';
+import 'package:konsept_bulmaca/services/storage_service.dart';
 import 'package:konsept_bulmaca/state/app_state.dart';
 import 'package:konsept_bulmaca/widgets/crossword_grid.dart';
 import 'package:konsept_bulmaca/widgets/game_keyboard.dart';
@@ -134,7 +135,10 @@ void main() {
   setUpAll(_loadFonts);
   setUp(() {
     // ignore: invalid_use_of_visible_for_testing_member
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      StorageService.introSeenKey: true,
+      StorageService.lastSeenBuildKey: BrandConfig.buildNumber,
+    });
   });
 
   for (final device in _devices) {

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:konsept_bulmaca/core/brand/brand_config.dart';
 import 'package:konsept_bulmaca/main.dart';
 import 'package:konsept_bulmaca/models/puzzle_models.dart';
 import 'package:konsept_bulmaca/services/auth_service.dart';
@@ -15,6 +16,7 @@ import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
 import 'package:konsept_bulmaca/services/feedback_service.dart';
 import 'package:konsept_bulmaca/services/reminder_service.dart';
+import 'package:konsept_bulmaca/services/storage_service.dart';
 import 'package:konsept_bulmaca/state/app_state.dart';
 
 const String _fontDir = r'C:\src\flutter\bin\cache\artifacts\material_fonts';
@@ -48,7 +50,10 @@ void main() {
 
   setUp(() {
     // ignore: invalid_use_of_visible_for_testing_member
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      StorageService.introSeenKey: true,
+      StorageService.lastSeenBuildKey: BrandConfig.buildNumber,
+    });
   });
 
   testWidgets('Captures module screens', (tester) async {

@@ -22,6 +22,7 @@ import 'package:konsept_bulmaca/services/cloud_sync_service.dart';
 import 'package:konsept_bulmaca/services/connectivity_service.dart';
 import 'package:konsept_bulmaca/services/feedback_service.dart';
 import 'package:konsept_bulmaca/services/reminder_service.dart';
+import 'package:konsept_bulmaca/services/storage_service.dart';
 import 'package:konsept_bulmaca/state/app_state.dart';
 import 'package:konsept_bulmaca/widgets/completion_dialog.dart';
 import 'package:konsept_bulmaca/widgets/confetti_overlay.dart';
@@ -59,7 +60,10 @@ void main() {
 
   setUp(() {
     // ignore: invalid_use_of_visible_for_testing_member
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      StorageService.introSeenKey: true,
+      StorageService.lastSeenBuildKey: BrandConfig.buildNumber,
+    });
   });
 
   testWidgets('Captures crisp Android preview screenshots of Kareli screens',

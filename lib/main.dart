@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'core/brand/brand_config.dart';
 import 'core/theme/app_theme.dart';
 import 'screens/home_screen.dart';
+import 'screens/intro_tour_screen.dart';
+import 'screens/whats_new_screen.dart';
 import 'state/app_state.dart';
 
 Future<void> main() async {
@@ -162,6 +164,18 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
               duration: _splashDuration > Duration.zero
                   ? _splashDuration
                   : KonseptBulmacaApp.defaultSplashDuration,
+            );
+          } else if (_appState.shouldShowIntro) {
+            view = IntroTourScreen(
+              key: const ValueKey('intro_view'),
+              onDone: _appState.markLaunchScreensSeen,
+            );
+          } else if (_appState.pendingReleaseNotes case final notes
+              when notes.isNotEmpty) {
+            view = WhatsNewScreen(
+              key: const ValueKey('whats_new_view'),
+              notes: notes,
+              onDone: _appState.markLaunchScreensSeen,
             );
           } else {
             view = HomeScreen(

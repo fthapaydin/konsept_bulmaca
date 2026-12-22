@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
+import '../core/brand/brand_config.dart';
 import '../core/economy/hint_pricing.dart';
 import '../core/models/notebook_models.dart';
 import '../core/models/profile_merger.dart';
 import '../core/models/sync_basket.dart';
+import '../core/releases/release_notes.dart';
 import '../core/theme/app_theme.dart';
 import '../core/utils/player_name.dart';
 import '../models/background_models.dart';
@@ -89,6 +91,8 @@ class AppState extends ChangeNotifier {
     LeaderboardService? leaderboardService,
     DateTime Function()? clock,
     this.cloudPushDebounce = const Duration(seconds: 3),
+    this.buildNumber = BrandConfig.buildNumber,
+    this.releaseNotes = kReleaseNotes,
   })  : _clock = clock ?? DateTime.now,
         _repository = repository ?? PuzzleRepository(),
         _storage = storage ?? StorageService(),
@@ -120,6 +124,10 @@ class AppState extends ChangeNotifier {
   final DateTime Function() _clock;
   final Duration cloudPushDebounce;
 
+  /// Yüklü sürüm ve notları (testler başka sürüm verebilir).
+  final int buildNumber;
+  final List<ReleaseNote> releaseNotes;
+
   bool _loading = true;
   String? _error;
   List<ConceptPack> _packs = const [];
@@ -140,6 +148,8 @@ class AppState extends ChangeNotifier {
   String? _lastStreakFreezeNotice;
   PlayerProfile _profile = const PlayerProfile();
   SyncBasket _syncBasket = const SyncBasket();
+  LaunchRecord _launchRecord =
+      const LaunchRecord(introSeen: true, lastSeenBuild: 0);
 
   AuthUserInfo? _signedInUser;
   bool _authBusy = false;
@@ -157,6 +167,28 @@ class AppState extends ChangeNotifier {
     if (!_disposed) {
       notifyListeners();
     }
+  }
+
+  // ── Tek Seferlik Ekranlar ─────────────────────────────────────────────
+  /// Yeni kurulumda bir kez gösterilen tanıtım turu.
+  bool get shouldShowIntro => !_loading && !_launchRecord.introSeen;
+
+  /// Güncellemeden sonra bir kez gösterilecek notlar (yoksa boş).
+  List<ReleaseNote> get pendingReleaseNotes =>
+      _loading || !_launchRecord.introSeen
+          ? const []
+          : unseenReleaseNotes(
+              lastSeenBuild: _launchRecord.lastSeenBuild,
+              currentBuild: buildNumber,
+              notes: releaseNotes,
+            );
+
+  /// Tur veya Yenilikler kapandı. Tur bitince yüklü sürümün notları da
+  /// görülmüş sayılır; yeni oyuncuya "neler değişti" anlatılmaz.
+  Future<void> markLaunchScreensSeen() async {
+    _launchRecord = LaunchRecord(introSeen: true, lastSeenBuild: buildNumber);
+    _notifySafe();
+    await _storage.saveLaunchRecord(_launchRecord);
   }
 
   bool get isLoading => _loading;
@@ -586,6 +618,7 @@ class AppState extends ChangeNotifier {
         _storage.loadProfile(),
         _storage.loadSyncBasket(),
         _storage.loadCachedLiveDaily(todayDateKey),
+        _storage.loadLaunchRecord(),
       ]);
       final content = results[0] as LoadedPuzzleContent;
       final loadedProfile = results[1] as PlayerProfile;
@@ -601,6 +634,7 @@ class AppState extends ChangeNotifier {
       _previousEditions = content.previousEditions;
       _profile = _withoutSolvedLetters(loadedProfile);
       _syncBasket = loadedBasket;
+      _launchRecord = results[4] as LaunchRecord;
       _liveDailyPuzzle = cachedDaily;
       _liveDailyDateKey = cachedDaily == null ? null : todayDateKey;
       _lastCloudSync = loadedBasket.lastSyncedAt;
