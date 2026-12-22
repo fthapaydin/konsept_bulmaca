@@ -75,7 +75,7 @@ Ortalama varsayımlar (hibrit TR + %20 Avrupa trafiği, oyuncu başı günde ~2 
 - [x] **Gece Gazetesi (Karanlık Tema):** Akşam bulmaca çözenler için göz yormayan kömür/mürekkep karanlık modu (`Açık / Koyu / Sistem`) tamamlandı (`v1.0.3`).
 - [ ] **Kurşun Kalem (Taslak) Modu:** Gerçek gazete bulmacası gibi emin olunmayan harfleri *soluk/eğik* yazıp sonra kesinleştirme (klavye üstüne tek dokunuşluk geçiş).
 - [x] **Yazı & Kare Boyutu (Erişilebilirlik) + Mega Yakınlaştırma:** `textScaleFactor` yazı büyütme ayarı ve büyük tahtalarda ekrana sığdırma + zoom koruması tamamlandı (`v1.0.3`).
-- [ ] **İlk Açılış Mini Turu:** Yeni oyuncuya ilk oyunda 3 kısa ipucu balonuyla (yön değiştirme, kesişen ipucu, Geri Al) mekanikleri 10 saniyede tanıtan tek seferlik rehber.
+- [x] **İlk Açılış Turu:** Yeni oyuncuya bir kez gösterilen, dokunarak denenen tanıtım turu ve güncellemeden sonra bir kez çıkan Yenilikler ekranı (`v1.0.6`, [URUN_SPEC](URUN_SPEC.md) T-1–T-4).
 - [ ] **Google Play Yayın & Ölçüm:** Kapalı test → Üretim geçişi (Avrupa/ABD diasporası ülkeleri dahil), **Firebase Analytics + Crashlytics** takibi.
 - [ ] **Akıllı Mağaza Puanlama İsteği (`in_app_review`):** Oyuncu 3. bulmacasını 3 yıldızla bitirdiği mutlu anda (asla hata yaptıktan sonra değil!) tek seferlik yerel Play Store yıldızlama penceresi.
 
@@ -250,3 +250,24 @@ Ortalama varsayımlar (hibrit TR + %20 Avrupa trafiği, oyuncu başı günde ~2 
 - Oyuncu havuzu yokken canlı çok oyunculu mod (Çengel Vakti).
 - İlerlemeyi üçüncü taraf bir girişe bağlayıp kaybettirmek (CodyCross Facebook); seri verisini her zaman yedeklemek.
 - Sosyal özellikleri ücretli yapmak (Puzzmo bundan geri döndü); çocuklara uygunsuz reklam içeriği (CodyCross) — reklam açılırsa içerik filtresi sıkı tutulmalı.
+
+---
+
+## 7. Sıradaki Sürümler (23 Aralık 2026)
+
+Bölüm 6.4'teki önerilerden seçilen kısa liste. Başlamadan önce her madde [URUN_SPEC](URUN_SPEC.md) içine kabul kriteriyle yazılır.
+
+### `v1.0.7`: küçük ama etkili eklemeler
+- [ ] **Hatalı soruyu bildir:** Soru kartından yanlış soru veya cevap bildirme. Yanlış sorular rakip yorumlarında en sık geçen şikâyetlerden biri, bizde bildirme yolu yok. Kayıt Firestore'a yazılırsa kurallar, gizlilik politikası ve Veri Güvenliği formu da güncellenir. — **S**
+- [ ] **"Serin bozulmak üzere" bildirimi:** Serisi olan oyuncu günlüğü çözmediyse akşam ikinci bir hatırlatma. Yalnızca Günlük Hatırlatma'yı açmış oyuncuya gider. — **S**
+- [ ] **Play'de puan isteme (`in_app_review`):** Üç yıldızlı bir bitişten sonra bir kez. Hatadan veya yarım bırakılan bölümden sonra sorulmaz. — **S**
+
+### `v1.0.8`: yeni mod
+- [ ] **Karışık Harf (M-1):** Satırda `AZOK` yazar, oyuncu `KOZA` yapar. Kabul kriterleri URUN_SPEC Bölüm 7'de hazır, yeni kelime yazmak gerekmez. — **M**
+
+### Sonra
+- [ ] **Arkadaşına Meydan Oku:** Aynı bulmaca, süre karşılaştırması, WhatsApp'tan davet. — **M**
+- [ ] **Bugünün 5 Kelimesi (M-2):** Kelime Defteri'ndeki İngilizce kelimeleri 1, 3 ve 7 gün arayla yeniden sorar. — **S**
+
+### Tarihi olan iş
+- [ ] **Yeni günlük bulmaca takvimi, en geç 1 Mart 2027:** Uygulamadaki takvim 30 Mart 2027'de bitiyor. Yenisi eklenmezse 15 bulmacalık yedek havuz dönmeye başlar. — **M**
