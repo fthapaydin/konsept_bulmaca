@@ -56,3 +56,6 @@ android/app/google-services.json
 *.keystore
 *.p12
 *KEYSTORE_BILGILERI*
+*adminsdk*.json
+*serviceAccount*.json
+*service-account*.json

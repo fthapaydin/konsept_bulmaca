@@ -2,6 +2,11 @@
   "indexes": [],
   "fieldOverrides": [
     {
+      "collectionGroup": "users",
+      "fieldPath": "profile",
+      "indexes": []
+    },
+    {
       "collectionGroup": "entries",
       "fieldPath": "uid",
       "indexes": [

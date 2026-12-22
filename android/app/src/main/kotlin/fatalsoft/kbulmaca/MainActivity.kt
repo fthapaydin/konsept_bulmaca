@@ -16,12 +16,13 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "openUrl" -> {
                     val url = call.argument<String>("url")
-                    if (url.isNullOrBlank()) {
+                    val uri = url?.let(Uri::parse)
+                    if (uri == null || uri.scheme != "https") {
                         result.success(false)
                         return@setMethodCallHandler
                     }
                     try {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                        val intent = Intent(Intent.ACTION_VIEW, uri).apply {
                             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         }
                         startActivity(intent)
