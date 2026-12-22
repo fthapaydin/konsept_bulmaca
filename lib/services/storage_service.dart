@@ -10,6 +10,12 @@ class StorageService {
   static const String _corruptProfileBackupKey =
       'konsept_bulmaca_profile_corrupt_backup';
 
+  static const String _pendingLeaderboardDeleteKey =
+      'konsept_bulmaca_pending_leaderboard_delete_v1';
+
+  PlayerProfile? _queuedProfile;
+  Future<void>? _profileWriter;
+
   Future<PlayerProfile> loadProfile() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_profileKey);
@@ -27,9 +33,40 @@ class StorageService {
     }
   }
 
-  Future<void> saveProfile(PlayerProfile profile) async {
+  /// Hızlı yazarken her harf ayrı bir kayıt ister. Yazma sürerken gelen
+  /// istekler tek kayıtta birleşir; son hâl her zaman diske iner ve dönen
+  /// Future o kayıt bitince tamamlanır.
+  Future<void> saveProfile(PlayerProfile profile) {
+    _queuedProfile = profile;
+    return _profileWriter ??= _writeQueuedProfiles();
+  }
+
+  Future<void> _writeQueuedProfiles() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      while (_queuedProfile != null) {
+        final profile = _queuedProfile!;
+        _queuedProfile = null;
+        await prefs.setString(_profileKey, jsonEncode(profile.toJson()));
+      }
+    } finally {
+      _profileWriter = null;
+    }
+  }
+
+  /// Sıralama kayıtları silinmeyi bekleyen hesap (yoksa null).
+  Future<String?> loadPendingLeaderboardDelete() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_profileKey, jsonEncode(profile.toJson()));
+    return prefs.getString(_pendingLeaderboardDeleteKey);
+  }
+
+  Future<void> savePendingLeaderboardDelete(String? uid) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (uid == null) {
+      await prefs.remove(_pendingLeaderboardDeleteKey);
+    } else {
+      await prefs.setString(_pendingLeaderboardDeleteKey, uid);
+    }
   }
 
   Future<SyncBasket> loadSyncBasket() async {
@@ -79,10 +116,14 @@ class StorageService {
   }
 
   Future<void> clearAll() async {
+    // Süren kayıt silinen profili geri yazmasın.
+    _queuedProfile = null;
+    await _profileWriter;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_profileKey);
     await prefs.remove(_syncBasketKey);
     await prefs.remove(_cachedLiveDailyKey);
     await prefs.remove(_corruptProfileBackupKey);
+    await prefs.remove(_pendingLeaderboardDeleteKey);
   }
 }

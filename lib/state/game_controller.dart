@@ -51,7 +51,11 @@ class GameController extends ChangeNotifier {
     _maxComboInSession = initialComboCount;
     _loadInitialState();
     _selectInitialCell();
-    if (enableInternalTimer) {
+    if (persistSession && !_isReplay && _isBoardCompletelyCorrect()) {
+      // Uygulama son harf ile ödül kaydı arasında kapanmış: tahta dolu ama
+      // bitmemiş görünür ve oyuncu hiçbir kareye dokunamaz. Şimdi bitir.
+      scheduleMicrotask(_finishPuzzle);
+    } else if (enableInternalTimer) {
       _startTimer();
     }
   }
@@ -301,9 +305,12 @@ class GameController extends ChangeNotifier {
       final saved = appState.stateFor(storageKey);
       _isReplay = saved?.completed ?? false;
       // Çözülmüş bölümde kayıtlı tahta tam çözüm değilse yarım bırakılmış bir
-      // tekrar oyunudur: kaldığı yerden devam eder. Tam çözümse boş başlar.
-      final resumeReplay =
-          saved != null && saved.completed && !_isFullSolution(saved.letters);
+      // tekrar oyunudur: kaldığı yerden devam eder. Harfsiz ya da tam
+      // çözümlü kayıt bitmiş bulmacadır, tekrar boş tahtayla başlar.
+      final resumeReplay = saved != null &&
+          saved.completed &&
+          saved.letters.isNotEmpty &&
+          !puzzle.isSolvedBy(saved.letters);
       if (saved != null &&
           saved.puzzleId == puzzle.id &&
           (!saved.completed || resumeReplay)) {
@@ -316,22 +323,19 @@ class GameController extends ChangeNotifier {
         _letterPaidHints = saved.letterPaidHints;
         _wordPaidHints = saved.wordPaidHints;
         _checkPaidHints = saved.checkPaidHints;
+        // Kilitli kareye yazılamaz; eski kayıttaki yanlış harf burada kalırsa
+        // bulmaca çözülemez olur.
+        for (final key in _lockedCells) {
+          final cell = CellCoord.fromKey(key);
+          final sol = puzzle.solutionAt(cell.row, cell.col);
+          if (sol != null) _letters[key] = sol;
+        }
       }
     }
 
     _recomputeSolvedEntries();
     _recomputeWrongEntries();
     _awardedEntryIds.addAll(_solvedEntryIds);
-  }
-
-  bool _isFullSolution(Map<String, String> letters) {
-    for (var r = 0; r < puzzle.rows; r++) {
-      for (var c = 0; c < puzzle.cols; c++) {
-        final sol = puzzle.solutionAt(r, c);
-        if (sol != null && letters['$r,$c'] != sol) return false;
-      }
-    }
-    return true;
   }
 
   void _selectInitialCell() {
@@ -575,12 +579,14 @@ class GameController extends ChangeNotifier {
     }
 
     // Bekleme sırasında başka bir tuş bulmacayı bitirmiş olabilir.
-    if (_disposed || _isCompleted) return;
+    if (_isCompleted || (_disposed && !persistSession)) return;
 
+    // Oyuncu son harfin ardından ekranı kapattıysa da bitiş kaydedilir.
     if (_isBoardCompletelyCorrect()) {
       await _finishPuzzle();
       return;
     }
+    if (_disposed) return;
 
     notifyListeners();
     if (persistSession) {
@@ -711,7 +717,7 @@ class GameController extends ChangeNotifier {
     if (!_isBoardCompletelyCorrect()) _jumpToNextIncompleteWord();
     notifyListeners();
     await _grantComboForSolvedEntries(newlySolved);
-    if (!_disposed && !_isCompleted) {
+    if (!_isCompleted) {
       if (_isBoardCompletelyCorrect()) {
         await _finishPuzzle();
       } else {
@@ -1267,17 +1273,7 @@ class GameController extends ChangeNotifier {
     });
   }
 
-  bool _isBoardCompletelyCorrect() {
-    for (var r = 0; r < puzzle.rows; r++) {
-      for (var c = 0; c < puzzle.cols; c++) {
-        final sol = puzzle.solutionAt(r, c);
-        if (sol != null && _letters['$r,$c'] != sol) {
-          return false;
-        }
-      }
-    }
-    return true;
-  }
+  bool _isBoardCompletelyCorrect() => puzzle.isSolvedBy(_letters);
 
   Future<void> _finishPuzzle() async {
     // Eşzamanlı tuş/ipucu çağrıları bulmacayı iki kez bitirmesin
@@ -1289,7 +1285,7 @@ class GameController extends ChangeNotifier {
     _wrongEntryIds.clear();
     _clearErrorBanner();
     _recomputeSolvedEntries();
-    appState.feedback.puzzleSolved();
+    if (!_disposed) appState.feedback.puzzleSolved();
 
     if (persistSession) {
       final reward = await appState.completePuzzle(
@@ -1302,6 +1298,7 @@ class GameController extends ChangeNotifier {
         sessionComboScore: _sessionComboScore,
         maxComboInSession: _maxComboInSession,
       );
+      if (_disposed) return;
       notifyListeners();
       onPuzzleCompleted?.call(reward);
     } else {

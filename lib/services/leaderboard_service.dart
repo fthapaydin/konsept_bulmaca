@@ -37,7 +37,8 @@ abstract class LeaderboardService {
   Future<List<LeaderboardEntry>?> fetchTop(String boardId, {int limit = 50});
 
   /// Oyuncunun tüm liderlik kayıtlarını siler (katılımı kapatma / hesap silme).
-  Future<void> deleteAllFor(String uid);
+  /// Hepsi silindiyse (ya da hiç yoksa) true.
+  Future<bool> deleteAllFor(String uid);
 }
 
 class NoOpLeaderboardService implements LeaderboardService {
@@ -58,7 +59,7 @@ class NoOpLeaderboardService implements LeaderboardService {
       null;
 
   @override
-  Future<void> deleteAllFor(String uid) async {}
+  Future<bool> deleteAllFor(String uid) async => true;
 }
 
 class FirestoreLeaderboardService implements LeaderboardService {
@@ -121,7 +122,7 @@ class FirestoreLeaderboardService implements LeaderboardService {
   }
 
   @override
-  Future<void> deleteAllFor(String uid) async {
+  Future<bool> deleteAllFor(String uid) async {
     try {
       final snap = await FirebaseFirestore.instance
           .collectionGroup(_entries)
@@ -131,8 +132,13 @@ class FirestoreLeaderboardService implements LeaderboardService {
       for (final doc in snap.docs) {
         await doc.reference.delete().timeout(_timeout);
       }
+      return true;
+    } on FirebaseException catch (e) {
+      // Sıralama kuralları sunucuya hiç yüklenmediyse kayıt da yazılamamıştır;
+      // bu durumda hesap silme engellenmez.
+      return e.code == 'permission-denied';
     } catch (_) {
-      // Silme başarısızsa hesap silme/ayar değişikliğini bloklama.
+      return false;
     }
   }
 }

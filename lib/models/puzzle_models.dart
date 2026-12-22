@@ -232,6 +232,17 @@ class CrosswordPuzzle {
     return _solutionGrid[r][c];
   }
 
+  /// [letters] her karede doğru cevabı mı içeriyor?
+  bool isSolvedBy(Map<String, String> letters) {
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        final sol = _solutionGrid[r][c];
+        if (sol != null && letters['$r,$c'] != sol) return false;
+      }
+    }
+    return true;
+  }
+
   bool isActiveCell(int r, int c) => solutionAt(r, c) != null;
 
   int? numberAt(int r, int c) {

@@ -5,6 +5,7 @@ import '../core/models/notebook_models.dart';
 import '../core/models/profile_merger.dart';
 import '../core/models/sync_basket.dart';
 import '../core/theme/app_theme.dart';
+import '../core/utils/player_name.dart';
 import '../models/background_models.dart';
 import '../models/puzzle_models.dart';
 import '../models/retention_models.dart';
@@ -104,6 +105,7 @@ class AppState extends ChangeNotifier {
   static const int checkMistakesCost = 10;
   static const int maxStreakFreezes = 3;
   static const int maxOpenLevelsPerPack = 3;
+  static const int freeOpenLevels = 2;
 
   final PuzzleRepository _repository;
   final StorageService _storage;
@@ -453,13 +455,10 @@ class AppState extends ChangeNotifier {
   /// Sıralamada görünen ad. Gerçek ad sızmasın diye Google adı kullanılmaz:
   /// oyuncu adı belirlenmemişse "Oyuncu XXXX" gösterilir.
   String get leaderboardName {
-    final custom = _profile.displayName?.trim();
-    if (custom != null && custom.isNotEmpty) {
-      return custom.length > 24 ? custom.substring(0, 24) : custom;
-    }
-    final uid = _signedInUser?.uid ?? '';
-    final tag = uid.length >= 4 ? uid.substring(0, 4).toUpperCase() : 'MİSA';
-    return 'Oyuncu $tag';
+    return PlayerName.forPublic(
+      _profile.displayName,
+      uid: _signedInUser?.uid ?? '',
+    );
   }
 
   String? get _todayBoardId {
@@ -491,7 +490,15 @@ class AppState extends ChangeNotifier {
     if (boardId == null || !_auth.isCloudAvailable || offlineOnlyMode) {
       return null;
     }
-    return _leaderboard.fetchTop(boardId);
+    final entries = await _leaderboard.fetchTop(boardId);
+    return entries
+        ?.map((e) => LeaderboardEntry(
+              uid: e.uid,
+              name: PlayerName.forPublic(e.name, uid: e.uid),
+              seconds: e.seconds,
+              stars: e.stars,
+            ))
+        .toList();
   }
 
   /// Katılımı açar/kapatır. Kapatınca oyuncunun tüm kayıtları silinir.
@@ -500,8 +507,9 @@ class AppState extends ChangeNotifier {
     _profile = _profile.copyWith(leaderboardOptIn: enabled);
     _notifySafe();
     final uid = _signedInUser?.uid;
-    if (!enabled && uid != null && _auth.isCloudAvailable) {
-      unawaited(_leaderboard.deleteAllFor(uid));
+    if (uid != null) {
+      await _storage.savePendingLeaderboardDelete(enabled ? null : uid);
+      if (!enabled) unawaited(_retryPendingLeaderboardDelete());
     }
     await _persistProfile(
       dedupeKey: 'prefs_leaderboard',
@@ -509,6 +517,18 @@ class AppState extends ChangeNotifier {
       summaryTr: enabled ? 'Liderlik tablosuna katılım açık' : 'Liderlik tablosuna katılım kapalı',
     );
     return true;
+  }
+
+  /// Katılım kapatılırken silinemeyen (ör. bağlantı koptu) sıralama
+  /// kayıtlarını siler; başaramazsa istek bir sonraki bağlantıya kalır.
+  Future<void> _retryPendingLeaderboardDelete() async {
+    final uid = _signedInUser?.uid;
+    if (uid == null || !_auth.isCloudAvailable || offlineOnlyMode) return;
+    if (await _storage.loadPendingLeaderboardDelete() != uid) return;
+    final deleted = await _leaderboard.deleteAllFor(uid);
+    if (deleted && !_disposed && !leaderboardOptIn) {
+      await _storage.savePendingLeaderboardDelete(null);
+    }
   }
 
   void _maybeSubmitDailyScore({
@@ -568,7 +588,7 @@ class AppState extends ChangeNotifier {
       _megaBank = content.megaBank;
       _sprintBank = content.sprintBank;
       _previousEditions = content.previousEditions;
-      _profile = loadedProfile;
+      _profile = _withoutSolvedLetters(loadedProfile);
       _syncBasket = loadedBasket;
       _liveDailyPuzzle = cachedDaily;
       _liveDailyDateKey = cachedDaily == null ? null : todayDateKey;
@@ -607,6 +627,7 @@ class AppState extends ChangeNotifier {
     if (online && liveDailyEnabled) {
       unawaited(_refreshLiveDailySilently());
     }
+    if (online) unawaited(_retryPendingLeaderboardDelete());
     if (_signedInUser != null) {
       if (online && autoCloudSyncEnabled) {
         await flushSyncBasket(silent: true, forcePull: true);
@@ -693,6 +714,7 @@ class AppState extends ChangeNotifier {
     }
     if (online) {
       _lastSyncFailed = false;
+      unawaited(_retryPendingLeaderboardDelete());
       if (liveDailyEnabled && _auth.isCloudAvailable && _currentLiveDaily == null) {
         unawaited(_refreshLiveDailySilently());
       }
@@ -725,6 +747,7 @@ class AppState extends ChangeNotifier {
     if (_disposed) return;
     _isOnline = online;
     _notifySafe();
+    if (online) unawaited(_retryPendingLeaderboardDelete());
     if (online && liveDailyEnabled) {
       unawaited(_refreshLiveDailySilently());
     }
@@ -747,6 +770,35 @@ class AppState extends ChangeNotifier {
     feedback.volume = _profile.soundVolume;
     _applyTheme();
     feedback.hapticsEnabled = _profile.hapticsEnabled;
+  }
+
+  /// Biten bulmacaların harfleri cevap anahtarıyla aynıdır; kayıtta ve bulut
+  /// belgesinde yer kaplamasınlar. Yarım kalmış tekrar oyunlarına dokunulmaz.
+  PlayerProfile _withoutSolvedLetters(PlayerProfile profile) {
+    final boards = <String, CrosswordPuzzle>{
+      for (final pack in _packs)
+        for (final board in pack.levels) board.id: board,
+      for (final item in _megaBank?.items ?? const <MegaPuzzleItem>[])
+        item.puzzle.id: item.puzzle,
+      for (final bank in [_dailyBank, _sundayBank])
+        if (bank != null)
+          for (final board in bank.puzzles) board.id: board,
+    };
+    return profile.copyWith(
+      puzzleStates: profile.puzzleStates.map((key, state) {
+        if (!state.completed || state.letters.isEmpty) {
+          return MapEntry(key, state);
+        }
+        final board =
+            _previousBoard(state.puzzleId, state.edition) ?? boards[state.puzzleId];
+        return MapEntry(
+          key,
+          board != null && board.isSolvedBy(state.letters)
+              ? state.copyWith(letters: const {}, lockedCells: const {})
+              : state,
+        );
+      }),
+    );
   }
 
   PuzzleSaveState? stateFor(String storageKey) =>
@@ -773,7 +825,8 @@ class AppState extends ChangeNotifier {
       _profile.puzzleStates[puzzle.id]?.completed ?? false;
 
   /// Her kategoride aynı anda en fazla 3 açık (çözülmemiş) bulmaca bulunabilir:
-  /// - 1. bölüm ve önceki bölümü tamamlanan sıradaki bölüm otomatik açıktır.
+  /// - Çözülmemiş ilk [freeOpenLevels] bölüm ve önceki bölümü tamamlanan
+  ///   bölüm otomatik açıktır; zor bir bölüme takılan oyuncu diğerine geçebilir.
   /// - Kilitli bölümler Altın (veya Puan) ile açılabilir (açık çözülmemiş sayısı < 3 iken).
   /// - Tamamlanan bölümler sınırsız tekrar oynanabilir ve 3 açık kotasından düşmez.
   bool isLevelUnlocked(ConceptPack pack, int levelIndex) {
@@ -782,7 +835,12 @@ class AppState extends ChangeNotifier {
     if (levelIndex == 0) return true;
     if (isLevelCompleted(level)) return true;
     if (_profile.unlockedLevelIds.contains(level.id)) return true;
-    return isLevelCompleted(pack.levels[levelIndex - 1]);
+    if (isLevelCompleted(pack.levels[levelIndex - 1])) return true;
+    final unsolvedBefore = pack.levels
+        .take(levelIndex)
+        .where((l) => !isLevelCompleted(l))
+        .length;
+    return unsolvedBefore < freeOpenLevels;
   }
 
   /// Bu kategoride şu an açık olan ancak henüz tamamlanmamış bulmaca sayısı.
@@ -1655,6 +1713,8 @@ class AppState extends ChangeNotifier {
           (finalState.awardedEntryIds.isEmpty ? null : finalState.awardedEntryIds.length),
       stars: bestStars,
       bestTimeSeconds: bestTime,
+      letters: const {},
+      lockedCells: const {},
     );
 
     final updatedMap = Map<String, PuzzleSaveState>.from(_profile.puzzleStates);
@@ -1957,12 +2017,15 @@ class AppState extends ChangeNotifier {
       reminderHour: _profile.reminderHour,
       reminderMinute: _profile.reminderMinute,
     );
+    // Misafirken yapılan sıfırlama yalnızca bu cihazı ilgilendirir. Sepet
+    // önceki hesaba bağlı kalırsa tekrar girişte o hesabın yedeği silinirdi.
+    if (!isSignedIn) _syncBasket = const SyncBasket();
     notifyListeners();
     await _persistProfile(
       dedupeKey: 'reset_all',
       kind: SyncActionKind.progressReset,
       summaryTr: 'Tüm ilerleme sıfırlandı',
-      markExplicitReset: true,
+      markExplicitReset: isSignedIn,
     );
   }
 
@@ -2325,8 +2388,17 @@ class AppState extends ChangeNotifier {
       _connectivity.stopReconnectWatch();
       final uid = _signedInUser?.uid;
       if (uid != null) {
-        await _leaderboard.deleteAllFor(uid);
-        await _cloudSync.deleteCloudProfile(uid);
+        // Hesap gittikten sonra bu kayıtlar artık silinemez; ikisi de
+        // doğrulanmadan hesabı silme.
+        final cleared = await _leaderboard.deleteAllFor(uid) &&
+            await _cloudSync.deleteCloudProfile(uid);
+        if (!cleared) {
+          return const ActionOutcome(
+            success: false,
+            message:
+                'Bulut verilerin silinemedi, hesabın duruyor. Bağlantını kontrol edip tekrar dene.',
+          );
+        }
       }
       final res = await _auth.deleteCurrentUser();
       if (!res.success) {

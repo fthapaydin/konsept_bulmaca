@@ -24,7 +24,9 @@ class CloudFetchResult {
 abstract class CloudSyncService {
   Future<CloudFetchResult> fetchProfileResult(String uid);
   Future<bool> pushProfile(String uid, PlayerProfile profile);
-  Future<void> deleteCloudProfile(String uid);
+
+  /// Yedek silindiyse (ya da zaten yoksa) true.
+  Future<bool> deleteCloudProfile(String uid);
 
   /// Firestore `daily_puzzles/{dateKey}` belgesinde o güne özel canlı bulmaca varsa
   /// ham JSON olarak döndürür; yoksa veya çevrimdışıysa `null` döner.
@@ -107,11 +109,12 @@ class FirestoreCloudSyncService implements CloudSyncService {
   }
 
   @override
-  Future<void> deleteCloudProfile(String uid) async {
+  Future<bool> deleteCloudProfile(String uid) async {
     try {
       await _doc(uid).delete().timeout(_timeout);
+      return true;
     } catch (_) {
-      // Belge zaten yoksa veya çevrimdışıysa hesap silmeyi bloklama
+      return false;
     }
   }
 
@@ -181,7 +184,7 @@ class NoOpCloudSyncService implements CloudSyncService {
   Future<bool> pushProfile(String uid, PlayerProfile profile) async => false;
 
   @override
-  Future<void> deleteCloudProfile(String uid) async {}
+  Future<bool> deleteCloudProfile(String uid) async => true;
 
   @override
   Future<Map<String, dynamic>?> fetchLiveDailyPuzzleJson(String dateKey) async =>

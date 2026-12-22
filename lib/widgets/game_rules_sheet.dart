@@ -156,8 +156,8 @@ class _GameRulesSheet extends StatelessWidget {
                     _RuleCard(
                       title: 'Kategori Kotası & Kilit Açma',
                       child: Text(
-                        'Her pakette aynı anda en fazla 3 çözülmemiş '
-                        'bulmaca açık kalabilir. Birini tamamladığında yeni bir yer '
+                        'Her pakette sıradaki iki bulmaca hep açıktır, aynı '
+                        'anda en fazla 3 çözülmemiş bulmaca açık kalabilir. Birini tamamladığında yeni bir yer '
                         'açılır. Kilitli bölümleri altın veya puanla erkenden '
                         'açabilirsin.',
                         style: TextStyle(

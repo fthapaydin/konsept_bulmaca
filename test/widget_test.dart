@@ -7,6 +7,7 @@ import 'package:konsept_bulmaca/core/economy/hint_pricing.dart';
 import 'package:konsept_bulmaca/core/models/notebook_models.dart';
 import 'package:konsept_bulmaca/core/models/profile_merger.dart';
 import 'package:konsept_bulmaca/core/models/sync_basket.dart';
+import 'package:konsept_bulmaca/core/utils/player_name.dart';
 import 'package:konsept_bulmaca/core/utils/share_card_formatter.dart';
 import 'package:konsept_bulmaca/features/notebook/word_notebook_screen.dart';
 import 'package:konsept_bulmaca/features/sprint/mini_sprint_screen.dart';
@@ -141,12 +142,16 @@ class _FakeLeaderboardService implements LeaderboardService {
     return list.take(limit).toList();
   }
 
+  bool failDelete = false;
+
   @override
-  Future<void> deleteAllFor(String uid) async {
+  Future<bool> deleteAllFor(String uid) async {
+    if (failDelete) return false;
     deletedFor.add(uid);
     for (final b in boards.values) {
       b.remove(uid);
     }
+    return true;
   }
 }
 
@@ -188,9 +193,10 @@ class _FakeCloudSyncService implements CloudSyncService {
   }
 
   @override
-  Future<void> deleteCloudProfile(String uid) async {
-    if (failNetwork) return;
+  Future<bool> deleteCloudProfile(String uid) async {
+    if (failNetwork) return false;
     store.remove(uid);
+    return true;
   }
 
   @override
@@ -1083,6 +1089,176 @@ void main() {
       await clean.deleteAccountAndCloudData();
       expect(board.deletedFor, contains('uid_test_1'));
       clean.dispose();
+    });
+
+    test('G-1: a guest reset never wipes the account backup', () async {
+      final cloud = _FakeCloudSyncService(initial: {
+        'uid_test_1': const PlayerProfile(coins: 900, score: 4000),
+      });
+      final app = _createSilentAppState(
+        authService: _FakeAuthService(),
+        cloudSyncService: cloud,
+      );
+      await app.initialize();
+      addTearDown(app.dispose);
+      await app.signInWithGoogleAndSync();
+      expect(app.coins, 900);
+
+      await app.signOutGoogle();
+      await app.resetAllProgress();
+      expect(app.coins, 80);
+      // Tekrar girişte sunucuya önce ulaşılamasa da yedek korunur.
+      cloud.failNetwork = true;
+      await app.signInWithGoogleAndSync();
+      await app.spendCoins(5);
+      cloud.failNetwork = false;
+      await app.syncCloudNow();
+      expect(app.coins, greaterThanOrEqualTo(895));
+      expect(cloud.store['uid_test_1']!.score, 4000);
+
+      // Giriş yapmışken sıfırlama bulutu da sıfırlar.
+      await app.resetAllProgress();
+      await app.syncCloudNow();
+      expect(cloud.store['uid_test_1']!.score, 0);
+    });
+
+    test('G-2: failed deletions keep the account and are retried', () async {
+      final board = _FakeLeaderboardService();
+      final cloud = _FakeCloudSyncService();
+      final app = _createSilentAppState(
+        authService: _FakeAuthService(),
+        cloudSyncService: cloud,
+        leaderboardService: board,
+      );
+      await app.initialize();
+      addTearDown(app.dispose);
+      await app.signInWithGoogleAndSync();
+      await app.setLeaderboardOptIn(true);
+
+      board.failDelete = true;
+      final blocked = await app.deleteAccountAndCloudData();
+      expect(blocked.success, isFalse);
+      expect(app.isSignedIn, isTrue);
+      expect(cloud.store, contains('uid_test_1'));
+
+      await app.setLeaderboardOptIn(false);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(await StorageService().loadPendingLeaderboardDelete(), 'uid_test_1');
+      board.failDelete = false;
+      await app.handleAppResumed();
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(board.deletedFor, ['uid_test_1']);
+      expect(await StorageService().loadPendingLeaderboardDelete(), isNull);
+    });
+
+    test('G-3: public names are cleaned, offensive ones become an alias', () {
+      String show(String? n) => PlayerName.forPublic(n, uid: 'abcd1234');
+      for (final ok in [
+        'Fatih', 'Ayşe Gül', 'Şikâyet Var', 'Akif 34', 'Göttingen', 'Piknik',
+        'Kamil', 'Sıkıntı Yok', 'Çiğdem', 'Musikişinas', 'Yarasa',
+      ]) {
+        expect(show(ok), ok);
+      }
+      for (final bad in [
+        null, '', '   ', '\u200b\u202e', 'Orospu', 'S1KT1R', 's.i.k.t.i.r',
+        'amk', 'sen amk', 'www.site.com', 'gel@x', '0532 123 45 67', 'ŞEREFSİZ',
+      ]) {
+        expect(show(bad), 'Oyuncu ABCD', reason: '$bad');
+      }
+      expect(show('Ali\u202e  Can'), 'Ali Can');
+      expect(show('🙂' * 20).length, lessThanOrEqualTo(24));
+    });
+
+    test('G-5: solved boards store no letters, old saves are compacted',
+        () async {
+      final app = _createSilentAppState();
+      await app.initialize();
+      final lvl = app.packs.first.levels.first;
+      final solution = {
+        for (final e in lvl.entries)
+          for (final (i, c) in e.cells.indexed) c.key: e.answer[i],
+      };
+      final done = PuzzleSaveState(
+        puzzleId: lvl.id,
+        completed: true,
+        letters: solution,
+        lockedCells: const {'0,0'},
+      );
+      await app.completePuzzle(
+          storageKey: lvl.id, finalState: done, isDaily: false);
+      expect(app.stateFor(lvl.id)!.letters, isEmpty);
+      expect(app.stateFor(lvl.id)!.completed, isTrue);
+      app.dispose();
+
+      final half = Map.of(solution)..remove(solution.keys.last);
+      await StorageService().saveProfile(PlayerProfile(puzzleStates: {
+        lvl.id: done.copyWith(stars: 2),
+        'daily_x': PuzzleSaveState(
+            puzzleId: lvl.id, completed: true, letters: half),
+      }));
+      final next = _createSilentAppState();
+      await next.initialize();
+      addTearDown(next.dispose);
+      expect(next.stateFor(lvl.id)!.letters, isEmpty);
+      expect(next.stateFor(lvl.id)!.stars, 2);
+      expect(next.stateFor('daily_x')!.letters, half);
+    });
+
+    test('H-1/H-2: a full unfinished board finishes, locked cells stay right',
+        () async {
+      final app = _createSilentAppState();
+      await app.initialize();
+      addTearDown(app.dispose);
+      final lvl = app.packs.first.levels.first;
+      GameController open(void Function(CompletionReward)? done) =>
+          GameController(
+            puzzle: lvl,
+            storageKey: lvl.id,
+            language: 'tr',
+            isDaily: false,
+            appState: app,
+            enableInternalTimer: false,
+            onPuzzleCompleted: done,
+          );
+
+      final revealed = lvl.revealed.first;
+      await app.savePuzzleProgress(
+        lvl.id,
+        PuzzleSaveState(puzzleId: lvl.id, letters: {revealed.key: 'Ğ'}),
+      );
+      final c = open(null);
+      expect(c.letterAt(revealed.row, revealed.col),
+          lvl.solutionAt(revealed.row, revealed.col));
+      expect(c.isCompleted, isFalse);
+      c.dispose();
+
+      await app.savePuzzleProgress(
+        lvl.id,
+        PuzzleSaveState(puzzleId: lvl.id, letters: {
+          for (final e in lvl.entries)
+            for (final (i, cell) in e.cells.indexed) cell.key: e.answer[i],
+        }),
+      );
+      final rewards = <CompletionReward>[];
+      final stuck = open(rewards.add);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(stuck.isCompleted, isTrue);
+      expect(rewards.single.isFirstCompletion, isTrue);
+      expect(app.isLevelCompleted(lvl), isTrue);
+      stuck.dispose();
+      final again = open(rewards.add);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(again.isReplay, isTrue);
+      expect(rewards, hasLength(1));
+      again.dispose();
+    });
+
+    test('P-1: overlapping saves end with the newest profile', () async {
+      final storage = StorageService();
+      await Future.wait([
+        for (var i = 0; i <= 50; i++) storage.saveProfile(PlayerProfile(coins: i)),
+      ]);
+      expect((await storage.loadProfile()).coins, 50);
     });
 
     test('paid hint price does not reset when leaving and re-entering',
@@ -2669,26 +2845,20 @@ void main() {
       await tester.runAsync(() => appState.initialize());
       final yesilcam = appState.packs.first; // 80 starting coins
 
-      // Initially only Level 1 is open (1/3)
-      expect(appState.openUnsolvedCountForPack(yesilcam), 1);
+      // Z-3: ilk iki bölüm baştan açık (2/3)
+      expect(appState.openUnsolvedCountForPack(yesilcam), 2);
+      expect(appState.isLevelUnlocked(yesilcam, 1), isTrue);
+      expect(appState.isLevelUnlocked(yesilcam, 2), isFalse);
       expect(appState.canUnlockMoreLevelsInPack(yesilcam), isTrue);
 
-      // Buy Level 4 (Başlangıç = 25 Altın) -> 2/3 open
+      // Buy Level 4 (Başlangıç = 25 Altın) -> 3/3 open (MAX reached!)
       final u1 = await tester.runAsync(
         () => appState.unlockLevelWithCurrency(yesilcam, 3),
       );
       expect(u1?.success, isTrue);
-      expect(appState.openUnsolvedCountForPack(yesilcam), 2);
-      expect(appState.coins, 55);
-
-      // Buy Level 2 (Kolay = 35 Altın) -> 3/3 open (MAX reached!)
-      final u2 = await tester.runAsync(
-        () => appState.unlockLevelWithCurrency(yesilcam, 1),
-      );
-      expect(u2?.success, isTrue);
       expect(appState.openUnsolvedCountForPack(yesilcam), 3);
       expect(appState.canUnlockMoreLevelsInPack(yesilcam), isFalse);
-      expect(appState.coins, 20);
+      expect(appState.coins, 55);
 
       // Buying a 4th open level is strictly blocked!
       final blocked = await tester.runAsync(
@@ -2697,18 +2867,21 @@ void main() {
       expect(blocked?.success, isFalse);
       expect(blocked?.message, contains('en fazla 3 açık bulmaca'));
 
-      // Completing Level 1 frees a slot (Level 2 already open -> 2/3 open: L2 & L4)
-      await tester.runAsync(
-        () => appState.completePuzzle(
-          storageKey: yesilcam.levels[0].id,
-          finalState: PuzzleSaveState(
-            puzzleId: yesilcam.levels[0].id,
-            elapsedSeconds: 40,
-            completed: true,
+      // 1. bölüm bitince 3. bölüm açılır; 2. de bitince bir yer boşalır (L3 & L4)
+      for (var i = 0; i < 2; i++) {
+        await tester.runAsync(
+          () => appState.completePuzzle(
+            storageKey: yesilcam.levels[i].id,
+            finalState: PuzzleSaveState(
+              puzzleId: yesilcam.levels[i].id,
+              elapsedSeconds: 40,
+              completed: true,
+            ),
+            isDaily: false,
           ),
-          isDaily: false,
-        ),
-      );
+        );
+        expect(appState.isLevelUnlocked(yesilcam, 2), isTrue);
+      }
       expect(appState.openUnsolvedCountForPack(yesilcam), 2);
       expect(appState.canUnlockMoreLevelsInPack(yesilcam), isTrue);
 
