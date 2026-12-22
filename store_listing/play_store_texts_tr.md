@@ -23,7 +23,7 @@ Kareli: Günlük Kare Bulmaca
 ```text
 Klasik gazete bulmacası keyfini modern, sade ve göz yormayan bir tasarımla telefonunuzda yaşayın. Kareli; internetsiz oynanabilen, tamamen Türkçe kare bulmaca ve kelime bulmaca oyunudur.
 
-İster kahve molasında kısa bir 5×5 çapraz bulmaca çözün, ister akşamları 20×20 dev bulmacalarla zihninizi dinlendirin. Her pakette özenle hazırlanmış, paket içi sıfır kelime tekrarlı özgün Türkçe bulmacalar sizi bekliyor.
+İster kahve molasında kısa bir 6×6 çapraz bulmaca çözün, ister akşamları 20×20 dev bulmacalarla zihninizi dinlendirin. Her pakette özenle hazırlanmış, paket içi sıfır kelime tekrarlı özgün Türkçe bulmacalar sizi bekliyor.
 
 KONSEPT KARE BULMACA PAKETLERİ
 Her pakette 6×6'dan 10×10'a, kolayı ve zoru karışık 20 benzersiz bölüm bulunur. Aynı paket içinde hiçbir kelime tekrar etmez:
@@ -41,6 +41,9 @@ GÜNÜN BULMACASI, PAZAR EKİ VE GÜNLÜK SIRALAMA
 90 SANİYELİK MİNİ SPRINT VE DEV BULMACALAR
 • Mini Sprint: 90 saniye içinde art arda hızlı 5×5 kelime bulmacaları çözün; her doğru kelime +5 sn, biten her tahta +15 sn ekler.
 • Dev Bulmacalar: İlerledikçe açılan 12×12, 15×15 ve 20×20 büyük çapraz bulmacaları yakınlaştırıp kaydırarak rahatça çözün.
+
+ANAGRAM
+Karışık harflerden kelimeler türetin, bulduğunuz her kelime tahtadaki yerine yerleşsin. 20 seviyenin her birinde tek bir harf havuzundan 8 ile 20 arasında kelime çıkar.
 
 İNGİLİZCE KELİME DEFTERİ
 İngilizce bulmacalarda çözdüğünüz her kelime, Türkçe anlamı ve A1–B1 seviyesiyle Kelime Defteri'ne otomatik eklenir. Anlamları gizleyip kart tekrarıyla öğrendiğiniz kelimeleri pekiştirebilirsiniz.
@@ -86,6 +89,13 @@ FatalSoft Inc.
   - **Veri silme talebi:** Evet. Uygulamada *Profil ve Ayarlar → Hesabı ve Bulut Verilerini Sil*,
     web'de `https://fthapaydin.github.io/konsept_bulmaca/delete-account.html`.
   - Reklam (AdMob) eklendiğinde bu bölüm ve gizlilik politikası yeniden güncellenmeli.
+
+- **Görseller:** Hepsi gerçek uygulamadan alınır ve şu iki komutla yeniden üretilir:
+  `flutter test tools/capture_store_screenshots_test.dart`, ardından `python tools/compose_store_images.py`.
+  - Öne çıkan görsel: `feature_graphic_1024x500.png` · Simge: `app_icon_512x512.png`
+  - Telefon: `screenshots/` · 7 inç tablet: `tablet_7_inch/` · 10 inç tablet: `tablet_10_inch/`
+    (her birinde 8 görsel, 1440×2560). Dosya numarası yükleme sırasıdır.
+  - `foldable/` yalnızca katlanabilir ekran denetimi içindir, Play Console'a yüklenmez.
 
 ---
 

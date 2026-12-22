@@ -608,7 +608,7 @@ class _PreviewCloudSyncService implements CloudSyncService {
       !failNetwork;
 
   @override
-  Future<void> deleteCloudProfile(String uid) async {}
+  Future<bool> deleteCloudProfile(String uid) async => true;
 
   @override
   Future<Map<String, dynamic>?> fetchLiveDailyPuzzleJson(String dateKey) async =>
