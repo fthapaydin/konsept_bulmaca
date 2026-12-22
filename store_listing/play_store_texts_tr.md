@@ -4,7 +4,7 @@ Aşağıdaki metinler Google Play Console karakter sınırlarına ve mağaza pol
 
 ---
 
-## 1. Uygulama Adı *(maks. 30 karakter — 28/30)*
+## 1. Uygulama Adı *(maks. 30 karakter — 27/30)*
 ```text
 Kareli: Günlük Kare Bulmaca
 ```
@@ -12,9 +12,9 @@ Kareli: Günlük Kare Bulmaca
 
 ---
 
-## 2. Kısa Açıklama *(maks. 80 karakter — 79/80)*
+## 2. Kısa Açıklama *(maks. 80 karakter — 80/80)*
 ```text
-İnternetsiz Türkçe kare bulmaca ve kelime oyunu. Yeşilçam, kültür ve İngilizce.
+İnternetsiz Türkçe kare bulmaca, anagram ve kelime oyunu. Yeşilçam ve İngilizce.
 ```
 
 ---
@@ -23,10 +23,10 @@ Kareli: Günlük Kare Bulmaca
 ```text
 Klasik gazete bulmacası keyfini modern, sade ve göz yormayan bir tasarımla telefonunuzda yaşayın. Kareli; internetsiz oynanabilen, tamamen Türkçe kare bulmaca ve kelime bulmaca oyunudur.
 
-İster kahve molasında kısa bir 6×6 çapraz bulmaca çözün, ister akşamları 20×20 dev bulmacalarla zihninizi dinlendirin. Her pakette özenle hazırlanmış, paket içi sıfır kelime tekrarlı özgün Türkçe bulmacalar sizi bekliyor.
+İster kahve molasında kısa bir 6×6 çapraz bulmaca çözün, ister akşamları 20×20 dev bulmacalarla zihninizi dinlendirin. Beş pakette özenle hazırlanmış 100 özgün bölüm sizi bekliyor.
 
 KONSEPT KARE BULMACA PAKETLERİ
-Her pakette 6×6'dan 10×10'a, kolayı ve zoru karışık 20 benzersiz bölüm bulunur. Aynı paket içinde hiçbir kelime tekrar etmez:
+Her pakette 6×6'dan 10×10'a, kolayı ve zoru karışık 20 bölüm bulunur. Paketlerde aynı kelime iki kez sorulmaz. Takıldığınızda geçebileceğiniz bir bölüm daha açıktır:
 • Yeşilçam Klasikleri: Unutulmaz Türk filmleri, efsane oyuncular ve hafızalara kazınan replikler
 • Türkiye & Mutfak: Şehirler, yöresel yemekler, tarih, coğrafya ve kültürel miras
 • Genel Kültür & Bilim: Uzay, edebiyat, sanat, teknoloji ve spor soruları
@@ -35,11 +35,12 @@ Her pakette 6×6'dan 10×10'a, kolayı ve zoru karışık 20 benzersiz bölüm b
 GÜNÜN BULMACASI, PAZAR EKİ VE GÜNLÜK SIRALAMA
 • Her gün taze bir günlük bulmaca yayınlanır; kaçırdığınız günleri Günlük Arşiv'den tamamlayabilirsiniz.
 • Pazar günleri açılan 10×10 boyutundaki büyük Pazar Eki ile hafta sonu gazete bulmacası keyfini yaşayın.
-• Bir gün ara verirseniz Seri Kalkanı günlük serinizi otomatik korur.
+• Mağazadan altınla aldığınız Seri Kalkanı, bir gün ara verseniz de günlük serinizi korur.
+• Bu bölümdeki bulmacalar için internet bağlantısı gerekir.
 • İsterseniz Günün Sıralaması'na katılıp ipucusuz çözüm sürenizi diğer oyuncularla karşılaştırabilirsiniz.
 
 90 SANİYELİK MİNİ SPRINT VE DEV BULMACALAR
-• Mini Sprint: 90 saniye içinde art arda hızlı 5×5 kelime bulmacaları çözün; her doğru kelime +5 sn, biten her tahta +15 sn ekler.
+• Mini Sprint: 90 saniyeyle başlayın, 40 farklı 5×5 tahtayı art arda çözün; her doğru kelime +5 sn, biten her tahta +15 sn ekler.
 • Dev Bulmacalar: İlerledikçe açılan 12×12, 15×15 ve 20×20 büyük çapraz bulmacaları yakınlaştırıp kaydırarak rahatça çözün.
 
 ANAGRAM
@@ -51,13 +52,13 @@ Karışık harflerden kelimeler türetin, bulduğunuz her kelime tahtadaki yerin
 RAHAT OYNANIŞ VE KİŞİSELLEŞTİRME
 • Yüksek kontrastlı soru kartı ve tek dokunuşla kesişen soru geçişi
 • Harf açma, kelime açma, hatalı harfleri gösteren Kontrol ve 30 adımlık Geri Al
-• İpucusuz ardışık doğru kelimelerde kombo ödülü ve Puan Mağazası
+• İpucusuz ardışık doğru kelimelerde kombo ödülü, altın ve puanla ipucu alabileceğiniz Mağaza
 • Açık / Koyu (Gece) tema, Normal / Büyük / Çok Büyük yazı boyutu ve 10 arka plan teması
 • Türkçe Q ve F klavye düzeni, kapatılabilen anında hata uyarısı, kronometre ve isteğe bağlı günlük hatırlatma
 • Çözümü ele vermeden gazete küpürü tarzında sonuç paylaşma
 
 İNTERNETSİZ VE HESAPSIZ BAŞLAYIN
-Tüm paketleri ve dev bulmacaları internetsiz (çevrimdışı) ve üye olmadan hemen oynayabilirsiniz. İsterseniz ilerlemenizi, yıldızlarınızı ve kelime defterinizi Google hesabınızla güvenle yedekleyebilirsiniz.
+Bulmaca paketlerini, Anagram'ı, Mini Sprint'i ve Dev Bulmacaları internetsiz (çevrimdışı) ve üye olmadan hemen oynayabilirsiniz. İsterseniz ilerlemenizi, yıldızlarınızı ve kelime defterinizi Google hesabınızla güvenle yedekleyebilirsiniz.
 
 Zeka oyunu ve klasik Türkçe kare bulmaca severler için özenle hazırlandı.
 Görüş ve önerileriniz için: fatalsoft.inc@gmail.com
