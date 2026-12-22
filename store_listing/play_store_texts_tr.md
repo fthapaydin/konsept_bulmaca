@@ -99,7 +99,39 @@ FatalSoft Inc.
 
 ---
 
-## 5. Sürüm Notları — `v1.0.4` (`versionCode: 5`, maks. 500 karakter)
+## 5. Sürüm Notları — `v1.0.6` (`versionCode: 7`, maks. 500 karakter)
+
+`1.0.4`ten bu yana oyuncunun fark edeceği değişiklikleri anlatır.
+
+### Türkçe (`tr-TR` — 464/500 karakter)
+```text
+Kareli 1.0.6 yenilikleri:
+
+• Anagram: Karışık harflerden kelime türettiğiniz 20 seviyelik yeni mod.
+• Daha dolu bulmacalar: Paketlerde çok daha fazla kelime var, zorluk dengelendi.
+• Her pakette en az iki bölüm hep açık; takılınca diğerine geçin.
+• Mini Sprint 40 tahtaya çıktı, tahtalar daha geç tekrar ediyor.
+• İpucu okları çözülmüş soruları atlıyor.
+• Seri, altın, bulut yedeği ve sıralama hataları giderildi.
+• Küçük ekran ve büyük yazıda taşmalar düzeltildi.
+```
+
+### İngilizce (`en-US` — 446/500 karakter)
+```text
+What's new in Kareli 1.0.6:
+
+• Anagram: a new 20-level mode where you build words from mixed letters.
+• Fuller puzzles: many more words in every pack, with better balanced difficulty.
+• At least two levels stay open in each pack, so you can switch when stuck.
+• Mini Sprint now has 40 boards.
+• Clue arrows skip solved clues.
+• Fixed streak, coin, cloud backup and leaderboard issues.
+• Fixed layout problems on small screens and with large text.
+```
+
+---
+
+## 6. Önceki Sürüm Notları — `v1.0.4` (`versionCode: 5`)
 
 ### Türkçe (`tr-TR` — 420/500 karakter)
 ```text
@@ -124,7 +156,7 @@ What's new in Kareli 1.0.4:
 
 ---
 
-## 6. Önceki Sürüm Notları — `v1.0.3` (`versionCode: 4`)
+## 7. Önceki Sürüm Notları — `v1.0.3` (`versionCode: 4`)
 
 ### Türkçe (`tr-TR` — 419/500 karakter)
 ```text
