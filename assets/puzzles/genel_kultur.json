@@ -57,8 +57,8 @@
           "direction": "down",
           "row": 0,
           "col": 2,
-          "answer": "ORMAN",
-          "clue": "Ağaçlarla kaplı geniş alan"
+          "answer": "ZAMAN",
+          "clue": "Saatle ölçtüğümüz, geçmişten geleceğe akan kavram"
         },
         {
           "number": 4,
@@ -161,8 +161,8 @@
           "direction": "across",
           "row": 2,
           "col": 2,
-          "answer": "SES",
-          "clue": "Maddesel ortamda titreşimle yayılan dalga"
+          "answer": "SİS",
+          "clue": "Yere yakın su damlacıklarının görüşü azalttığı hava olayı"
         },
         {
           "number": 5,
@@ -317,8 +317,8 @@
           "direction": "down",
           "row": 0,
           "col": 4,
-          "answer": "ALTIN",
-          "clue": "Kimyasal simgesi Au olan değerli sarı metal"
+          "answer": "ANTEN",
+          "clue": "Radyo dalgalarını alan veya yayan düzenek"
         },
         {
           "number": 3,
@@ -357,16 +357,16 @@
           "direction": "across",
           "row": 3,
           "col": 0,
-          "answer": "KALE",
-          "clue": "Futbolda iki direk ve üst direkle çevrili ağlı çerçeve"
+          "answer": "KOTA",
+          "clue": "Bir ürünün ithalatına konan miktar sınırı"
         },
         {
           "number": 5,
           "direction": "across",
           "row": 4,
           "col": 3,
-          "answer": "MAÇ",
-          "clue": "İki takım veya sporcu arasındaki resmi karşılaşma"
+          "answer": "SAÇ",
+          "clue": "İnsan başını kaplayan, keratinden oluşan kıllar"
         },
         {
           "number": 6,
@@ -381,8 +381,8 @@
           "direction": "down",
           "row": 0,
           "col": 3,
-          "answer": "SİNEMA",
-          "clue": "Yedinci sanat olarak adlandırılan hareketli görüntü sanatı"
+          "answer": "PİYASA",
+          "clue": "Ekonomide alıcılarla satıcıların buluştuğu ortam"
         },
         {
           "number": 2,
@@ -469,8 +469,8 @@
           "direction": "down",
           "row": 3,
           "col": 1,
-          "answer": "TUZ",
-          "clue": "Sodyum klorürün günlük yaşamımızdaki adı"
+          "answer": "TOZ",
+          "clue": "Havada uçuşan çok küçük katı parçacıklar"
         }
       ]
     },
@@ -710,7 +710,7 @@
           "row": 4,
           "col": 1,
           "answer": "ANDLAR",
-          "clue": "Güney Amerika boyunca uzanan en uzun sıradağ zinciri"
+          "clue": "Güney Amerika’nın batısı boyunca uzanan sıra dağlar"
         },
         {
           "number": 6,
@@ -718,7 +718,7 @@
           "row": 6,
           "col": 0,
           "answer": "BASKET",
-          "clue": "Potaya top atarak sayı kazanılan salon sporu"
+          "clue": "Topun potadan geçmesiyle kazanılan sayı"
         },
         {
           "number": 1,
@@ -1111,7 +1111,7 @@
           "row": 2,
           "col": 5,
           "answer": "HARİTA",
-          "clue": "Yeryüzünün ölçekli ve düzlem üzerine çizilmiş modeli"
+          "clue": "Yeryüzünü belirli bir ölçekte gösteren çizim"
         },
         {
           "number": 5,
@@ -1137,8 +1137,8 @@
           "direction": "across",
           "row": 0,
           "col": 0,
-          "answer": "SAHNE",
-          "clue": "Tiyatro ve konserlerde performansın sergilendiği alan"
+          "answer": "SAHRA",
+          "clue": "Kuzey Afrika’yı boydan boya kaplayan büyük çöl"
         },
         {
           "number": 4,
@@ -1161,8 +1161,8 @@
           "direction": "across",
           "row": 5,
           "col": 4,
-          "answer": "CİVA",
-          "clue": "Oda sıcaklığında sıvı halde bulunan tek metal"
+          "answer": "VİDA",
+          "clue": "Tornavidayla sıkılan, yivli bağlantı parçası"
         },
         {
           "number": 8,

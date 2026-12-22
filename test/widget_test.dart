@@ -243,12 +243,12 @@ void main() {
       final c5 = ComboEconomy.rewardFor(5);
       final c10 = ComboEconomy.rewardFor(10);
 
-      expect(c1.coins, 2);
-      expect(c2.coins, 4);
-      expect(c3.coins, 7);
-      expect(c4.coins, 10);
-      expect(c5.coins, 12);
-      expect(c10.coins, 15);
+      expect(c1.coins, 1);
+      expect(c2.coins, 2);
+      expect(c3.coins, 3);
+      expect(c4.coins, 4);
+      expect(c5.coins, 5);
+      expect(c10.coins, 5);
       expect(c4.score, greaterThan(c3.score));
       expect(c3.score, greaterThan(c2.score));
     });
@@ -270,35 +270,52 @@ void main() {
 
   group('PuzzleRepository & Zero-Repeat Assets', () {
     test(
-        'loads 117 puzzles (4x20 concept + 15 daily + 16 sprint + 6 mega) with ZERO word repeats per pack',
+        'all 149 current boards have unique answers and consistent crossings',
         () async {
       final repo = PuzzleRepository();
       final content = await repo.loadAll();
 
-      expect(content.packs.length, 4);
+      expect(content.packs.length, 5);
       expect(content.packs.any((p) => p.id == 'atasozleri'), isFalse);
       expect(content.dailyBank.puzzles.length, 15);
       expect(content.sprintBank.items.length, 16);
       expect(content.megaBank.items.length, 6);
 
+      expect(content.sundayBank!.puzzles, hasLength(12));
       for (final pack in content.packs) {
-        expect(pack.levels.length, 20, reason: '${pack.id} must have 20 levels');
+        expect(pack.levels, hasLength(20));
         expect(pack.levels.first.rows, 5);
-        expect(pack.levels.last.rows, 8);
-
-        final seenAnswers = <String>{};
-        for (final lvl in pack.levels) {
-          for (final entry in lvl.entries) {
-            expect(
-              seenAnswers.add(entry.answer),
-              isTrue,
-              reason:
-                  'Duplicate answer "${entry.answer}" found in pack ${pack.id} level ${lvl.level}',
-            );
+        expect(pack.levels.last.rows, pack.id == 'anagram' ? 12 : 8);
+      }
+      final boards = [
+        for (final pack in content.packs) ...pack.levels,
+        ...content.dailyBank.puzzles,
+        ...content.sundayBank!.puzzles,
+        for (final item in content.megaBank.items) item.puzzle,
+        for (final item in content.sprintBank.items) item.puzzle,
+      ];
+      expect(boards, hasLength(149));
+      expect(boards.map((p) => p.id).toSet(), hasLength(boards.length));
+      final answers = <String, String>{};
+      final clues = <String>{};
+      for (final board in boards) {
+        for (final entry in board.entries) {
+          expect(answers[entry.answer], isNull,
+              reason: '${entry.answer} repeated in ${board.id}');
+          answers[entry.answer] = board.id;
+          final clue = entry.clue.replaceFirst(RegExp(r'^\[.*?\]\s*'), '');
+          if (!board.isAnagram) {
+            expect(clues.add(clue), isTrue, reason: '${board.id} repeats $clue');
+          }
+          for (final cell in entry.cells) {
+            expect(board.entryAt(cell.row, cell.col, entry.direction), entry);
+            expect(board.solutionAt(cell.row, cell.col),
+                entry.answer[entry.indexOfCell(cell.row, cell.col)]);
           }
         }
       }
 
+      expect(answers, hasLength(1199));
       for (final item in content.sprintBank.items) {
         expect(item.puzzle.rows, 5);
         expect(item.puzzle.cols, 5);
@@ -335,6 +352,41 @@ void main() {
   });
 
   group('GameController, Escalating Hints, Notebook & Mini Sprint', () {
+    test('Anagram accepts a complete pool word anywhere and pays once',
+        () async {
+      final app = _createSilentAppState();
+      await app.initialize();
+      addTearDown(app.dispose);
+      final pack = app.packsForModule('anagram').single;
+      final board = pack.levels.first;
+      final controller = GameController(
+        puzzle: board,
+        storageKey: board.id,
+        language: 'tr',
+        isDaily: false,
+        appState: app,
+        enableInternalTimer: false,
+      );
+      addTearDown(controller.dispose);
+      final first = board.entries.last;
+      final beforeCoins = app.coins;
+      expect(await controller.submitAnagramWord('ZZZZZZ'), AnagramWordResult.notOnBoard);
+      expect(await controller.submitAnagramWord(first.answer), AnagramWordResult.solved);
+      expect(controller.isEntrySolved(first), isTrue);
+      expect(app.coins, greaterThan(beforeCoins));
+      final afterCoins = app.coins;
+      expect(await controller.submitAnagramWord(first.answer), AnagramWordResult.alreadySolved);
+      expect(app.coins, afterCoins);
+      for (final entry in board.entries) {
+        if (!controller.isEntrySolved(entry)) {
+          await controller.submitAnagramWord(entry.answer);
+        }
+      }
+      expect(controller.isCompleted, isTrue);
+      expect(app.isLevelUnlocked(pack, 1), isTrue);
+      expect(app.stateFor(board.id)!.completed, isTrue);
+    });
+
     test(
         'awards escalating combo coins & score on consecutive solved words and unlocks next level',
         () async {
@@ -376,7 +428,7 @@ void main() {
       expect(appState.coins, greaterThan(startCoins));
       expect(receivedReward, isNotNull);
       expect(receivedReward!.comboCoinsEarned, controller.sessionComboCoins);
-      expect(receivedReward!.scoreEarned, greaterThan(100));
+      expect(receivedReward!.scoreEarned, greaterThan(45));
       expect(appState.isLevelUnlocked(yesilcam, 1), isTrue);
 
       controller.dispose();
@@ -574,8 +626,8 @@ void main() {
         rewardMultiplier: AppState.sundayRewardMultiplier,
       );
       expect(reward.stars, 3);
-      expect(reward.coinsEarned, (3 * 5 + 10) * 4);
-      expect(appState.coins - coinsBefore, 100);
+      expect(reward.coinsEarned, (3 * 2 + 8) * 4);
+      expect(appState.coins - coinsBefore, 56);
       expect(appState.isTodaySundayCompleted, isTrue);
       // Pazar Eki günlük seriyi etkilemez.
       expect(appState.isTodayDailyCompleted, isFalse);
@@ -611,7 +663,7 @@ void main() {
       expect(same.scoreEarned, 0);
       expect(appState.score, scoreAfterFirst);
       final better = await solve(0); // 3 yıldız: rekor
-      expect(better.scoreEarned, 20);
+      expect(better.scoreEarned, 10);
       appState.dispose();
     });
 
@@ -664,6 +716,159 @@ void main() {
         cloud: const PlayerProfile(dailyStreak: 4, lastDailyDate: '2026-12-18'),
       );
       expect(tie.dailyStreak, 4);
+    });
+
+    test('archive and word totals follow calendar days and the actual boards',
+        () async {
+      final app = _createSilentAppState(clock: () => DateTime(2028, 3, 5));
+      await app.initialize();
+      addTearDown(app.dispose);
+      expect(app.dailyArchiveEntries.first.dateKey, '2028-03-05');
+      expect(app.dailyArchiveEntries[5].dateKey, '2028-02-29');
+      expect(app.dailyArchiveEntries.last.dateKey, '2028-02-20');
+      final daily = app.todayDailyPuzzle!;
+      final sunday = app.todaySundayPuzzle!;
+      for (final board in [daily, sunday]) {
+        await app.completePuzzle(
+          storageKey: board == daily
+              ? app.todayDailyStorageKey
+              : app.todaySundayStorageKey,
+          finalState: PuzzleSaveState(puzzleId: board.id, completed: true),
+          isDaily: board == daily,
+        );
+      }
+      expect(app.totalWordsSolved, daily.entries.length + sunday.entries.length);
+      expect(app.totalSolvedPuzzles, 2);
+    });
+
+    test('old saves resume on their original board after content updates',
+        () async {
+      final app = _createSilentAppState();
+      await app.initialize();
+      addTearDown(app.dispose);
+      final level = app.packs.first.levels[5];
+      expect(level.entries.map((e) => e.answer), contains('PARK'));
+      await app.savePuzzleProgress(level.id, PuzzleSaveState.fromJson({
+        'puzzleId': level.id,
+        'letters': {'0,0': 'B'},
+        'lockedCells': ['0,0'],
+      }));
+      final c = GameController(
+        appState: app,
+        puzzle: level,
+        storageKey: level.id,
+        isDaily: false,
+        language: 'tr',
+        enableInternalTimer: false,
+      );
+      addTearDown(c.dispose);
+      expect(c.puzzle.solutionAt(0, 0), 'B');
+      expect(c.puzzle.entries.map((e) => e.answer), contains('BANK'));
+      expect(c.isLocked(0, 0), isTrue);
+      c.pauseTimer();
+      expect(app.stateFor(level.id)!.toJson()['edition'], 1);
+    });
+
+    test('daily reset keeps time, hint costs and ranking restrictions',
+        () async {
+      final app = _createSilentAppState();
+      await app.initialize();
+      addTearDown(app.dispose);
+      final level = app.todayDailyPuzzle!;
+      final key = app.todayDailyStorageKey;
+      await app.savePuzzleProgress(key, PuzzleSaveState(
+        puzzleId: level.id,
+        elapsedSeconds: 41,
+        hintsUsed: 1,
+        letterPaidHints: 1,
+        mistakesCount: 2,
+      ));
+      final c = GameController(
+        appState: app,
+        puzzle: level,
+        storageKey: key,
+        isDaily: true,
+        language: 'tr',
+        enableInternalTimer: false,
+      );
+      addTearDown(c.dispose);
+      await c.resetBoard();
+      expect(c.elapsedSeconds, 41);
+      expect(c.hintsUsed, 1);
+      expect(c.nextLetterHintCoins, 15);
+      expect(c.mistakesCount, 2);
+      expect(app.todayDailyUsedHints, isTrue);
+    });
+
+    test('a successful paid check persists the next price immediately',
+        () async {
+      final app = _createSilentAppState();
+      await app.initialize();
+      addTearDown(app.dispose);
+      final level = app.packs.first.levels.first;
+      final c = GameController(
+        appState: app,
+        puzzle: level,
+        storageKey: level.id,
+        isDaily: false,
+        language: 'tr',
+        enableInternalTimer: false,
+      );
+      addTearDown(c.dispose);
+      final cell = c.selectedCell;
+      await c.inputLetter(level.solutionAt(cell.row, cell.col)!);
+      await c.checkMistakes();
+      await c.checkMistakes();
+      expect(c.wrongMarkedCellCount, 0);
+      expect(app.stateFor(level.id)!.checkPaidHints, 1);
+    });
+
+    test('crossing answers count twice in Sprint and once each in notebook',
+        () async {
+      final app = _createSilentAppState();
+      await app.initialize();
+      addTearDown(app.dispose);
+      final data = <String, dynamic>{
+        'id': 'cross', 'level': 1, 'title': 'Test', 'difficulty': 'Test',
+        'rows': 3, 'cols': 3,
+        'revealed': [
+          {'row': 0, 'col': 1}, [2, 1], [1, 0], [1, 2],
+        ],
+        'entries': [
+          {'row': 0, 'col': 1, 'number': 1, 'direction': 'down',
+            'answer': 'CAT', 'clue': 'Kedi (A1)'},
+          {'row': 1, 'col': 0, 'number': 2, 'direction': 'across',
+            'answer': 'HAT', 'clue': 'Şapka (A1)'},
+        ],
+      };
+      final board = CrosswordPuzzle.fromJson(data);
+      var solved = 0;
+      GameController controller() => GameController(
+        appState: app,
+        puzzle: board,
+        storageKey: board.id,
+        isDaily: false,
+        language: 'en',
+        persistSession: false,
+        enableInternalTimer: false,
+        onWordSolved: (_, _, _, words) => solved += words,
+      );
+      final sprint = controller();
+      addTearDown(sprint.dispose);
+      await sprint.inputLetter('A');
+      expect(sprint.isCompleted, isTrue);
+      expect(solved, 2);
+      expect(app.learnedEnglishWords.map((w) => w.timesSolved),
+          orderedEquals([1, 1]));
+      final hinted = controller();
+      addTearDown(hinted.dispose);
+      await hinted.inputLetter('Z');
+      expect(hinted.hasWrongCompletedWord, isTrue);
+      await hinted.revealActiveWord();
+      expect(hinted.hasWrongCompletedWord, isFalse);
+      expect(app.learnedEnglishWords.map((w) => w.timesSolved),
+          orderedEquals([2, 2]));
+      expect(solved, 2);
     });
 
     test('daily finished after midnight still counts for the streak', () async {
@@ -783,6 +988,17 @@ void main() {
         dailyDateKey: hinted.todayDateKey,
       );
       await Future<void>.delayed(Duration.zero);
+      expect(hinted.todayDailyUsedHints, isTrue);
+      await hinted.savePuzzleProgress(
+        hinted.todayDailyStorageKey,
+        PuzzleSaveState(puzzleId: daily.id),
+      );
+      expect(hinted.todayDailyUsedHints, isTrue);
+      await hinted.completePuzzle(
+        storageKey: hinted.todayDailyStorageKey,
+        finalState: PuzzleSaveState(puzzleId: daily.id, completed: true),
+        isDaily: true,
+      );
       expect(hinted.todayDailyUsedHints, isTrue);
       expect((await hinted.fetchTodayLeaderboard())!, isEmpty);
       hinted.dispose();
@@ -1004,6 +1220,8 @@ void main() {
 
       expect(controller.isCompleted, isTrue);
       expect(appState.learnedEnglishCount, lvl1.entries.length);
+      expect(appState.learnedEnglishWords.map((w) => w.timesSolved),
+          everyElement(1));
 
       final firstWord = appState.learnedEnglishWords.first;
       expect(firstWord.meaning, isNotEmpty);
@@ -1018,13 +1236,20 @@ void main() {
       final isRecord = await appState.recordSprintResult(
         sprintScore: 360,
         puzzlesSolved: 3,
-        coinsBonus: 45,
-        maxCombo: 5,
+          maxCombo: 5,
       );
       expect(isRecord, isTrue);
       expect(appState.bestSprintScore, 360);
       expect(appState.bestSprintPuzzles, 3);
       expect(appState.bestCombo, greaterThanOrEqualTo(5));
+      final coinsAfter = appState.coins;
+      final scoreAfter = appState.score;
+      expect(await appState.recordSprintResult(
+        sprintScore: 360, puzzlesSolved: 3, maxCombo: 5,
+      ), isFalse);
+      expect(appState.coins, coinsAfter);
+      expect(appState.score, scoreAfter);
+      expect(appState.sprintRewardFor(410).coins, 1);
 
       controller.dispose();
       appState.dispose();
@@ -1259,7 +1484,7 @@ void main() {
       expect(appState.isTodayDailyCompleted, isTrue);
       expect(appState.dailyStreak, 1);
       expect(reward!.stars, 3);
-      expect(reward!.coinsEarned, 50);
+      expect(reward!.coinsEarned, 28);
       expect(reward!.newDailyStreak, 1);
 
       controller.dispose();
@@ -1268,6 +1493,42 @@ void main() {
   });
 
   group('Widget Flow Smoke Tests', () {
+    testWidgets('late Anagram pool fits a small phone and disables used tiles',
+        (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final app = _createSilentAppState();
+      await tester.runAsync(() => app.initialize());
+      final pack = app.packsForModule('anagram').single;
+      final board = pack.levels.last;
+      await tester.pumpWidget(MaterialApp(home: GameScreen(
+        puzzle: board,
+        storageKey: board.id,
+        language: 'tr',
+        packTitle: pack.name,
+        primaryColor: pack.primaryColor,
+        secondaryColor: pack.secondaryColor,
+        surfaceColor: pack.surfaceColor,
+        isDaily: false,
+        appState: app,
+        pack: pack,
+        levelIndex: 19,
+      )));
+      await tester.pumpAndSettle();
+      expect(find.byType(ClueBanner), findsNothing);
+      final tile = find.byKey(const ValueKey('anagram_tile_0'));
+      await tester.tap(tile);
+      await tester.pump();
+      expect(tester.widget<FilledButton>(tile).onPressed, isNull);
+      await tester.tap(find.byTooltip('Son harfi sil'));
+      await tester.pump();
+      expect(tester.widget<FilledButton>(tile).onPressed, isNotNull);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      app.dispose();
+    });
     testWidgets('opens Background Gallery (10 themes) and switches cleanly',
         (tester) async {
       tester.view.physicalSize = const Size(412, 892);
@@ -1372,10 +1633,39 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
-      // 2b) Modules: English module lists its pack + notebook; Anagram is closed
+      // Anagram opens its own pack and playable grid.
       await tester.tap(find.text('Anagram'));
       await tester.pumpAndSettle();
-      expect(find.byType(ModuleScreen), findsNothing);
+      expect(find.byType(ModuleScreen), findsOneWidget);
+      await tester.tap(find.text('Türkçe Anagram'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Oyna: Seviye 1'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GameKeyboard), findsNothing);
+      expect(find.byType(ClueBanner), findsNothing);
+      final puzzle = appState.packsForModule('anagram').single.levels.first;
+      final word = puzzle.entries.first.answer;
+      final pool = puzzle.letterPool;
+      final used = <int>{};
+      for (final letter in word.split('')) {
+        final index = List.generate(pool.length, (i) => i).firstWhere(
+          (i) => !used.contains(i) && pool[i] == letter,
+        );
+        used.add(index);
+        await tester.tap(find.byKey(ValueKey('anagram_tile_$index')));
+        await tester.pump();
+      }
+      await tester.tap(find.text('Kelimeyi gönder'));
+      await tester.pumpAndSettle();
+      expect(find.text('$word bulundu!'), findsOneWidget);
+      expect(appState.stateFor(puzzle.id)!.letters.isNotEmpty, isTrue);
+      expect(find.byType(ClueBanner), findsNothing);
+      await tester.tap(find.byTooltip('Geri'));
+      await tester.pumpAndSettle();
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Geri'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('İngilizce Bulmaca'));
       await tester.pumpAndSettle();
       expect(find.byType(ModuleScreen), findsOneWidget);
@@ -1757,8 +2047,8 @@ void main() {
       }
       expect(appState.hasPendingSync, isTrue);
       expect(appState.pendingSyncCount, greaterThanOrEqualTo(2));
-      expect(appState.syncBasket.coinDelta, -75); // +25 - 100
-      expect(appState.syncBasket.scoreDelta, 120);
+      expect(appState.syncBasket.coinDelta, -86); // +14 - 100
+      expect(appState.syncBasket.scoreDelta, 45);
       expect(appState.syncStatus, SyncStatus.offlinePending);
       expect(connectivity.isWatching, isTrue);
 
@@ -1796,12 +2086,12 @@ void main() {
       // Both devices' earnings AND offline purchase reconciled:
       // coins: 460 (cloud) + (-75 offline net) = 385
       // score: 600 (cloud) + (+120 offline net) = 720
-      expect(appState.coins, 385);
-      expect(appState.score, 720);
+      expect(appState.coins, 374);
+      expect(appState.score, 645);
       expect(appState.isBackgroundUnlocked(yesilcamBg), isTrue);
       expect(appState.totalSolvedPuzzles, 3); // yesilcam_01, lvl2, yesilcam_05
-      expect(fakeCloud.store['uid_test_1']!.coins, 385);
-      expect(fakeCloud.store['uid_test_1']!.score, 720);
+      expect(fakeCloud.store['uid_test_1']!.coins, 374);
+      expect(fakeCloud.store['uid_test_1']!.score, 645);
       expect(fakeCloud.store['uid_test_1']!.puzzleStates.length, 3);
 
       appState.dispose();
@@ -2099,6 +2389,28 @@ void main() {
         isTrue,
       );
 
+      await s1.toggleLiveDaily(false);
+      expect(s1.todayDailyPuzzle!.id, isNot('live_daily_custom'));
+      expect(s1.dailyArchiveEntries.every((day) => !day.isFromCloud), isTrue);
+      expect(s1.dailyArchiveEntries.first.puzzle.id, s1.todayDailyPuzzle!.id);
+      await s1.toggleLiveDaily(true);
+      expect(s1.todayDailyPuzzle!.id, 'live_daily_custom');
+
+      // Yarım kalan canlı oyun, yedek tahtayla değiştirilemez.
+      await s1.savePuzzleProgress(
+        s1.todayDailyStorageKey,
+        const PuzzleSaveState(
+          puzzleId: 'live_daily_custom',
+          letters: {'0,0': 'K'},
+        ),
+      );
+      await s1.toggleLiveDaily(false);
+      expect(s1.todayDailyPuzzle, isNull);
+      expect(s1.dailyArchiveEntries.any((e) => e.dateKey == todayKey), isFalse);
+      await s1.toggleLiveDaily(true);
+      expect(s1.todayDailyPuzzle!.id, 'live_daily_custom');
+      expect(s1.stateFor(s1.todayDailyStorageKey)!.letters['0,0'], 'K');
+
       // 2) Buy Seri Kalkanı (Streak Freeze) from shop (max cap enforced!)
       final freezeBundle = ShopCatalog.all.firstWhere(
         (b) => b.type == ShopBundleType.streakFreeze,
@@ -2155,7 +2467,8 @@ void main() {
       await tester.runAsync(() => appState.initialize());
 
       // 1) Undo reverts typed letters without breaking locked/solved cells
-      final puzzle = appState.packs.last.levels.first; // Genel Kültür (TR)
+      final puzzle = appState.packs
+          .firstWhere((pack) => pack.id == 'genel_kultur').levels.first;
       final controller = GameController(
         puzzle: puzzle,
         storageKey: 'test_undo_${puzzle.id}',
@@ -2457,6 +2770,102 @@ void main() {
       },
     );
 
+    testWidgets('Sprint ends when the pass penalty uses the last five seconds',
+        (tester) async {
+      final app = _createSilentAppState();
+      await tester.runAsync(() => app.initialize());
+      await tester.pumpWidget(MaterialApp(home: MiniSprintScreen(appState: app)));
+      await tester.pump(const Duration(seconds: 85));
+      expect(find.text('00:05'), findsOneWidget);
+      await tester.tap(find.text('Pas (-5 sn)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Süre doldu'), findsOneWidget);
+      expect(find.text('00:00'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      app.dispose();
+    });
+
+    test('B2 words retain their level in new and legacy notebook records', () {
+      const clue = 'İplik, mesaj dizisi (B2)';
+      final parsed = LearnedWord.parseClue(clue);
+      expect(parsed.cefr, 'B2');
+      expect(parsed.meaning, 'İplik, mesaj dizisi');
+      final recovered = LearnedWord.fromJson({
+        'word': 'THREAD',
+        'meaning': clue,
+        'cefrLevel': 'A2',
+        'timesSolved': 3,
+        'isFavorite': true,
+      });
+      expect(recovered.cefrLevel, parsed.cefr);
+      expect(recovered.meaning, parsed.meaning);
+      expect(recovered.isFavorite, isTrue);
+      expect(recovered.timesSolved, 3);
+      expect(LearnedWord.parseClue('Sabah (A2-B1)').cefr, 'B1');
+    });
+
+    testWidgets('notebook respects Turkish search and empty review filters',
+        (tester) async {
+      final app = _createSilentAppState();
+      await tester.runAsync(() async {
+        await app.initialize();
+        await app.recordLearnedEnglishWords(const [
+          PuzzleEntry(
+            number: 1,
+            direction: WordDirection.across,
+            row: 0,
+            col: 0,
+            answer: 'LIGHT',
+            clue: 'Işık (A2)',
+          ),
+          PuzzleEntry(
+            number: 2,
+            direction: WordDirection.across,
+            row: 1,
+            col: 0,
+            answer: 'THREAD',
+            clue: 'İplik, mesaj dizisi (B2)',
+          ),
+        ]);
+      });
+      await tester.pumpWidget(MaterialApp(home: WordNotebookScreen(appState: app)));
+      for (final query in ['ışık', 'LİGHT']) {
+        await tester.enterText(find.byType(TextField), query);
+        await tester.pumpAndSettle();
+        expect(find.text('LIGHT'), findsOneWidget);
+      }
+      await tester.enterText(find.byType(TextField), '');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('B2').first);
+      await tester.pumpAndSettle();
+      expect(find.text('LIGHT'), findsNothing);
+      expect(find.text('THREAD'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'yok');
+      await tester.pumpAndSettle();
+      final review = find.widgetWithText(FilledButton, 'Tekrar Et');
+      expect(tester.widget<FilledButton>(review).onPressed, isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      app.dispose();
+    });
+
+    testWidgets('ready splash can be skipped without waiting for its timer',
+        (tester) async {
+      final app = _createSilentAppState();
+      await tester.runAsync(() => app.initialize());
+      await tester.pumpWidget(KonseptBulmacaApp(
+        appState: app,
+        minimumSplashDuration: KonseptBulmacaApp.defaultSplashDuration,
+      ));
+      await tester.ensureVisible(find.text('Oyuna geç'));
+      await tester.tap(find.text('Oyuna geç'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(KareliSplashView), findsNothing);
+      expect(find.text('Konsept Bulmaca'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      app.dispose();
+    });
+
     testWidgets(
       'Kareli landing splash holds for 7.5s with rotating highlights then transitions to Home',
       (tester) async {
@@ -2486,7 +2895,7 @@ void main() {
 
         // Başlangıçta landing ekranı ve ilk kart görünür
         expect(find.byType(KareliSplashView), findsOneWidget);
-        expect(find.text('4 Tematik Paket · 117 Bulmaca'), findsOneWidget);
+        expect(find.text('5 Paket · 149 Bulmaca'), findsOneWidget);
 
         // 3.5 sn: hâlâ landing ekranında, ikinci kart aktif
         await tester.pump(const Duration(milliseconds: 3500));
@@ -2530,8 +2939,8 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Oyun Kuralları'), findsOneWidget);
-        expect(find.text('Yıldız Sistemi (İpucuya Göre)'), findsOneWidget);
-        expect(find.textContaining('Harf açma 1, Kelime açma 2 ipucu'), findsOneWidget);
+        expect(find.text('Yıldızlar nasıl kazanılır?'), findsOneWidget);
+        expect(find.textContaining('Harf açmak 1, kelime açmak 2 ipucu'), findsOneWidget);
 
         // 2) Bölüm sonu ekranı 1★ için yıldız kuralı notunu gösterir, 3★ için göstermez
         await tester.pumpWidget(

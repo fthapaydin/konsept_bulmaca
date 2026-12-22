@@ -1,0 +1,3010 @@
+{
+  "2026-12-31": {
+    "id": "daily_2026-12-31",
+    "level": 1,
+    "title": "31 Aralık Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 1,
+        "col": 2,
+        "answer": "ROKA",
+        "clue": "[Mutfak] Balık sofralarının keskin kokulu yeşilliği"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "LASTİK",
+        "clue": "[Günlük Yaşam] Tekerleğin yola değen kauçuk bölümü"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "KREM",
+        "clue": "[Günlük Yaşam] Cilde sürülen yumuşak bakım ürünü"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "GÖMLEK",
+        "clue": "[Günlük Yaşam] Yakalı ve önden düğmeli üst giysisi"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "HORTUM",
+        "clue": "[Doğa] Hızla dönen, huni biçimli hava sütunu"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "SARKIT",
+        "clue": "[Doğa] Mağaranın tavanından aşağı doğru uzanan kireç taşı oluşumu"
+      }
+    ]
+  },
+  "2027-01-01": {
+    "id": "daily_2027-01-01",
+    "level": 2,
+    "title": "1 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KAFİYE",
+        "clue": "[Genel Kültür] Şiirde dize sonlarındaki ses benzerliği"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "İBRİK",
+        "clue": "[Günlük Yaşam] Uzun ince emziği olan su kabı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "TİLKİ",
+        "clue": "[Doğa] Masallarda kurnazlığıyla tanınan kızıl hayvan"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KRİPTO",
+        "clue": "[Genel Kültür] Şifreleme bilimiyle güvence altına alınan veri veya varlık"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "FAR",
+        "clue": "[Günlük Yaşam] Aracın önünde yolu aydınlatan ışık"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "YÜK",
+        "clue": "[Günlük Yaşam] Taşınan eşyanın genel adı"
+      }
+    ]
+  },
+  "2027-01-02": {
+    "id": "daily_2027-01-02",
+    "level": 3,
+    "title": "2 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "OZAN",
+        "clue": "[Genel Kültür] Halk şairine verilen ad"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "YUMURTA",
+        "clue": "[Mutfak] Sarısı ve akıyla omletin ana malzemesi"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "KARINCA",
+        "clue": "[Doğa] Koloniler hâlinde yaşayan, çalışkanlığıyla ünlü böcek"
+      },
+      {
+        "number": 8,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "BIYIK",
+        "clue": "[Yeşilçam] Dönemin ağır başlı jön ve komiserlerinin simge görünümü"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KAYIK",
+        "clue": "[Günlük Yaşam] Kürekle ilerleyen küçük su taşıtı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "AYRAN",
+        "clue": "[Türkiye] Yoğurt, su ve tuzla çırpılan ferahlatıcı içecek"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 6,
+        "answer": "TAVAN",
+        "clue": "[Günlük Yaşam] Bir odanın içten görülen üst yüzeyi"
+      },
+      {
+        "number": 7,
+        "direction": "down",
+        "row": 4,
+        "col": 2,
+        "answer": "RAY",
+        "clue": "[Günlük Yaşam] Tren tekerleklerinin üzerinde ilerlediği metal çubuk"
+      }
+    ]
+  },
+  "2027-01-03": {
+    "id": "daily_2027-01-03",
+    "level": 4,
+    "title": "3 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        6
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 1,
+        "answer": "AKSOY",
+        "clue": "[Yeşilçam] Neşeli Günler'in yönetmeni Orhan ..."
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "PLAKA",
+        "clue": "[Günlük Yaşam] Araçların harf ve rakamlardan oluşan kimlik levhası"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "PUL",
+        "clue": "[Günlük Yaşam] Posta ücretinin ödendiğini gösteren küçük kâğıt"
+      },
+      {
+        "number": 8,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "ANANAS",
+        "clue": "[Mutfak] Tepesinde yaprak demeti taşıyan tropik meyve"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "KAPLAN",
+        "clue": "[Doğa] Turuncu postunda siyah çizgiler bulunan büyük kedi"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "RAP",
+        "clue": "[Genel Kültür] Sözlerin ritimle ve konuşur gibi söylendiği müzik türü"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 6,
+        "answer": "MAKAS",
+        "clue": "[Günlük Yaşam] Birbirine bağlı iki ağızdan oluşan kesme aracı"
+      },
+      {
+        "number": 6,
+        "direction": "down",
+        "row": 2,
+        "col": 4,
+        "answer": "ALAN",
+        "clue": "[Genel Kültür] Bir yüzeyin kapladığı iki boyutlu büyüklük"
+      }
+    ]
+  },
+  "2027-01-04": {
+    "id": "daily_2027-01-04",
+    "level": 5,
+    "title": "4 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 2,
+        "answer": "ZARF",
+        "clue": "[Günlük Yaşam] Mektubun içine konduğu kâğıt kılıf"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "EDİRNE",
+        "clue": "[Türkiye] Selimiye Camii ve Kırkpınar güreşlerinin şehri"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "KAYNAK",
+        "clue": "[Doğa] Yer altı suyunun yeryüzüne çıktığı yer"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "DERE",
+        "clue": "[Doğa] Irmağa göre küçük akarsu"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "HARRAN",
+        "clue": "[Türkiye] Konik kubbeli tarihi evleriyle Şanlıurfa ilçesi"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "FRESK",
+        "clue": "[Genel Kültür] Islak sıva üzerine yapılan kalıcı duvar resmi"
+      }
+    ]
+  },
+  "2027-01-05": {
+    "id": "daily_2027-01-05",
+    "level": 6,
+    "title": "5 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "KASA",
+        "clue": "[Günlük Yaşam] Markette ödemenin yapıldığı yer"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "REVANİ",
+        "clue": "[Türkiye] İrmikle hazırlanan limon aromalı şerbetli tatlı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 1,
+        "answer": "ÇAKIL",
+        "clue": "[Doğa] Suyun aşındırarak yuvarlattığı küçük taş"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "TURP",
+        "clue": "[Mutfak] Sapasağlam kişiler için “... gibi” denilen kök sebze"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "KAVŞAK",
+        "clue": "[Günlük Yaşam] Birden fazla yolun kesiştiği yer"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "SANDIK",
+        "clue": "[Günlük Yaşam] Eşyaların saklandığı büyük kapaklı kutu"
+      }
+    ]
+  },
+  "2027-01-06": {
+    "id": "daily_2027-01-06",
+    "level": 7,
+    "title": "6 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        1
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "ZEUGMA",
+        "clue": "[Türkiye] Çingene Kızı mozaiğiyle ünlü Gaziantep antik kenti"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "LEVREK",
+        "clue": "[Doğa] Izgarası yapılan, çipurayla birlikte anılan deniz balığı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "PİYES",
+        "clue": "[Genel Kültür] Sahnelenmek için yazılan tiyatro oyunu"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "ENERJİ",
+        "clue": "[Genel Kültür] İş yapabilme yeteneği; kinetik veya potansiyel olabilir"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "GÖREME",
+        "clue": "[Türkiye] Kapadokya'nın açık hava müzesiyle ünlü beldesi"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "ATKI",
+        "clue": "[Günlük Yaşam] Kışın boyna sarılan uzun örgü"
+      }
+    ]
+  },
+  "2027-01-07": {
+    "id": "daily_2027-01-07",
+    "level": 8,
+    "title": "7 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KAKTÜS",
+        "clue": "[Doğa] Gövdesinde su depolayan dikenli çöl bitkisi"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "PORTRE",
+        "clue": "[Genel Kültür] Bir kişinin yüzünü konu alan resim"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 3,
+        "answer": "GÖK",
+        "clue": "[Doğa] Başımızın üstünde uzanan mavi kubbe, sema"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KAPTAN",
+        "clue": "[Günlük Yaşam] Gemiyi yöneten kişi"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "KORU",
+        "clue": "[Doğa] Bakımı yapılan küçük orman"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "ETEK",
+        "clue": "[Günlük Yaşam] Belden aşağı giyilen, paçasız giysi"
+      }
+    ]
+  },
+  "2027-01-08": {
+    "id": "daily_2027-01-08",
+    "level": 9,
+    "title": "8 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "MATKAP",
+        "clue": "[Günlük Yaşam] Duvara delik açan döner uçlu alet"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "SAFRAN",
+        "clue": "[Türkiye] Karabük'ün tarihi konaklı ilçesine adını veren değerli bitki"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 2,
+        "answer": "MAYA",
+        "clue": "[Mutfak] Hamurun kabarmasını sağlayan canlı kültür"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "MUSLUK",
+        "clue": "[Günlük Yaşam] Borudan akan suyu açıp kapatan düzenek"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "KORNA",
+        "clue": "[Günlük Yaşam] Taşıtta sesli uyarı veren araç"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "PANCAR",
+        "clue": "[Mutfak] Şeker üretiminde kullanılan kök bitki"
+      }
+    ]
+  },
+  "2027-01-09": {
+    "id": "daily_2027-01-09",
+    "level": 10,
+    "title": "9 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        0,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "DİKİT",
+        "clue": "[Doğa] Mağara tabanından yukarı doğru büyüyen oluşum"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 1,
+        "answer": "FREN",
+        "clue": "[Günlük Yaşam] Taşıtı yavaşlatan düzenek"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 3,
+        "col": 4,
+        "answer": "CAZ",
+        "clue": "[Genel Kültür] Doğaçlamaya dayanan, New Orleans ile anılan müzik türü"
+      },
+      {
+        "number": 8,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "ZÜĞÜRT",
+        "clue": "[Yeşilçam] Toprağını kaybedip İstanbul'a göçen ağanın filmi: ... Ağa"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "KURBAĞA",
+        "clue": "[Doğa] Yavrusuna iribaş adı verilen iki yaşamlı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "TENCERE",
+        "clue": "[Günlük Yaşam] Yemeğin ocakta piştiği kapaklı derin kap"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 6,
+        "answer": "DİZE",
+        "clue": "[Genel Kültür] Şiirin tek satırı, mısra"
+      },
+      {
+        "number": 6,
+        "direction": "down",
+        "row": 3,
+        "col": 0,
+        "answer": "TİZ",
+        "clue": "[Genel Kültür] İnce ve yüksek frekanslı ses"
+      }
+    ]
+  },
+  "2027-01-10": {
+    "id": "daily_2027-01-10",
+    "level": 11,
+    "title": "10 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        0,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "FOSİL",
+        "clue": "[Genel Kültür] Milyonlarca yıl öncesinden taşlaşarak kalan canlı izi"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "KEREVİZ",
+        "clue": "[Mutfak] Sapı ve yumrusu yenen kokulu sebze"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 6,
+        "col": 1,
+        "answer": "ORKİDE",
+        "clue": "[Doğa] Vanilyanın da ait olduğu çiçek ailesinin yaygın adı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "İSKELE",
+        "clue": "[Günlük Yaşam] Vapurun yanaştığı kıyı yapısı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "FERMUAR",
+        "clue": "[Günlük Yaşam] Bir sürgüyle açılıp kapanan dişli giysi düzeneği"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "SAVUN",
+        "clue": "[Yeşilçam] Mert ve babacan Anadolu adamlarının yüzü Kadir ..."
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 6,
+        "answer": "ZİRVE",
+        "clue": "[Doğa] Dağın en yüksek noktası, doruk"
+      }
+    ]
+  },
+  "2027-01-11": {
+    "id": "daily_2027-01-11",
+    "level": 12,
+    "title": "11 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "LAHANA",
+        "clue": "[Mutfak] Kapuska yemeğinin kat kat yapraklı sebzesi"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 1,
+        "answer": "BAKLA",
+        "clue": "[Mutfak] İç tanelerinden fava yapılan sebze"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "MERCAN",
+        "clue": "[Genel Kültür] Tropikal denizlerde renkli resifler oluşturan canlı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "ASKI",
+        "clue": "[Günlük Yaşam] Giysilerin dolapta asıldığı omuz biçimli araç"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "AMAZON",
+        "clue": "[Genel Kültür] Güney Amerika'nın dev yağmur ormanı ve nehri"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 1,
+        "answer": "BERE",
+        "clue": "[Günlük Yaşam] Başa geçirilen yumuşak, sipersiz başlık"
+      }
+    ]
+  },
+  "2027-01-12": {
+    "id": "daily_2027-01-12",
+    "level": 13,
+    "title": "12 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "TERE",
+        "clue": "[Mutfak] Küçük yapraklı ve hafif acı salata otu"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "PERGEL",
+        "clue": "[Günlük Yaşam] Bir ucu sivri, diğer ucu kalemli çember çizme aracı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "SELÇUK",
+        "clue": "[Türkiye] Efes ve Şirince'ye ev sahipliği yapan İzmir ilçesi"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "PEÇETE",
+        "clue": "[Günlük Yaşam] Sofrada el ve ağız silmek için kullanılan kâğıt veya bez"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "YENGEÇ",
+        "clue": "[Doğa] Yan yan yürüyen kıskaçlı kabuklu"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "TERLİK",
+        "clue": "[Günlük Yaşam] Evde ayağa kolayca geçirilen hafif ayakkabı"
+      }
+    ]
+  },
+  "2027-01-13": {
+    "id": "daily_2027-01-13",
+    "level": 14,
+    "title": "13 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "SÜS",
+        "clue": "[Genel Kültür] Bir şeyi güzelleştirmek için eklenen bezek"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 1,
+        "col": 2,
+        "answer": "ÖYKÜ",
+        "clue": "[Genel Kültür] Kısa ve yoğun kurgulu edebi metin, hikaye"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "PİKSEL",
+        "clue": "[Genel Kültür] Dijital bir görüntüyü oluşturan en küçük renk noktası"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "SİNCAP",
+        "clue": "[Doğa] Fındık saklayan, kabarık kuyruklu kemirgen"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "SÖZLÜK",
+        "clue": "[Genel Kültür] Kelimelerin anlamlarını alfabetik sunan başvuru kaynağı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "SÜMBÜL",
+        "clue": "[Doğa] Salkım biçiminde açan, kokulu soğanlı çiçek"
+      }
+    ]
+  },
+  "2027-01-14": {
+    "id": "daily_2027-01-14",
+    "level": 15,
+    "title": "14 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "OJE",
+        "clue": "[Genel Kültür] Tırnaklara sürülen renkli cila"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "KANYON",
+        "clue": "[Doğa] Yamaçları çok dik, derin ve dar vadi"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "PRİZMA",
+        "clue": "[Genel Kültür] Beyaz ışığı gökkuşağı renklerine ayıran cam cisim"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "OCAK",
+        "clue": "[Günlük Yaşam] Mutfağın ateş kaynağıyla aynı adı taşıyan ay"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "ESİNTİ",
+        "clue": "[Doğa] Hafifçe esen rüzgâr"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "ÇANTA",
+        "clue": "[Günlük Yaşam] Eşyaları taşımak için kullanılan saplı veya askılı kap"
+      }
+    ]
+  },
+  "2027-01-15": {
+    "id": "daily_2027-01-15",
+    "level": 16,
+    "title": "15 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "DALGIÇ",
+        "clue": "[Günlük Yaşam] Özel donanımla su altına inen kişi"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "TIPI",
+        "clue": "[Doğa] Kuvvetli rüzgârla savrulan kar yağışı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "LEYLEK",
+        "clue": "[Doğa] Çatılara yuva yapan uzun kırmızı gagalı göçmen kuş"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "ÇALI",
+        "clue": "[Doğa] Gövdesi dibinden dallanan alçak odunsu bitki"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 5,
+        "answer": "ÇİLEK",
+        "clue": "[Mutfak] Küçük tohumları dış yüzeyinde görülen kırmızı meyve"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 3,
+        "col": 0,
+        "answer": "TEL",
+        "clue": "[Genel Kültür] Gitarda titreşerek ses çıkaran ince parça"
+      }
+    ]
+  },
+  "2027-01-16": {
+    "id": "daily_2027-01-16",
+    "level": 17,
+    "title": "16 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        0,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "CAM",
+        "clue": "[Günlük Yaşam] Pencerede kullanılan saydam ve kırılgan malzeme"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "LİMAN",
+        "clue": "[Günlük Yaşam] Gemilerin sığındığı ve yük alıp boşalttığı yer"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 1,
+        "answer": "PEKİN",
+        "clue": "[Genel Kültür] Yasak Şehir'in bulunduğu Çin başkenti"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 6,
+        "col": 3,
+        "answer": "GEMİ",
+        "clue": "[Günlük Yaşam] Denizde yük veya yolcu taşıyan büyük taşıt"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "CİLT",
+        "clue": "[Genel Kültür] Kitabın yapraklarını bir arada tutan dış kapak"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "MELTEM",
+        "clue": "[Doğa] Deniz ve kara arasındaki sıcaklık farkıyla oluşan hafif rüzgâr"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "ŞEMSİYE",
+        "clue": "[Günlük Yaşam] Yağmurda başın üzerinde açılan taşınabilir örtü"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "BANU",
+        "clue": "[Yeşilçam] 80'li yılların Afrodit lakaplı sinema yıldızı ... Alkan"
+      }
+    ]
+  },
+  "2027-01-17": {
+    "id": "daily_2027-01-17",
+    "level": 18,
+    "title": "17 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        0,
+        6
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "ÇİÇEK",
+        "clue": "[Doğa] Bitkinin taç yapraklarını taşıyan üreme organı"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "ŞEKER",
+        "clue": "[Mutfak] Çaya küp veya toz hâlinde katılan tatlandırıcı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "GÖLGE",
+        "clue": "[Genel Kültür] Opak cismin arkasında ışığın ulaşamadığı karanlık alan"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "CETVEL",
+        "clue": "[Günlük Yaşam] Düz çizgi çizmeye ve uzunluk ölçmeye yarayan araç"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "ÇEKMECE",
+        "clue": "[Günlük Yaşam] Mobilyanın çekilerek açılan eşya gözü"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "KIRAĞI",
+        "clue": "[Doğa] Soğuk gecelerde yapraklarda oluşan ince buz kristalleri"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "ŞAL",
+        "clue": "[Günlük Yaşam] Omuzlara alınan geniş dokuma örtü"
+      }
+    ]
+  },
+  "2027-01-18": {
+    "id": "daily_2027-01-18",
+    "level": 19,
+    "title": "18 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        1,
+        1
+      ]
+    ],
+    "entries": [
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "FATURA",
+        "clue": "[Günlük Yaşam] Satılan malın miktarını ve tutarını gösteren belge"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "MANDAL",
+        "clue": "[Günlük Yaşam] Çamaşırı ipe tutturan küçük yaylı araç"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "FEYZO",
+        "clue": "[Yeşilçam] Ağalık düzenini hicveden başyapıt karakteri Kibar ..."
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "KARATE",
+        "clue": "[Genel Kültür] Boş el anlamına gelen Uzak Doğu dövüş sanatı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "KUNDUZ",
+        "clue": "[Doğa] Dallarla akarsuya set kuran kemirgen"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "HAVLU",
+        "clue": "[Günlük Yaşam] Yıkandıktan sonra kurulanmaya yarayan emici kumaş"
+      }
+    ]
+  },
+  "2027-01-19": {
+    "id": "daily_2027-01-19",
+    "level": 20,
+    "title": "19 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 1,
+        "answer": "KARGA",
+        "clue": "[Doğa] Siyah tüyleri ve gaklamasıyla tanınan kuş"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "ZÜRAFA",
+        "clue": "[Doğa] Boynu en uzun kara hayvanı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 2,
+        "answer": "KOLA",
+        "clue": "[Mutfak] Koyu renkli, gazlı meşrubat"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "YAPRAK",
+        "clue": "[Doğa] Bitkinin genellikle yeşil ve yassı bölümü"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "MAĞARA",
+        "clue": "[Doğa] Kayaların içinde oluşan doğal yer altı boşluğu"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 0,
+        "answer": "ÖZET",
+        "clue": "[Genel Kültür] Bir eserin ana hatlarını veren kısa anlatım"
+      }
+    ]
+  },
+  "2027-01-20": {
+    "id": "daily_2027-01-20",
+    "level": 21,
+    "title": "20 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "RESSAM",
+        "clue": "[Genel Kültür] Tuval üzerine renklerle eser üreten sanatçı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "DEFTER",
+        "clue": "[Günlük Yaşam] Not tutmak için birleştirilmiş boş sayfalar"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "SENAR",
+        "clue": "[Yeşilçam] 'Cumhuriyetin divası' diye anılan Müzeyyen ..."
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "SIRT",
+        "clue": "[Doğa] İki yamacın birleştiği uzun yükselti"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "METRE",
+        "clue": "[Genel Kültür] Uluslararası temel uzunluk ölçüsü birimi"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 1,
+        "answer": "MEŞE",
+        "clue": "[Doğa] Palamut veren orman ağacı"
+      }
+    ]
+  },
+  "2027-01-21": {
+    "id": "daily_2027-01-21",
+    "level": 22,
+    "title": "21 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        4,
+        1
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "TÜNEL",
+        "clue": "[Günlük Yaşam] Dağın altından açılan geçit"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "DEVE",
+        "clue": "[Doğa] Hörgücünde yağ depolayan çöl hayvanı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 3,
+        "answer": "KEK",
+        "clue": "[Mutfak] Dilimlenerek sunulan kabarık çay saati tatlısı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "MÜCVER",
+        "clue": "[Türkiye] Kabak ve dereotuyla yapılan kızartma"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "ZEYBEK",
+        "clue": "[Türkiye] Ege bölgesinin ağır ve heybetli halk oyunu"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "İNEK",
+        "clue": "[Doğa] Sütü için yetiştirilen dişi sığır"
+      }
+    ]
+  },
+  "2027-01-22": {
+    "id": "daily_2027-01-22",
+    "level": 23,
+    "title": "22 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "ÇAPA",
+        "clue": "[Genel Kültür] Toprağı kabartmak için kullanılan el aleti"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "ÇARŞAF",
+        "clue": "[Günlük Yaşam] Yatağın üzerine serilen ince örtü"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "TARAK",
+        "clue": "[Günlük Yaşam] Saç düzeltmeye yarayan dişli araç"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "PIRASA",
+        "clue": "[Mutfak] Soğana benzeyen uzun, beyaz ve yeşil kış sebzesi"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 4,
+        "answer": "PANDA",
+        "clue": "[Doğa] Bambuyla beslenen siyah beyaz ayı"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 0,
+        "answer": "ÇIĞ",
+        "clue": "[Doğa] Yamaçtan kopup hızla kayan kar kütlesi"
+      }
+    ]
+  },
+  "2027-01-23": {
+    "id": "daily_2027-01-23",
+    "level": 24,
+    "title": "23 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        6
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "ÇİZME",
+        "clue": "[Günlük Yaşam] Koncu baldırı saran uzun ayakkabı"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "CADDE",
+        "clue": "[Günlük Yaşam] Şehir içinde geniş ve işlek yol"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "BUZAĞI",
+        "clue": "[Doğa] Sığırın yeni doğmuş yavrusu"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 6,
+        "col": 4,
+        "answer": "MUZ",
+        "clue": "[Mutfak] Heyvenkler hâlinde yetişen sarı kabuklu tropik meyve"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "ELEK",
+        "clue": "[Günlük Yaşam] Unu topaklarından ayıran ince gözenekli araç"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "LAMBA",
+        "clue": "[Günlük Yaşam] Işık veren aydınlatma aracı"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "CEZVE",
+        "clue": "[Günlük Yaşam] Türk kahvesi pişirilen uzun saplı kap"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 4,
+        "answer": "DÜĞÜM",
+        "clue": "[Günlük Yaşam] İpin bağlanarak sıkıştırıldığı yer"
+      }
+    ]
+  },
+  "2027-01-24": {
+    "id": "daily_2027-01-24",
+    "level": 25,
+    "title": "24 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        4,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "SKEÇ",
+        "clue": "[Genel Kültür] Kısa, çoğu zaman güldürü amaçlı sahne oyunu"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 4,
+        "answer": "TAY",
+        "clue": "[Doğa] Atın yavrusu"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "ÇOLPAN",
+        "clue": "[Yeşilçam] Sadri Alışık'ın eşi olan oyuncu ... İlhan"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 6,
+        "col": 1,
+        "answer": "SEPET",
+        "clue": "[Günlük Yaşam] Hasırdan örülen, kulplu taşıma kabı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "BEZELYE",
+        "clue": "[Mutfak] Yeşil bir kılıfın içinden çıkan yuvarlak taneli sebze"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "KLARNET",
+        "clue": "[Genel Kültür] Tek kamışlı, genellikle siyah gövdeli nefesli çalgı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "SERÇE",
+        "clue": "[Doğa] Şehirlerde sık görülen küçük, kahverengi kuş"
+      }
+    ]
+  },
+  "2027-01-25": {
+    "id": "daily_2027-01-25",
+    "level": 26,
+    "title": "25 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        1,
+        1
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "CİRİT",
+        "clue": "[Genel Kültür] Hem geleneksel atlı sporumuz hem olimpik atma branşı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 1,
+        "answer": "GÖLET",
+        "clue": "[Doğa] Küçük göl veya yapay su birikintisi"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "LAK",
+        "clue": "[Genel Kültür] Ahşaba parlaklık kazandıran cila"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "BİNGÖL",
+        "clue": "[Türkiye] Yüzen adalarıyla meşhur Doğu Anadolu ili"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 3,
+        "answer": "İPLİK",
+        "clue": "[Günlük Yaşam] Dikişte kullanılan ince ve uzun lif demeti"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "ATIF",
+        "clue": "[Yeşilçam] Al Yazmalım ve Aaahh Belinda'nın usta yönetmeni ... Yılmaz"
+      }
+    ]
+  },
+  "2027-01-26": {
+    "id": "daily_2027-01-26",
+    "level": 27,
+    "title": "26 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "OTOBÜS",
+        "clue": "[Günlük Yaşam] Çok sayıda yolcu taşıyan büyük kara aracı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "YARASA",
+        "clue": "[Doğa] Kanatlarıyla uçabilen, baş aşağı uyuyan memeli"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 2,
+        "answer": "ÇATI",
+        "clue": "[Genel Kültür] Bir binanın en üst örtüsü"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "TABAK",
+        "clue": "[Günlük Yaşam] Yemeğin servis edildiği yayvan kap"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "SIRA",
+        "clue": "[Genel Kültür] Öğrencilerin sınıfta oturduğu uzun okul mobilyası"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 3,
+        "answer": "KAYA",
+        "clue": "[Genel Kültür] Büyük ve sert taş kütlesi"
+      }
+    ]
+  },
+  "2027-01-27": {
+    "id": "daily_2027-01-27",
+    "level": 28,
+    "title": "27 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KOVA",
+        "clue": "[Günlük Yaşam] Su taşımaya yarayan üstten kulplu kap"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "KİRPİ",
+        "clue": "[Doğa] Tehlike anında dikenli bir topa dönüşen hayvan"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 2,
+        "answer": "SİRK",
+        "clue": "[Genel Kültür] Cambazların ve palyaçoların gösteri yaptığı yer"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "VİRÜS",
+        "clue": "[Genel Kültür] Sadece canlı konak içinde çoğalabilen mikroskobik etken"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 4,
+        "answer": "LİTRE",
+        "clue": "[Genel Kültür] Sıvıların hacmini ölçmek için kullanılan birim"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 0,
+        "answer": "KOLİ",
+        "clue": "[Günlük Yaşam] Kargoda kullanılan büyük karton kutu"
+      }
+    ]
+  },
+  "2027-01-28": {
+    "id": "daily_2027-01-28",
+    "level": 29,
+    "title": "28 Ocak Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        0,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 1,
+        "answer": "HAVUÇ",
+        "clue": "[Mutfak] Tavşanla özdeşleşen turuncu kök sebze"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "DÜZİNE",
+        "clue": "[Genel Kültür] On iki parçadan oluşan takım"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 2,
+        "answer": "MİM",
+        "clue": "[Genel Kültür] Sözsüz tiyatroda yalnızca jestlerle oynayan sanatçı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "VECİHİ",
+        "clue": "[Yeşilçam] Gülen Gözler’de uçağıyla eve dalan âşık pilot"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "ÇİMEN",
+        "clue": "[Doğa] Yeri yeşil bir örtü gibi kaplayan kısa otlar"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "AYDER",
+        "clue": "[Türkiye] Rize Çamlıhemşin'in sisli ve yeşil yaylası"
+      }
+    ]
+  },
+  "2027-01-29": {
+    "id": "daily_2027-01-29",
+    "level": 30,
+    "title": "29 Ocak Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "PAZI",
+        "clue": "[Mutfak] Yaprağına sarma yapılan, ıspanağa benzeyen sebze"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "ŞİİR",
+        "clue": "[Genel Kültür] Duyguları dizeler ve imgelerle anlatan edebiyat türü"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "MURAT",
+        "clue": "[Yeşilçam] Tarihi akıncı serisinin kahramanı Kara ..."
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "PODYUM",
+        "clue": "[Genel Kültür] Yarışlarda dereceye giren sporcuların çıktığı kürsü"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 1,
+        "col": 4,
+        "answer": "PİLOT",
+        "clue": "[Günlük Yaşam] Kokpitte uçağı yöneten görevli"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "ŞAİR",
+        "clue": "[Genel Kültür] Duyguları dizelere döken edebiyatçı"
+      }
+    ]
+  },
+  "2027-01-30": {
+    "id": "daily_2027-01-30",
+    "level": 31,
+    "title": "30 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        3,
+        6
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "BUZDAĞI",
+        "clue": "[Doğa] Denizde yüzen, büyük bölümü su altında olan buz kütlesi"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "KUMANDA",
+        "clue": "[Günlük Yaşam] Televizyonu uzaktan yönetme aracı"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "ELDİVEN",
+        "clue": "[Günlük Yaşam] Soğukta elleri koruyan giysi"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "answer": "UYDU",
+        "clue": "[Genel Kültür] Bir gezegenin yörüngesinde dönen doğal veya yapay cisim"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "DUVAR",
+        "clue": "[Yeşilçam] Yılmaz Güney'in cezaevindeki çocukları anlatan filmi"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "IRMAK",
+        "clue": "[Doğa] Büyük akarsu, nehir"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 3,
+        "col": 0,
+        "answer": "KÖŞE",
+        "clue": "[Genel Kültür] İki duvarın birleştiği yer"
+      }
+    ]
+  },
+  "2027-01-31": {
+    "id": "daily_2027-01-31",
+    "level": 32,
+    "title": "31 Ocak Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        0,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "SABUN",
+        "clue": "[Günlük Yaşam] Ellerimizi yıkarken köpürttüğümüz temizlik ürünü"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "AMPUL",
+        "clue": "[Günlük Yaşam] Duya takılan elektrikli aydınlatma aracı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "TÜRKÜ",
+        "clue": "[Genel Kültür] Anadolu’nun sözlü geleneğinden gelen halk ezgisi"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 6,
+        "col": 1,
+        "answer": "YEL",
+        "clue": "[Genel Kültür] Rüzgârın diğer adı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "SÜPÜRGE",
+        "clue": "[Günlük Yaşam] Yerdeki tozu ve kırıntıları toplama aracı"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "BÜLBÜL",
+        "clue": "[Doğa] Divan şiirinde güle âşık olan kuş"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "BANT",
+        "clue": "[Genel Kültür] Kasette sesin kaydedildiği manyetik şerit"
+      }
+    ]
+  },
+  "2027-02-01": {
+    "id": "daily_2027-02-01",
+    "level": 33,
+    "title": "1 Şubat Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        0,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KABAK",
+        "clue": "[Mutfak] Mücverin rendelenen ana sebzesi"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "VİRAJ",
+        "clue": "[Günlük Yaşam] Yolun yön değiştirdiği kıvrım"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "KANO",
+        "clue": "[Genel Kültür] Tek veya çift palalı kürekle ilerleyen dar tekne"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KAVAK",
+        "clue": "[Doğa] Boyuna hızlı uzayan, ince uzun ağaç"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "BURUN",
+        "clue": "[Doğa] Karanın sivrilerek denize doğru uzanan bölümü"
+      }
+    ]
+  },
+  "2027-02-02": {
+    "id": "daily_2027-02-02",
+    "level": 34,
+    "title": "2 Şubat Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "KOÇ",
+        "clue": "[Doğa] Yetişkin erkek koyun"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "POYRAZ",
+        "clue": "[Doğa] Kuzeydoğudan esen serin rüzgâr"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "SÜRAHİ",
+        "clue": "[Günlük Yaşam] Sofrada su servis edilen geniş gövdeli, kulplu kap"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "KREP",
+        "clue": "[Mutfak] Akıtma da denen ince tava hamuru"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 1,
+        "col": 3,
+        "answer": "ÇORBA",
+        "clue": "[Türkiye] Mercimek ve ezogelinle sofranın sıcak başlangıcı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 2,
+        "col": 5,
+        "answer": "EZGİ",
+        "clue": "[Genel Kültür] Birbirini izleyen notaların oluşturduğu melodi"
+      }
+    ]
+  },
+  "2027-02-03": {
+    "id": "daily_2027-02-03",
+    "level": 35,
+    "title": "3 Şubat Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        1,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "BAHŞİŞ",
+        "clue": "[Günlük Yaşam] Hizmet karşılığında hesaba ek olarak verilen para"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "ZEMİN",
+        "clue": "[Günlük Yaşam] Odada üzerinde yürüdüğümüz taban"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "FİNCAN",
+        "clue": "[Günlük Yaşam] Türk kahvesinin sunulduğu küçük kulplu kap"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "BOĞAZ",
+        "clue": "[Türkiye] İstanbul'u Avrupa ve Asya diye ikiye ayıran su yolu"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 2,
+        "answer": "HAMAM",
+        "clue": "[Türkiye] Kubbeleri ve kurnalarıyla geleneksel Türk banyosu"
+      }
+    ]
+  },
+  "2027-02-04": {
+    "id": "daily_2027-02-04",
+    "level": 36,
+    "title": "4 Şubat Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        0,
+        4
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 2,
+        "answer": "KIYI",
+        "clue": "[Doğa] Denizle karanın birleştiği şerit"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "ÖZTÜRK",
+        "clue": "[Yeşilçam] 'Yeşşe!' repliğiyle bilinen komedyen ... Serengil"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "TURAN",
+        "clue": "[Yeşilçam] Sadık dost rollerinin sevilen aktörü Süleyman ..."
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "KUTU",
+        "clue": "[Günlük Yaşam] İçine eşya konan, genellikle kapaklı ambalaj"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "YORGAN",
+        "clue": "[Günlük Yaşam] Soğuk gecelerde üzerimize örttüğümüz dolgulu örtü"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "SÖĞÜT",
+        "clue": "[Doğa] Dalları suya doğru sarkan ağaç"
+      }
+    ]
+  },
+  "2027-02-05": {
+    "id": "daily_2027-02-05",
+    "level": 37,
+    "title": "5 Şubat Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        5
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "YASTIK",
+        "clue": "[Günlük Yaşam] Uyurken başın altına konan yumuşak destek"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "PRİZ",
+        "clue": "[Günlük Yaşam] Elektrikli aletin fişinin takıldığı yuva"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "ZİL",
+        "clue": "[Günlük Yaşam] Kapıya gelenin haber vermek için çaldığı araç"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "YÜZME",
+        "clue": "[Genel Kültür] Kulaç atarak suda hız yapılan olimpik spor"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "TIRTIL",
+        "clue": "[Doğa] Kelebeğin yapraklarla beslenen larvası"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "KUZEY",
+        "clue": "[Doğa] Pusulanın N harfiyle gösterdiği yön"
+      }
+    ]
+  },
+  "2027-02-06": {
+    "id": "daily_2027-02-06",
+    "level": 38,
+    "title": "6 Şubat Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "BAS",
+        "clue": "[Genel Kültür] En kalın erkek sesine verilen ad"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "MELİH",
+        "clue": "[Yeşilçam] Hababam Sınıfı müziğinin bestecisi ... Kibar"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 4,
+        "col": 2,
+        "answer": "RADAR",
+        "clue": "[Genel Kültür] Radyo dalgalarıyla nesnelerin yerini tespit eden sistem"
+      },
+      {
+        "number": 7,
+        "direction": "across",
+        "row": 6,
+        "col": 1,
+        "answer": "KUMSAL",
+        "clue": "[Doğa] Deniz kıyısında kumla kaplı alan"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "BIÇAK",
+        "clue": "[Günlük Yaşam] Sapı ve keskin ağzı olan mutfak aleti"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "SÜMER",
+        "clue": "[Genel Kültür] Çivi yazısını icat eden Mezopotamya uygarlığı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "BUHAR",
+        "clue": "[Genel Kültür] Suyun kaynayarak gaz haline dönüşmüş biçimi"
+      },
+      {
+        "number": 5,
+        "direction": "down",
+        "row": 2,
+        "col": 4,
+        "answer": "LODOS",
+        "clue": "[Doğa] Güneybatıdan esen ılık rüzgâr"
+      }
+    ]
+  },
+  "2027-02-07": {
+    "id": "daily_2027-02-07",
+    "level": 39,
+    "title": "7 Şubat Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        2,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "İĞNE",
+        "clue": "[Günlük Yaşam] İpliğin geçirildiği küçük delikli dikiş aracı"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "YAYIN",
+        "clue": "[Genel Kültür] Dinleyiciye radyodan ulaştırılan program"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "TESTERE",
+        "clue": "[Günlük Yaşam] Tahtayı kesen dişli bıçak"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "MENEKŞE",
+        "clue": "[Doğa] Mor rengiyle tanınan küçük saksı çiçeği"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "İZZET",
+        "clue": "[Yeşilçam] Vesikalı Yarim'in jönü ... Günay"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "PENCERE",
+        "clue": "[Günlük Yaşam] Odaya gün ışığı alan camlı açıklık"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "YOSUN",
+        "clue": "[Genel Kültür] Sulak ve nemli ortamlarda yaşayan basit fotosentetik canlı"
+      }
+    ]
+  },
+  "2027-02-08": {
+    "id": "daily_2027-02-08",
+    "level": 40,
+    "title": "8 Şubat Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        2,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "CİVCİV",
+        "clue": "[Doğa] Yumurtadan yeni çıkmış tavuk yavrusu"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "answer": "KANAT",
+        "clue": "[Günlük Yaşam] Uçağın havada tutunmasını sağlayan yan yüzey"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 3,
+        "answer": "ŞAN",
+        "clue": "[Genel Kültür] Güzel şarkı söyleme eğitimi"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "CEKET",
+        "clue": "[Günlük Yaşam] Takım elbisenin üst parçası"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 2,
+        "answer": "VENÜS",
+        "clue": "[Genel Kültür] Güneş sisteminin en sıcak gezegeni, Çoban Yıldızı"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 2,
+        "col": 4,
+        "answer": "TAVA",
+        "clue": "[Günlük Yaşam] Tek saplı, yayvan kızartma kabı"
+      }
+    ]
+  },
+  "2027-02-09": {
+    "id": "daily_2027-02-09",
+    "level": 41,
+    "title": "9 Şubat Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        5,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 2,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "answer": "TEPSİ",
+        "clue": "[Günlük Yaşam] Bardakları birlikte taşımaya yarayan geniş düz kap"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "BÜRYAN",
+        "clue": "[Türkiye] Siirt ve Bitlis'in kuyuda pişen meşhur et yemeği"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "OSMOZ",
+        "clue": "[Genel Kültür] Suyun yarı geçirgen zardan geçiş olayı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "PİYANO",
+        "clue": "[Genel Kültür] 88 tuşlu, çekiçli telli çalgı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 2,
+        "answer": "PARİS",
+        "clue": "[Genel Kültür] Eyfel Kulesi ve Louvre Müzesi'nin bulunduğu başkent"
+      }
+    ]
+  },
+  "2027-02-10": {
+    "id": "daily_2027-02-10",
+    "level": 42,
+    "title": "10 Şubat Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        0,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 1,
+        "answer": "PETEK",
+        "clue": "[Doğa] Balın depolandığı altıgen gözlerden oluşan yapı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "DOLU",
+        "clue": "[Doğa] Buz taneleri hâlinde düşen yağış"
+      },
+      {
+        "number": 6,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "RAF",
+        "clue": "[Günlük Yaşam] Kitapların yan yana dizildiği yatay tabla"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "TAVUK",
+        "clue": "[Mutfak] Horozun dişisi"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "KALIP",
+        "clue": "[Genel Kültür] Heykel dökümünde biçim veren içi boş araç"
+      },
+      {
+        "number": 4,
+        "direction": "down",
+        "row": 1,
+        "col": 0,
+        "answer": "IĞDIR",
+        "clue": "[Türkiye] Ağrı Dağı eteklerinde kayısısı yetişen doğu ili"
+      }
+    ]
+  },
+  "2027-02-11": {
+    "id": "daily_2027-02-11",
+    "level": 43,
+    "title": "11 Şubat Bulmacası",
+    "difficulty": "Kolay",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        3,
+        3
+      ]
+    ],
+    "entries": [
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 1,
+        "col": 1,
+        "answer": "DERGİ",
+        "clue": "[Genel Kültür] Belirli aralıklarla yayımlanan resimli süreli yayın"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 0,
+        "answer": "DOLMUŞ",
+        "clue": "[Yeşilçam] Yolcu doldukça kalkan ortak taksi"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 0,
+        "answer": "DEF",
+        "clue": "[Genel Kültür] Dairesel kasnağa deri gerilerek yapılan vurmalı çalgı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "answer": "KREMA",
+        "clue": "[Mutfak] Pastaları kaplamakta kullanılan yoğun süt ürünü"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 5,
+        "answer": "ŞİMŞEK",
+        "clue": "[Doğa] Bulutlar arasındaki elektrik boşalmasının ışığı"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 1,
+        "col": 1,
+        "answer": "DRONE",
+        "clue": "[Genel Kültür] Uzaktan kumandalı insansız küçük hava aracı"
+      }
+    ]
+  },
+  "2027-02-12": {
+    "id": "daily_2027-02-12",
+    "level": 44,
+    "title": "12 Şubat Bulmacası",
+    "difficulty": "Orta",
+    "rows": 6,
+    "cols": 6,
+    "revealed": [
+      [
+        0,
+        0
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "SINAV",
+        "clue": "[Yeşilçam] Lise temalı komedilerde öğrencilerin korkulu rüyası"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 3,
+        "col": 1,
+        "answer": "TURNA",
+        "clue": "[Doğa] Halk türkülerinde haber taşıyan uzun bacaklı göçmen kuş"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 5,
+        "col": 1,
+        "answer": "FİŞ",
+        "clue": "[Günlük Yaşam] Kablonun prize takılan ucu"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "SOS",
+        "clue": "[Mutfak] Yemeklerin üzerine dökülen lezzetli sıvı karışım"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "answer": "VİŞNE",
+        "clue": "[Mutfak] Kiraza benzeyen ekşi meyve"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "HUNİ",
+        "clue": "[Günlük Yaşam] Sıvıları dar ağızlı kaplara aktarmaya yarayan araç"
+      }
+    ]
+  },
+  "2027-02-13": {
+    "id": "daily_2027-02-13",
+    "level": 45,
+    "title": "13 Şubat Bulmacası",
+    "difficulty": "Hafta Sonu Özel",
+    "rows": 7,
+    "cols": 7,
+    "revealed": [
+      [
+        6,
+        2
+      ]
+    ],
+    "entries": [
+      {
+        "number": 1,
+        "direction": "across",
+        "row": 0,
+        "col": 0,
+        "answer": "NABIZ",
+        "clue": "[Genel Kültür] Atardamarda hissedilen kalp vuruşu"
+      },
+      {
+        "number": 3,
+        "direction": "across",
+        "row": 2,
+        "col": 2,
+        "answer": "ÇORAP",
+        "clue": "[Günlük Yaşam] Ayakkabının içine giyilen örgü ayak giysisi"
+      },
+      {
+        "number": 4,
+        "direction": "across",
+        "row": 4,
+        "col": 0,
+        "answer": "AHTAPOT",
+        "clue": "[Doğa] Sekiz kollu deniz canlısı"
+      },
+      {
+        "number": 5,
+        "direction": "across",
+        "row": 6,
+        "col": 0,
+        "answer": "TULUMBA",
+        "clue": "[Türkiye] Çıtır şerbetli sevilen sokak tatlısı"
+      },
+      {
+        "number": 1,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "answer": "NECLA",
+        "clue": "[Yeşilçam] 70'ler ve 80'lerin sevilen kadın oyuncusu ... Nazır"
+      },
+      {
+        "number": 2,
+        "direction": "down",
+        "row": 0,
+        "col": 6,
+        "answer": "PAPATYA",
+        "clue": "[Doğa] Beyaz yapraklarıyla seviyor, sevmiyor falı bakılan çiçek"
+      },
+      {
+        "number": 3,
+        "direction": "down",
+        "row": 2,
+        "col": 2,
+        "answer": "ÇATAL",
+        "clue": "[Günlük Yaşam] Dişleriyle yiyeceği tutan sofra gereci"
+      }
+    ]
+  }
+}

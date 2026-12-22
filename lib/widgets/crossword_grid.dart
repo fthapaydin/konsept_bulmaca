@@ -391,7 +391,7 @@ class _CrosswordGridState extends State<CrosswordGrid> {
     final inWrongWord = controller.isCellInWrongEntry(r, c);
     final inSolvedWord = controller.isCellInSolvedEntry(r, c);
     final letter = controller.letterAt(r, c) ?? '';
-    final number = puzzle.numberAt(r, c);
+    final number = puzzle.isAnagram ? null : puzzle.numberAt(r, c);
 
     final recentId = controller.recentSolvedEntryId;
     final isFlashing = recentId != null &&

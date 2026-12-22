@@ -96,7 +96,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                           )
                         else if (entries.isEmpty)
                           const _EmptyMessage(
-                            text: 'Bugün henüz kimse sıralamaya girmedi. İlk sen ol!',
+                            text: 'Bugün henüz sıralamaya giren olmadı.',
                           )
                         else
                           for (var i = 0; i < entries.length; i++)
@@ -151,7 +151,7 @@ class _StatusBanner extends StatelessWidget {
     } else if (appState.isTodayDailyCompleted) {
       text = appState.todayDailyUsedHints
           ? 'Bugün ipucu kullandığın için sıralamaya girmedin. Yarın ipucusuz dene!'
-          : 'Bugünkü süren gönderildi. Adın: ${appState.leaderboardName}';
+          : 'Günlük tamamlandı. Sıralamada yalnızca katılım açıkken yapılan ilk ipucusuz çözüm geçerlidir.';
     } else {
       text = 'Günün Bulmacası\'nı ipucusuz çözünce adın burada '
           '"${appState.leaderboardName}" olarak görünür.';

@@ -153,6 +153,12 @@ class _KonseptBulmacaAppState extends State<KonseptBulmacaApp>
           } else if (_appState.isLoading || !_splashDone) {
             view = KareliSplashView(
               key: const ValueKey('splash_view'),
+              onSkip: _appState.isLoading
+                  ? null
+                  : () {
+                      _splashTimer?.cancel();
+                      setState(() => _splashDone = true);
+                    },
               duration: _splashDuration > Duration.zero
                   ? _splashDuration
                   : KonseptBulmacaApp.defaultSplashDuration,
@@ -191,9 +197,11 @@ class KareliSplashView extends StatefulWidget {
   const KareliSplashView({
     super.key,
     this.duration = KonseptBulmacaApp.defaultSplashDuration,
+    this.onSkip,
   });
 
   final Duration duration;
+  final VoidCallback? onSkip;
 
   @override
   State<KareliSplashView> createState() => _KareliSplashViewState();
@@ -206,18 +214,18 @@ class _KareliSplashViewState extends State<KareliSplashView>
   static const List<_SplashHighlight> _highlights = [
     _SplashHighlight(
       tag: 'KONSEPT DÜNYALARI',
-      title: '4 Tematik Paket · 117 Bulmaca',
-      body: 'Yeşilçam’dan Türkiye mutfağına, her pakette sıfır kelime tekrarı.',
+      title: '5 Paket · 149 Bulmaca',
+      body: 'Yeşilçam, İngilizce ve Türkçe anagram bulmacaları.',
     ),
     _SplashHighlight(
       tag: 'GÜNÜN BASKISI',
       title: 'Günün Bulmacası & Pazar Eki',
-      body: 'Her gün taze bir bulmaca, Pazar günleri büyük 10×10 özel baskı.',
+      body: 'Her gün taze bir bulmaca, pazar günleri 10×10 özel baskı.',
     ),
     _SplashHighlight(
       tag: 'ÖDÜL & SÖZLÜK',
       title: 'Kombo Altınları & Kelime Defteri',
-      body: 'İpucusuz seri çözerek altın kazan, İngilizce kelimeleri biriktir.',
+      body: 'Art arda doğru cevaplarla altın kazan, İngilizce kelimeleri biriktir.',
     ),
   ];
 
@@ -695,7 +703,9 @@ class _KareliSplashViewState extends State<KareliSplashView>
                                       children: [
                                         Flexible(
                                           child: Text(
-                                            _stageMessage(t),
+                                            widget.onSkip == null
+                                                ? _stageMessage(t)
+                                                : 'Bulmacalar hazır.',
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
@@ -706,17 +716,30 @@ class _KareliSplashViewState extends State<KareliSplashView>
                                           ),
                                         ),
                                         const SizedBox(width: 8),
-                                        Text(
-                                          '%$percent',
-                                          style: const TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w900,
-                                            color: brass,
-                                            fontFeatures: [
-                                              FontFeature.tabularFigures(),
-                                            ],
+                                        if (widget.onSkip != null)
+                                          TextButton(
+                                            onPressed: widget.onSkip,
+                                            style: TextButton.styleFrom(
+                                              foregroundColor: ink,
+                                              textStyle: Theme.of(context)
+                                                  .textTheme
+                                                  .labelLarge
+                                                  ?.copyWith(fontWeight: FontWeight.w800),
+                                            ),
+                                            child: const Text('Oyuna geç'),
+                                          )
+                                        else
+                                          Text(
+                                            '%$percent',
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w900,
+                                              color: brass,
+                                              fontFeatures: [
+                                                FontFeature.tabularFigures(),
+                                              ],
+                                            ),
                                           ),
-                                        ),
                                       ],
                                     ),
                                     const SizedBox(height: 8),

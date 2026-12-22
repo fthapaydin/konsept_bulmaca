@@ -75,6 +75,8 @@ class TurkishText {
         return Icons.explore_rounded;
       case 'psychology':
         return Icons.psychology_rounded;
+      case 'anagram':
+        return Icons.shuffle_rounded;
       case 'calendar':
         return Icons.wb_sunny_rounded;
       default:

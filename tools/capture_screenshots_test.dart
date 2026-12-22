@@ -117,7 +117,7 @@ void main() {
       await appState.recordSprintResult(
         sprintScore: 420,
         puzzlesSolved: 3,
-        coinsBonus: 55,
+
         maxCombo: 4,
       );
       // Populate English Word Notebook with mixed A1, A2, and B1 levels!

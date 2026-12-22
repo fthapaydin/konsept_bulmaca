@@ -85,7 +85,7 @@ Future<AppState> _buildDemoAppState(WidgetTester tester) async {
     await appState.recordSprintResult(
       sprintScore: 420,
       puzzlesSolved: 3,
-      coinsBonus: 55,
+
       maxCombo: 4,
     );
     await appState.recordLearnedEnglishWords([

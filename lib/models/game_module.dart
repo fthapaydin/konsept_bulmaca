@@ -35,9 +35,8 @@ class GameModule {
   static const anagram = GameModule(
     id: 'anagram',
     title: 'Anagram',
-    subtitle: 'Karışık harflerden kelimeyi bul',
+    subtitle: '20 seviyede tek havuzdan kelime türet',
     label: '03',
-    comingSoon: true,
   );
 
   static const all = <GameModule>[konsept, ingilizce, anagram];

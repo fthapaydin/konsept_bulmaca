@@ -126,7 +126,7 @@ class CompletionDialog extends StatelessWidget {
                       vertical: 3,
                     ),
                     child: Text(
-                      '3★: 0 ipucu ve en fazla 1 Kontrol hatası · 2★: 1–2 ipucu',
+                      '3★: 0 ipucu ve en fazla 1 kontrol hatası · 2★: 1–2 ipucu veya ipucusuz 2+ hata',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 11.5,

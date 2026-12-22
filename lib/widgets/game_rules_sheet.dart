@@ -85,18 +85,18 @@ class _GameRulesSheet extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
                   children: [
                     _RuleCard(
-                      title: 'Yıldız Sistemi (İpucuya Göre)',
+                      title: 'Yıldızlar nasıl kazanılır?',
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _StarRuleRow(
                             stars: 3,
-                            text: '0 ipucu ve en fazla 1 Kontrol hatası',
+                            text: '0 ipucu ve en fazla 1 kontrol hatası',
                           ),
                           const SizedBox(height: 6),
                           _StarRuleRow(
                             stars: 2,
-                            text: '1 veya 2 ipucu',
+                            text: '1–2 ipucu veya ipucusuz en az 2 kontrol hatası',
                           ),
                           const SizedBox(height: 6),
                           _StarRuleRow(
@@ -105,10 +105,11 @@ class _GameRulesSheet extends StatelessWidget {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'Harf açma 1, Kelime açma 2 ipucu sayılır. '
-                            'Süre yıldızı değil yalnızca en iyi süreni günceller. '
-                            'Bitirdiğin bir bulmacayı tekrar ve daha az ipucuyla '
-                            'çözersen yıldızın yükselir ve +10 Altın kazanırsın.',
+                            'Harf açmak 1, kelime açmak 2 ipucu sayılır. '
+                            'Kontrol, her yanlış harfi bir hata olarak sayar. '
+                            'Düğmedeki P, ödemenin puanla yapılacağını gösterir. '
+                            'Süre yıldızını etkilemez. Tekrar oynarken yıldız '
+                            'rekorunu yükseltirsen 5 altın ve 10 puan kazanırsın.',
                             style: TextStyle(
                               fontSize: 12.5,
                               height: 1.45,
@@ -123,8 +124,8 @@ class _GameRulesSheet extends StatelessWidget {
                     _RuleCard(
                       title: 'Kombo & Altın',
                       child: Text(
-                        'İpucu kullanmadan art arda doğru bildiğin kelimelerde '
-                        'ödüller katlanarak artar (1× → 2× → 3× → 4×+). '
+                        'Art arda ipucusuz çözdüğün ilk dört kelime için sırasıyla '
+                        '1, 2, 3 ve 4 altın kazanırsın. Seri uzadıkça ödül kelime başına 5 altına kadar çıkar. '
                         'Daha önce tamamladığın bir bölümü tekrar çözmek yeni '
                         'kombo altını vermez.',
                         style: TextStyle(
@@ -137,11 +138,27 @@ class _GameRulesSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     _RuleCard(
+                      title: 'Anagram & Mini Sprint',
+                      child: Text(
+                        'Anagramda ortak harf havuzundan en az üç harfli kelimeler türet. '
+                        'Her harfi havuzdaki adedi kadar kullan. Gönderdiğin kelime bulmacadaki yerine yerleşir. Mini Sprintte her tur '
+                        'skorunu görebilirsin. Cüzdan ödülü yalnızca kişisel '
+                        'rekorun yükseldiğinde kazanılır.',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          height: 1.45,
+                          color: AppPalette.inkSoft,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    _RuleCard(
                       title: 'Kategori Kotası & Kilit Açma',
                       child: Text(
-                        'Her pakette aynı anda en fazla 3 açık (çözülmemiş) '
-                        'bulmaca bulunabilir. Birini tamamladığında yeni kontenjan '
-                        'açılır; kilitli bölümleri Altın veya Puanla erkenden '
+                        'Her pakette aynı anda en fazla 3 çözülmemiş '
+                        'bulmaca açık kalabilir. Birini tamamladığında yeni bir yer '
+                        'açılır. Kilitli bölümleri altın veya puanla erkenden '
                         'açabilirsin.',
                         style: TextStyle(
                           fontSize: 12.5,
@@ -155,9 +172,9 @@ class _GameRulesSheet extends StatelessWidget {
                     _RuleCard(
                       title: 'Günün Bulmacası, Pazar Eki & Sıralama',
                       child: Text(
-                        'Günün Bulmacası 2×, her Pazar açılan 10×10 Pazar Eki '
-                        '4× ödül verir. Bir gün kaçırırsan Seri Kalkanı günlük '
-                        'serini otomatik korur. Günün Sıralaması’na yalnızca ilk '
+                        'Günün Bulmacası 2×, her pazar açılan 10×10 Pazar Eki '
+                        '4× bitirme ödülü verir. Bir günü kaçırdığında kullanılabilir '
+                        'Seri Kalkanın varsa serin korunur. Günün Sıralaması’na yalnızca ilk '
                         've ipucusuz çözümler kaydedilir.',
                         style: TextStyle(
                           fontSize: 12.5,

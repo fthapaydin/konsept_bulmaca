@@ -19,7 +19,11 @@ class WordNotebookScreen extends StatefulWidget {
 }
 
 class _WordNotebookScreenState extends State<WordNotebookScreen> {
-  String _filter = 'ALL'; // ALL, A1, A2, B1, FAV
+  // İki dilde aramada Türkçe klavyeden yazılan I, İ, i ve ı eşleşir.
+  static String _searchKey(String value) =>
+      value.replaceAll('İ', 'i').replaceAll('ı', 'i').toLowerCase();
+
+  String _filter = 'ALL'; // ALL, A1, A2, B1, B2, FAV
   String _query = '';
   bool _sortAlphabetical = true;
   bool _hideMeanings = false;
@@ -42,9 +46,8 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
             return false;
           }
           if (_query.isNotEmpty) {
-            final q = _query.toLowerCase();
-            return w.word.toLowerCase().contains(q) ||
-                w.meaning.toLowerCase().contains(q);
+            return _searchKey(w.word).contains(_query) ||
+                _searchKey(w.meaning).contains(_query);
           }
           return true;
         }).toList();
@@ -85,10 +88,9 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
                       trailing: [
                       if (allWords.isNotEmpty)
                         FilledButton(
-                          onPressed: () => _openFlashcards(
-                            context,
-                            filtered.isNotEmpty ? filtered : allWords,
-                          ),
+                          onPressed: filtered.isEmpty
+                              ? null
+                              : () => _openFlashcards(context, filtered),
                           style: FilledButton.styleFrom(
                             backgroundColor: AppPalette.inkFill,
                             foregroundColor: AppPalette.brassBright,
@@ -114,7 +116,7 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                       child: TextField(
-                        onChanged: (v) => setState(() => _query = v.trim()),
+                        onChanged: (v) => setState(() => _query = _searchKey(v.trim())),
                         style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w600,
@@ -173,24 +175,19 @@ class _WordNotebookScreenState extends State<WordNotebookScreen> {
                             onTap: () => setState(() => _filter = 'ALL'),
                           ),
                           const SizedBox(width: 6),
-                          _FilterChip(
-                            label: 'A1',
-                            selected: _filter == 'A1',
-                            onTap: () => setState(() => _filter = 'A1'),
-                          ),
-                          const SizedBox(width: 6),
-                          _FilterChip(
-                            label: 'A2',
-                            selected: _filter == 'A2',
-                            onTap: () => setState(() => _filter = 'A2'),
-                          ),
-                          const SizedBox(width: 6),
-                          _FilterChip(
-                            label: 'B1',
-                            selected: _filter == 'B1',
-                            onTap: () => setState(() => _filter = 'B1'),
-                          ),
-                          const SizedBox(width: 6),
+                          for (final level in [
+                            'A1',
+                            'A2',
+                            'B1',
+                            if (allWords.any((w) => w.cefrLevel == 'B2')) 'B2',
+                          ]) ...[
+                            _FilterChip(
+                              label: level,
+                              selected: _filter == level,
+                              onTap: () => setState(() => _filter = level),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
                           _FilterChip(
                             label: 'Favoriler',
                             selected: _filter == 'FAV',
@@ -500,7 +497,7 @@ class _DictionaryTableRow extends StatelessWidget {
                             vertical: 1,
                           ),
                           decoration: BoxDecoration(
-                            color: word.cefrLevel == 'B1'
+                            color: word.cefrLevel.startsWith('B')
                                 ? AppPalette.brassSoft
                                 : AppPalette.cardMuted,
                             borderRadius: BorderRadius.circular(4),
@@ -510,7 +507,7 @@ class _DictionaryTableRow extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 9.5,
                               fontWeight: FontWeight.w800,
-                              color: word.cefrLevel == 'B1'
+                              color: word.cefrLevel.startsWith('B')
                                   ? AppPalette.brass
                                   : AppPalette.inkSoft,
                             ),
@@ -700,7 +697,7 @@ class _FlashcardDialogState extends State<_FlashcardDialog> {
         borderRadius: BorderRadius.circular(22),
         side: BorderSide(color: AppPalette.hairline),
       ),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -12,7 +12,7 @@ class LearnedWord {
 
   final String word;
   final String meaning;
-  final String cefrLevel; // A1, A2, B1
+  final String cefrLevel; // A1, A2, B1, B2
   final int timesSolved;
   final bool isFavorite;
   final String firstLearnedIso;
@@ -43,10 +43,15 @@ class LearnedWord {
       };
 
   factory LearnedWord.fromJson(Map<String, dynamic> json) {
+    // Eski sürüm B2 etiketini anlamın içinde bırakıp seviyeyi A2 yazıyordu.
+    final meaning = json['meaning'] as String;
+    final recovered = meaning.trimRight().endsWith('(B2)')
+        ? parseClue(meaning)
+        : null;
     return LearnedWord(
       word: json['word'] as String,
-      meaning: json['meaning'] as String,
-      cefrLevel: json['cefrLevel'] as String? ?? 'A1',
+      meaning: recovered?.meaning ?? meaning,
+      cefrLevel: recovered?.cefr ?? json['cefrLevel'] as String? ?? 'A1',
       timesSolved: json['timesSolved'] as int? ?? 1,
       isFavorite: json['isFavorite'] as bool? ?? false,
       firstLearnedIso: json['firstLearnedIso'] as String? ?? '',
@@ -56,15 +61,11 @@ class LearnedWord {
   /// "Mutlu (A1)" veya "Sabah (A2-B1)" şeklindeki ipucundan anlam ve CEFR ayırır.
   static ({String meaning, String cefr}) parseClue(String rawClue) {
     final cleaned = rawClue.trim();
-    final match = RegExp(r'^(.*?)\s*\((A1|A2|B1|A1-A2|A2-B1)\)\s*$')
+    final match = RegExp(r'^(.*?)\s*\((A1|A2|B1|B2|A1-A2|A2-B1|B1-B2)\)\s*$')
         .firstMatch(cleaned);
     if (match != null) {
       final meaning = match.group(1)!.trim();
-      final rawLevel = match.group(2)!;
-      final normalizedCefr = rawLevel.contains('B1')
-          ? 'B1'
-          : (rawLevel.contains('A2') ? 'A2' : 'A1');
-      return (meaning: meaning, cefr: normalizedCefr);
+      return (meaning: meaning, cefr: match.group(2)!.split('-').last);
     }
     return (meaning: cleaned, cefr: 'A2');
   }

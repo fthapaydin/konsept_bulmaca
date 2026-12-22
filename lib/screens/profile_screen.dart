@@ -6,6 +6,7 @@ import '../core/models/sync_basket.dart';
 import '../core/theme/app_theme.dart';
 import '../services/external_url_service.dart';
 import '../state/app_state.dart';
+import '../utils/turkish_text.dart';
 import '../widgets/game_rules_sheet.dart';
 import '../widgets/screen_header.dart';
 
@@ -121,7 +122,8 @@ class ProfileScreen extends StatelessWidget {
                           crossAxisCount: 2,
                           mainAxisSpacing: 8,
                           crossAxisSpacing: 8,
-                          childAspectRatio: 2.7,
+                          mainAxisExtent: 28 +
+                              MediaQuery.textScalerOf(context).scale(36),
                           children: [
                             _MetricTile(
                               label: 'Günlük seri',
@@ -136,8 +138,20 @@ class ProfileScreen extends StatelessWidget {
                               value: '${appState.bestSprintScore}',
                             ),
                             _MetricTile(
-                              label: 'Öğrenilen kelime',
+                              label: 'İngilizce kelime',
                               value: '${appState.learnedEnglishCount}',
+                            ),
+                            _MetricTile(
+                              label: 'Çözülen kelime',
+                              value: '${appState.totalWordsSolved}',
+                            ),
+                            _MetricTile(
+                              label: 'En hızlı çözüm',
+                              value: appState.fastestSolveSeconds == null
+                                  ? '—'
+                                  : TurkishText.formatDuration(
+                                      appState.fastestSolveSeconds!,
+                                    ),
                             ),
                           ],
                         ),

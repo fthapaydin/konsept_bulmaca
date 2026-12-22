@@ -4,7 +4,7 @@ Kareli — Firebase Firestore (`daily_puzzles/{YYYY-MM-DD}`) Canlı Günlük Bul
 
 Kullanım:
     python tools/generate_firebase_dailies.py
-    python tools/generate_firebase_dailies.py --start 2026-11-16 --days 60
+    python tools/generate_firebase_dailies.py --start 2026-12-31 --days 45 --output tools/next_daily_puzzles.json
 
 Türkçe konsept havuzlarının (Yeşilçam, Türkiye & Mutfak, Genel Kültür)
 tamamından karma, doğrulanmış 6x6 ve 7x7 günlük bulmacalar üretir ve
@@ -20,6 +20,8 @@ import random
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+from daily_words import DAILY_WORDS
+from editorial import EXCLUDED, EXTRA_SHORT
 from extra_word_banks import (
     EXTRA_GENEL_KULTUR,
     EXTRA_TURKIYE,
@@ -47,26 +49,54 @@ def format_tr_date(d: dt.date) -> str:
     return f"{d.day} {TR_MONTHS[d.month - 1]}"
 
 
-def build_dated_dailies(start_date: dt.date, days: int) -> Dict[str, dict]:
+def bundled_answers() -> set[str]:
+    manifest = json.loads((ROOT / "assets/puzzles/manifest.json").read_text(encoding="utf-8"))
+    paths = manifest["packs"] + [manifest[k] for k in ("sprint", "daily", "sunday", "mega")]
+    answers = set()
+    for path in paths:
+        bank = json.loads((ROOT / path).read_text(encoding="utf-8"))
+        puzzles = bank.get("levels") or bank.get("puzzles") or [
+            item["puzzle"] for item in bank["items"]
+        ]
+        answers.update(entry["answer"] for p in puzzles for entry in p["entries"])
+    return answers
+
+
+def build_dated_dailies(
+    start_date: dt.date, days: int, history_file: Path = OUT_FILE,
+) -> Dict[str, dict]:
+    if days < 1:
+        raise ValueError("Gün sayısı pozitif olmalı.")
     labeled_pools: List[Tuple[str, List[Tuple[str, str, int]]]] = [
         ("Yeşilçam", YESILCAM_WORDS + EXTRA_YESILCAM),
         ("Türkiye", TURKIYE_WORDS + EXTRA_TURKIYE),
-        ("Genel Kültür", GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR),
+        ("Genel Kültür", GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR + EXTRA_SHORT),
     ]
 
+    for category, pairs in DAILY_WORDS.items():
+        labeled_pools.append((category, [(w, clue, 1) for w, clue in pairs.items()]))
+
     combined: List[Tuple[str, str]] = []
-    seen = set()
+    seen = bundled_answers()
     for label, pool in labeled_pools:
         for w, clue, _tier in pool:
             nw = normalize_word(w, "tr")
-            if nw in seen or not (3 <= len(nw) <= 7):
+            if nw in EXCLUDED or nw in seen or not (3 <= len(nw) <= 7):
                 continue
             seen.add(nw)
-            combined.append((nw, f"[{label}] {clue}"))
+            category = "Türkiye" if nw in {"BOĞAZ", "KÖPRÜ", "EMİRGAN", "TARABYA", "GALATA"} else label
+            combined.append((nw, f"[{category}] {clue}"))
 
-    rng = random.Random(20261130)
+    rng = random.Random(start_date.toordinal())
     result: Dict[str, dict] = {}
-    recent_words: List[str] = []
+    # 31 günlük arşivde hiçbir cevap iki kez görünmesin. Yeni üretimde
+    # başlangıçtan önceki yayımlanmış günleri de hesaba kat.
+    history = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else {}
+    recent = []
+    for offset in range(30, 0, -1):
+        prev = (start_date - dt.timedelta(days=offset)).isoformat()
+        recent.append({e["answer"] for e in history.get(prev, {}).get("entries", [])})
+    used = set().union(*recent)
 
     for i in range(days):
         day = start_date + dt.timedelta(days=i)
@@ -79,11 +109,11 @@ def build_dated_dailies(start_date: dt.date, days: int) -> Dict[str, dict]:
         max_w = 10 if is_weekend else 8
         diff = "Hafta Sonu Özel" if is_weekend else ("Orta" if i % 2 == 1 else "Kolay")
 
-        # Son 5 günde kullanılan kelimeleri öncelikten düşürerek yüksek çeşitlilik sağla
-        recent_set = set(recent_words[-45:])
-        fresh_pool = [item for item in combined if item[0] not in recent_set]
-        if len(fresh_pool) < 80:
-            fresh_pool = combined
+        blocked = set().union(*recent)
+        fresh_pool = [item for item in combined if item[0] not in used]
+        if sum(len(w) <= rows for w, _ in fresh_pool) < 30:
+            used = blocked.copy()
+            fresh_pool = [item for item in combined if item[0] not in blocked]
 
         _, placements = build_single_puzzle(
             rows=rows,
@@ -91,7 +121,7 @@ def build_dated_dailies(start_date: dt.date, days: int) -> Dict[str, dict]:
             min_words=min_w,
             max_words=max_w,
             primary_pool=fresh_pool,
-            fallback_pool=combined,
+            fallback_pool=fresh_pool,
             rng=rng,
             trials=140,
         )
@@ -106,8 +136,11 @@ def build_dated_dailies(start_date: dt.date, days: int) -> Dict[str, dict]:
             initial_reveals=1,
             rng=rng,
         )
-        for entry in puzzle["entries"]:
-            recent_words.append(entry["answer"])
+        answers = {entry["answer"] for entry in puzzle["entries"]}
+        assert not (answers & blocked), date_key
+        used.update(answers)
+        recent.pop(0)
+        recent.append(answers)
         result[date_key] = puzzle
 
     return result
@@ -127,17 +160,21 @@ def main() -> None:
         default=45,
         help="Üretilecek gün sayısı (varsayılan: 45)",
     )
+    parser.add_argument("--output", type=Path, default=OUT_FILE,
+                        help="Eski takvimden ayrı bir JSON dosyası da yazılabilir")
+    parser.add_argument("--history", type=Path, default=OUT_FILE,
+                        help="Son 30 günün cevaplarını içeren önceki takvim")
     args = parser.parse_args()
     start_date = dt.date.fromisoformat(args.start)
-    puzzles = build_dated_dailies(start_date, args.days)
+    puzzles = build_dated_dailies(start_date, args.days, args.history)
 
-    OUT_FILE.write_text(
+    args.output.write_text(
         json.dumps(puzzles, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     keys = sorted(puzzles.keys())
     print(f"[OK] {len(keys)} canlı günlük bulmaca üretildi: {keys[0]} .. {keys[-1]}")
-    print(f"     Çıktı: {OUT_FILE}")
+    print(f"     Çıktı: {args.output}")
 
 
 if __name__ == "__main__":

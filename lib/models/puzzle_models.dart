@@ -104,6 +104,9 @@ class CrosswordPuzzle {
     required this.cols,
     required this.revealed,
     required this.entries,
+    this.edition = 2,
+    this.letterPool = '',
+    this.bonusWords = const [],
   }) {
     _solutionGrid = List.generate(rows, (_) => List<String?>.filled(cols, null));
     _numberGrid = List.generate(rows, (_) => List<int?>.filled(cols, null));
@@ -111,12 +114,33 @@ class CrosswordPuzzle {
     _downMap = {};
     _initialRevealedKeys = {};
 
+    if (entries.isEmpty) {
+      throw const FormatException('Bulmacada soru yok.');
+    }
+    if (isAnagram &&
+        (letterPool.length < 3 ||
+            !letterPool.characters.every(TurkishText.validTrLetters.contains) ||
+            bonusWords.any((word) => !canBuildAnagramWord(word)))) {
+      throw FormatException('Geçersiz anagram harf havuzu: $id');
+    }
     for (final entry in entries) {
+      if (entry.answer.isEmpty ||
+          (letterPool.isEmpty && entry.clue.trim().isEmpty)) {
+        throw FormatException('Eksik soru veya cevap: $id');
+      }
+      if (isAnagram &&
+          (entry.clue.isNotEmpty || !canBuildAnagramWord(entry.answer))) {
+        throw FormatException('Geçersiz anagram cevabı: $id');
+      }
       _numberGrid[entry.row][entry.col] = entry.number;
       final chars = entry.answer.characters.toList();
       final coords = entry.cells;
       for (var i = 0; i < coords.length; i++) {
         final coord = coords[i];
+        final crossing = _solutionGrid[coord.row][coord.col];
+        if (crossing != null && crossing != chars[i]) {
+          throw FormatException('Kesişen harfler uyuşmuyor: $id $coord');
+        }
         _solutionGrid[coord.row][coord.col] = chars[i];
         if (entry.direction == WordDirection.across) {
           _acrossMap[coord.key] = entry;
@@ -127,6 +151,9 @@ class CrosswordPuzzle {
     }
 
     for (final coord in revealed) {
+      if (!isActiveCell(coord.row, coord.col)) {
+        throw FormatException('Geçersiz açık kare: $id $coord');
+      }
       _initialRevealedKeys.add(coord.key);
     }
 
@@ -147,6 +174,19 @@ class CrosswordPuzzle {
   final int cols;
   final List<CellCoord> revealed;
   final List<PuzzleEntry> entries;
+  final int edition;
+  final String letterPool;
+  final List<String> bonusWords;
+  bool get isAnagram => letterPool.isNotEmpty;
+  bool canBuildAnagramWord(String word) {
+    if (!isAnagram || word.length < 3) return false;
+    var remaining = letterPool;
+    for (final letter in word.characters) {
+      if (!remaining.contains(letter)) return false;
+      remaining = remaining.replaceFirst(letter, '');
+    }
+    return true;
+  }
 
   late final List<List<String?>> _solutionGrid;
   late final List<List<int?>> _numberGrid;
@@ -186,11 +226,15 @@ class CrosswordPuzzle {
 
   String get gridSizeLabel => '$rows×$cols';
 
-  factory CrosswordPuzzle.fromJson(Map<String, dynamic> json) {
+  factory CrosswordPuzzle.fromJson(Map<String, dynamic> json, {int edition = 2}) {
     final revRaw = (json['revealed'] as List<dynamic>? ?? []);
-    final revealed = revRaw
-        .map((pair) => CellCoord((pair as List)[0] as int, pair[1] as int))
-        .toList();
+    // Yerel JSON koordinat çiftleri, Firestore ise nesneler kullanır.
+    final revealed = revRaw.map((cell) {
+      if (cell is Map) {
+        return CellCoord(cell['row'] as int, cell['col'] as int);
+      }
+      return CellCoord((cell as List)[0] as int, cell[1] as int);
+    }).toList();
     final entries = (json['entries'] as List<dynamic>)
         .map((e) => PuzzleEntry.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -203,6 +247,10 @@ class CrosswordPuzzle {
       cols: json['cols'] as int,
       revealed: revealed,
       entries: entries,
+      edition: edition,
+      letterPool: json['letterPool'] as String? ?? '',
+      bonusWords: (json['bonusWords'] as List<dynamic>? ?? [])
+          .cast<String>(),
     );
   }
 }
@@ -403,6 +451,9 @@ class SprintBank {
 class PuzzleSaveState {
   const PuzzleSaveState({
     required this.puzzleId,
+    this.edition = 2,
+    this.completedWordCount,
+    this.firstSolveUsedHints,
     this.letters = const {},
     this.lockedCells = const {},
     this.elapsedSeconds = 0,
@@ -418,6 +469,13 @@ class PuzzleSaveState {
   });
 
   final String puzzleId;
+  final int edition;
+
+  /// Tekrar oyununda tahta boşalsa bile ilk çözümün kelime sayısı korunur.
+  final int? completedWordCount;
+
+  /// Sıralama ilk çözümü esas alır. Tekrarda alınan ipuçlarından etkilenmez.
+  final bool? firstSolveUsedHints;
   final Map<String, String> letters;
   final Set<String> lockedCells;
   final int elapsedSeconds;
@@ -440,6 +498,8 @@ class PuzzleSaveState {
   bool get hasProgress => !completed && letters.isNotEmpty;
 
   PuzzleSaveState copyWith({
+    int? completedWordCount,
+    bool? firstSolveUsedHints,
     Map<String, String>? letters,
     Set<String>? lockedCells,
     int? elapsedSeconds,
@@ -455,6 +515,9 @@ class PuzzleSaveState {
   }) {
     return PuzzleSaveState(
       puzzleId: puzzleId,
+      edition: edition,
+      completedWordCount: completedWordCount ?? this.completedWordCount,
+      firstSolveUsedHints: firstSolveUsedHints ?? this.firstSolveUsedHints,
       letters: letters ?? this.letters,
       lockedCells: lockedCells ?? this.lockedCells,
       elapsedSeconds: elapsedSeconds ?? this.elapsedSeconds,
@@ -472,6 +535,9 @@ class PuzzleSaveState {
 
   Map<String, dynamic> toJson() => {
         'puzzleId': puzzleId,
+        'edition': edition,
+        if (completedWordCount != null) 'completedWordCount': completedWordCount,
+        if (firstSolveUsedHints != null) 'firstSolveUsedHints': firstSolveUsedHints,
         'letters': letters,
         'lockedCells': lockedCells.toList(),
         'elapsedSeconds': elapsedSeconds,
@@ -492,6 +558,9 @@ class PuzzleSaveState {
     final lockedRaw = (json['lockedCells'] as List<dynamic>? ?? []);
     return PuzzleSaveState(
       puzzleId: json['puzzleId'] as String,
+      edition: json['edition'] as int? ?? 1,
+      completedWordCount: json['completedWordCount'] as int?,
+      firstSolveUsedHints: json['firstSolveUsedHints'] as bool?,
       letters: lettersRaw.map((k, v) => MapEntry(k, v as String)),
       lockedCells: lockedRaw.map((e) => e as String).toSet(),
       elapsedSeconds: json['elapsedSeconds'] as int? ?? 0,
@@ -745,7 +814,7 @@ class PlayerProfile {
     final missionRaw = (json['claimedMissionIds'] as List<dynamic>? ?? []);
     return PlayerProfile(
       displayName: json['displayName'] as String?,
-      coins: json['coins'] as int? ?? 150,
+      coins: json['coins'] as int? ?? 80,
       score: json['score'] as int? ?? 0,
       bestCombo: json['bestCombo'] as int? ?? 0,
       bestSprintScore: json['bestSprintScore'] as int? ?? 0,

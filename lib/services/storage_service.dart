@@ -51,8 +51,7 @@ class StorageService {
     await prefs.setString(_syncBasketKey, jsonEncode(basket.toJson()));
   }
 
-  /// Firestore'dan indirilen bugüne özel canlı günlük bulmacayı çevrimdışı
-  /// oynamak üzere cihaz önbelleğinde saklar.
+  /// Önbellekteki canlı bulmacayı yalnızca istenen güne aitse okur.
   Future<CrosswordPuzzle?> loadCachedLiveDaily(String dateKey) async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_cachedLiveDailyKey);

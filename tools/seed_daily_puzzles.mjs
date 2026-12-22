@@ -44,6 +44,9 @@ function toFirestoreValue(val) {
   }
   if (typeof val === 'string') return { stringValue: val };
   if (Array.isArray(val)) {
+    if (val.some(Array.isArray)) {
+      throw new Error('Firestore içinde iç içe diziler kullanılamaz.');
+    }
     return { arrayValue: { values: val.map(toFirestoreValue) } };
   }
   if (typeof val === 'object') {
@@ -97,6 +100,28 @@ async function getAccessToken(sa) {
   return json.access_token;
 }
 
+function buildDocument(dateKey, puzzle) {
+  // Firestore, [ [satır, sütun] ] şeklindeki iç içe dizileri kabul etmez.
+  const revealed = (puzzle.revealed ?? []).map((cell) => {
+    const [row, col] = Array.isArray(cell) ? cell : [cell.row, cell.col];
+    if (!Number.isInteger(row) || !Number.isInteger(col) ||
+        row < 0 || col < 0 || row >= puzzle.rows || col >= puzzle.cols) {
+      throw new Error(`${dateKey} için geçersiz açık kare`);
+    }
+    return { row, col };
+  });
+  return {
+    fields: toFirestoreValue({
+      dateKey,
+      title: puzzle.title,
+      difficulty: puzzle.difficulty,
+      source: 'kareli_daily_editorial',
+      publishedAt: new Date().toISOString(),
+      puzzle: { ...puzzle, revealed },
+    }).mapValue.fields,
+  };
+}
+
 async function main() {
   const args = parseArgs(process.argv);
   if (!fs.existsSync(args.data)) {
@@ -107,14 +132,11 @@ async function main() {
   const dates = Object.keys(puzzlesByDate).sort();
   console.log(`Hazır günlük bulmaca sayısı: ${dates.length} (${dates[0]} .. ${dates[dates.length - 1]})`);
 
+  if (!dates.length) throw new Error('Günlük bulmaca dosyası boş.');
+  const documents = new Map(dates.map(dateKey =>
+    [dateKey, buildDocument(dateKey, puzzlesByDate[dateKey])]));
   if (args.dryRun) {
-    const sample = puzzlesByDate[dates[0]];
-    const docFields = toFirestoreValue({
-      dateKey: dates[0],
-      source: 'kareli_daily_editorial',
-      puzzle: sample,
-    }).mapValue.fields;
-    console.log(`[DRY-RUN OK] Örnek belge (${dates[0]}): ${Object.keys(docFields).join(', ')} | ${sample.entries.length} kelime`);
+    console.log(`[DRY-RUN OK] ${documents.size} belge Firestore biçimine dönüştürüldü.`);
     return;
   }
 
@@ -134,18 +156,8 @@ async function main() {
 
   let ok = 0;
   for (const dateKey of dates) {
-    const puzzle = puzzlesByDate[dateKey];
     const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/daily_puzzles/${encodeURIComponent(dateKey)}`;
-    const body = {
-      fields: toFirestoreValue({
-        dateKey,
-        title: puzzle.title,
-        difficulty: puzzle.difficulty,
-        source: 'kareli_daily_editorial',
-        publishedAt: new Date().toISOString(),
-        puzzle,
-      }).mapValue.fields,
-    };
+    const body = documents.get(dateKey);
 
     const res = await fetch(url, {
       method: 'PATCH',

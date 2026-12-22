@@ -7,7 +7,6 @@ import '../features/sprint/mini_sprint_screen.dart';
 import '../models/game_module.dart';
 import '../models/puzzle_models.dart';
 import '../state/app_state.dart';
-import '../utils/turkish_text.dart';
 import '../widgets/background_canvas.dart';
 import '../widgets/rewards_center_sheet.dart';
 import '../widgets/stats_settings_sheet.dart';
@@ -58,6 +57,7 @@ class HomeScreen extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(18, 4, 18, 12),
                         child: _DailyChallengeCard(
+                          todayLabel: appState.todayDateLabel,
                           puzzle: dailyPuzzle,
                           isOnline: appState.canAccessDailyOnline,
                           completed: dailyDone,
@@ -424,6 +424,7 @@ class _HeaderIconButton extends StatelessWidget {
 
 class _DailyChallengeCard extends StatelessWidget {
   const _DailyChallengeCard({
+    required this.todayLabel,
     required this.puzzle,
     required this.isOnline,
     required this.completed,
@@ -437,6 +438,7 @@ class _DailyChallengeCard extends StatelessWidget {
     this.onOpenLeaderboard,
   });
 
+  final String todayLabel;
   final CrosswordPuzzle? puzzle;
   final bool isOnline;
   final bool completed;
@@ -471,7 +473,6 @@ class _DailyChallengeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final todayLabel = TurkishText.formatTurkishDate(DateTime.now());
     final canPlay = isOnline && puzzle != null && onPlay != null;
 
     return Material(

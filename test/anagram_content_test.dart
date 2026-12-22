@@ -2,45 +2,63 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:konsept_bulmaca/models/anagram_models.dart';
 import 'package:konsept_bulmaca/models/game_module.dart';
+import 'package:konsept_bulmaca/models/puzzle_models.dart';
+import 'package:konsept_bulmaca/utils/turkish_text.dart';
 
 void main() {
-  late AnagramBank bank;
+  late ConceptPack pack;
+  final answers = <String>{};
 
   setUpAll(() {
-    final raw = File(AnagramBank.assetPath).readAsStringSync();
-    bank = AnagramBank.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    final raw = File('assets/puzzles/anagram.json').readAsStringSync();
+    pack = ConceptPack.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   });
 
-  test('Anagram modülü ana sayfada "Yakında" olarak duruyor', () {
-    expect(GameModule.anagram.comingSoon, isTrue);
-  });
-
-  test('Anagram içeriği 30 bölüm, her bölümde 8 kelime', () {
-    expect(bank.levels, hasLength(30));
-    for (final level in bank.levels) {
-      expect(level.words, hasLength(8), reason: level.id);
-    }
-  });
-
-  test('Karışık harfler cevabın harfleriyle aynı ama cevabın kendisi değil',
-      () {
-    for (final level in bank.levels) {
-      for (final w in level.words) {
-        expect(w.letters, isNot(w.answer), reason: w.answer);
-        final a = w.answer.runes.toList()..sort();
-        final l = w.letters.runes.toList()..sort();
-        expect(l, a, reason: '${w.letters} / ${w.answer}');
-        expect(w.clue.trim(), isNotEmpty);
+  test('Anagram açık, 20 bölüm ve artan tahta ve kelime sayısı', () {
+    expect(GameModule.anagram.comingSoon, isFalse);
+    expect(pack.moduleId, GameModule.anagram.id);
+    expect(pack.language, 'tr');
+    expect(pack.levels, hasLength(20));
+    expect(pack.levels.first.rows, 5);
+    expect(pack.levels.first.entries, hasLength(5));
+    expect(pack.levels.last.rows, 12);
+    expect(pack.levels.first.letterPool.length, 5);
+    expect(pack.levels.last.letterPool.length, 8);
+    for (var i = 0; i < pack.levels.length; i++) {
+      final board = pack.levels[i];
+      expect(board.level, i + 1);
+      expect(board.rows, board.cols);
+      if (i > 0) {
+        expect(board.rows, greaterThanOrEqualTo(pack.levels[i - 1].rows));
+        expect(board.entries.length,
+            greaterThanOrEqualTo(pack.levels[i - 1].entries.length));
+        expect(board.letterPool.length,
+            greaterThanOrEqualTo(pack.levels[i - 1].letterPool.length));
       }
     }
   });
 
-  test('Bir kelime iki kez çıkmıyor', () {
-    final answers = [
-      for (final level in bank.levels) ...level.words.map((w) => w.answer),
-    ];
-    expect(answers.toSet(), hasLength(answers.length));
+  test('Tek Türkçe harf havuzundan bütün cevaplar üretilebiliyor', () {
+    for (final board in pack.levels) {
+      expect(board.isAnagram, isTrue);
+      expect(board.revealed, isEmpty);
+      expect(
+        board.letterPool.split('').every(TurkishText.validTrLetters.contains),
+        isTrue,
+      );
+      for (final entry in board.entries) {
+        expect(answers.add(entry.answer), isTrue, reason: entry.answer);
+        expect(entry.clue, isEmpty);
+        expect(board.canBuildAnagramWord(entry.answer), isTrue);
+        expect(board.letterPool, isNot(entry.answer));
+        expect(board.solutionAt(entry.row, entry.col), entry.answer[0]);
+      }
+      for (final word in board.bonusWords) {
+        expect(board.canBuildAnagramWord(word), isTrue);
+        expect(board.entries.any((entry) => entry.answer == word), isFalse);
+      }
+    }
+    expect(answers, hasLength(143));
   });
 }

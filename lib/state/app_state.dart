@@ -124,6 +124,7 @@ class AppState extends ChangeNotifier {
   DailyBank? _sundayBank;
   MegaBank? _megaBank;
   SprintBank? _sprintBank;
+  Map<String, CrosswordPuzzle> _previousEdition = const {};
   CrosswordPuzzle? _liveDailyPuzzle;
   String? _liveDailyDateKey;
 
@@ -175,7 +176,8 @@ class AppState extends ChangeNotifier {
   bool get liveDailyEnabled => _profile.liveDailyEnabled;
   bool get canAccessDailyOnline => isOnline;
   bool get isLiveDailyActive =>
-      canAccessDailyOnline && _currentLiveDaily != null && _profile.liveDailyEnabled;
+      canAccessDailyOnline &&
+      (_dailyForDate(_calendarDay(0), allowLocal: true)?.isFromCloud ?? false);
   String get dailySourceLabelTr => !canAccessDailyOnline
       ? 'İnternet Gerekli'
       : (isLiveDailyActive ? 'Canlı Bulut' : 'Çevrimiçi');
@@ -249,8 +251,7 @@ class AppState extends ChangeNotifier {
   int get dailyStreak {
     final last = _profile.lastDailyDate;
     if (last == null || _profile.dailyStreak <= 0) return 0;
-    final now = DateTime.now();
-    final yesterday = TurkishText.dateKey(now.subtract(const Duration(days: 1)));
+    final yesterday = TurkishText.dateKey(_calendarDay(-1));
     if (last == todayDateKey || last == yesterday) return _profile.dailyStreak;
     return 0;
   }
@@ -384,71 +385,59 @@ class AppState extends ChangeNotifier {
 
   int get learnedEnglishCount => _profile.learnedEnglishWords.length;
 
+  // Takvim gününü 24 saat çıkararak hesaplamak yaz saati geçişlerinde
+  // bir günü atlayabilir veya iki kez gösterebilir.
+  DateTime _calendarDay(int offset) {
+    final now = _clock();
+    return DateTime.utc(now.year, now.month, now.day + offset);
+  }
+
+  String get todayDateLabel => TurkishText.formatTurkishDate(_clock());
   String get todayDateKey => TurkishText.dateKey(_clock());
   String get todayDailyStorageKey => 'daily_$todayDateKey';
   String dailyStorageKeyFor(String dateKey) => 'daily_$dateKey';
   bool isDailyDateCompleted(String dateKey) =>
       _profile.completedDailyDates.contains(dateKey);
 
-  /// Günün Bulmacası yalnızca internet bağlantısı varken açılır (çevrimdışı kilitli).
-  CrosswordPuzzle? get todayDailyPuzzle {
-    if (!canAccessDailyOnline) return null;
-    final live = _currentLiveDaily;
-    if (_profile.liveDailyEnabled && live != null) {
-      return live;
-    }
-    final fromArchive = _liveDailyArchive[todayDateKey];
-    if (fromArchive != null) return fromArchive;
+  /// Devam eden yerel tahta, ağ yanıtı geç geldiğinde değişmemeli.
+  /// Canlı günlükler kapalıysa önbellekteki arşiv de kullanılmaz.
+  DailyArchiveEntry? _dailyForDate(DateTime day, {required bool allowLocal}) {
+    final key = TurkishText.dateKey(day);
+    final saved = stateFor(dailyStorageKeyFor(key));
+    final cloud = liveDailyEnabled
+        ? (key == _liveDailyDateKey ? _liveDailyPuzzle : null) ??
+            _liveDailyArchive[key]
+        : null;
     final bank = _dailyBank;
-    if (bank == null || bank.puzzles.isEmpty) return null;
-    return bank.puzzleForDate(_clock());
+    final local = bank != null && bank.puzzles.isNotEmpty
+        ? bank.puzzleForDate(day)
+        : null;
+    // Bir tarih için tek kayıt var. Diğer cihazda başlanan canlı bulmaca
+    // indirilmeden farklı bir tahtanın bu kaydın üzerine yazılmasını önle.
+    final useCloud =
+        cloud != null && (saved == null || saved.puzzleId == cloud.id);
+    final useLocal = saved == null ? allowLocal : saved.puzzleId == local?.id;
+    final board = useCloud ? cloud : (useLocal ? local : null);
+    if (board == null) return null;
+    return DailyArchiveEntry(
+      dateKey: key,
+      puzzle: boardForSave(board, dailyStorageKeyFor(key)),
+      isFromCloud: useCloud,
+    );
   }
 
-  /// Son 15–31 günün çevrimiçi Günlük Bulmaca Arşivi (internet yoksa boş/kilitli).
+  CrosswordPuzzle? get todayDailyPuzzle => canAccessDailyOnline
+      ? _dailyForDate(_calendarDay(0), allowLocal: true)?.puzzle
+      : null;
+
   List<DailyArchiveEntry> get dailyArchiveEntries {
     if (!canAccessDailyOnline) return const [];
-    final byDate = <String, DailyArchiveEntry>{};
-
-    // Önce canlı Firestore arşiv belgelerini ekle
-    for (final entry in _liveDailyArchive.entries) {
-      if (entry.key.compareTo(todayDateKey) <= 0) {
-        byDate[entry.key] = DailyArchiveEntry(
-          dateKey: entry.key,
-          puzzle: entry.value,
-          isFromCloud: true,
-        );
-      }
+    final entries = <DailyArchiveEntry>[];
+    for (var i = 0; i < 31; i++) {
+      final entry = _dailyForDate(_calendarDay(-i), allowLocal: i < 15);
+      if (entry != null) entries.add(entry);
     }
-    final live = _currentLiveDaily;
-    if (live != null && !byDate.containsKey(todayDateKey)) {
-      byDate[todayDateKey] = DailyArchiveEntry(
-        dateKey: todayDateKey,
-        puzzle: live,
-        isFromCloud: true,
-      );
-    }
-
-    // Çevrimiçi olduğunda, henüz Firestore'da belgesi olmayan son 15 gün için takvimi tamamla
-    final bank = _dailyBank;
-    if (bank != null && bank.puzzles.isNotEmpty) {
-      final now = DateTime.now();
-      for (var i = 0; i < 15; i++) {
-        final d = now.subtract(Duration(days: i));
-        final key = TurkishText.dateKey(d);
-        byDate.putIfAbsent(
-          key,
-          () => DailyArchiveEntry(
-            dateKey: key,
-            puzzle: bank.puzzleForDate(d),
-            isFromCloud: false,
-          ),
-        );
-      }
-    }
-
-    final sorted = byDate.values.toList()
-      ..sort((a, b) => b.dateKey.compareTo(a.dateKey));
-    return sorted;
+    return entries;
   }
 
   bool get isTodayDailyCompleted =>
@@ -476,14 +465,24 @@ class AppState extends ChangeNotifier {
   String? get _todayBoardId {
     final puzzle = todayDailyPuzzle;
     if (puzzle == null) return null;
-    return LeaderboardService.boardIdFor(todayDateKey, puzzle.id);
+    return _boardId(todayDateKey, puzzle.id, puzzle.edition);
+  }
+
+  String _boardId(String date, String id, int edition) {
+    // Yeni baskıda aynı dosya adındaki yerel tahtaların cevapları farklı.
+    final versionedId = edition > 1 && _previousEdition.containsKey(id)
+        ? '${id}_v$edition'
+        : id;
+    return LeaderboardService.boardIdFor(date, versionedId);
   }
 
   String? get myLeaderboardUid => _signedInUser?.uid;
 
   /// Bugünkü çözüm ipucu kullanıldığı için sıralamaya girmediyse true.
-  bool get todayDailyUsedHints =>
-      (_profile.puzzleStates[todayDailyStorageKey]?.hintsUsed ?? 0) > 0;
+  bool get todayDailyUsedHints {
+    final state = stateFor(todayDailyStorageKey);
+    return state?.firstSolveUsedHints ?? ((state?.hintsUsed ?? 0) > 0);
+  }
 
   Future<List<LeaderboardEntry>?> fetchTodayLeaderboard() async {
     final boardId = _todayBoardId;
@@ -519,7 +518,7 @@ class AppState extends ChangeNotifier {
     if (!leaderboardOptIn || !canUseLeaderboard || uid == null) return;
     if (dateKey != todayDateKey || state.hintsUsed > 0) return;
     unawaited(_leaderboard.submit(
-      boardId: LeaderboardService.boardIdFor(dateKey, state.puzzleId),
+      boardId: _boardId(dateKey, state.puzzleId, state.edition),
       uid: uid,
       name: leaderboardName,
       seconds: state.elapsedSeconds,
@@ -539,7 +538,7 @@ class AppState extends ChangeNotifier {
     if (!isSundayToday || !canAccessDailyOnline) return null;
     final bank = _sundayBank;
     if (bank == null || bank.puzzles.isEmpty) return null;
-    return bank.puzzleForDate(_clock());
+    return boardForSave(bank.puzzleForDate(_clock()), todaySundayStorageKey);
   }
 
   bool get isTodaySundayCompleted =>
@@ -566,6 +565,7 @@ class AppState extends ChangeNotifier {
       _sundayBank = content.sundayBank;
       _megaBank = content.megaBank;
       _sprintBank = content.sprintBank;
+      _previousEdition = content.previousEdition;
       _profile = loadedProfile;
       _syncBasket = loadedBasket;
       _liveDailyPuzzle = cachedDaily;
@@ -625,9 +625,8 @@ class AppState extends ChangeNotifier {
     }
     final lastDate = DateTime.tryParse(lastStr);
     if (lastDate == null) return;
-    final now = _clock();
-    final todayMid = DateTime(now.year, now.month, now.day);
-    final lastMid = DateTime(lastDate.year, lastDate.month, lastDate.day);
+    final todayMid = _calendarDay(0);
+    final lastMid = DateTime.utc(lastDate.year, lastDate.month, lastDate.day);
     final gapDays = todayMid.difference(lastMid).inDays;
     if (gapDays == 2) {
       final yesterdayKey = TurkishText.dateKey(
@@ -750,6 +749,15 @@ class AppState extends ChangeNotifier {
 
   PuzzleSaveState? stateFor(String storageKey) =>
       _profile.puzzleStates[storageKey];
+
+  /// Sürüm bilgisi taşımayan eski kayıtları kendi sorularıyla aç.
+  CrosswordPuzzle boardForSave(CrosswordPuzzle current, String storageKey) {
+    final saved = stateFor(storageKey);
+    if (saved?.edition == 1 && saved?.puzzleId == current.id) {
+      return _previousEdition[current.id] ?? current;
+    }
+    return current;
+  }
 
   bool isLevelCompleted(CrosswordPuzzle puzzle) =>
       _profile.puzzleStates[puzzle.id]?.completed ?? false;
@@ -901,22 +909,24 @@ class AppState extends ChangeNotifier {
       .fold<int>(0, (sum, s) => sum + s.stars);
 
   int get totalWordsSolved {
+    final counts = <String, int>{
+      for (final pack in _packs)
+        for (final board in pack.levels) board.id: board.entries.length,
+      for (final item in _megaBank?.items ?? const <MegaPuzzleItem>[])
+        item.puzzle.id: item.puzzle.entries.length,
+      for (final bank in [_dailyBank, _sundayBank])
+        if (bank != null)
+          for (final board in bank.puzzles) board.id: board.entries.length,
+    };
     var count = 0;
-    for (final pack in _packs) {
-      for (final lvl in pack.levels) {
-        if (isLevelCompleted(lvl)) {
-          count += lvl.entries.length;
-        }
-      }
+    for (final state in _profile.puzzleStates.values) {
+      if (!state.completed) continue;
+      final old = state.edition == 1 ? _previousEdition[state.puzzleId] : null;
+      count += state.completedWordCount ??
+          old?.entries.length ??
+          counts[state.puzzleId] ??
+          state.awardedEntryIds.length;
     }
-    if (_megaBank != null) {
-      for (final item in _megaBank!.items) {
-        if (isLevelCompleted(item.puzzle)) {
-          count += item.puzzle.entries.length;
-        }
-      }
-    }
-    count += _profile.completedDailyDates.length * 7;
     return count;
   }
 
@@ -942,6 +952,9 @@ class AppState extends ChangeNotifier {
         ? state.copyWith(
             completed: true,
             stars: existing.stars,
+            completedWordCount: existing.completedWordCount,
+            firstSolveUsedHints: existing.firstSolveUsedHints ??
+                (storageKey.startsWith('daily_') ? existing.hintsUsed > 0 : null),
             bestTimeSeconds: existing.bestTimeSeconds,
           )
         : state;
@@ -960,7 +973,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<bool> spendCoins(int amount) async {
-    if (_profile.coins < amount) return false;
+    if (amount <= 0 || _profile.coins < amount) return false;
     _profile = _profile.copyWith(coins: _profile.coins - amount);
     notifyListeners();
     await _persistProfile(
@@ -1138,17 +1151,27 @@ class AppState extends ChangeNotifier {
     );
   }
 
+  /// Yalnızca yeni rekorla kazanılan kademeler cüzdana aktarılır.
+  ({int coins, int score}) sprintRewardFor(int sprintScore) {
+    final record = _profile.bestSprintScore;
+    if (sprintScore <= record) return (coins: 0, score: 0);
+    return (
+      coins: (sprintScore ~/ 50 - record ~/ 50).clamp(0, 20),
+      score: (sprintScore ~/ 4 - record ~/ 4).clamp(0, 80),
+    );
+  }
+
   /// 90 saniyelik Mini Sprint tur sonu rekor ve ödüllerini kaydeder.
   Future<bool> recordSprintResult({
     required int sprintScore,
     required int puzzlesSolved,
-    required int coinsBonus,
     required int maxCombo,
   }) async {
     final isNewRecord = sprintScore > _profile.bestSprintScore;
+    final reward = sprintRewardFor(sprintScore);
     _profile = _profile.copyWith(
-      coins: _profile.coins + coinsBonus,
-      score: _profile.score + sprintScore,
+      coins: _profile.coins + reward.coins,
+      score: _profile.score + reward.score,
       bestSprintScore:
           isNewRecord ? sprintScore : _profile.bestSprintScore,
       bestSprintPuzzles: puzzlesSolved > _profile.bestSprintPuzzles
@@ -1161,8 +1184,8 @@ class AppState extends ChangeNotifier {
       dedupeKey: 'sprint:$todayDateKey',
       kind: SyncActionKind.sprintResult,
       summaryTr: 'Mini Sprint ($sprintScore puan)',
-      coinDelta: coinsBonus,
-      scoreDelta: sprintScore,
+      coinDelta: reward.coins,
+      scoreDelta: reward.score,
     );
     return isNewRecord;
   }
@@ -1172,6 +1195,8 @@ class AppState extends ChangeNotifier {
     required int comboCount,
     required int coinsEarned,
     required int scoreEarned,
+    String? storageKey,
+    PuzzleSaveState? progress,
   }) async {
     final newBestCombo =
         comboCount > _profile.bestCombo ? comboCount : _profile.bestCombo;
@@ -1179,10 +1204,15 @@ class AppState extends ChangeNotifier {
       coins: _profile.coins + coinsEarned,
       score: _profile.score + scoreEarned,
       bestCombo: newBestCombo,
+      puzzleStates: storageKey != null &&
+              progress != null &&
+              !(_profile.puzzleStates[storageKey]?.completed ?? false)
+          ? {..._profile.puzzleStates, storageKey: progress}
+          : _profile.puzzleStates,
     );
     notifyListeners();
     await _persistProfile(
-      dedupeKey: 'combo',
+      dedupeKey: storageKey == null ? 'combo' : 'puzzle:$storageKey',
       kind: SyncActionKind.wordCombo,
       summaryTr: '$comboCount× kelime kombosu',
       coinDelta: coinsEarned,
@@ -1291,7 +1321,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<int> watchRewardedAdForCoins() async {
-    if (!rewardAdService.isAvailable || !_isOnline) return 0;
+    if (!rewardAdService.isAvailable || !isOnline) return 0;
     final rewarded = await rewardAdService.showRewardedAd();
     if (!rewarded) return 0;
     const bonus = MissionCatalog.rewardedAdCoins;
@@ -1580,19 +1610,19 @@ class AppState extends ChangeNotifier {
     );
 
     final mult = isDaily ? 2 : rewardMultiplier;
-    final baseReward = (stars * 5 + 10) * mult;
+    final baseReward = (stars * 2 + 8) * mult;
     var coinsEarned = 0;
     if (!wasCompleted) {
       coinsEarned = baseReward;
     } else if (stars > (existing?.stars ?? 0)) {
-      coinsEarned = 10;
+      coinsEarned = 5;
     }
 
     // Tekrar oynamada puan yalnızca yıldız rekoru kırılınca verilir;
     // aksi halde küçük bir bölümü tekrar tekrar çözüp puan biriktirilebilir.
     final completionBonusScore = !wasCompleted
-        ? (stars * 40 * mult)
-        : (stars > (existing?.stars ?? 0) ? 20 : 0);
+        ? (stars * 15 * mult)
+        : (stars > (existing?.stars ?? 0) ? 10 : 0);
 
     final bestTime = existing?.bestTimeSeconds == null
         ? finalState.elapsedSeconds
@@ -1605,6 +1635,14 @@ class AppState extends ChangeNotifier {
 
     final completedState = finalState.copyWith(
       completed: true,
+      firstSolveUsedHints: !isDaily
+          ? null
+          : wasCompleted
+              ? existing!.firstSolveUsedHints ?? (existing.hintsUsed > 0)
+              : finalState.hintsUsed > 0,
+      completedWordCount: existing?.completedWordCount ??
+          finalState.completedWordCount ??
+          (finalState.awardedEntryIds.isEmpty ? null : finalState.awardedEntryIds.length),
       stars: bestStars,
       bestTimeSeconds: bestTime,
     );
@@ -1623,7 +1661,7 @@ class AppState extends ChangeNotifier {
       if (!updatedDailyDates.contains(targetDate)) {
         updatedDailyDates.add(targetDate);
         final yesterday = TurkishText.dateKey(
-          _clock().subtract(const Duration(days: 1)),
+          _calendarDay(-1),
         );
         final lastDaily = _profile.lastDailyDate;
         if (targetDate == yesterday &&
@@ -1631,7 +1669,7 @@ class AppState extends ChangeNotifier {
           // Dünün bulmacası gece yarısından sonra (ya da arşivden) bitirildi:
           // seri dünü de sayar; bugünün bulmacası çözülünce devam eder.
           final dayBefore = TurkishText.dateKey(
-            _clock().subtract(const Duration(days: 2)),
+            _calendarDay(-2),
           );
           newStreak = lastDaily == dayBefore ? _profile.dailyStreak + 1 : 1;
           newLastDaily = yesterday;
@@ -1879,11 +1917,14 @@ class AppState extends ChangeNotifier {
     if (_signedInUser != null && autoCloudSyncEnabled && hasPendingSync) {
       await flushSyncBasket(silent: true, forcePull: true);
     }
+    final ready = todayDailyPuzzle != null;
     return ActionOutcome(
-      success: true,
-      message: isLiveDailyActive
-          ? 'Günün bulmacası yüklendi.'
-          : 'İnternet bağlantısı var.',
+      success: ready,
+      message: !ready
+          ? 'Kayıtlı bulmaca yüklenemedi. İlerlemen korundu.'
+          : isLiveDailyActive
+              ? 'Günün bulmacası yüklendi.'
+              : 'İnternet bağlantısı var.',
     );
   }
 

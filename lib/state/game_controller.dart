@@ -7,6 +7,7 @@ import '../utils/turkish_text.dart';
 import 'app_state.dart';
 
 enum HintStatus { ok, insufficientCoins, nothingToDo }
+enum AnagramWordResult { solved, alreadySolved, bonus, notOnBoard }
 
 class HintFeedback {
   const HintFeedback(this.status, this.message);
@@ -29,7 +30,7 @@ class _UndoSnapshot {
 
 class GameController extends ChangeNotifier {
   GameController({
-    required this.puzzle,
+    required CrosswordPuzzle puzzle,
     required this.storageKey,
     required this.language,
     required this.isDaily,
@@ -41,7 +42,9 @@ class GameController extends ChangeNotifier {
     this.initialComboCount = 0,
     this.onWordSolved,
     this.onPuzzleCompleted,
-  }) {
+  }) : puzzle = persistSession
+            ? appState.boardForSave(puzzle, storageKey)
+            : puzzle {
     _wordComboCount = initialComboCount;
     _maxComboInSession = initialComboCount;
     _loadInitialState();
@@ -61,7 +64,7 @@ class GameController extends ChangeNotifier {
   final bool enableInternalTimer;
   final int initialComboCount;
   final AppState appState;
-  final void Function(int newCombo, int coinsEarned, int scoreEarned)?
+  final void Function(int newCombo, int coinsEarned, int scoreEarned, int words)?
       onWordSolved;
   final void Function(CompletionReward reward)? onPuzzleCompleted;
 
@@ -299,7 +302,9 @@ class GameController extends ChangeNotifier {
       // tekrar oyunudur: kaldığı yerden devam eder. Tam çözümse boş başlar.
       final resumeReplay =
           saved != null && saved.completed && !_isFullSolution(saved.letters);
-      if (saved != null && (!saved.completed || resumeReplay)) {
+      if (saved != null &&
+          saved.puzzleId == puzzle.id &&
+          (!saved.completed || resumeReplay)) {
         _letters.addAll(saved.letters);
         _lockedCells.addAll(saved.lockedCells);
         _elapsedSeconds = saved.elapsedSeconds;
@@ -313,6 +318,7 @@ class GameController extends ChangeNotifier {
     }
 
     _recomputeSolvedEntries();
+    _recomputeWrongEntries();
     _awardedEntryIds.addAll(_solvedEntryIds);
   }
 
@@ -483,7 +489,7 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> inputLetter(String raw) async {
-    if (_isCompleted) return;
+    if (_isCompleted || puzzle.isAnagram) return;
     final letter = TurkishText.normalizeLetter(raw, language: language);
     if (letter.isEmpty) return;
 
@@ -580,9 +586,18 @@ class GameController extends ChangeNotifier {
     }
   }
 
+  int _sprintComboScore(int combo) => switch (combo) {
+    1 => 15,
+    2 => 30,
+    3 => 50,
+    4 => 75,
+    _ => (75 + (combo - 4) * 20).clamp(75, 140),
+  };
+
   Future<void> _grantComboForSolvedEntries(List<PuzzleEntry> solvedList) async {
     var totalCoins = 0;
     var totalScore = 0;
+    var rewardedWords = 0;
     PuzzleEntry? lastFlash;
     final freshEnglish = <PuzzleEntry>[];
 
@@ -598,13 +613,20 @@ class GameController extends ChangeNotifier {
         _maxComboInSession = _wordComboCount;
       }
       if (_isReplay) continue;
+      rewardedWords++;
       final reward = ComboEconomy.rewardFor(_wordComboCount);
       totalCoins += reward.coins;
-      totalScore += reward.score;
+      totalScore += persistSession ? reward.score : _sprintComboScore(_wordComboCount);
     }
 
+    // Sprintte son harf ile süre bonusu arasına depolama gecikmesi girmesin.
     if (freshEnglish.isNotEmpty) {
-      await appState.recordLearnedEnglishWords(freshEnglish);
+      final saveWords = appState.recordLearnedEnglishWords(freshEnglish);
+      if (persistSession) {
+        await saveWords;
+      } else {
+        unawaited(saveWords);
+      }
     }
 
     if (totalCoins > 0 || totalScore > 0) {
@@ -615,9 +637,13 @@ class GameController extends ChangeNotifier {
           comboCount: _wordComboCount,
           coinsEarned: totalCoins,
           scoreEarned: totalScore,
+          storageKey: storageKey,
+          progress: _buildSaveState(completed: false),
         );
       }
-      onWordSolved?.call(_wordComboCount, totalCoins, totalScore);
+      onWordSolved?.call(
+        _wordComboCount, totalCoins, totalScore, rewardedWords,
+      );
 
       if (lastFlash != null) {
         final label = _wordComboCount >= 2
@@ -643,6 +669,55 @@ class GameController extends ChangeNotifier {
         appState.feedback.wordSolved();
       }
     }
+  }
+
+  /// Ortak havuzdan bulunan kelimeyi, oyuncunun seçtiği kareden bağımsız
+  /// olarak kendi yerine yerleştirir. Kesişerek tamamlanan cevaplar da sayılır.
+  Future<AnagramWordResult> submitAnagramWord(String word) async {
+    if (!puzzle.isAnagram || _disposed || _isCompleted || _hintInFlight) {
+      return AnagramWordResult.notOnBoard;
+    }
+    if (!puzzle.canBuildAnagramWord(word)) return AnagramWordResult.notOnBoard;
+    PuzzleEntry? match;
+    for (final entry in puzzle.entries) {
+      if (entry.answer == word) {
+        match = entry;
+        break;
+      }
+    }
+    if (match == null) {
+      return puzzle.bonusWords.contains(word)
+          ? AnagramWordResult.bonus
+          : AnagramWordResult.notOnBoard;
+    }
+    if (_solvedEntryIds.contains(match.id)) {
+      return AnagramWordResult.alreadySolved;
+    }
+    final solvedBefore = Set<String>.of(_solvedEntryIds);
+    final cells = match.cells;
+    for (var i = 0; i < cells.length; i++) {
+      _letters[cells[i].key] = match.answer[i];
+    }
+    _recomputeSolvedEntries();
+    _recomputeWrongEntries();
+    _clearErrorBanner();
+    final newlySolved = puzzle.entries.where((entry) =>
+        _solvedEntryIds.contains(entry.id) && !solvedBefore.contains(entry.id))
+        .toList();
+    _selectedCell = cells.first;
+    _direction = match.direction;
+    if (!_isBoardCompletelyCorrect()) _jumpToNextIncompleteWord();
+    notifyListeners();
+    await _grantComboForSolvedEntries(newlySolved);
+    if (!_disposed && !_isCompleted) {
+      if (_isBoardCompletelyCorrect()) {
+        await _finishPuzzle();
+      } else {
+        await _persistProgress();
+        notifyListeners();
+      }
+    }
+    return AnagramWordResult.solved;
   }
 
   void backspace() {
@@ -789,6 +864,8 @@ class GameController extends ChangeNotifier {
     _wordComboCount = 0;
 
     final newlySolved = _checkNewlySolvedEntries(target);
+    _recomputeWrongEntries();
+    _clearErrorBanner();
     if (language == 'en' && newlySolved.isNotEmpty) {
       await appState.recordLearnedEnglishWords(newlySolved);
     }
@@ -870,10 +947,15 @@ class GameController extends ChangeNotifier {
     }
     _hintsUsed += 2;
     _wordComboCount = 0;
-    _recomputeSolvedEntries();
+    // Bir kelimeyi açmak kesişen cevabın son harfini de tamamlayabilir.
+    final newlySolved = [
+      for (final cell in cells) ..._checkNewlySolvedEntries(cell),
+    ];
+    _recomputeWrongEntries();
+    _clearErrorBanner();
     _awardedEntryIds.addAll(_solvedEntryIds);
     if (language == 'en') {
-      await appState.recordLearnedEnglishWords([entry]);
+      await appState.recordLearnedEnglishWords(newlySolved);
     }
     _triggerWordSolvedFlash(entry.id, banner: 'Kelime açıldı.');
 
@@ -976,6 +1058,7 @@ class GameController extends ChangeNotifier {
       _clearErrorBanner();
       appState.feedback.wordSolved();
       notifyListeners();
+      if (persistSession) await _persistProgress();
       return HintFeedback(
         HintStatus.ok,
         charge.usedTicket
@@ -996,9 +1079,13 @@ class GameController extends ChangeNotifier {
     // korunur: temizle-tekrar çöz ile kombo altını veya ucuz ipucu kazanılamaz.
     _undoStack.clear();
     _isCompleted = false;
-    _elapsedSeconds = 0;
-    _hintsUsed = 0;
-    _mistakesCount = 0;
+    // Günlükte yanıtları açıp tahtayı temizlemek ilk çözümü ipucusuz
+    // yapmaz ve sıralama saatini baştan başlatmaz.
+    if (!isDaily || _isReplay) {
+      _elapsedSeconds = 0;
+      _hintsUsed = 0;
+      _mistakesCount = 0;
+    }
     _wordComboCount = 0;
     _maxComboInSession = 0;
     _sessionComboCoins = 0;
@@ -1013,6 +1100,7 @@ class GameController extends ChangeNotifier {
     }
 
     _recomputeSolvedEntries();
+    _recomputeWrongEntries();
     _awardedEntryIds.addAll(_solvedEntryIds);
     _selectInitialCell();
     if (enableInternalTimer) _startTimer();
@@ -1201,10 +1289,6 @@ class GameController extends ChangeNotifier {
     _recomputeSolvedEntries();
     appState.feedback.puzzleSolved();
 
-    if (language == 'en') {
-      await appState.recordLearnedEnglishWords(puzzle.entries);
-    }
-
     if (persistSession) {
       final reward = await appState.completePuzzle(
         storageKey: storageKey,
@@ -1238,6 +1322,8 @@ class GameController extends ChangeNotifier {
   PuzzleSaveState _buildSaveState({required bool completed}) {
     return PuzzleSaveState(
       puzzleId: puzzle.id,
+      edition: puzzle.edition,
+      completedWordCount: completed ? puzzle.entries.length : null,
       letters: Map<String, String>.from(_letters),
       lockedCells: Set<String>.from(_lockedCells),
       elapsedSeconds: _elapsedSeconds,

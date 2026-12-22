@@ -50,7 +50,7 @@
           "row": 0,
           "col": 0,
           "answer": "POSTA",
-          "clue": "Aşıkların hasret mektuplarını ulaştıran iletişim hizmeti"
+          "clue": "Âşıkların hasret mektuplarını ulaştıran iletişim hizmeti"
         },
         {
           "number": 2,
@@ -194,7 +194,7 @@
           "row": 2,
           "col": 4,
           "answer": "YOL",
-          "clue": "Cannes'da Altın Palmiye kazanan Türk sineması başyapıtı"
+          "clue": "Cannes Film Festivali’nde Altın Palmiye kazanan Türk filmi"
         }
       ]
     },
@@ -218,7 +218,7 @@
           "row": 0,
           "col": 0,
           "answer": "SES",
-          "clue": "Stüdyoda karakterlere sonradan kaydedilen konuşma"
+          "clue": "Görüntüyle birlikte kaydedilen, kulakla algılanan öge"
         },
         {
           "number": 4,
@@ -242,7 +242,7 @@
           "row": 0,
           "col": 2,
           "answer": "SAHİL",
-          "clue": "Aşıkların gün batımında yürüdüğü deniz kıyısı"
+          "clue": "Âşıkların gün batımında yürüdüğü deniz kıyısı"
         },
         {
           "number": 3,
@@ -373,8 +373,8 @@
           "direction": "down",
           "row": 0,
           "col": 0,
-          "answer": "BANK",
-          "clue": "Park sahnelerinde dertleşilen ahşap oturma yeri"
+          "answer": "PARK",
+          "clue": "Eski filmlerde sevgililerin buluştuğu, banklarla dolu yeşil alan"
         },
         {
           "number": 3,
@@ -445,8 +445,8 @@
           "direction": "down",
           "row": 2,
           "col": 1,
-          "answer": "PLAN",
-          "clue": "Kameranın tek kesintisiz çekimde aldığı sahne bölümü"
+          "answer": "PLAK",
+          "clue": "Eski filmlerde gramofona konan siyah müzik diski"
         },
         {
           "number": 4,
@@ -477,8 +477,8 @@
           "direction": "across",
           "row": 1,
           "col": 0,
-          "answer": "GALATA",
-          "clue": "İstanbul siluetindeki tarihi kule ve eski semt"
+          "answer": "KASABA",
+          "clue": "Köyden büyük, şehirden küçük film mekânı"
         },
         {
           "number": 5,
@@ -694,7 +694,7 @@
           "row": 2,
           "col": 0,
           "answer": "DOMATES",
-          "clue": "Menemenin olmazsa olmaz kırmızı sebzesi"
+          "clue": "Menemenin salçaya da dönüştürülen kırmızı malzemesi"
         },
         {
           "number": 7,
@@ -837,8 +837,8 @@
           "direction": "across",
           "row": 0,
           "col": 4,
-          "answer": "ÇAY",
-          "clue": "Kahvehanede ince belli bardakta içilen içecek"
+          "answer": "ÇAM",
+          "clue": "Yeşil... adını tamamlayan iğne yapraklı ağaç"
         },
         {
           "number": 3,
@@ -878,7 +878,7 @@
           "row": 0,
           "col": 4,
           "answer": "ÇAMLICA",
-          "clue": "Aşıkların İstanbul manzarasını izlediği tarihi tepe"
+          "clue": "Âşıkların İstanbul manzarasını izlediği tarihi tepe"
         },
         {
           "number": 4,
@@ -1154,7 +1154,7 @@
           "row": 2,
           "col": 3,
           "answer": "ATİLLA",
-          "clue": "'Tanrı'nın Kırbacı' diye anılan Hun hükümdarının yaygın Türkçe yazılışı"
+          "clue": "Sinema eleştirmeni ve yazar ... Dorsay"
         },
         {
           "number": 5,
@@ -1169,8 +1169,8 @@
           "direction": "down",
           "row": 4,
           "col": 1,
-          "answer": "KALE",
-          "clue": "Tarihi macera filmlerinde fethedilen yüksek taş burç"
+          "answer": "HALE",
+          "clue": "Yeşilçam oyuncusu ... Soygazi"
         }
       ]
     },
@@ -1320,7 +1320,7 @@
           "row": 1,
           "col": 0,
           "answer": "BELKIS",
-          "clue": "60'larda şarkıcılığı ve oyunculuğuyla tanınan ... Özener"
+          "clue": "Yeşilçam filmlerinde pek çok şarkıyı seslendiren ... Özener"
         },
         {
           "number": 6,

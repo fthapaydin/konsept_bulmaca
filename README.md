@@ -1,23 +1,39 @@
-# Kareli — Konsept Kare Bulmaca Dünyası (Android-Öncelikli Flutter)
+# Kareli
 
-Tamamen Türkçe arayüzlü, modüler mimarili, **0 kelime tekrarlı** tematik kare bulmacalar (`5×5 – 8×8`), **90 Saniyelik Mini Sprint (Hız Modu)**, **İngilizce Kelime Defteri (A1–B1 + Kart Tekrarı)**, **Dinamik Artan İpucu Fiyatlandırması (`10 → 15 → 25 → 40 → 60...`)**, **Dev Bulmacalar (`12×12`, `15×15`, `20×20`)**, **Katlanarak Artan Kombo Sistemi**, **Özel Uygulama İkonu + Açılış Ekranı + 8 Parçalı Ses Paketi** ve **10 sanatsal arka plan** içeren çevrimdışı Android bulmaca oyunu.
+Türkçe arayüzlü, Flutter ile geliştirilmiş Android kare bulmaca oyunu. Tematik paketler, Dev Bulmacalar ve Mini Sprint çevrimdışı oynanabilir. Günün Bulmacası, günlük arşiv ve Pazar Eki için internet bağlantısı gerekir.
 
-## İçerik Özeti (Toplam 117 Doğrulanmış Bulmaca — Paket İçi %0 Kelime Tekrarı!)
-- **4 Konsept Paketi × 20 Seviye = 80 Benzersiz Bulmaca** (`5×5 → 6×6 → 7×7 → 8×8`):
-  1. **Yeşilçam Klasikleri** (`TR` — 146 benzersiz kelime, 0 tekrar)
-  2. **İngilizce Kelime Avı** (`EN` — 143 benzersiz A1–A2–B1 kelime, 0 tekrar)
-  3. **Türkiye & Mutfak** (`TR` — 138 benzersiz kelime, 0 tekrar)
-  4. **Genel Kültür & Bilim** (`TR` — 143 benzersiz kelime, 0 tekrar)
-- **90sn Mini Sprint (Hız Modu):** 16 adet `5×5` hızlı bulmaca (`+5sn` kelime bonusu, `+15sn` tahta bonusu, `-5sn` pas, canlı kombo, rekor & skor paylaşımı)
-- **İngilizce Kelime Defteri:** Çözülen tüm İngilizce kelimeleri Türkçe anlamı ve CEFR seviyesi (`A1/A2/B1`) ile otomatik kaydeder; arama, seviye/favori filtresi ve **Kart Tekrarı (Flashcard)** modu sunar.
-- **Çevrimiçi Günün Bulmacası & Günlük Arşiv:** Firebase Firestore (`daily_puzzles/{YYYY-MM-DD}`) canlı günlük bulmaca, geçmiş günler arşivi, seri takibi, otomatik **Seri Kalkanı (Streak Freeze)** ve `2×` altın ödülü (yalnızca çevrimiçi açılır)
-- **Gazete Küpürü Skor Paylaşımı, Swipe & Geri Al (Undo):** Wordle tarzı spoilersız skor kartı paylaşımı, ipucu çubuğunda kaydırma (swipe), Türkçe Q/F klavye, Klasik Gazete Modu ve hamle geri alma
-- **Dev Bulmacalar Arenası (6 Büyük Bulmaca):** `12×12` (×2), `15×15` (×3), `20×20` (46 bağlantılı kelime, yakınlaştır/kaydır + otomatik odak)
+## İçerik
 
-## Ekonomi & Dinamik İpucu Fiyatlandırması
-- **Artan İpucu Eğrisi:** Ücretsiz ipucu hakları bittikten sonra aynı bölüm içinde harf ipucu bedeli adım adım artar (`10 → 15 → 25 → 40 → 60 → 85 → 115 → 150` Altın; Kelime: `25 → 40 → 60 → 85...`). Altın yetmediğinde otomatik olarak **Puan (`4×`)** ile ödenebilir.
-- **Katlanarak Artan Kombo:** İpucusuz ardışık doğru kelimelerde `1× (+5 Altın/+20 Puan) → 2× (+10/+40) → 3× (+20/+80) → 4× (+40/+160) → 5×+ (+60..120 Altın)`.
-- **Puan Mağazası & 12 Başarım Görevi:** Puan/Altın ile ipucu paketleri, Puan–Altın takası, 10 arka plan teması ve Dev Bulmaca erken açılımları.
+Uygulamayla gelen **149 güncel bulmacada 1.199 farklı cevap** var. Testler, içerik dosyaları arasında aynı yazılıştaki cevapların ve klasik bulmacalardaki soru metinlerinin tekrarlanmasını denetler.
+
+| İçerik | Bulmaca | Cevap | Boyut |
+| --- | ---: | ---: | --- |
+| Yeşilçam Klasikleri | 20 | 137 | 5×5 – 8×8 |
+| Türkiye & Mutfak | 20 | 139 | 5×5 – 8×8 |
+| Genel Kültür & Bilim | 20 | 142 | 5×5 – 8×8 |
+| İngilizce Kelime Avı | 20 | 145 | 5×5 – 8×8 |
+| Günlük yedek havuz | 15 | 106 | 6×6 ve 7×7 |
+| Pazar Eki | 12 | 155 | 10×10 |
+| Mini Sprint | 16 | 80 | 5×5 |
+| Dev Bulmacalar | 6 | 152 | 12×12, 15×15 ve 20×20 |
+| Türkçe Anagram | 20 | 143 | 5×5 – 12×12 |
+| **Toplam** | **149** | **1.199** | |
+
+- Türkçe Anagramda bir seviyedeki tüm kelimeler tek bir 5–8 harfli havuzdan türetilir. Kelime anlamları gösterilmez. Gönderilen hedef kelime tahtadaki yerine otomatik yerleşir. Bilinen ek kelimeler tahtayı veya cüzdanı değiştirmez.
+- Mini Sprint 90 saniye sürer. Her kelime 5 saniye, tamamlanan her tahta 15 saniye kazandırır. Pas geçmek 5 saniye götürür. Daha önce çözülen 5×5 paket bulmacaları da Sprint destesine katılabilir.
+- İngilizce Kelime Defteri A1, A2, B1 ve B2 düzeyindeki kelimeleri Türkçe anlamlarıyla kaydeder. Arama, favori ve seviye filtreleri kart tekrarında da geçerlidir.
+- Günün Bulmacası ilk bitirmede 2 kat, pazar günleri açılan Pazar Eki 4 kat bitirme ödülü verir. Günlük arşiv son 31 günün çevrimiçi içeriğini, eksik günlerde ise son 15 gün için yerel havuzu kullanır. Döngü tamamlanınca yerel bulmacalar yeniden gelebilir.
+- Eski kayıtları açmak için saklanan `assets/puzzles/previous.json`, tarihli çevrimiçi takvimler bu sayılara dahil değildir.
+
+## Ödüller ve ipuçları
+
+- İlk tamamlamada yıldız sayısına göre 10, 12 veya 14 altın ve 15, 30 veya 45 puan kazanılır. Günlük ve özel bulmaca bitirme çarpanları korunur.
+- Günlük hediye 10 altın, ödüllü reklam 15 altındır. Mini Sprint'te yalnızca kişisel rekorla geçilen her 50 skor puanı için 1 altın ve her 4 skor puanı için 1 cüzdan puanı kazanılır (tur başına en fazla 20 altın ve 80 puan).
+- 50 ve 150 altın paketlerinin dönüşüm oranı aynıdır (1 altın = 4 puan).
+
+- Ücretsiz haklar bittikten sonra aynı bölümdeki harf ipucu bedeli sırasıyla 10, 15, 25, 40, 60, 85, 115 ve 150 altındır. Kelime açma 25 altından başlar. Altın yetersizse ve puan yeterliyse 1 altın karşılığı 4 puan kullanılır. Düğmedeki P, puanla ödemeyi gösterir.
+- Art arda ipucusuz çözülen ilk dört kelime sırasıyla 1, 2, 3 ve 4 altın ile 5, 8, 12 ve 16 puan kazandırır. Üst sınır kelime başına 5 altın ve 20 puandır.
+- Tamamlanan bir bölümü yeniden oynamak kombo ödülü kazandırmaz. Oyuncu yıldız rekorunu yükseltirse 5 altın ve 10 puan alır.
 
 ## Modüler Klasör Mimarisi
 ```text
@@ -41,14 +57,21 @@ lib/
 ## Komutlar
 
 ```bash
-# Tüm 117 benzersiz bulmacayı üret ve 0-tekrar doğrula
+# Güncel yerel bulmacaları üret ve cevap tekrarlarını denetle
 python tools/generate_puzzles.py
+python tools/generate_anagram.py
+
+# Eski takvimi koruyarak sonraki 45 günü ayrı bir dosyada üret
+python tools/generate_firebase_dailies.py --start 2026-12-31 --days 45 --history tools/firebase_daily_puzzles.json --output tools/next_daily_puzzles.json
+
+# Firestore belge biçimini yerelde kontrol et
+node tools/seed_daily_puzzles.mjs --dry-run --data tools/next_daily_puzzles.json
 
 # Özel ses efektleri (8 WAV) ve uygulama ikonlarını yeniden üret
 python tools/generate_sounds.py
 powershell -ExecutionPolicy Bypass -File tools/install_app_icon.ps1
 
-# Statik analiz ve testler (0-tekrar testi dahil)
+# Statik analiz ve testler
 flutter analyze --no-pub
 flutter test --no-pub
 
@@ -58,12 +81,15 @@ powershell -ExecutionPolicy Bypass -File tools/build_apk.ps1
 powershell -ExecutionPolicy Bypass -File tools/build_release.ps1
 ```
 
+Günlük takvim üretecinin varsayılan çıktı yolu `tools/firebase_daily_puzzles.json` olduğundan her yeni dönemde `--history` ve `--output` için farklı dosyalar kullanın. Yukarıdaki `--dry-run` komutu veri yayımlamaz.
+
 ## Geliştirici & İletişim
 - **Geliştirici:** FatalSoft Inc.
 - **Android Paket Adı (`applicationId`):** `fatalsoft.kbulmaca`
 - **İletişim E-posta:** `fatalsoft.inc@gmail.com`
-- **Gizlilik Politikası:** https://fthapaydin.github.io/konsept_bulmaca/privacy-policy.html
-- **Hesap ve Veri Silme:** https://fthapaydin.github.io/konsept_bulmaca/delete-account.html
+- **Gizlilik Politikası:** [Gizlilik politikası](https://fthapaydin.github.io/konsept_bulmaca/privacy-policy.html)
+- **Hesap ve Veri Silme:** [Hesap silme](https://fthapaydin.github.io/konsept_bulmaca/delete-account.html)
 - **Tasarım Sözleşmesi (Spec-Driven Development):** [DESIGN_SPEC.md](DESIGN_SPEC.md)
 - **Firebase & Google ile Giriş Kurulumu:** [FIREBASE_KURULUM.md](FIREBASE_KURULUM.md)
 - **Gelir & Büyüme Yol Haritası:** [MONETIZATION_AND_GROWTH_ROADMAP.md](MONETIZATION_AND_GROWTH_ROADMAP.md)
+- [Uygulama incelemesi, rakip karşılaştırması ve ürün önerileri](INCELEME_VE_RAKIP_ANALIZI.md)

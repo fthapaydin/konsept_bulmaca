@@ -14,11 +14,13 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import sys
 from collections import deque
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from editorial import EXCLUDED, EXTRA_SHORT, PACK_CLUES
 from extra_word_banks import (
     EXTRA_GENEL_KULTUR,
     EXTRA_INGILIZCE,
@@ -121,7 +123,7 @@ YESILCAM_WORDS: List[Tuple[str, str, int]] = [
     ("TURŞU",    "Neşeli Günler'de sirke mi limon mu kavgasının lezzetli sebebi", 1),
     ("SELVİ",    "Cengiz Aytmatov uyarlaması '... Boylum Al Yazmalım' başyapıtı", 1),
     ("TOSUN",    "Tellioğulları ile Seferoğulları'nın rekabetindeki meşhur '... Paşa'", 1),
-    ("VECİHİ",   "Gülen Gözler'de uçağıyla eve dalan çılgın aşık pilot", 1),
+    ("VECİHİ",   "Gülen Gözler’de uçağıyla eve dalan âşık pilot", 1),
     ("HABABAM",  "Rıfat Ilgaz'ın romanından uyarlanan lise komedisi: ... Sınıfı", 1),
     ("AŞK",      "Melodramların ana konusu olan sevgi", 1),
     ("FİLM",     "Beyaz perdede izlenen yedinci sanat eseri", 1),
@@ -131,7 +133,7 @@ YESILCAM_WORDS: List[Tuple[str, str, int]] = [
     ("PERDE",    "Sinema salonunda görüntünün yansıtıldığı büyük beyaz yüzey", 1),
     ("OKUL",     "Lise komedilerinin haylazlıklarına ev sahipliği yapan mekan", 1),
     ("SET",      "Kamera ve ışıkların kurulduğu film çekim alanı", 1),
-    ("SES",      "Stüdyoda karakterlere sonradan kaydedilen konuşma", 1),
+    ("SES",      "Görüntüyle birlikte kaydedilen, kulakla algılanan öge", 1),
     ("STAR",     "Dönemin gişe rekorları kıran parlak sinema yıldızı", 1),
     ("DRAM",     "Gözyaşlarıyla izlenen duygusal sinema türü", 1),
     ("YAZ",      "Açık hava bahçe sinemalarının açıldığı sıcak mevsim", 1),
@@ -160,7 +162,7 @@ YESILCAM_WORDS: List[Tuple[str, str, int]] = [
     ("DAVARO",   "Kemal Sunal'ın oynadığı, töreyi alaya alan 1981 yapımı komedi", 2),
     ("SALAKO",   "Kemal Sunal'ın köyün saf delikanlısını oynadığı film", 2),
     ("HAFİZE",   "Hababam Sınıfı'nın şefkatli hademesi ... Ana", 2),
-    ("ZİYA",     "Türkçülüğün Esasları'nın yazarı ... Gökalp", 2),
+    ("ZİYA",     "Neşeli Günler’de abartılı av hikâyeleriyle tanınan ... Dayı", 2),
     ("BATTAL",   "Bizans kalelerini tek başına aşan tarihi kahraman ... Gazi", 2),
     ("TARKAN",   "Sezgin Burak'ın çizgi romanından uyarlanan Hun savaşçısı", 2),
     ("HALI",     "Tezgâhta ilmek ilmek dokunan yer örtüsü", 2),
@@ -174,7 +176,7 @@ YESILCAM_WORDS: List[Tuple[str, str, int]] = [
     ("KASET",    "80'lerde video oynatıcılarda izlenen manyetik film şeridi", 2),
     ("BEYOĞLU",  "Türk sinemasının doğduğu tarihi İstanbul ilçesi", 2),
     ("ŞOFÖR",    "Kamyon veya dolmuş direksiyonundaki emekçi film kahramanı", 2),
-    ("DOMATES",  "Menemenin olmazsa olmaz kırmızı sebzesi", 2),
+    ("DOMATES",  "Menemenin salçaya da dönüştürülen kırmızı malzemesi", 2),
     ("MİNİBÜS",  "Çiçek Abbas'ta rekabetin yaşandığı ulaşım aracı", 2),
     ("UÇAK",     "Vecihi'nin sevgilisini etkilemek için kullandığı hava aracı", 2),
     ("GAZİNO",   "Müzikli eski İstanbul filmlerinin şatafatlı eğlence mekanı", 2),
@@ -242,15 +244,15 @@ YESILCAM_WORDS: List[Tuple[str, str, int]] = [
     ("FERDİ",    "Çeşme ve Derbeder filmlerinin gişe rekorlu yıldızı ... Tayfur", 3),
     ("CAHİT",    "Al Yazmalım'ın müziğini yapan Moğollar üyesi ... Berkay", 3),
     ("MELİH",    "Hababam Sınıfı müziğinin bestecisi ... Kibar", 3),
-    ("ATİLLA",   "'Tanrı'nın Kırbacı' diye anılan Hun hükümdarının yaygın Türkçe yazılışı", 3),
-    ("BELKIS",   "60'larda şarkıcılığı ve oyunculuğuyla tanınan ... Özener", 3),
+    ("ATİLLA",   "Sinema eleştirmeni ve yazar ... Dorsay", 3),
+    ("BELKIS",   "Yeşilçam filmlerinde pek çok şarkıyı seslendiren ... Özener", 3),
     ("JEYAN",    "Kadın başrolleri yıllarca seslendiren dublaj efsanesi ... Tözüm", 3),
     ("PALAY",    "Yeşilçam'ın usta dublaj sanatçılarından Abdurrahman ...", 3),
     ("TORON",    "Yeşilçam'ın usta dublaj seslerinden ... Karacaoğlu", 3),
     ("ERBİL",    "Eski filmlerin usta dublaj sanatçısı Sadettin ...", 3),
     ("YADİGAR",  "İriyarı ama kalbi pamuk karakterlerin emektarı ... Ejder", 3),
     ("MÜŞFİK",   "Tiyatronun ve şiir okumalarının usta ismi ... Kenter", 3),
-    ("KENTER",   "Kenterler Tiyatrosu'nun kurucusu Yıldız ...", 3),
+    ("KENTER",   "Tiyatro ve sinemanın usta oyuncusu Yıldız ...", 3),
     ("DİNÇER",   "Kemal Sunal filmlerinden tanıdık yan rol oyuncusu ... Çekmez", 3),
     ("TURAN",    "Sadık dost rollerinin sevilen aktörü Süleyman ...", 3),
     ("GAZANFER", "Kuruntu Ailesi ve tiyatro sahnelerinin ustası ... Özcan", 3),
@@ -311,7 +313,7 @@ INGILIZCE_WORDS: List[Tuple[str, str, int]] = [
     ("BLACK",    "Siyah (A1)", 1),
     ("GOLD",     "Altın (A1)", 1),
     ("COLOR",    "Renk (A1)", 1),
-    ("MILK",     "Süt (A1)", 1),
+    ("MILK",     "Süt, sağmak (A1)", 1),
     ("CAKE",     "Pasta, kek (A1)", 1),
     ("PIZZA",    "Pizza (A1)", 1),
     ("PASTA",    "Makarna (A1)", 1),
@@ -441,12 +443,12 @@ INGILIZCE_WORDS: List[Tuple[str, str, int]] = [
     ("RIVER",    "Nehir, ırmak (A2)", 2),
     ("OCEAN",    "Okyanus (A2)", 2),
     ("BEACH",    "Plaj, sahil (A2)", 2),
-    ("ISLAND",   "Ada (A2)", 2),
+    ("ISLAND",   "Etrafı suyla çevrili kara parçası (A2)", 2),
     ("FOREST",   "Orman (A2)", 2),
     ("GARDEN",   "Bahçe (A2)", 2),
     ("DESERT",   "Çöl (A2)", 2),
     ("TRAIN",    "Tren (A2)", 2),
-    ("METRO",    "Metro (A2)", 2),
+    ("METRO",    "Şehir içi yer altı treni (A2)", 2),
     ("PLANE",    "Uçak (A2)", 2),
     ("FLIGHT",   "Uçuş (A2)", 2),
     ("TICKET",   "Bilet (A2)", 2),
@@ -566,7 +568,7 @@ INGILIZCE_WORDS: List[Tuple[str, str, int]] = [
     ("CAPTAIN",  "Kaptan (B1)", 3),
     ("MESSAGE",  "Mesaj, ileti (B1)", 3),
     ("PROJECT",  "Proje (B1)", 3),
-    ("PROGRAM",  "Program (B1)", 3),
+    ("PROGRAM",  "Bilgisayarda çalışan uygulama (B1)", 3),
     ("PROBLEM",  "Sorun, problem (B1)", 3),
     ("PRODUCT",  "Ürün (B1)", 3),
     ("COMPANY",  "Şirket, firma (B1)", 3),
@@ -704,7 +706,7 @@ TURKIYE_WORDS: List[Tuple[str, str, int]] = [
     ("KESTANE",  "Bursa'da şekerlemesi yapılan, kışın közlenen meyve", 2),
     ("TANTUNİ",  "Mersin'in ince doğranmış etle yapılan dürümü", 2),
     ("TOPKAPI",  "Osmanlı padişahlarına yüzyıllar boyu ev sahipliği yapan saray", 2),
-    ("BAĞLAMA",  "Aşık Veysel ve Neşet Ertaş'ın elinde dillenen telli çalgı", 2),
+    ("BAĞLAMA",  "Âşık Veysel ve Neşet Ertaş’ın elinde dillenen telli çalgı", 2),
     ("KEMENÇE",  "Karadeniz türkülerine eşlik eden yaylı çalgı", 2),
     ("DERVİŞ",   "Konya'da sema dönen tasavvuf ehli", 2),
     ("KAYSERİ",  "Mantısı, pastırması ve Erciyes'iyle ünlü ilimiz", 2),
@@ -730,7 +732,7 @@ TURKIYE_WORDS: List[Tuple[str, str, int]] = [
     ("İSKENDER", "Tereyağı ve yoğurtla sunulan Bursa döneri", 3),
     ("PASTIRMA", "Çemenle kaplanarak kurutulan Kayseri eti", 3),
     ("KAHRAMAN", "İstiklal madalyalı ...maraş şehrimizin unvanı", 3),
-    ("PERİBACA", "Ürgüp ve Göreme'deki koni biçimli tüf kayası", 3),
+    ("PERİBACA", "Kapadokya’nın simgesi olan kaya sütunu, ... ...sı (iki sözcük)", 3),
     ("SAFRAN",   "Karabük'ün tarihi konaklı ilçesine adını veren değerli bitki", 3),
     ("BERGAMA",  "Parşömene adını veren tarihi İzmir ilçesi", 3),
     ("ZEUGMA",   "Çingene Kızı mozaiğiyle ünlü Gaziantep antik kenti", 3),
@@ -879,7 +881,7 @@ GENEL_KULTUR_WORDS: List[Tuple[str, str, int]] = [
     ("PLAZMA",   "Maddenin iyonlaşmış gaz hali", 2),
     ("ZEKA",     "Öğrenme, akıl yürütme ve problem çözme yetisi", 2),
     ("BULUT",    "İnternet üzerinden uzak sunucularda veri depolama modeli", 2),
-    ("SENSÖR",   "Sıcaklık, ışık veya hareketi algılayan elektronik parça", 2),
+    ("SENSÖR",   "Işığı veya hareketi algılayan elektronik parça", 2),
     ("PİKSEL",   "Dijital bir görüntüyü oluşturan en küçük renk noktası", 2),
     ("EKRAN",    "Telefon ve bilgisayarlarda görüntüyü sunan panel", 2),
     ("MODEM",    "Dijital veriyi hat sinyaline çevirip geri dönüştüren cihaz", 2),
@@ -895,7 +897,7 @@ GENEL_KULTUR_WORDS: List[Tuple[str, str, int]] = [
     ("HİTİT",    "Anadolu'da Kadeş Antlaşması'nı imzalayan kadim uygarlık", 2),
     ("PİRAMİT",  "Mısır firavunları için inşa edilen dev anıt mezar", 2),
     ("PUSULA",   "Manyetik iğnesiyle kuzeyi gösteren yön bulma aracı", 2),
-    ("HARİTA",   "Yeryüzünün ölçekli ve düzlem üzerine çizilmiş modeli", 2),
+    ("HARİTA",   "Yeryüzünü belirli bir ölçekte gösteren çizim", 2),
     ("OKYANUS",  "Kıtaları birbirinden ayıran büyük su kütlesi", 2),
     ("VOLKAN",   "Magmanın yeryüzüne püskürdüğü yanardağ", 2),
     ("DEPREM",   "Yer kabuğundaki fay kırılmasıyla oluşan sarsıntı", 2),
@@ -904,7 +906,7 @@ GENEL_KULTUR_WORDS: List[Tuple[str, str, int]] = [
     ("KÖRFEZ",   "Denizin karanın içine derinlemesine sokulduğu kısım", 2),
     ("FUTBOL",   "Dünyada en çok izlenen on birer kişilik takım sporu", 2),
     ("VOLEYBO",  "Silinecek", 99),
-    ("BASKET",   "Potaya top atarak sayı kazanılan salon sporu", 2),
+    ("BASKET",   "Topun potadan geçmesiyle kazanılan sayı", 2),
     ("SATRANÇ",  "64 karede şah mat etmek için oynanan zeka oyunu", 2),
     ("GÜREŞ",    "Minderde veya çayırda yapılan ata sporumuz", 2),
     ("YÜZME",    "Kulaç atarak suda hız yapılan olimpik spor", 2),
@@ -1141,13 +1143,16 @@ TOPIC_KEYWORDS: Dict[str, Tuple[str, ...]] = {
 }
 
 
+# 'farkından' içindeki 'arkın' bir oyuncu adı değildir.
+TOPIC_PATTERNS = {
+    topic: re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + r")\b")
+    for topic, words in TOPIC_KEYWORDS.items()
+}
+
+
 def extract_topics(word: str, clue: str) -> Set[str]:
     text = f"{word} {clue}".replace("İ", "i").replace("I", "ı").lower()
-    found: Set[str] = set()
-    for topic_id, needles in TOPIC_KEYWORDS.items():
-        if any(n in text for n in needles):
-            found.add(topic_id)
-    return found
+    return {topic for topic, pattern in TOPIC_PATTERNS.items() if pattern.search(text)}
 
 
 def build_single_puzzle(
@@ -1482,6 +1487,11 @@ def generate_pack(
     assert len(level_titles) == len(LEVEL_BLUEPRINTS), f"{pack_id} başlık sayısı 20 olmalı"
     rng = random.Random(seed)
     pool = dedupe_pool(raw_words, lang)
+    # Yayımlanan tahtanın yerleşimi, kelime havuzuna yeni bir tanım
+    # eklendiğinde değişmemeli. Yeni bölümler aşağıda otomatik üretilir.
+    layouts = json.loads((ROOT / "tools" / "pack_layouts.json").read_text(encoding="utf-8"))
+    clues = {w: c for w, c, _ in pool}
+    clues.update(PACK_CLUES)
     used_in_pack: Set[str] = set()
     topic_counts: Dict[str, int] = {}
     prev_level_topics: Set[str] = set()
@@ -1489,47 +1499,56 @@ def generate_pack(
     levels = []
 
     for idx, (lvl, rows, cols, min_w, max_w, rev, diff_label, tier) in enumerate(LEVEL_BLUEPRINTS):
-        # KESİN SIFIR TEKRAR + KONU/KİŞİ ÇEŞİTLİLİĞİ:
-        # 1) Önceki seviyelerde kullanılan kelime asla tekrar girmez.
-        # 2) Aynı kişi/film teması 20 seviyede en fazla 2 kez çıkar ve art arda gelmez.
-        unused_all = [
-            (w, c, t) for (w, c, t) in pool
-            if w not in used_in_pack
-            and all(topic_counts.get(tp, 0) < max_per_topic for tp in extract_topics(w, c))
-        ]
-        fresh_topic_unused = [
-            (w, c, t) for (w, c, t) in unused_all
-            if not (extract_topics(w, c) & prev_level_topics)
-        ]
-        source_pool = fresh_topic_unused if len(fresh_topic_unused) >= min_w * 4 else unused_all
-
-        tier_allowed = {1} if tier == 1 else ({1, 2} if tier == 2 else {1, 2, 3})
-        tier_unused = [(w, c) for (w, c, t) in source_pool if t in tier_allowed]
-        other_unused = [(w, c) for (w, c, t) in source_pool if t not in tier_allowed]
-
-        if tier == 3:
-            hard = [(w, c) for (w, c, t) in source_pool if t == 3]
-            med = [(w, c) for (w, c, t) in source_pool if t == 2]
-            easy = [(w, c) for (w, c, t) in source_pool if t == 1]
-            primary = hard + med + easy
-            fallback = [(w, c) for (w, c, _) in unused_all]
-        else:
-            primary = tier_unused if len(tier_unused) >= min_w * 3 else (tier_unused + other_unused)
-            fallback = tier_unused + other_unused + [
-                (w, c) for (w, c, _) in unused_all if (w, c) not in tier_unused and (w, c) not in other_unused
+        puzzle_id = f"{pack_id}_{lvl:02d}"
+        layout = layouts.get(puzzle_id)
+        if layout:
+            placements = [
+                (word, clues[word], row, col, direction)
+                for direction in ("across", "down")
+                for word, row, col in layout[direction]
             ]
+        else:
+            # KESİN SIFIR TEKRAR + KONU/KİŞİ ÇEŞİTLİLİĞİ:
+            # 1) Önceki seviyelerde kullanılan kelime asla tekrar girmez.
+            # 2) Aynı kişi/film teması 20 seviyede en fazla 2 kez çıkar ve art arda gelmez.
+            unused_all = [
+                (w, c, t) for (w, c, t) in pool
+                if w not in used_in_pack
+                and all(topic_counts.get(tp, 0) < max_per_topic for tp in extract_topics(w, c))
+            ]
+            fresh_topic_unused = [
+                (w, c, t) for (w, c, t) in unused_all
+                if not (extract_topics(w, c) & prev_level_topics)
+            ]
+            source_pool = fresh_topic_unused if len(fresh_topic_unused) >= min_w * 4 else unused_all
 
-        _, placements = build_single_puzzle(
-            rows=rows,
-            cols=cols,
-            min_words=min_w,
-            max_words=max_w,
-            primary_pool=primary,
-            fallback_pool=fallback,
-            rng=rng,
-            trials=340,
-            enforce_topic_uniqueness=True,
-        )
+            tier_allowed = {1} if tier == 1 else ({1, 2} if tier == 2 else {1, 2, 3})
+            tier_unused = [(w, c) for (w, c, t) in source_pool if t in tier_allowed]
+            other_unused = [(w, c) for (w, c, t) in source_pool if t not in tier_allowed]
+
+            if tier == 3:
+                hard = [(w, c) for (w, c, t) in source_pool if t == 3]
+                med = [(w, c) for (w, c, t) in source_pool if t == 2]
+                easy = [(w, c) for (w, c, t) in source_pool if t == 1]
+                primary = hard + med + easy
+                fallback = [(w, c) for (w, c, _) in unused_all]
+            else:
+                primary = tier_unused if len(tier_unused) >= min_w * 3 else (tier_unused + other_unused)
+                fallback = tier_unused + other_unused + [
+                    (w, c) for (w, c, _) in unused_all if (w, c) not in tier_unused and (w, c) not in other_unused
+                ]
+
+            _, placements = build_single_puzzle(
+                rows=rows,
+                cols=cols,
+                min_words=min_w,
+                max_words=max_w,
+                primary_pool=primary,
+                fallback_pool=fallback,
+                rng=rng,
+                trials=340,
+                enforce_topic_uniqueness=True,
+            )
 
         curr_topics: Set[str] = set()
         for w, cl, _, _, _ in placements:
@@ -1541,7 +1560,7 @@ def generate_pack(
         prev_level_topics = curr_topics
 
         puzzle = assign_numbers_and_format(
-            puzzle_id=f"{pack_id}_{lvl:02d}",
+            puzzle_id=puzzle_id,
             level=lvl,
             title=level_titles[idx],
             difficulty=diff_label,
@@ -1551,6 +1570,9 @@ def generate_pack(
             initial_reveals=rev,
             rng=rng,
         )
+        if layout:
+            puzzle["revealed"] = layout["revealed"]
+            validate_puzzle(puzzle)
         levels.append(puzzle)
 
     # Paket genelinde %0 kelime tekrarı matematiksel garantisi
@@ -1577,6 +1599,7 @@ def generate_pack(
 def generate_sprint_bank(
     tr_pools: List[Tuple[str, List[Tuple[str, str, int]]]],
     en_pool: List[Tuple[str, str, int]],
+    reserved: Set[str],
     seed: int = 202655,
 ) -> dict:
     """90 saniyelik Mini Sprint modu için 16 adet hızlı, tekrarsız 5x5 bulmaca üretir."""
@@ -1595,19 +1618,18 @@ def generate_sprint_bank(
         if t <= 2 and 3 <= len(w) <= 5
     ]
 
-    used_tr: Set[str] = set()
-    used_en: Set[str] = set()
+    used = set(reserved)
     items = []
 
     # 12 Türkçe + 4 İngilizce hızlı 5x5 Mini Sprint kartı
     for i in range(1, 17):
         is_en = i % 4 == 0
         if is_en:
-            pool = [(w, c) for (w, c) in en_short if w not in used_en]
+            pool = [(w, c) for (w, c) in en_short if w not in used]
             lang = "en"
             p_hex, s_hex, surf_hex = "#1D4ED8", "#1E3A8A", "#EFF6FF"
         else:
-            pool = [(w, c) for (w, c) in tr_combined if w not in used_tr]
+            pool = [(w, c) for (w, c) in tr_combined if w not in used]
             lang = "tr"
             p_hex, s_hex, surf_hex = "#EA580C", "#9A3412", "#FFF7ED"
 
@@ -1622,10 +1644,7 @@ def generate_sprint_bank(
             trials=240,
         )
         for w, _, _, _, _ in placements:
-            if is_en:
-                used_en.add(w)
-            else:
-                used_tr.add(w)
+            used.add(w)
 
         puzzle = assign_numbers_and_format(
             puzzle_id=f"sprint_{i:02d}",
@@ -1656,6 +1675,7 @@ def generate_sprint_bank(
 
 def generate_daily_bank(
     tr_pools: List[Tuple[str, List[Tuple[str, str, int]]]],
+    reserved: Set[str],
     seed: int = 202611,
 ) -> dict:
     rng = random.Random(seed)
@@ -1667,7 +1687,7 @@ def generate_daily_bank(
                 seen.add(w)
                 combined.append((w, f"[{tag}] {c}"))
 
-    used_daily: Set[str] = set()
+    used = set(reserved)
     daily_puzzles = []
 
     daily_configs = [
@@ -1678,22 +1698,19 @@ def generate_daily_bank(
 
     for i in range(1, 16):
         rows, cols, min_w, max_w, rev, diff = daily_configs[(i - 1) % len(daily_configs)]
-        primary = [(w, c) for (w, c) in combined if w not in used_daily]
-        if len(primary) < 35:
-            used_daily.clear()
-            primary = list(combined)
+        primary = [(w, c) for (w, c) in combined if w not in used]
         _, placements = build_single_puzzle(
             rows=rows,
             cols=cols,
             min_words=min_w,
             max_words=max_w,
             primary_pool=primary,
-            fallback_pool=combined,
+            fallback_pool=primary,
             rng=rng,
             trials=240,
         )
         for w, _, _, _, _ in placements:
-            used_daily.add(w)
+            used.add(w)
         puzzle = assign_numbers_and_format(
             puzzle_id=f"daily_{i:02d}",
             level=i,
@@ -1717,6 +1734,7 @@ def generate_daily_bank(
 
 def generate_sunday_bank(
     tr_pools: List[Tuple[str, List[Tuple[str, str, int]]]],
+    reserved: Set[str],
     seed: int = 202707,
     count: int = 12,
 ) -> dict:
@@ -1734,20 +1752,17 @@ def generate_sunday_bank(
                 seen.add(w)
                 combined.append((w, f"[{tag}] {c}"))
 
-    used: Set[str] = set()
+    used = set(reserved)
     puzzles = []
     for i in range(1, count + 1):
         primary = [(w, c) for (w, c) in combined if w not in used]
-        if len(primary) < 80:
-            used.clear()
-            primary = list(combined)
         _, placements = build_single_puzzle(
             rows=10,
             cols=10,
             min_words=10,
             max_words=18,
             primary_pool=primary,
-            fallback_pool=combined,
+            fallback_pool=primary,
             rng=rng,
             trials=120,
         )
@@ -1775,7 +1790,7 @@ def generate_sunday_bank(
     }
 
 
-def generate_mega_bank(seed: int = 202699) -> dict:
+def generate_mega_bank(reserved: Set[str], seed: int = 202699) -> dict:
     """
     İlerledikçe açılan 12x12, 15x15 ve 20x20 Dev Kare Bulmacaları üretir
     ve bağımsız matematiksel doğrulamadan geçirir.
@@ -1837,12 +1852,14 @@ def generate_mega_bank(seed: int = 202699) -> dict:
         ),
     ]
 
+    used = set(reserved)
     mega_items = []
     for (
         pid, lvl, title, diff, rows, cols, min_w, max_w, rev,
         lang, p_hex, s_hex, surf_hex, req_solved, unlock_coins, unlock_score,
         reward_mult, pool,
     ) in specs:
+        pool = [(w, c) for w, c in pool if w not in used]
         trials = 40 if rows >= 15 else 80
         _, placements = build_single_puzzle(
             rows=rows,
@@ -1865,6 +1882,7 @@ def generate_mega_bank(seed: int = 202699) -> dict:
             initial_reveals=rev,
             rng=rng,
         )
+        used.update(e["answer"] for e in puzzle["entries"])
         mega_items.append({
             "language": lang,
             "primaryColor": p_hex,
@@ -1899,18 +1917,6 @@ def main() -> None:
     ingilizce_all = INGILIZCE_WORDS + EXTRA_INGILIZCE
     turkiye_all = TURKIYE_WORDS + EXTRA_TURKIYE
     gk_all = GENEL_KULTUR_WORDS + EXTRA_GENEL_KULTUR
-
-    if sunday_only or not (mega_only or pack_only):
-        sunday = generate_sunday_bank([
-            ("Yeşilçam", yesilcam_all),
-            ("Türkiye", turkiye_all),
-            ("Genel Kültür", gk_all),
-        ])
-        sunday_path = OUT_DIR / "sunday.json"
-        sunday_path.write_text(json.dumps(sunday, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"[OK] {'sunday':14s} -> {len(sunday['puzzles'])} Pazar Eki bulmacası üretildi ve doğrulandı!")
-        if sunday_only:
-            return
 
     packs_spec = [
         (
@@ -1996,53 +2002,71 @@ def main() -> None:
     ]
 
     manifest_packs = [f"assets/puzzles/{spec[0]}.json" for spec in packs_spec]
+    manifest_packs.append("assets/puzzles/anagram.json")
 
-    if pack_only:
-        matched = [s for s in packs_spec if s[0] == pack_only]
-        if not matched:
-            raise ValueError(f"Bilinmeyen paket: {pack_only}")
-        for spec in matched:
-            pack = generate_pack(*spec)
-            out_path = OUT_DIR / f"{pack['id']}.json"
-            out_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2), encoding="utf-8")
-            word_counts = [len(lvl["entries"]) for lvl in pack["levels"]]
-            total_unique = sum(word_counts)
-            sizes = [f"{lvl['rows']}x{lvl['cols']}" for lvl in pack["levels"]]
-            print(f"[OK] {pack['id']:14s} -> {len(pack['levels'])} seviye | {total_unique} benzersiz kelime (%0 tekrar!) | {sizes[0]}..{sizes[-1]}")
-    elif not mega_only:
-        for spec in packs_spec:
-            pack = generate_pack(*spec)
-            out_path = OUT_DIR / f"{pack['id']}.json"
-            out_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2), encoding="utf-8")
-            word_counts = [len(lvl["entries"]) for lvl in pack["levels"]]
-            total_unique = sum(word_counts)
-            sizes = [f"{lvl['rows']}x{lvl['cols']}" for lvl in pack["levels"]]
-            print(f"[OK] {pack['id']:14s} -> {len(pack['levels'])} seviye | {total_unique} benzersiz kelime (%0 tekrar!) | {sizes[0]}..{sizes[-1]}")
+    extras_only = "--extras-only" in sys.argv
+    if pack_only and pack_only not in {spec[0] for spec in packs_spec}:
+        raise ValueError(f"Bilinmeyen paket: {pack_only}")
 
-        daily = generate_daily_bank([
-            ("Yeşilçam", yesilcam_all),
-            ("Türkiye", turkiye_all),
-            ("Genel Kültür", gk_all),
-        ])
-        daily_path = OUT_DIR / "daily.json"
-        daily_path.write_text(json.dumps(daily, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"[OK] {'daily':14s} -> {len(daily['puzzles'])} günlük bulmaca üretildi ve doğrulandı!")
+    # Tam üretimde önce konseptleri, sonra dar havuzları yerleştir.
+    # Kısmi üretimde dokunulmayan bankalardaki cevapları da rezerve et.
+    tr_pools = [
+        ("Yeşilçam", yesilcam_all),
+        ("Türkiye", turkiye_all),
+        ("Genel Kültür", gk_all + EXTRA_SHORT),
+    ]
+    reserved: Set[str] = set()
+    pending = {}
+    total = 0
 
-        sprint = generate_sprint_bank(
-            [
-                ("Yeşilçam", yesilcam_all),
-                ("Türkiye", turkiye_all),
-                ("Genel Kültür", gk_all),
-            ],
-            ingilizce_all,
+    def register(bank: dict) -> None:
+        nonlocal total
+        puzzles = bank.get("levels") or bank.get("puzzles") or [
+            item["puzzle"] for item in bank["items"]
+        ]
+        for puzzle in puzzles:
+            validate_puzzle(puzzle)
+            for entry in puzzle["entries"]:
+                word = entry["answer"]
+                if word in reserved:
+                    raise ValueError(f"Tekrarlanan cevap: {word} ({puzzle['id']})")
+                reserved.add(word)
+        total += len(puzzles)
+
+    builders = {
+        spec[0]: (lambda spec=spec: generate_pack(*spec)) for spec in packs_spec
+    }
+    extras = {
+        "sprint": lambda: generate_sprint_bank(tr_pools, ingilizce_all, reserved | EXCLUDED),
+        "mega": lambda: generate_mega_bank(reserved | EXCLUDED),
+        "daily": lambda: generate_daily_bank(tr_pools, reserved | EXCLUDED),
+        "sunday": lambda: generate_sunday_bank(tr_pools, reserved | EXCLUDED),
+    }
+    builders.update(extras)
+    single = "sunday" if sunday_only else "mega" if mega_only else pack_only
+    targets = {single} if single else set(extras if extras_only else builders)
+    for name in builders:
+        if name not in targets:
+            register(json.loads((OUT_DIR / f"{name}.json").read_text(encoding="utf-8")))
+    for name, build in builders.items():
+        if name in targets:
+            pending[name] = build()
+            register(pending[name])
+            print(f"[OK] {name}: toplam {total} bulmaca, {len(reserved)} benzersiz cevap")
+
+    # Anagram bağımsız bir editoryal havuzdur. Diğer bankalar yeniden
+    # üretilirken bu havuzla çakışma varsa yayımlamadan önce dur.
+    anagram_path = ROOT / "assets/puzzles/anagram.json"
+    if anagram_path.exists():
+        register(json.loads(anagram_path.read_text(encoding="utf-8")))
+
+    # Tüm doğrulamalar bitmeden yayımlanmış dosyaların üzerine yazma.
+    for name, bank in pending.items():
+        (OUT_DIR / f"{name}.json").write_text(
+            json.dumps(bank, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        sprint_path = OUT_DIR / "sprint.json"
-        sprint_path.write_text(json.dumps(sprint, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    if not pack_only:
-        mega = generate_mega_bank()
-        mega_path = OUT_DIR / "mega.json"
-        mega_path.write_text(json.dumps(mega, ensure_ascii=False, indent=2), encoding="utf-8")
+    if single or extras_only:
+        return
 
     manifest_path = OUT_DIR / "manifest.json"
     manifest_path.write_text(
@@ -2052,6 +2076,7 @@ def main() -> None:
                 "daily": "assets/puzzles/daily.json",
                 "mega": "assets/puzzles/mega.json",
                 "sprint": "assets/puzzles/sprint.json",
+                "previousEdition": "assets/puzzles/previous.json",
                 "sunday": "assets/puzzles/sunday.json",
             },
             ensure_ascii=False,
@@ -2059,7 +2084,7 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
-    print(f"\nToplam 137 doğrulanmış bulmaca (100 sıfır-tekrarlı konsept + 15 günlük + 16 sprint + 6 dev) {OUT_DIR} içinde hazır!")
+    print(f"Toplam {total} bulmaca ve {len(reserved)} benzersiz cevap doğrulandı.")
 
 
 if __name__ == "__main__":

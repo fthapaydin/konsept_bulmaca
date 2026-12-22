@@ -3,10 +3,12 @@
     "assets/puzzles/yesilcam.json",
     "assets/puzzles/ingilizce.json",
     "assets/puzzles/turkiye.json",
-    "assets/puzzles/genel_kultur.json"
+    "assets/puzzles/genel_kultur.json",
+    "assets/puzzles/anagram.json"
   ],
   "daily": "assets/puzzles/daily.json",
   "mega": "assets/puzzles/mega.json",
   "sprint": "assets/puzzles/sprint.json",
+  "previousEdition": "assets/puzzles/previous.json",
   "sunday": "assets/puzzles/sunday.json"
 }

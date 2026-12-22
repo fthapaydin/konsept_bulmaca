@@ -135,9 +135,9 @@ try {
     # 3 temiz editoryal ozellik etiketi
     $pillFont = New-Object System.Drawing.Font($robotoFamily, 12, [System.Drawing.FontStyle]::Bold)
     $pills = @(
-        @{ Text = "117 Benzersiz Bulmaca"; Dark = $true },
-        @{ Text = "90sn Mini Sprint"; Dark = $false },
-        @{ Text = "EN–TR Sözlük"; Dark = $false }
+        @{ Text = "149 Benzersiz Bulmaca"; Dark = $true },
+        @{ Text = "90 sn Mini Sprint"; Dark = $false },
+        @{ Text = "Kelime Defteri"; Dark = $false }
     )
     $px = 52
     $py = 326

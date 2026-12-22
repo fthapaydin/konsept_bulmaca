@@ -22,20 +22,20 @@ class ComboEconomy {
     final int score;
     switch (c) {
       case 1:
-        coins = 2;
-        score = 15;
+        coins = 1;
+        score = 5;
       case 2:
-        coins = 4;
-        score = 30;
+        coins = 2;
+        score = 8;
       case 3:
-        coins = 7;
-        score = 50;
+        coins = 3;
+        score = 12;
       case 4:
-        coins = 10;
-        score = 75;
+        coins = 4;
+        score = 16;
       default:
-        coins = (10 + (c - 4) * 2).clamp(10, 15);
-        score = (75 + (c - 4) * 20).clamp(75, 140);
+        coins = 5;
+        score = 20;
     }
     return ComboReward(combo: c, coins: coins, score: score);
   }
@@ -130,11 +130,11 @@ class ShopCatalog {
     ShopBundle(
       id: 'score_to_coins_150',
       title: '150 Altın',
-      subtitle: 'Toplu alınca daha ucuz',
+      subtitle: 'Puanlarını altına çevir',
       type: ShopBundleType.scoreToCoins,
       quantity: 150,
       coinCost: 0,
-      scoreCost: 500,
+      scoreCost: 600,
       icon: Icons.savings_rounded,
       color: AppPalette.brass,
     ),
@@ -177,8 +177,8 @@ class MissionItem {
 }
 
 class MissionCatalog {
-  static const int dailyGiftCoins = 25;
-  static const int rewardedAdCoins = 25;
+  static const int dailyGiftCoins = 10;
+  static const int rewardedAdCoins = 15;
 
   // Getter: renkler temaya göre okunur, ilk erişimde sabitlenmez.
   static List<MissionItem> get all => [
@@ -188,7 +188,7 @@ class MissionCatalog {
       description: 'İlk bulmacanı bitir',
       metric: MissionMetric.solvedPuzzles,
       target: 1,
-      rewardCoins: 20,
+      rewardCoins: 10,
       icon: Icons.flag_rounded,
       color: AppPalette.brass,
     ),
@@ -198,7 +198,7 @@ class MissionCatalog {
       description: 'İpucu almadan art arda 3 kelime çöz',
       metric: MissionMetric.bestCombo,
       target: 3,
-      rewardCoins: 30,
+      rewardCoins: 15,
       icon: Icons.whatshot_rounded,
       color: AppPalette.brass,
     ),
@@ -208,7 +208,7 @@ class MissionCatalog {
       description: 'Bir bulmacayı 3 yıldızla bitir (ipucusuz, en fazla 1 hata)',
       metric: MissionMetric.perfectThreeStars,
       target: 1,
-      rewardCoins: 25,
+      rewardCoins: 15,
       icon: Icons.stars_rounded,
       color: AppPalette.brass,
     ),
@@ -218,7 +218,7 @@ class MissionCatalog {
       description: 'Toplam 5 bulmaca tamamla',
       metric: MissionMetric.solvedPuzzles,
       target: 5,
-      rewardCoins: 35,
+      rewardCoins: 20,
       icon: Icons.extension_rounded,
       color: AppPalette.ink,
     ),
@@ -228,7 +228,7 @@ class MissionCatalog {
       description: 'Toplam 15 yıldız topla',
       metric: MissionMetric.totalStars,
       target: 15,
-      rewardCoins: 45,
+      rewardCoins: 25,
       icon: Icons.star_rounded,
       color: AppPalette.brass,
     ),
@@ -238,7 +238,7 @@ class MissionCatalog {
       description: 'Yeşilçam Klasikleri paketinde 5 seviye çöz',
       metric: MissionMetric.packYesilcam,
       target: 5,
-      rewardCoins: 45,
+      rewardCoins: 25,
       icon: Icons.movie_filter_rounded,
       color: AppPalette.brass,
     ),
@@ -248,7 +248,7 @@ class MissionCatalog {
       description: 'İngilizce Kelime Avı paketinde 5 seviye çöz',
       metric: MissionMetric.packIngilizce,
       target: 5,
-      rewardCoins: 45,
+      rewardCoins: 25,
       icon: Icons.translate_rounded,
       color: AppPalette.ink,
     ),
@@ -258,7 +258,7 @@ class MissionCatalog {
       description: 'İlk dev bulmacanı bitir',
       metric: MissionMetric.megaSolved,
       target: 1,
-      rewardCoins: 80,
+      rewardCoins: 40,
       icon: Icons.grid_4x4_rounded,
       color: AppPalette.ink,
     ),
@@ -268,7 +268,7 @@ class MissionCatalog {
       description: '3 gün üst üste Günün Bulmacasını çöz',
       metric: MissionMetric.dailyStreak,
       target: 3,
-      rewardCoins: 50,
+      rewardCoins: 25,
       icon: Icons.local_fire_department_rounded,
       color: AppPalette.brass,
     ),
@@ -278,7 +278,7 @@ class MissionCatalog {
       description: "Mini Sprint'te 200 puanı geç",
       metric: MissionMetric.sprintScore,
       target: 200,
-      rewardCoins: 40,
+      rewardCoins: 20,
       icon: Icons.bolt_rounded,
       color: AppPalette.ink,
     ),
@@ -288,7 +288,7 @@ class MissionCatalog {
       description: 'Defterinde 10 İngilizce kelime biriktir',
       metric: MissionMetric.englishLearned,
       target: 10,
-      rewardCoins: 40,
+      rewardCoins: 20,
       icon: Icons.menu_book_rounded,
       color: AppPalette.ink,
     ),
@@ -298,7 +298,7 @@ class MissionCatalog {
       description: 'Toplam 15 bulmaca tamamla',
       metric: MissionMetric.solvedPuzzles,
       target: 15,
-      rewardCoins: 75,
+      rewardCoins: 40,
       icon: Icons.emoji_events_rounded,
       color: AppPalette.brass,
     ),

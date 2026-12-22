@@ -134,7 +134,7 @@ class LocalReminderService implements ReminderService {
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
           title: isSunday ? 'Pazar Eki yayında' : 'Günün Bulmacası hazır',
           body: isSunday
-              ? 'Haftanın büyük bulmacası 2× altın ödüllü. Serini de korumayı unutma!'
+              ? 'Haftanın büyük bulmacası 4× bitirme ödüllü. Serini de korumayı unutma!'
               : 'Bugünkü bulmacayı çözüp serini koru.',
         );
       }

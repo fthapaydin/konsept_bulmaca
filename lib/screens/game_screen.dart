@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import '../core/economy/hint_pricing.dart';
 import '../core/theme/app_theme.dart';
 import '../core/utils/share_card_formatter.dart';
 import '../models/puzzle_models.dart';
@@ -71,6 +72,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   /// Açık olan bekleme pencerelerinin sayısı (mağaza, kurallar, onay...).
   /// Uygulama arka plandan dönse bile bu pencereler açıkken süre işlemez.
   int _pauseHolds = 0;
+  late List<String> _poolTiles;
+  final List<int> _pickedTiles = [];
+  String _anagramMessage = '';
+  bool _submittingAnagram = false;
+  bool get _isAnagram => _controller.puzzle.isAnagram;
 
   bool get _hasNextLevel =>
       widget.pack != null &&
@@ -91,6 +97,58 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       appState: widget.appState,
       onPuzzleCompleted: _handlePuzzleCompleted,
     );
+    _poolTiles = _controller.puzzle.letterPool.split('');
+  }
+
+  void _pickAnagramTile(int index) {
+    if (_submittingAnagram || _pickedTiles.contains(index)) return;
+    setState(() {
+      _pickedTiles.add(index);
+      _anagramMessage = '';
+    });
+  }
+
+  void _removeAnagramTile() {
+    if (_submittingAnagram || _pickedTiles.isEmpty) return;
+    setState(() => _pickedTiles.removeLast());
+  }
+
+  void _clearAnagramWord() {
+    if (_submittingAnagram) return;
+    setState(() {
+      _pickedTiles.clear();
+      _anagramMessage = '';
+    });
+  }
+
+  void _shuffleAnagramPool() {
+    if (_submittingAnagram) return;
+    setState(() {
+      _pickedTiles.clear();
+      _poolTiles.shuffle();
+      _anagramMessage = '';
+    });
+  }
+
+  Future<void> _submitAnagram() async {
+    if (_submittingAnagram || _pickedTiles.length < 3) return;
+    final word = _pickedTiles.map((index) => _poolTiles[index]).join();
+    setState(() => _submittingAnagram = true);
+    try {
+      final result = await _controller.submitAnagramWord(word);
+      if (!mounted) return;
+      setState(() {
+        _pickedTiles.clear();
+        _anagramMessage = switch (result) {
+          AnagramWordResult.solved => '$word bulundu!',
+          AnagramWordResult.alreadySolved => 'Bu kelime zaten bulundu.',
+          AnagramWordResult.bonus => 'Ek kelime! Tahtada yer almıyor.',
+          AnagramWordResult.notOnBoard => 'Bu kelime bu tahtada yer almıyor.',
+        };
+      });
+    } finally {
+      if (mounted) setState(() => _submittingAnagram = false);
+    }
   }
 
   @override
@@ -126,7 +184,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               : widget.isSunday
                   ? 'Pazar Eki'
                   : '${widget.packTitle} · Seviye ${widget.puzzle.level}',
-          wordCount: widget.puzzle.entries.length,
+          wordCount: _controller.puzzle.entries.length,
           reward: reward,
           primaryColor: widget.primaryColor,
           hasNextLevel: _hasNextLevel,
@@ -165,7 +223,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 : '${widget.packTitle} • Sv. ${widget.puzzle.level}';
             final shareText = ShareCardFormatter.formatPuzzleResult(
               headerLabel: header,
-              puzzle: widget.puzzle,
+              puzzle: _controller.puzzle,
               hintOrLockedCells: _controller.lockedCellsSnapshot,
               elapsedSeconds: reward.elapsedSeconds,
               stars: reward.stars,
@@ -272,6 +330,26 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   void _onPhysicalKey(KeyEvent event) {
     final key = event.logicalKey;
+    if (_isAnagram) {
+      if (event is! KeyDownEvent) return;
+      if (key == LogicalKeyboardKey.backspace) {
+        _removeAnagramTile();
+      } else if (key == LogicalKeyboardKey.enter ||
+          key == LogicalKeyboardKey.numpadEnter) {
+        unawaited(_submitAnagram());
+      } else {
+        final letter = TurkishText.normalizeLetter(
+          event.character ?? '', language: 'tr',
+        );
+        for (var i = 0; i < _poolTiles.length; i++) {
+          if (_poolTiles[i] == letter && !_pickedTiles.contains(i)) {
+            _pickAnagramTile(i);
+            break;
+          }
+        }
+      }
+      return;
+    }
     // Silme basılı tutulunca tekrarlasın (KeyRepeatEvent)
     if (key == LogicalKeyboardKey.backspace &&
         (event is KeyDownEvent || event is KeyRepeatEvent)) {
@@ -327,8 +405,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Bulmacayı Temizle?'),
-        content: const Text(
-          'Yazdığın harfler ve süre silinecek.',
+        content: Text(
+          widget.isDaily && !_controller.isReplay
+              ? 'Harfler silinecek. Süre, ipuçları ve hatalar korunacak.'
+              : 'Yazdığın harfler ve süre silinecek.',
         ),
         actions: [
           TextButton(
@@ -344,6 +424,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       ),
     ));
     if (yes == true) {
+      if (_isAnagram) _clearAnagramWord();
       await _controller.resetBoard();
     }
   }
@@ -445,36 +526,40 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                               ],
                             ),
                           ),
-                          ClueBanner(
-                            entry: _controller.activeEntry,
-                            crossingEntry: _controller.crossingEntry,
-                            letterPattern: _controller.activeEntryPattern,
-                            solvedCount: _controller.solvedWordsCount,
-                            totalCount: widget.puzzle.entries.length,
-                            primaryColor: AppPalette.brass,
-                            onPrevious: _controller.previousClue,
-                            onNext: _controller.nextClue,
-                            onSelectCrossing: _controller.toggleDirection,
-                            onOpenAllClues: () => showAllCluesSheet(
-                              context: context,
-                              controller: _controller,
+                          if (!_isAnagram)
+                            ClueBanner(
+                              entry: _controller.activeEntry,
+                              crossingEntry: _controller.crossingEntry,
+                              letterPattern: _controller.activeEntryPattern,
+                              solvedCount: _controller.solvedWordsCount,
+                              totalCount: _controller.puzzle.entries.length,
                               primaryColor: AppPalette.brass,
+                              onPrevious: _controller.previousClue,
+                              onNext: _controller.nextClue,
+                              onSelectCrossing: _controller.toggleDirection,
+                              onOpenAllClues: () => showAllCluesSheet(
+                                context: context,
+                                controller: _controller,
+                                primaryColor: AppPalette.brass,
+                              ),
                             ),
-                          ),
                           const SizedBox(height: 8),
                           _buildJokerBar(),
                           const SizedBox(height: 6),
-                          GameKeyboard(
-                            language: widget.language,
-                            primaryColor: AppPalette.brass,
-                            activeDirection: _controller.direction,
-                            isDark: isDark,
-                            useTurkishF: widget.appState.useTurkishFKeyboard,
-                            onLetter: _controller.inputLetter,
-                            onBackspace: _controller.backspace,
-                            onClearWord: _controller.clearActiveWordEditableCells,
-                            onToggleDirection: _controller.toggleDirection,
-                          ),
+                          if (_isAnagram)
+                            _buildAnagramInput()
+                          else
+                            GameKeyboard(
+                              language: widget.language,
+                              primaryColor: AppPalette.brass,
+                              activeDirection: _controller.direction,
+                              isDark: isDark,
+                              useTurkishF: widget.appState.useTurkishFKeyboard,
+                              onLetter: _controller.inputLetter,
+                              onBackspace: _controller.backspace,
+                              onClearWord: _controller.clearActiveWordEditableCells,
+                              onToggleDirection: _controller.toggleDirection,
+                            ),
                         ],
                       ),
                     ),
@@ -492,7 +577,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   Widget _buildTopBar({required bool isDark}) {
     final subtitle = widget.isDaily || widget.isSunday
         ? widget.puzzle.gridSizeLabel
-        : 'Seviye ${widget.puzzle.level} · ${widget.puzzle.title}';
+        : widget.pack == null
+            ? widget.puzzle.gridSizeLabel
+            : widget.pack?.moduleId == 'anagram'
+                ? 'Seviye ${widget.puzzle.level} · ${widget.puzzle.gridSizeLabel}'
+                : 'Seviye ${widget.puzzle.level} · ${widget.puzzle.title}';
 
     return Container(
       padding: const EdgeInsets.fromLTRB(4, 6, 6, 6),
@@ -683,6 +772,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final checkTickets = widget.appState.checkHintTickets;
     final hasWrong = _controller.hasWrongCompletedWord;
 
+    String price(int coins) {
+      final points = coins * HintPricingCurve.scorePerCoin;
+      return widget.appState.coins < coins && widget.appState.score >= points
+          ? '$points P'
+          : '$coins';
+    }
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
@@ -692,7 +788,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               label: 'Harf',
               cost: letterTickets > 0
                   ? '×$letterTickets'
-                  : '${_controller.nextLetterHintCoins}',
+                  : price(_controller.nextLetterHintCoins),
               isTicketBadge: letterTickets > 0,
               color: AppPalette.ink,
               onTap: () async {
@@ -707,7 +803,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               label: 'Kelime',
               cost: wordTickets > 0
                   ? '×$wordTickets'
-                  : '${_controller.nextWordHintCoins}',
+                  : price(_controller.nextWordHintCoins),
               isTicketBadge: wordTickets > 0,
               color: AppPalette.ink,
               onTap: () async {
@@ -716,35 +812,133 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               },
             ),
           ),
-          const SizedBox(width: 6),
-          Expanded(
-            child: _JokerButton(
-              label: 'Kontrol',
-              cost: checkTickets > 0
-                  ? '×$checkTickets'
-                  : '${_controller.nextCheckHintCoins}',
-              isTicketBadge: checkTickets > 0,
-              color: hasWrong ? AppPalette.error : AppPalette.ink,
-              highlightBorder: hasWrong,
-              onTap: () async {
-                final fb = await _controller.checkMistakes();
-                _showHintFeedback(fb);
-              },
-            ),
-          ),
-          const SizedBox(width: 6),
-          Expanded(
-            child: _JokerButton(
-              label: 'Sorular',
-              cost: '${_controller.solvedWordsCount}/${widget.puzzle.entries.length}',
-              isTicketBadge: false,
-              isNeutralBadge: true,
-              color: AppPalette.inkSoft,
-              onTap: () => showAllCluesSheet(
-                context: context,
-                controller: _controller,
-                primaryColor: AppPalette.brass,
+          if (!_isAnagram) ...[
+            const SizedBox(width: 6),
+            Expanded(
+              child: _JokerButton(
+                label: 'Kontrol',
+                cost: checkTickets > 0
+                    ? '×$checkTickets'
+                    : price(_controller.nextCheckHintCoins),
+                isTicketBadge: checkTickets > 0,
+                color: hasWrong ? AppPalette.error : AppPalette.ink,
+                highlightBorder: hasWrong,
+                onTap: () async {
+                  final fb = await _controller.checkMistakes();
+                  _showHintFeedback(fb);
+                },
               ),
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: _JokerButton(
+                label: 'Sorular',
+                cost: '${_controller.solvedWordsCount}/${_controller.puzzle.entries.length}',
+                isTicketBadge: false,
+                isNeutralBadge: true,
+                color: AppPalette.inkSoft,
+                onTap: () => showAllCluesSheet(
+                  context: context,
+                  controller: _controller,
+                  primaryColor: AppPalette.brass,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAnagramInput() {
+    final word = _pickedTiles.map((index) => _poolTiles[index]).join();
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+      decoration: BoxDecoration(
+        color: AppPalette.card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppPalette.hairline),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '${_controller.solvedWordsCount}/${_controller.puzzle.entries.length} kelime bulundu',
+            style: TextStyle(color: AppPalette.inkMuted, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            word.isEmpty ? 'Harflerden kelime oluştur' : word,
+            key: const ValueKey('anagram_word'),
+            style: TextStyle(
+              color: AppPalette.ink,
+              fontWeight: FontWeight.w900,
+              fontSize: 21,
+              letterSpacing: word.isEmpty ? 0 : 3,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            alignment: WrapAlignment.center,
+            children: [
+              for (var i = 0; i < _poolTiles.length; i++)
+                SizedBox(
+                  width: 42,
+                  height: 42,
+                  child: FilledButton(
+                    key: ValueKey('anagram_tile_$i'),
+                    onPressed: _submittingAnagram || _pickedTiles.contains(i)
+                        ? null : () => _pickAnagramTile(i),
+                    style: FilledButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      backgroundColor: AppPalette.inkFill,
+                      foregroundColor: AppPalette.brassBright,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: Text(_poolTiles[i], style: const TextStyle(
+                      fontSize: 20, fontWeight: FontWeight.w900,
+                    )),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              IconButton(
+                tooltip: 'Harfleri karıştır',
+                onPressed: _submittingAnagram ? null : _shuffleAnagramPool,
+                icon: const Icon(Icons.shuffle),
+              ),
+              IconButton(
+                tooltip: 'Son harfi sil',
+                onPressed: _pickedTiles.isEmpty ? null : _removeAnagramTile,
+                icon: const Icon(Icons.backspace_outlined),
+              ),
+              Expanded(
+                child: FilledButton(
+                  onPressed: _pickedTiles.length < 3 || _submittingAnagram
+                      ? null : _submitAnagram,
+                  child: const Text('Kelimeyi gönder'),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(
+            height: 20,
+            child: Text(
+              _anagramMessage,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: AppPalette.inkMuted, fontSize: 12),
             ),
           ),
         ],

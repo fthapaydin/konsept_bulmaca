@@ -41,7 +41,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
 
   int _remainingSeconds = _initialSeconds;
   int _sprintScore = 0;
-  int _sprintCoins = 0;
+
   int _puzzlesSolved = 0;
   int _wordsSolved = 0;
   int _currentCombo = 0;
@@ -103,7 +103,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
       builder: (ctx) => AlertDialog(
         title: const Text('Sprintten çıkılsın mı?'),
         content: Text(
-          'Bu turda kazandığın $_sprintScore puan ve $_sprintCoins altın kaydedilmeyecek.',
+          'Bu turdaki $_sprintScore skoru ve varsa rekor ödülü kaydedilmeyecek.',
         ),
         actions: [
           TextButton(
@@ -139,6 +139,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
     // Havuzu, oyuncunun ZATEN ÇÖZDÜĞÜ 5×5 paket bölümleriyle zenginleştir
     // (çözülmemiş/kilitli bölümlerin cevapları sprintte ele verilmesin).
     for (final pack in widget.appState.packs) {
+      if (pack.moduleId == "anagram") continue;
       for (final lvl in pack.levels) {
         if (lvl.rows == 5 &&
             lvl.cols == 5 &&
@@ -161,7 +162,6 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
     _deckIndex = 0;
     _remainingSeconds = _initialSeconds;
     _sprintScore = 0;
-    _sprintCoins = 0;
     _puzzlesSolved = 0;
     _wordsSolved = 0;
     _currentCombo = 0;
@@ -175,8 +175,6 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
     if (_deck.isNotEmpty) _startCountdown();
   }
 
-  static const int _maxCoinsPerRun = 75;
-  static const int _boardCompletionCoins = 10;
 
   void _loadCurrentBoard() {
     _boardController?.dispose();
@@ -191,28 +189,24 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
       persistSession: false,
       enableInternalTimer: false,
       initialComboCount: _currentCombo,
-      onWordSolved: (newCombo, coins, score) {
+      onWordSolved: (newCombo, coins, score, words) {
         if (!mounted || _isFinished) return;
         setState(() {
-          _wordsSolved++;
+          _wordsSolved += words;
           _currentCombo = newCombo;
           if (newCombo > _maxCombo) _maxCombo = newCombo;
           _sprintScore += score;
-          _sprintCoins = math.min(_maxCoinsPerRun, _sprintCoins + coins);
-          _remainingSeconds = (_remainingSeconds + _wordBonusSeconds).clamp(0, 180);
+          _remainingSeconds = (_remainingSeconds + words * _wordBonusSeconds).clamp(0, 180);
         });
-        _showBonusFlash('+$_wordBonusSeconds sn · $newCombo× kombo · +$score puan');
+        _showBonusFlash('+${words * _wordBonusSeconds} sn · $newCombo× kombo · +$score puan');
       },
       onPuzzleCompleted: (_) {
         if (!mounted || _isFinished) return;
         setState(() {
           _puzzlesSolved++;
           _sprintScore += 100;
-          _sprintCoins =
-              math.min(_maxCoinsPerRun, _sprintCoins + _boardCompletionCoins);
           _remainingSeconds =
               (_remainingSeconds + _boardBonusSeconds).clamp(0, 180);
-          _deckIndex++;
           _transitioning = true;
         });
         _showBonusFlash('Bulmaca bitti! +$_boardBonusSeconds sn, +100 puan');
@@ -220,6 +214,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
           if (!mounted || _isFinished) return;
           setState(() {
             _transitioning = false;
+            _deckIndex++;
             // Tahtada yanlış kelimeyle sıfırlanan kombo yeni tahtaya eski
             // değeriyle taşınmasın.
             _currentCombo = _boardController?.wordComboCount ?? _currentCombo;
@@ -254,10 +249,10 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
 
   Future<void> _finishSprint() async {
     widget.appState.feedback.puzzleSolved();
+    final walletReward = widget.appState.sprintRewardFor(_sprintScore);
     final isNewRecord = await widget.appState.recordSprintResult(
       sprintScore: _sprintScore,
       puzzlesSolved: _puzzlesSolved,
-      coinsBonus: _sprintCoins,
       maxCombo: _maxCombo,
     );
     if (!mounted) return;
@@ -326,7 +321,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
                   const SizedBox(width: 8),
                   Expanded(
                     child: _SprintStat(
-                      value: '+$_sprintCoins',
+                      value: '+${walletReward.coins}',
                       label: 'Altın',
                       highlight: true,
                     ),
@@ -335,7 +330,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
               ),
               const SizedBox(height: 12),
               Text(
-                '$_wordsSolved kelime · rekorun ${widget.appState.bestSprintScore} puan',
+                '$_wordsSolved kelime · Rekor ${widget.appState.bestSprintScore} · +${walletReward.score} cüzdan puanı',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -446,11 +441,20 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
   }
 
   void _skipCurrentBoard() {
-    if (_isFinished || _transitioning || _deck.isEmpty) return;
+    if (_isFinished || _paused || _transitioning || _deck.isEmpty) return;
     widget.appState.feedback.errorPulse();
+    if (_remainingSeconds <= _skipPenaltySeconds) {
+      setState(() {
+        _remainingSeconds = 0;
+        _isFinished = true;
+      });
+      _countdownTimer?.cancel();
+      unawaited(_finishSprint());
+      return;
+    }
     setState(() {
       _currentCombo = 0;
-      _remainingSeconds = math.max(1, _remainingSeconds - _skipPenaltySeconds);
+      _remainingSeconds -= _skipPenaltySeconds;
       _deckIndex++;
       _loadCurrentBoard();
     });
@@ -467,7 +471,7 @@ class _MiniSprintScreenState extends State<MiniSprintScreen>
   }
 
   void _onPhysicalKey(KeyEvent event) {
-    if (_isFinished || _transitioning) return;
+    if (_isFinished || _paused || _transitioning) return;
     final ctrl = _boardController;
     if (ctrl == null) return;
     if (event.logicalKey == LogicalKeyboardKey.backspace &&
