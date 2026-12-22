@@ -48,6 +48,6 @@ Tekrarsızlık, güncel yerel dosyalardaki birebir aynı cevap yazılışları i
 
 ## Ardından yapılan Anagram ve ekonomi güncellemesi
 
-Anagram 20 seviyede 143 hedef kelimeyle yeniden düzenlendi. Her seviyede tek bir harf havuzundan, anlam açıklaması olmadan kelimeler türetilir. Tahtalar 5×5 ile 12×12 arasında büyür ve harf havuzu 5 harften 8 harfe çıkar. Güncel yerel toplam 149 tahta ve 1.199 farklı cevaptır.
+Anagram 20 seviyede 213 hedef kelimeyle yeniden düzenlendi. Her seviyede tek bir harf havuzundan, anlam açıklaması olmadan kelimeler türetilir. Seviye başına 7 ile 16 kelime vardır. Tahtalar 9×9 ile 12×12 arasında büyür ve harf havuzu 5 harften 8 harfe çıkar. Güncel yerel toplam 149 tahta ve 1.269 farklı cevaptır.
 
 Ödül dengesi, ipucu maliyetleri ve 4 puan karşılığı 1 altın dönüşümü dikkate alınarak güncellendi. Yeni başlayanların 80 altını korunurken günlük hediye 10 altına, kelime kombosu 1–5 altına çekildi. İlk normal bulmaca bitirme ödülü 10–14 altın oldu. Mini Sprint cüzdan ödülü kişisel rekorun artışına bağlıdır. Mevcut oyuncuların bakiyeleri korunur.

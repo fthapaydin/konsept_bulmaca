@@ -4,7 +4,7 @@ Türkçe arayüzlü, Flutter ile geliştirilmiş Android kare bulmaca oyunu. Tem
 
 ## İçerik
 
-Uygulamayla gelen **149 güncel bulmacada 1.199 farklı cevap** var. Testler, içerik dosyaları arasında aynı yazılıştaki cevapların ve klasik bulmacalardaki soru metinlerinin tekrarlanmasını denetler.
+Uygulamayla gelen **149 güncel bulmacada 1.269 farklı cevap** var. Testler, içerik dosyaları arasında aynı yazılıştaki cevapların ve klasik bulmacalardaki soru metinlerinin tekrarlanmasını denetler.
 
 | İçerik | Bulmaca | Cevap | Boyut |
 | --- | ---: | ---: | --- |
@@ -16,8 +16,8 @@ Uygulamayla gelen **149 güncel bulmacada 1.199 farklı cevap** var. Testler, i�
 | Pazar Eki | 12 | 155 | 10×10 |
 | Mini Sprint | 16 | 80 | 5×5 |
 | Dev Bulmacalar | 6 | 152 | 12×12, 15×15 ve 20×20 |
-| Türkçe Anagram | 20 | 143 | 5×5 – 12×12 |
-| **Toplam** | **149** | **1.199** | |
+| Türkçe Anagram | 20 | 213 | 9×9 – 12×12 |
+| **Toplam** | **149** | **1.269** | |
 
 - Türkçe Anagramda bir seviyedeki tüm kelimeler tek bir 5–8 harfli havuzdan türetilir. Kelime anlamları gösterilmez. Gönderilen hedef kelime tahtadaki yerine otomatik yerleşir. Bilinen ek kelimeler tahtayı veya cüzdanı değiştirmez.
 - Mini Sprint 90 saniye sürer. Her kelime 5 saniye, tamamlanan her tahta 15 saniye kazandırır. Pas geçmek 5 saniye götürür. Daha önce çözülen 5×5 paket bulmacaları da Sprint destesine katılabilir.

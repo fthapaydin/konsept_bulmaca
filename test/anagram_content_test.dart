@@ -15,19 +15,20 @@ void main() {
     pack = ConceptPack.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   });
 
-  test('Anagram açık, 20 bölüm ve artan tahta ve kelime sayısı', () {
+  test('Anagram açık, 20 bölüm ve en az 7 kelime, artan sayı', () {
     expect(GameModule.anagram.comingSoon, isFalse);
     expect(pack.moduleId, GameModule.anagram.id);
     expect(pack.language, 'tr');
     expect(pack.levels, hasLength(20));
-    expect(pack.levels.first.rows, 5);
-    expect(pack.levels.first.entries, hasLength(5));
+    expect(pack.levels.first.rows, 9);
+    expect(pack.levels.first.entries, hasLength(7));
     expect(pack.levels.last.rows, 12);
     expect(pack.levels.first.letterPool.length, 5);
     expect(pack.levels.last.letterPool.length, 8);
     for (var i = 0; i < pack.levels.length; i++) {
       final board = pack.levels[i];
       expect(board.level, i + 1);
+      expect(board.entries.length, greaterThanOrEqualTo(7));
       expect(board.rows, board.cols);
       if (i > 0) {
         expect(board.rows, greaterThanOrEqualTo(pack.levels[i - 1].rows));
@@ -59,6 +60,6 @@ void main() {
         expect(board.entries.any((entry) => entry.answer == word), isFalse);
       }
     }
-    expect(answers, hasLength(143));
+    expect(answers, hasLength(213));
   });
 }

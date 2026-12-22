@@ -284,7 +284,7 @@ void main() {
       expect(content.sundayBank!.puzzles, hasLength(12));
       for (final pack in content.packs) {
         expect(pack.levels, hasLength(20));
-        expect(pack.levels.first.rows, 5);
+        expect(pack.levels.first.rows, pack.id == 'anagram' ? 9 : 5);
         expect(pack.levels.last.rows, pack.id == 'anagram' ? 12 : 8);
       }
       final boards = [
@@ -315,7 +315,7 @@ void main() {
         }
       }
 
-      expect(answers, hasLength(1199));
+      expect(answers, hasLength(1269));
       for (final item in content.sprintBank.items) {
         expect(item.puzzle.rows, 5);
         expect(item.puzzle.cols, 5);
@@ -365,7 +365,7 @@ void main() {
           expect(cell.col, inInclusiveRange(b.left, b.left + b.cols - 1));
         }
       }
-      expect(pack.levels.first.bonusWords, containsAll(['TOZ', 'KOZA']));
+      expect(pack.levels[1].bonusWords, containsAll(['TOZ', 'KOZA']));
       final text = ShareCardFormatter.formatPuzzleResult(
         headerLabel: 'Türkçe Anagram',
         puzzle: pack.levels.last,
@@ -376,7 +376,7 @@ void main() {
         hintsUsed: 0,
       );
       expect(text, isNot(contains('Dev Bulmaca')));
-      expect(text, contains('8 harften 10 kelime'));
+      expect(text, contains('8 harften 16 kelime'));
     });
 
     test('Anagram accepts a complete pool word anywhere and pays once',
@@ -1558,7 +1558,8 @@ void main() {
         expect(tester.getSize(find.byKey(ValueKey('anagram_tile_$i'))).width,
             greaterThan(32));
       }
-      expect(board.visibleBounds.rows, lessThan(board.rows));
+      expect(pack.levels.first.visibleBounds.rows,
+          lessThan(pack.levels.first.rows));
       final tile = find.byKey(const ValueKey('anagram_tile_0'));
       await tester.tap(tile);
       await tester.pump();
