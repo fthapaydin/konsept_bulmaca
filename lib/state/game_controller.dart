@@ -7,7 +7,9 @@ import '../utils/turkish_text.dart';
 import 'app_state.dart';
 
 enum HintStatus { ok, insufficientCoins, nothingToDo }
-enum AnagramWordResult { solved, alreadySolved, bonus, notOnBoard }
+
+/// [ignored]: gönderim o an işlenemedi (ipucu sürüyor ya da bulmaca bitti).
+enum AnagramWordResult { solved, alreadySolved, bonus, notOnBoard, ignored }
 
 class HintFeedback {
   const HintFeedback(this.status, this.message);
@@ -675,7 +677,7 @@ class GameController extends ChangeNotifier {
   /// olarak kendi yerine yerleştirir. Kesişerek tamamlanan cevaplar da sayılır.
   Future<AnagramWordResult> submitAnagramWord(String word) async {
     if (!puzzle.isAnagram || _disposed || _isCompleted || _hintInFlight) {
-      return AnagramWordResult.notOnBoard;
+      return AnagramWordResult.ignored;
     }
     if (!puzzle.canBuildAnagramWord(word)) return AnagramWordResult.notOnBoard;
     PuzzleEntry? match;

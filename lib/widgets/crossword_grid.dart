@@ -29,13 +29,16 @@ class _CrosswordGridState extends State<CrosswordGrid> {
   /// Sonraki alan değişimlerinde oyuncunun yakınlaştırması korunur.
   bool _scaleInitialized = false;
 
+  int get _rows => widget.controller.puzzle.visibleBounds.rows;
+  int get _cols => widget.controller.puzzle.visibleBounds.cols;
+
   bool get _isLargeGrid =>
-      widget.controller.puzzle.rows > 9 || widget.controller.puzzle.cols > 9;
+      _rows > 9 || _cols > 9;
 
   double get _largeCellSize {
     final dim = math.max(
-      widget.controller.puzzle.rows,
-      widget.controller.puzzle.cols,
+      _rows,
+      _cols,
     );
     if (dim >= 18) return 34.0;
     if (dim >= 14) return 36.0;
@@ -78,20 +81,20 @@ class _CrosswordGridState extends State<CrosswordGrid> {
   }
 
   void _focusCell(CellCoord cell, {required double scale}) {
-    final puzzle = widget.controller.puzzle;
+    final bounds = widget.controller.puzzle.visibleBounds;
     const outerPadding = 7.0;
     const gap = 2.6;
     final cellSize = _largeCellSize;
 
     final boardW =
-        cellSize * puzzle.cols + gap * (puzzle.cols - 1) + outerPadding * 2;
+        cellSize * _cols + gap * (_cols - 1) + outerPadding * 2;
     final boardH =
-        cellSize * puzzle.rows + gap * (puzzle.rows - 1) + outerPadding * 2;
+        cellSize * _rows + gap * (_rows - 1) + outerPadding * 2;
 
     final cellCenterX =
-        outerPadding + cell.col * (cellSize + gap) + cellSize / 2;
+        outerPadding + (cell.col - bounds.left) * (cellSize + gap) + cellSize / 2;
     final cellCenterY =
-        outerPadding + cell.row * (cellSize + gap) + cellSize / 2;
+        outerPadding + (cell.row - bounds.top) * (cellSize + gap) + cellSize / 2;
 
     final vw = _lastViewportSize.width;
     final vh = _lastViewportSize.height;
@@ -125,14 +128,13 @@ class _CrosswordGridState extends State<CrosswordGrid> {
 
   /// Tahtayı ekran genişliğine sığdıran ölçek (en fazla 1.0).
   double _fitWidthScale() {
-    final puzzle = widget.controller.puzzle;
     const outerPadding = 7.0;
     const gap = 2.6;
     final cellSize = _largeCellSize;
     final boardW =
-        cellSize * puzzle.cols + gap * (puzzle.cols - 1) + outerPadding * 2;
+        cellSize * _cols + gap * (_cols - 1) + outerPadding * 2;
     final boardH =
-        cellSize * puzzle.rows + gap * (puzzle.rows - 1) + outerPadding * 2;
+        cellSize * _rows + gap * (_rows - 1) + outerPadding * 2;
     final byWidth = (_lastViewportSize.width - 8) / boardW;
     final byHeight = (_lastViewportSize.height - 8) / boardH;
     // Genişliğe sığdır; yükseklik de neredeyse sığıyorsa tamamını göster.
@@ -144,14 +146,13 @@ class _CrosswordGridState extends State<CrosswordGrid> {
 
   void _fitWholeBoard() {
     if (_lastViewportSize == Size.zero) return;
-    final puzzle = widget.controller.puzzle;
     const outerPadding = 7.0;
     const gap = 2.6;
     final cellSize = _largeCellSize;
     final boardW =
-        cellSize * puzzle.cols + gap * (puzzle.cols - 1) + outerPadding * 2;
+        cellSize * _cols + gap * (_cols - 1) + outerPadding * 2;
     final boardH =
-        cellSize * puzzle.rows + gap * (puzzle.rows - 1) + outerPadding * 2;
+        cellSize * _rows + gap * (_rows - 1) + outerPadding * 2;
 
     final fitScale = math
         .min(
@@ -189,7 +190,6 @@ class _CrosswordGridState extends State<CrosswordGrid> {
   }
 
   Widget _buildScaled(BuildContext context) {
-    final puzzle = widget.controller.puzzle;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -215,7 +215,6 @@ class _CrosswordGridState extends State<CrosswordGrid> {
 
           final cellSize = _largeCellSize;
           final board = _buildBoardContainer(
-            puzzle: puzzle,
             cellSize: cellSize,
             outerPadding: outerPadding,
             gap: gap,
@@ -289,18 +288,17 @@ class _CrosswordGridState extends State<CrosswordGrid> {
         final availW = math.max(40.0, constraints.maxWidth - inset);
         final availH = math.max(40.0, constraints.maxHeight - inset);
 
-        final maxCellW = (availW - gap * (puzzle.cols - 1)) / puzzle.cols;
-        final maxCellH = (availH - gap * (puzzle.rows - 1)) / puzzle.rows;
+        final maxCellW = (availW - gap * (_cols - 1)) / _cols;
+        final maxCellH = (availH - gap * (_rows - 1)) / _rows;
         // Küçük ızgaralar (5×5, 6×6) ekranı doldurmasın: kare boyutu üst
         // sınırlı. Alt sınır yok; kısa ekranlarda tahta her zaman sığar.
-        final dim = math.max(puzzle.rows, puzzle.cols);
+        final dim = math.max(_rows, _cols);
         final maxCell = dim <= 6 ? 52.0 : 46.0;
         final cellSize =
             math.max(4.0, math.min(math.min(maxCellW, maxCellH), maxCell));
 
         return Center(
           child: _buildBoardContainer(
-            puzzle: puzzle,
             cellSize: cellSize,
             outerPadding: outerPadding,
             gap: gap,
@@ -311,13 +309,13 @@ class _CrosswordGridState extends State<CrosswordGrid> {
   }
 
   Widget _buildBoardContainer({
-    required CrosswordPuzzle puzzle,
     required double cellSize,
     required double outerPadding,
     required double gap,
   }) {
-    final gridW = cellSize * puzzle.cols + gap * (puzzle.cols - 1);
-    final gridH = cellSize * puzzle.rows + gap * (puzzle.rows - 1);
+    final bounds = widget.controller.puzzle.visibleBounds;
+    final gridW = cellSize * _cols + gap * (_cols - 1);
+    final gridH = cellSize * _rows + gap * (_rows - 1);
 
     return Container(
       padding: EdgeInsets.all(outerPadding),
@@ -341,17 +339,21 @@ class _CrosswordGridState extends State<CrosswordGrid> {
         height: gridH,
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: List.generate(puzzle.rows, (r) {
+          children: List.generate(_rows, (r) {
             return Padding(
-              padding: EdgeInsets.only(bottom: r == puzzle.rows - 1 ? 0 : gap),
+              padding: EdgeInsets.only(bottom: r == _rows - 1 ? 0 : gap),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                children: List.generate(puzzle.cols, (c) {
+                children: List.generate(_cols, (c) {
                   return Padding(
                     padding: EdgeInsets.only(
-                      right: c == puzzle.cols - 1 ? 0 : gap,
+                      right: c == _cols - 1 ? 0 : gap,
                     ),
-                    child: _buildCell(r, c, cellSize),
+                    child: _buildCell(
+                      r + bounds.top,
+                      c + bounds.left,
+                      cellSize,
+                    ),
                   );
                 }),
               ),

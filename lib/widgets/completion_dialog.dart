@@ -15,6 +15,7 @@ class CompletionDialog extends StatelessWidget {
     required this.hasNextLevel,
     required this.onNextLevel,
     required this.onBackToMap,
+    this.hasMistakeCheck = true,
     this.onShare,
     this.onApplyBackground,
   });
@@ -26,6 +27,9 @@ class CompletionDialog extends StatelessWidget {
   final bool hasNextLevel;
   final VoidCallback onNextLevel;
   final VoidCallback onBackToMap;
+
+  /// Anagramda Kontrol ipucu yoktur; yıldız yalnızca ipucuya bağlıdır.
+  final bool hasMistakeCheck;
   final VoidCallback? onShare;
   final ValueChanged<AppBackground>? onApplyBackground;
 
@@ -126,7 +130,9 @@ class CompletionDialog extends StatelessWidget {
                       vertical: 3,
                     ),
                     child: Text(
-                      '3★: 0 ipucu ve en fazla 1 kontrol hatası · 2★: 1–2 ipucu veya ipucusuz 2+ hata',
+                      hasMistakeCheck
+                          ? '3★: 0 ipucu ve en fazla 1 kontrol hatası · 2★: 1–2 ipucu veya ipucusuz 2+ hata'
+                          : '3★: 0 ipucu · 2★: 1–2 ipucu',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 11.5,

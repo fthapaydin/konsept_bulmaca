@@ -309,7 +309,7 @@ class PackLevelsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                '${puzzle.gridSizeLabel}, ${puzzle.entries.length} kelime',
+                '${puzzle.sizeSummary}, ${puzzle.entries.length} kelime',
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
@@ -551,7 +551,7 @@ class _LevelTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 1),
                   Text(
-                    '${puzzle.gridSizeLabel} · ${puzzle.difficulty}',
+                    '${puzzle.sizeSummary} · ${puzzle.difficulty}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

@@ -34,7 +34,9 @@ class ShareCardFormatter {
         buf.writeln(rowBuf.toString());
       }
     } else {
-      buf.writeln('📰 ${puzzle.gridSizeLabel} Dev Bulmaca • ${puzzle.entries.length} Kelime');
+      buf.writeln(puzzle.isAnagram
+          ? '📰 ${puzzle.letterPool.length} harften ${puzzle.entries.length} kelime'
+          : '📰 ${puzzle.gridSizeLabel} Dev Bulmaca • ${puzzle.entries.length} Kelime');
     }
 
     final starText = '★' * stars.clamp(1, 3) + '☆' * (3 - stars.clamp(1, 3));

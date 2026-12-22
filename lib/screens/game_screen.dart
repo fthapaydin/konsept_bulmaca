@@ -101,7 +101,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   }
 
   void _pickAnagramTile(int index) {
-    if (_submittingAnagram || _pickedTiles.contains(index)) return;
+    if (_submittingAnagram ||
+        _controller.isCompleted ||
+        _pickedTiles.contains(index)) {
+      return;
+    }
+    widget.appState.feedback.keyTap();
     setState(() {
       _pickedTiles.add(index);
       _anagramMessage = '';
@@ -110,6 +115,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   void _removeAnagramTile() {
     if (_submittingAnagram || _pickedTiles.isEmpty) return;
+    widget.appState.feedback.backspaceTap();
     setState(() => _pickedTiles.removeLast());
   }
 
@@ -123,6 +129,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   void _shuffleAnagramPool() {
     if (_submittingAnagram) return;
+    widget.appState.feedback.cellSelect();
     setState(() {
       _pickedTiles.clear();
       _poolTiles.shuffle();
@@ -136,7 +143,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     setState(() => _submittingAnagram = true);
     try {
       final result = await _controller.submitAnagramWord(word);
-      if (!mounted) return;
+      // İşlenemeyen gönderimde oyuncunun dizdiği harfler silinmesin.
+      if (!mounted || result == AnagramWordResult.ignored) return;
+      if (result == AnagramWordResult.notOnBoard) {
+        widget.appState.feedback.errorPulse();
+      } else if (result != AnagramWordResult.solved) {
+        widget.appState.feedback.cellSelect();
+      }
       setState(() {
         _pickedTiles.clear();
         _anagramMessage = switch (result) {
@@ -144,6 +157,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           AnagramWordResult.alreadySolved => 'Bu kelime zaten bulundu.',
           AnagramWordResult.bonus => 'Ek kelime! Tahtada yer almıyor.',
           AnagramWordResult.notOnBoard => 'Bu kelime bu tahtada yer almıyor.',
+          AnagramWordResult.ignored => '',
         };
       });
     } finally {
@@ -188,6 +202,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           reward: reward,
           primaryColor: widget.primaryColor,
           hasNextLevel: _hasNextLevel,
+          hasMistakeCheck: !_isAnagram,
           onNextLevel: () {
             Navigator.of(dCtx).pop();
             final nextIdx = widget.levelIndex! + 1;
@@ -579,9 +594,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         ? widget.puzzle.gridSizeLabel
         : widget.pack == null
             ? widget.puzzle.gridSizeLabel
-            : widget.pack?.moduleId == 'anagram'
-                ? 'Seviye ${widget.puzzle.level} · ${widget.puzzle.gridSizeLabel}'
-                : 'Seviye ${widget.puzzle.level} · ${widget.puzzle.title}';
+            : 'Seviye ${widget.puzzle.level} · ${widget.puzzle.title}';
 
     return Container(
       padding: const EdgeInsets.fromLTRB(4, 6, 6, 6),
@@ -666,16 +679,18 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               );
             },
           ),
-          IconButton(
-            onPressed: _controller.canUndo ? _controller.undo : null,
-            icon: const Icon(Icons.undo_rounded, size: 19),
-            color: isDark ? Colors.white70 : AppPalette.inkSoft,
-            disabledColor: isDark
-                ? Colors.white24
-                : AppPalette.inkMuted.withValues(alpha: 0.4),
-            tooltip: 'Geri Al',
-            visualDensity: VisualDensity.compact,
-          ),
+          // Anagramda bulunan kelime kalıcıdır; geri alınacak harf yoktur.
+          if (!_isAnagram)
+            IconButton(
+              onPressed: _controller.canUndo ? _controller.undo : null,
+              icon: const Icon(Icons.undo_rounded, size: 19),
+              color: isDark ? Colors.white70 : AppPalette.inkSoft,
+              disabledColor: isDark
+                  ? Colors.white24
+                  : AppPalette.inkMuted.withValues(alpha: 0.4),
+              tooltip: 'Geri Al',
+              visualDensity: VisualDensity.compact,
+            ),
           // Sık kullanılmayan işlemler tek menüde: üst çubuk sade kalsın
           PopupMenuButton<_GameMenuAction>(
             tooltip: 'Diğer',
@@ -850,8 +865,39 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     );
   }
 
+  Widget _buildAnagramTile(int index, {required bool enabled}) {
+    final usable =
+        enabled && !_submittingAnagram && !_pickedTiles.contains(index);
+    return FilledButton(
+      key: ValueKey('anagram_tile_$index'),
+      onPressed: usable ? () => _pickAnagramTile(index) : null,
+      style: FilledButton.styleFrom(
+        padding: EdgeInsets.zero,
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        backgroundColor: AppPalette.inkFill,
+        foregroundColor: AppPalette.brassBright,
+        // Kullanılan harf koyu temada da belirgin sönsün.
+        disabledBackgroundColor: Colors.transparent,
+        disabledForegroundColor: AppPalette.inkMuted.withValues(alpha: 0.45),
+        side: BorderSide(color: AppPalette.hairline),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+      child: Text(
+        _poolTiles[index],
+        textScaler: TextScaler.noScaling,
+        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+      ),
+    );
+  }
+
   Widget _buildAnagramInput() {
     final word = _pickedTiles.map((index) => _poolTiles[index]).join();
+    final found =
+        '${_controller.solvedWordsCount}/${_controller.puzzle.entries.length}';
+    final done = _controller.isCompleted;
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
@@ -864,11 +910,18 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // Sayaç ve son gönderimin sonucu tek satırda: tahtaya yer kalır.
           Text(
-            '${_controller.solvedWordsCount}/${_controller.puzzle.entries.length} kelime bulundu',
-            style: TextStyle(color: AppPalette.inkMuted, fontWeight: FontWeight.w700),
+            _anagramMessage.isEmpty ? '$found kelime bulundu' : '$found · $_anagramMessage',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: AppPalette.inkMuted,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Text(
             word.isEmpty ? 'Harflerden kelime oluştur' : word,
             key: const ValueKey('anagram_word'),
@@ -882,40 +935,32 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 6),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            alignment: WrapAlignment.center,
-            children: [
-              for (var i = 0; i < _poolTiles.length; i++)
-                SizedBox(
-                  width: 42,
-                  height: 42,
-                  child: FilledButton(
-                    key: ValueKey('anagram_tile_$i'),
-                    onPressed: _submittingAnagram || _pickedTiles.contains(i)
-                        ? null : () => _pickAnagramTile(i),
-                    style: FilledButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      backgroundColor: AppPalette.inkFill,
-                      foregroundColor: AppPalette.brassBright,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+          // Harfler her ekranda tek satıra sığar.
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final count = _poolTiles.length;
+              final width = ((constraints.maxWidth - 4 * (count - 1)) / count)
+                  .clamp(0.0, 44.0);
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 4,
+                children: [
+                  for (var i = 0; i < count; i++)
+                    SizedBox(
+                      width: width,
+                      height: 44,
+                      child: _buildAnagramTile(i, enabled: !done),
                     ),
-                    child: Text(_poolTiles[i], style: const TextStyle(
-                      fontSize: 20, fontWeight: FontWeight.w900,
-                    )),
-                  ),
-                ),
-            ],
+                ],
+              );
+            },
           ),
           const SizedBox(height: 4),
           Row(
             children: [
               IconButton(
                 tooltip: 'Harfleri karıştır',
-                onPressed: _submittingAnagram ? null : _shuffleAnagramPool,
+                onPressed: done || _submittingAnagram ? null : _shuffleAnagramPool,
                 icon: const Icon(Icons.shuffle),
               ),
               IconButton(
@@ -927,19 +972,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 child: FilledButton(
                   onPressed: _pickedTiles.length < 3 || _submittingAnagram
                       ? null : _submitAnagram,
-                  child: const Text('Kelimeyi gönder'),
+                  child: const FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('Kelimeyi gönder'),
+                  ),
                 ),
               ),
             ],
-          ),
-          SizedBox(
-            height: 20,
-            child: Text(
-              _anagramMessage,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: AppPalette.inkMuted, fontSize: 12),
-            ),
           ),
         ],
       ),

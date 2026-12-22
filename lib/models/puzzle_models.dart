@@ -178,6 +178,34 @@ class CrosswordPuzzle {
   final String letterPool;
   final List<String> bonusWords;
   bool get isAnagram => letterPool.isNotEmpty;
+
+  /// Dolu karelerin sınırları. Anagram tahtalarının boş kenarları
+  /// çizilmez; kareler küçük ekranlarda daha büyük görünür.
+  late final ({int top, int left, int rows, int cols}) visibleBounds =
+      _computeVisibleBounds();
+
+  ({int top, int left, int rows, int cols}) _computeVisibleBounds() {
+    if (!isAnagram) return (top: 0, left: 0, rows: rows, cols: cols);
+    var top = rows, left = cols, bottom = 0, right = 0;
+    for (final entry in entries) {
+      final last = entry.cells.last;
+      if (entry.row < top) top = entry.row;
+      if (entry.col < left) left = entry.col;
+      if (last.row > bottom) bottom = last.row;
+      if (last.col > right) right = last.col;
+    }
+    return (
+      top: top,
+      left: left,
+      rows: bottom - top + 1,
+      cols: right - left + 1,
+    );
+  }
+
+  /// Bölüm kartlarındaki kısa boyut bilgisi.
+  String get sizeSummary =>
+      isAnagram ? '${letterPool.length} harf' : gridSizeLabel;
+
   bool canBuildAnagramWord(String word) {
     if (!isAnagram || word.length < 3) return false;
     var remaining = letterPool;

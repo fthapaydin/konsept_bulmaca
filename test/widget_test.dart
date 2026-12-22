@@ -352,6 +352,33 @@ void main() {
   });
 
   group('GameController, Escalating Hints, Notebook & Mini Sprint', () {
+    test('Anagram bounds cover every cell and share text is not a giant puzzle',
+        () async {
+      final app = _createSilentAppState();
+      await app.initialize();
+      addTearDown(app.dispose);
+      final pack = app.packsForModule('anagram').single;
+      for (final board in pack.levels) {
+        final b = board.visibleBounds;
+        for (final cell in board.entries.expand((e) => e.cells)) {
+          expect(cell.row, inInclusiveRange(b.top, b.top + b.rows - 1));
+          expect(cell.col, inInclusiveRange(b.left, b.left + b.cols - 1));
+        }
+      }
+      expect(pack.levels.first.bonusWords, containsAll(['TOZ', 'KOZA']));
+      final text = ShareCardFormatter.formatPuzzleResult(
+        headerLabel: 'Türkçe Anagram',
+        puzzle: pack.levels.last,
+        hintOrLockedCells: const {},
+        elapsedSeconds: 60,
+        stars: 3,
+        maxCombo: 1,
+        hintsUsed: 0,
+      );
+      expect(text, isNot(contains('Dev Bulmaca')));
+      expect(text, contains('8 harften 10 kelime'));
+    });
+
     test('Anagram accepts a complete pool word anywhere and pays once',
         () async {
       final app = _createSilentAppState();
@@ -383,6 +410,8 @@ void main() {
         }
       }
       expect(controller.isCompleted, isTrue);
+      expect(await controller.submitAnagramWord(first.answer),
+          AnagramWordResult.ignored);
       expect(app.isLevelUnlocked(pack, 1), isTrue);
       expect(app.stateFor(board.id)!.completed, isTrue);
     });
@@ -1518,6 +1547,18 @@ void main() {
       )));
       await tester.pumpAndSettle();
       expect(find.byType(ClueBanner), findsNothing);
+      expect(find.byTooltip('Geri Al'), findsNothing);
+      // Bütün harfler tek satırda ve boş kenarlar kırpılmış olmalı.
+      final tops = {
+        for (var i = 0; i < board.letterPool.length; i++)
+          tester.getTopLeft(find.byKey(ValueKey('anagram_tile_$i'))).dy,
+      };
+      expect(tops, hasLength(1));
+      for (var i = 0; i < board.letterPool.length; i++) {
+        expect(tester.getSize(find.byKey(ValueKey('anagram_tile_$i'))).width,
+            greaterThan(32));
+      }
+      expect(board.visibleBounds.rows, lessThan(board.rows));
       final tile = find.byKey(const ValueKey('anagram_tile_0'));
       await tester.tap(tile);
       await tester.pump();
@@ -1657,7 +1698,7 @@ void main() {
       }
       await tester.tap(find.text('Kelimeyi gönder'));
       await tester.pumpAndSettle();
-      expect(find.text('$word bulundu!'), findsOneWidget);
+      expect(find.textContaining('$word bulundu!'), findsOneWidget);
       expect(appState.stateFor(puzzle.id)!.letters.isNotEmpty, isTrue);
       expect(find.byType(ClueBanner), findsNothing);
       await tester.tap(find.byTooltip('Geri'));
