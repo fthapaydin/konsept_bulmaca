@@ -7,11 +7,11 @@ class BrandConfig {
 
   static const String appName = 'Kareli';
   static const String shortName = 'Kareli';
-  static const String versionLabel = 'v1.0.6';
+  static const String versionLabel = 'v1.0.7';
 
   /// `pubspec.yaml` sürümündeki `+` işaretinden sonraki sayı. Yenilikler
   /// ekranı buna bakar (bkz. `core/releases/release_notes.dart`).
-  static const int buildNumber = 7;
+  static const int buildNumber = 8;
   static const String developerName = 'FatalSoft Inc.';
   static const String contactEmail = 'fatalsoft.inc@gmail.com';
   static const String androidPackageId = 'fatalsoft.kbulmaca';

@@ -75,7 +75,7 @@ Ortalama varsayımlar (hibrit TR + %20 Avrupa trafiği, oyuncu başı günde ~2 
 - [x] **Gece Gazetesi (Karanlık Tema):** Akşam bulmaca çözenler için göz yormayan kömür/mürekkep karanlık modu (`Açık / Koyu / Sistem`) tamamlandı (`v1.0.3`).
 - [ ] **Kurşun Kalem (Taslak) Modu:** Gerçek gazete bulmacası gibi emin olunmayan harfleri *soluk/eğik* yazıp sonra kesinleştirme (klavye üstüne tek dokunuşluk geçiş).
 - [x] **Yazı & Kare Boyutu (Erişilebilirlik) + Mega Yakınlaştırma:** `textScaleFactor` yazı büyütme ayarı ve büyük tahtalarda ekrana sığdırma + zoom koruması tamamlandı (`v1.0.3`).
-- [x] **İlk Açılış Turu:** Yeni oyuncuya bir kez gösterilen, dokunarak denenen tanıtım turu ve güncellemeden sonra bir kez çıkan Yenilikler ekranı (`v1.0.6`, [URUN_SPEC](URUN_SPEC.md) T-1–T-4).
+- [x] **İlk Açılış Turu:** Yeni oyuncuya bir kez gösterilen, dokunarak denenen tanıtım turu (`v1.0.7`) ve güncellemeden sonra bir kez çıkan Yenilikler ekranı (`v1.0.6`, [URUN_SPEC](URUN_SPEC.md) T-1–T-4).
 - [ ] **Google Play Yayın & Ölçüm:** Kapalı test → Üretim geçişi (Avrupa/ABD diasporası ülkeleri dahil), **Firebase Analytics + Crashlytics** takibi.
 - [ ] **Akıllı Mağaza Puanlama İsteği (`in_app_review`):** Oyuncu 3. bulmacasını 3 yıldızla bitirdiği mutlu anda (asla hata yaptıktan sonra değil!) tek seferlik yerel Play Store yıldızlama penceresi.
 
@@ -257,12 +257,12 @@ Ortalama varsayımlar (hibrit TR + %20 Avrupa trafiği, oyuncu başı günde ~2 
 
 Bölüm 6.4'teki önerilerden seçilen kısa liste. Başlamadan önce her madde [URUN_SPEC](URUN_SPEC.md) içine kabul kriteriyle yazılır.
 
-### `v1.0.7`: küçük ama etkili eklemeler
+### `v1.0.8`: küçük ama etkili eklemeler
 - [ ] **Hatalı soruyu bildir:** Soru kartından yanlış soru veya cevap bildirme. Yanlış sorular rakip yorumlarında en sık geçen şikâyetlerden biri, bizde bildirme yolu yok. Kayıt Firestore'a yazılırsa kurallar, gizlilik politikası ve Veri Güvenliği formu da güncellenir. — **S**
 - [ ] **"Serin bozulmak üzere" bildirimi:** Serisi olan oyuncu günlüğü çözmediyse akşam ikinci bir hatırlatma. Yalnızca Günlük Hatırlatma'yı açmış oyuncuya gider. — **S**
 - [ ] **Play'de puan isteme (`in_app_review`):** Üç yıldızlı bir bitişten sonra bir kez. Hatadan veya yarım bırakılan bölümden sonra sorulmaz. — **S**
 
-### `v1.0.8`: yeni mod
+### `v1.0.9`: yeni mod
 - [ ] **Karışık Harf (M-1):** Satırda `AZOK` yazar, oyuncu `KOZA` yapar. Kabul kriterleri URUN_SPEC Bölüm 7'de hazır, yeni kelime yazmak gerekmez. — **M**
 
 ### Sonra

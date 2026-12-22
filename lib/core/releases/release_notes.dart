@@ -3,7 +3,7 @@ import '../brand/brand_config.dart';
 /// Güncellemeden sonra bir kez gösterilen "Yenilikler" ekranının içeriği.
 ///
 /// Yeni sürüm hazırlarken:
-///  1. `pubspec.yaml` içindeki `version: 1.0.7+8` değerini artır.
+///  1. `pubspec.yaml` içindeki `version:` değerini artır (ör. `1.0.7+8`).
 ///  2. [BrandConfig.versionLabel] ve [BrandConfig.buildNumber] değerlerini
 ///     aynı sayılara getir (uyuşmazsa testler hata verir).
 ///  3. [kReleaseNotes] listesinin EN BAŞINA yeni sürümü ekle.

@@ -100,7 +100,33 @@ FatalSoft Inc.
 
 ---
 
-## 5. Sürüm Notları — `v1.0.6` (`versionCode: 7`, maks. 500 karakter)
+## 5. Sürüm Notları — `v1.0.7` (`versionCode: 8`, maks. 500 karakter)
+
+Düzeltme güncellemesi. Uygulama içi Yenilikler ekranında ayrı notu yoktur, çünkü değişiklikler yalnızca yeni oyuncuyu ilgilendirir.
+
+### Türkçe (`tr-TR` — 238/500 karakter)
+```text
+Kareli 1.0.7 yenilikleri:
+
+• Tanıtım turu yenilendi: Yeni oyuncular artık harf yazarak ve ipucu deneyerek öğreniyor.
+• Turda yazı boyutu ve tema seçilebiliyor.
+• Tur bitince ilk bulmaca hemen açılıyor.
+• Turdaki hatalı anlatım düzeltildi.
+```
+
+### İngilizce (`en-US` — 252/500 karakter)
+```text
+What's new in Kareli 1.0.7:
+
+• Redesigned intro tour: new players now learn by typing letters and trying hints.
+• Pick your text size and theme during the tour.
+• The first puzzle opens right after the tour.
+• Corrected a wrong instruction in the tour.
+```
+
+---
+
+## 6. Önceki Sürüm Notları — `v1.0.6` (`versionCode: 7`)
 
 `1.0.4`ten bu yana oyuncunun fark edeceği değişiklikleri anlatır.
 
@@ -132,7 +158,7 @@ What's new in Kareli 1.0.6:
 
 ---
 
-## 6. Önceki Sürüm Notları — `v1.0.4` (`versionCode: 5`)
+## 7. Önceki Sürüm Notları — `v1.0.4` (`versionCode: 5`)
 
 ### Türkçe (`tr-TR` — 420/500 karakter)
 ```text
@@ -157,7 +183,7 @@ What's new in Kareli 1.0.4:
 
 ---
 
-## 7. Önceki Sürüm Notları — `v1.0.3` (`versionCode: 4`)
+## 8. Önceki Sürüm Notları — `v1.0.3` (`versionCode: 4`)
 
 ### Türkçe (`tr-TR` — 419/500 karakter)
 ```text
