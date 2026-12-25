@@ -77,7 +77,7 @@ Görüldü bilgisi yalnızca telefonda tutulur, oyun ilerlemesine ve bulut yede�
 | T-3 | İki ekran üst üste gelmemeli, eski oyuncu tanıtımla uğraşmamalı. | Yeni kurulumda yalnızca tur, güncellemede yalnızca Yenilikler çıkar. İlerlemeyi sıfırlamak veya hesabı silmek ikisini de geri getirmez. | ✅ |
 | T-4 | Sürüm numarası iki yerde duruyor. Biri unutulursa Yenilikler hiç çıkmaz. | `pubspec.yaml` ile `BrandConfig` aynı değilse test hata verir. | ✅ |
 | T-5 | Yazıyla anlatılan tur okunmadan geçiliyordu, soru kartının yeri de yanlış anlatılıyordu. | Oyuncu turda harf yazar, ipucu dener, tema ve yazı boyutunu seçer; denemeler altın veya ipucu harcamaz. Turda anlatılan her şey uygulamadakiyle aynıdır. Son buton ilk bulmacayı açar. | ✅ |
-| T-6 | Play'de puan yok, memnun oyuncuya sorulmuyor. | En az 3 bulmaca bitirmiş oyuncu bir bulmacayı üç yıldızla bitirip sonuç penceresini kapatınca Google Play'in puan penceresi istenir. Telefon başına bir kez istenir; ilerlemeyi sıfırlamak veya hesabı silmek yeniden istetmez. İnternet yoksa hak harcanmaz. Pencere sonraki ekrana geçişi bekletmez, önünde "Beğendin mi?" gibi bir soru yoktur ve puan karşılığı ödül verilmez. | 🔜 |
+| T-6 | Play'de puan yok, memnun oyuncuya sorulmuyor. | En az 3 bulmaca bitirmiş oyuncu bir bulmacayı üç yıldızla bitirip sonuç penceresini kapatınca Google Play'in puan penceresi istenir. Telefon başına bir kez istenir; ilerlemeyi sıfırlamak veya hesabı silmek yeniden istetmez. İnternet yoksa hak harcanmaz. Pencere sonraki ekrana geçişi bekletmez, önünde "Beğendin mi?" gibi bir soru yoktur ve puan karşılığı ödül verilmez. | ✅ |
 
 ---
 

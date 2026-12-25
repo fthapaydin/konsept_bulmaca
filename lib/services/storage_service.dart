@@ -32,6 +32,9 @@ class StorageService {
   static const String introSeenKey = 'konsept_bulmaca_intro_seen_v1';
   static const String lastSeenBuildKey = 'konsept_bulmaca_last_seen_build_v1';
 
+  /// Play puan penceresi bu telefonda istendi mi. O da ilerlemeden ayrıdır.
+  static const String reviewAskedKey = 'konsept_bulmaca_review_asked_v1';
+
   PlayerProfile? _queuedProfile;
   Future<void>? _profileWriter;
 
@@ -94,6 +97,16 @@ class StorageService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(introSeenKey, record.introSeen);
     await prefs.setInt(lastSeenBuildKey, record.lastSeenBuild);
+  }
+
+  Future<bool> loadReviewAsked() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(reviewAskedKey) ?? false;
+  }
+
+  Future<void> saveReviewAsked() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(reviewAskedKey, true);
   }
 
   /// Sıralama kayıtları silinmeyi bekleyen hesap (yoksa null).

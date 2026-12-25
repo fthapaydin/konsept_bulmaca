@@ -260,7 +260,7 @@ Bölüm 6.4'teki önerilerden seçilen kısa liste. Başlamadan önce her madde 
 ### `v1.0.8`: küçük ama etkili eklemeler
 - [ ] **Hatalı soruyu bildir:** Soru kartından yanlış soru veya cevap bildirme. Yanlış sorular rakip yorumlarında en sık geçen şikâyetlerden biri, bizde bildirme yolu yok. Kayıt Firestore'a yazılırsa kurallar, gizlilik politikası ve Veri Güvenliği formu da güncellenir. — **S**
 - [ ] **"Serin bozulmak üzere" bildirimi:** Serisi olan oyuncu günlüğü çözmediyse akşam ikinci bir hatırlatma. Yalnızca Günlük Hatırlatma'yı açmış oyuncuya gider. — **S**
-- [ ] **Play'de puan isteme (`in_app_review`):** Üç yıldızlı bir bitişten sonra bir kez. Hatadan veya yarım bırakılan bölümden sonra sorulmaz. — **S**
+- [x] **Play'de puan isteme (`in_app_review`):** `v1.0.7`'ye alındı. En az 3 bulmaca bitirildikten sonra, üç yıldızlı bir bitişte bir kez. Hatadan veya yarım bırakılan bölümden sonra sorulmaz. — **S**
 
 ### `v1.0.9`: yeni mod
 - [ ] **Karışık Harf (M-1):** Satırda `AZOK` yazar, oyuncu `KOZA` yapar. Kabul kriterleri URUN_SPEC Bölüm 7'de hazır, yeni kelime yazmak gerekmez. — **M**

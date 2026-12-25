@@ -187,6 +187,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   void _handlePuzzleCompleted(CompletionReward reward) {
     if (!mounted) return;
+    unawaited(widget.appState.prepareStoreReview(reward));
     Future<void>.delayed(const Duration(milliseconds: 280), () {
       if (!mounted) return;
       showDialog<void>(
@@ -204,6 +205,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           hasNextLevel: _hasNextLevel,
           hasMistakeCheck: !_isAnagram,
           onNextLevel: () {
+            unawaited(widget.appState.requestStoreReviewIfReady());
             Navigator.of(dCtx).pop();
             final nextIdx = widget.levelIndex! + 1;
             final nextPuzzle = widget.pack!.levels[nextIdx];
@@ -226,6 +228,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             );
           },
           onBackToMap: () {
+            unawaited(widget.appState.requestStoreReviewIfReady());
             Navigator.of(dCtx).pop();
             Navigator.of(context).pop();
           },

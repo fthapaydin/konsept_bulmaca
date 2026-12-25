@@ -21,6 +21,7 @@ import '../services/leaderboard_service.dart';
 import '../services/reminder_service.dart';
 import '../services/reward_ad_service.dart';
 import '../services/storage_service.dart';
+import '../services/store_review_service.dart';
 import '../utils/turkish_text.dart';
 
 class CompletionReward {
@@ -89,6 +90,7 @@ class AppState extends ChangeNotifier {
     ConnectivityService? connectivityService,
     ReminderService? reminderService,
     LeaderboardService? leaderboardService,
+    StoreReviewService? storeReviewService,
     DateTime Function()? clock,
     this.cloudPushDebounce = const Duration(seconds: 3),
     this.buildNumber = BrandConfig.buildNumber,
@@ -103,7 +105,8 @@ class AppState extends ChangeNotifier {
         _connectivity = connectivityService ?? DnsConnectivityService(),
         _reminders = reminderService ?? LocalReminderService(),
         _leaderboard =
-            leaderboardService ?? const FirestoreLeaderboardService();
+            leaderboardService ?? const FirestoreLeaderboardService(),
+        _storeReview = storeReviewService ?? const PlayStoreReviewService();
 
   static const int letterHintCost = 10;
   static const int wordHintCost = 25;
@@ -111,6 +114,9 @@ class AppState extends ChangeNotifier {
   static const int maxStreakFreezes = 3;
   static const int maxOpenLevelsPerPack = 3;
   static const int freeOpenLevels = 2;
+
+  /// Puan istenmeden önce oyuncunun bitirmiş olması gereken bulmaca sayısı.
+  static const int minPuzzlesBeforeReview = 3;
 
   final PuzzleRepository _repository;
   final StorageService _storage;
@@ -121,6 +127,7 @@ class AppState extends ChangeNotifier {
   final ConnectivityService _connectivity;
   final ReminderService _reminders;
   final LeaderboardService _leaderboard;
+  final StoreReviewService _storeReview;
   final DateTime Function() _clock;
   final Duration cloudPushDebounce;
 
@@ -189,6 +196,37 @@ class AppState extends ChangeNotifier {
     _launchRecord = LaunchRecord(introSeen: true, lastSeenBuild: buildNumber);
     _notifySafe();
     await _storage.saveLaunchRecord(_launchRecord);
+  }
+
+  // ── Play Puan Penceresi ───────────────────────────────────────────────
+  bool _reviewReady = false;
+
+  /// Sonuç penceresi açılırken çağrılır; oyuncu "devam" dediğinde puan
+  /// penceresi beklemeden gelsin diye Play önceden yoklanır.
+  Future<void> prepareStoreReview(CompletionReward reward) async {
+    _reviewReady = false;
+    if (reward.stars < 3 || totalSolvedPuzzles < minPuzzlesBeforeReview) {
+      return;
+    }
+    try {
+      if (await _storage.loadReviewAsked()) return;
+      _reviewReady = await _storeReview.isAvailable();
+    } catch (_) {
+      // Play Store yoksa veya yanıt vermezse sonraki üç yıldızda denenir.
+    }
+  }
+
+  /// Sonuç penceresi kapanınca çağrılır. Hazır değilse hiçbir şey yapmaz ve
+  /// oyuncunun tek hakkı harcanmaz.
+  Future<void> requestStoreReviewIfReady() async {
+    if (!_reviewReady) return;
+    _reviewReady = false;
+    try {
+      await _storage.saveReviewAsked();
+      await _storeReview.request();
+    } catch (_) {
+      // Puan penceresi açılamasa da oyun akışı etkilenmez.
+    }
   }
 
   bool get isLoading => _loading;
